@@ -1,5 +1,5 @@
 {
-  "calistirildi_utc": "2026-08-17T18:53:15Z",
+  "calistirildi_utc": "2026-08-17T18:57:34Z",
   "toplam_kontrol": 5,
   "gecen": 5,
   "kalan": 0,
@@ -17,7 +17,7 @@
     {
       "kontrol": "kunye_uretimi",
       "gecti": true,
-      "detay": "meta dosyası=00_temel_dogrula_ornek.txt.meta.json, git.mevcut=False, config kopyası gömülü=True"
+      "detay": "meta dosyası=00_temel_dogrula_ornek.txt.meta.json, git.mevcut=True, config kopyası gömülü=True"
     },
     {
       "kontrol": "atomik_yazma",
@@ -27,7 +27,7 @@
     {
       "kontrol": "surec_oldurme_dayanikliligi",
       "gecti": true,
-      "detay": "tur1={'tur': 1, 'oldurme_sonrasi_satir': 95, 'bozuk_satir': 0, 'oturum_sayisi': 1}, tur2={'tur': 2, 'oldurme_sonrasi_satir': 189, 'bozuk_satir': 0, 'oturum_sayisi': 2} · beklenen: satırlar korunur, üstüne eklenir, bozuk satır yok, 2 oturum"
+      "detay": "tur1={'tur': 1, 'oldurme_sonrasi_satir': 95, 'bozuk_satir': 0, 'oturum_sayisi': 1}, tur2={'tur': 2, 'oldurme_sonrasi_satir': 190, 'bozuk_satir': 0, 'oturum_sayisi': 2} · beklenen: satırlar korunur, üstüne eklenir, bozuk satır yok, 2 oturum"
     }
   ],
   "kill_testi_ayrinti": [
@@ -39,7 +39,7 @@
     },
     {
       "tur": 2,
-      "oldurme_sonrasi_satir": 189,
+      "oldurme_sonrasi_satir": 190,
       "bozuk_satir": 0,
       "oturum_sayisi": 2
     }

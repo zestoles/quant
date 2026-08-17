@@ -68,20 +68,30 @@ def _git(*args: str) -> str | None:
         return None
     if cikti.returncode != 0:
         return None
-    return cikti.stdout.strip()
+    # DİKKAT: sadece satır sonları kırpılır, baştaki boşluk KIRPILMAZ.
+    # `git status --porcelain` durum kodunu ilk iki sütunda taşır ve bunlar
+    # boşluk olabilir (" M dosya"); strip() ilk satırın yolunu bozar.
+    return cikti.stdout.rstrip("\r\n")
 
 
 def git_durumu() -> dict[str, Any]:
     commit = _git("rev-parse", "HEAD")
     if commit is None:
         return {"mevcut": False, "not": "git deposu bulunamadı veya commit yok"}
-    kirli = _git("status", "--porcelain")
+    commit = commit.strip()
+    dal = _git("rev-parse", "--abbrev-ref", "HEAD")
+    kirli = _git("status", "--porcelain") or ""
+    # porcelain biçimi: iki karakter durum kodu + boşluk + yol
+    kirli_dosyalar = [
+        {"durum": s[:2], "yol": s[3:]}
+        for s in kirli.splitlines() if s.strip()
+    ]
     return {
         "mevcut": True,
         "commit": commit,
-        "dal": _git("rev-parse", "--abbrev-ref", "HEAD"),
-        "calisma_agaci_temiz": (kirli == ""),
-        "kirli_dosyalar": [s[3:] for s in (kirli or "").splitlines()] if kirli else [],
+        "dal": dal.strip() if dal else None,
+        "calisma_agaci_temiz": not kirli_dosyalar,
+        "kirli_dosyalar": kirli_dosyalar,
     }
 
 

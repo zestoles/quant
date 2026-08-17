@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-17T18:53:15Z",
+  "uretildi_utc": "2026-08-17T18:57:34Z",
   "script": "00_temel_dogrula",
   "aciklama": "Adım 1 temel doğrulama sonuçları",
   "komut_satiri": "C:\\quant\\scripts\\00_temel_dogrula.py",
@@ -184,8 +184,32 @@
     }
   },
   "git": {
-    "mevcut": false,
-    "not": "git deposu bulunamadı veya commit yok"
+    "mevcut": true,
+    "commit": "6eae9d49785b13db2f407f3e87b64696f5b23151",
+    "dal": "main",
+    "calisma_agaci_temiz": false,
+    "kirli_dosyalar": [
+      {
+        "durum": " M",
+        "yol": "measurements/00_temel_dogrula_kill_testi.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/00_temel_dogrula_ornek.txt.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/00_temel_dogrula_sonuc.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/00_temel_dogrula_sonuc.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "src/quant/provenance.py"
+      }
+    ]
   },
   "ortam": {
     "python": "3.14.6",
@@ -204,7 +228,7 @@
   },
   "cikti": {
     "yol": "00_temel_dogrula_sonuc.json",
-    "sha256": "3d147693e48ce4633ba1c2200fca8e01ccc47ad553764d9ce0c20d5bd3a5d864",
-    "boyut_bayt": 1541
+    "sha256": "93eb53d73ccee47549bcb4630855b0c19759bf1bef1922763a8013c6ee8f045b",
+    "boyut_bayt": 1540
   }
 }
