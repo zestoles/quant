@@ -1,0 +1,13 @@
+{
+  "planlanan_baslangic_utc": "2026-08-17T19:27:06Z",
+  "planlanan_bitis_utc": "2026-08-20T19:27:06Z",
+  "toplam_sure_saat": 72.0,
+  "oturumlar": [
+    {
+      "oturum_id": "9c413420bd42",
+      "baslangic_utc": "2026-08-17T19:27:06Z",
+      "onceki_sonda_satiri": 0,
+      "makine_acilis_utc": "2026-08-17T12:50:13Z"
+    }
+  ]
+}

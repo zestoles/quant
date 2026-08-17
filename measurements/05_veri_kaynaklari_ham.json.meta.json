@@ -1,0 +1,366 @@
+{
+  "meta_surum": 1,
+  "uretildi_utc": "2026-08-17T23:54:54Z",
+  "script": "05_veri_kaynagi_arastirmasi",
+  "aciklama": "Toplu gecmis veri arsivi arastirmasi — ham bulgular (KuCoin vadeli eklendi)",
+  "komut_satiri": "C:/Users/tunag/AppData/Local/Temp/kucoin_guncelle.py",
+  "parametreler": {
+    "semboller": [
+      "BTCUSDT",
+      "ETHUSDT"
+    ],
+    "zaman_dilimleri": [
+      "1m",
+      "5m",
+      "1h",
+      "1d"
+    ],
+    "tam_config": {
+      "proje": {
+        "ad": "quant-faz0",
+        "faz": 0,
+        "zaman_dilimi": "UTC"
+      },
+      "yollar": {
+        "ham_veri": "data/raw",
+        "islenmis_veri": "data/processed",
+        "olcumler": "measurements",
+        "raporlar": "reports",
+        "loglar": "logs"
+      },
+      "loglama": {
+        "seviye": "INFO",
+        "konsol_seviye": "INFO",
+        "dosya_seviye": "DEBUG",
+        "max_dosya_mb": 20,
+        "yedek_sayisi": 10
+      },
+      "veri": {
+        "semboller": [
+          "BTC/USDT",
+          "ETH/USDT"
+        ],
+        "zaman_dilimleri": [
+          "1m",
+          "5m",
+          "1h",
+          "1d"
+        ],
+        "piyasa_turleri": [
+          "spot",
+          "usdt_vadeli"
+        ],
+        "kaynaklar": [],
+        "dogrulama": {
+          "checksum_zorunlu": true,
+          "checksum_yoksa_uyar": true
+        }
+      },
+      "indirme": {
+        "zaman_asimi_saniye": 60,
+        "yeniden_deneme_sayisi": 5,
+        "yeniden_deneme_bekleme_saniye": 5,
+        "es_zamanli_indirme": 4,
+        "istekler_arasi_min_bekleme_saniye": 0.2
+      },
+      "kalite": {
+        "donmus_fiyat_min_mum": 5,
+        "sifir_hacim_min_mum": 3,
+        "borsalar_arasi_sapma_uyari_bps": 50,
+        "eksik_mum_orani_uyari_yuzde": 1.0
+      },
+      "maliyet_duvari": {
+        "tur_basina_islem": 2,
+        "aylik_tur_senaryolari": [
+          1,
+          5,
+          20,
+          100
+        ],
+        "varsayilan_sermaye_usd": 300,
+        "slipaj_senaryolari_bps": [
+          0,
+          5,
+          20
+        ]
+      },
+      "dayaniklilik": {
+        "toplam_sure_saat": 72,
+        "olcum_kosulu": "Ölçüm boyunca bilgisayar normal şekilde kullanılmaya devam edilmiştir. Ölçüm için hiçbir davranış değişikliği yapılmamıştır: uyku ayarları değiştirilmemiş, uygulamalar kapatılmamış, ağ kullanımı kısıtlanmamıştır. Görülen gecikme, jitter, kesinti ve uyku olayları bu gerçek kullanım koşulunun sonucudur.",
+        "katmanlar": {
+          "dns": {
+            "aralik_saniye": 30,
+            "hedefler": [
+              "example.com",
+              "cloudflare.com"
+            ]
+          },
+          "tcp_baglanti": {
+            "aralik_saniye": 30,
+            "hedefler": [
+              {
+                "ad": "cloudflare-dns",
+                "host": "1.1.1.1",
+                "port": 443,
+                "bolge": "anycast"
+              },
+              {
+                "ad": "google-dns",
+                "host": "8.8.8.8",
+                "port": 443,
+                "bolge": "anycast"
+              }
+            ]
+          },
+          "tcp_avrupa_dc": {
+            "aralik_saniye": 60,
+            "hedefler": [
+              {
+                "ad": "hetzner-fsn-de",
+                "host": "fsn1-speed.hetzner.com",
+                "port": 443,
+                "bolge": "DE/Falkenstein"
+              },
+              {
+                "ad": "hetzner-nbg-de",
+                "host": "nbg1-speed.hetzner.com",
+                "port": 443,
+                "bolge": "DE/Nürnberg"
+              },
+              {
+                "ad": "hetzner-hel-fi",
+                "host": "hel1-speed.hetzner.com",
+                "port": 443,
+                "bolge": "FI/Helsinki"
+              },
+              {
+                "ad": "ovh-gra-fr",
+                "host": "proof.ovh.net",
+                "port": 443,
+                "bolge": "FR/Gravelines"
+              }
+            ]
+          },
+          "http_tam_yigin": {
+            "aralik_saniye": 300,
+            "hedefler": [
+              {
+                "ad": "ovh-gra-fr",
+                "url": "https://proof.ovh.net/files/1Mb.dat",
+                "bolge": "FR/Gravelines"
+              },
+              {
+                "ad": "cloudflare-anycast",
+                "url": "https://1.1.1.1/",
+                "bolge": "anycast"
+              }
+            ]
+          }
+        },
+        "elenen_hedefler": [
+          {
+            "ad": "hetzner-nbg-icmp",
+            "uc": "nbg.icmp.hetzner.com",
+            "sebep": "TLS sertifikası bu ana bilgisayar adı için geçerli değil"
+          },
+          {
+            "ad": "hetzner-hel-icmp",
+            "uc": "hel.icmp.hetzner.com",
+            "sebep": "TLS sertifikası bu ana bilgisayar adı için geçerli değil"
+          },
+          {
+            "ad": "scaleway-par-fr",
+            "uc": "ping.online.net",
+            "sebep": "TCP 443 bağlantı zaman aşımı"
+          },
+          {
+            "ad": "tele2-se",
+            "uc": "speedtest.tele2.net",
+            "sebep": "TCP 443 bağlantı reddedildi"
+          },
+          {
+            "ad": "leaseweb-ams-nl",
+            "uc": "mirror.nl.leaseweb.net",
+            "sebep": "HTTP 404"
+          }
+        ],
+        "kesinti_esigi_ardisik_hata": 2,
+        "zaman_atlamasi_carpani": 3.0,
+        "olay_gunlugu_tarama_araligi_saniye": 900,
+        "windows_olaylari": [
+          {
+            "log": "System",
+            "saglayici": "Microsoft-Windows-Kernel-Power",
+            "id": 42,
+            "aciklama": "Sistem uyku moduna giriyor"
+          },
+          {
+            "log": "System",
+            "saglayici": "Microsoft-Windows-Kernel-Power",
+            "id": 107,
+            "aciklama": "Sistem uykudan uyandı"
+          },
+          {
+            "log": "System",
+            "saglayici": "Microsoft-Windows-Kernel-Power",
+            "id": 41,
+            "aciklama": "Beklenmedik kapanma / temiz olmayan yeniden başlatma"
+          },
+          {
+            "log": "System",
+            "saglayici": "Microsoft-Windows-Kernel-General",
+            "id": 12,
+            "aciklama": "İşletim sistemi başladı"
+          },
+          {
+            "log": "System",
+            "saglayici": "Microsoft-Windows-Kernel-General",
+            "id": 13,
+            "aciklama": "İşletim sistemi kapandı"
+          },
+          {
+            "log": "System",
+            "saglayici": "User32",
+            "id": 1074,
+            "aciklama": "Kapatma/yeniden başlatma isteği"
+          },
+          {
+            "log": "System",
+            "saglayici": "EventLog",
+            "id": 6008,
+            "aciklama": "Önceki kapanma beklenmedikti"
+          }
+        ]
+      },
+      "solana_arsiv": {
+        "toplam_sure_saat": 6,
+        "sonda_araligi_saniye": 10,
+        "hedef_uc": "https://api.mainnet-beta.solana.com",
+        "referans_uc": "https://solana-rpc.publicnode.com",
+        "elenen_uclar": [
+          {
+            "uc": "https://rpc.ankr.com/solana",
+            "sebep": "HTTP 403 — API anahtarı gerektiriyor"
+          }
+        ],
+        "zaman_asimi_saniye": 10,
+        "yuzdelikler": [
+          50,
+          95,
+          99
+        ]
+      },
+      "hiz_siniri": {
+        "geri_cekilme_saniye": 60,
+        "geri_cekilme_carpani": 2.0,
+        "maks_geri_cekilme_saniye": 900,
+        "hiz_siniri_kodlari": [
+          429,
+          403,
+          503
+        ]
+      },
+      "rapor": {
+        "cikti_dosyasi": "reports/00_final_report.md",
+        "grafik_dpi": 130,
+        "yorum_ekle": false
+      }
+    }
+  },
+  "git": {
+    "mevcut": true,
+    "commit": "249993df506e7dc863d9f8f777a01d8cc7bdf7e5",
+    "dal": "main",
+    "calisma_agaci_temiz": false,
+    "kirli_dosyalar": [
+      {
+        "durum": " M",
+        "yol": "src/quant/logging_setup.py"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/03_dayaniklilik_durum.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/03_dayaniklilik_olaylar.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/03_dayaniklilik_olaylar.jsonl.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/03_dayaniklilik_sondalar.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/03_dayaniklilik_sondalar.jsonl.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/04_solana_durum.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/04_solana_olaylar.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/04_solana_olaylar.jsonl.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/04_solana_sondalar.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/04_solana_sondalar.jsonl.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/05_veri_kaynaklari_ham.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/05_veri_kaynaklari_ham.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/05_veri_kaynagi_arastirmasi.py"
+      }
+    ]
+  },
+  "ortam": {
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "makine": "AMD64",
+    "islemci_sayisi": 8
+  },
+  "paket_surumleri": {
+    "requests": "2.34.2",
+    "PyYAML": "6.0.3",
+    "pandas": "3.0.5",
+    "pyarrow": "25.0.1",
+    "ccxt": "4.5.74",
+    "matplotlib": "3.11.1",
+    "psutil": "7.2.2"
+  },
+  "cikti": {
+    "yol": "05_veri_kaynaklari_ham.json",
+    "sha256": "8c4b9abd196883d8d337897394ae1312804c329abfd04f12f42350a0f8aad12f",
+    "boyut_bayt": 16601
+  }
+}

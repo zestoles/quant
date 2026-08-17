@@ -1,0 +1,540 @@
+{
+  "uretildi_utc": "2026-08-17T23:26:52Z",
+  "semboller": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "zaman_dilimleri": [
+    "1m",
+    "5m",
+    "1h",
+    "1d"
+  ],
+  "kaynaklar": {
+    "binance": {
+      "ad": "Binance Vision",
+      "taban_url": "https://data.binance.vision/",
+      "listeleme_url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision",
+      "veri_turu": "hazır mum (kline)",
+      "toplu_birim": "aylık (+ günlük tamamlayıcı)",
+      "kapsam": {
+        "spot|BTCUSDT|1m": {
+          "dosya_sayisi": 108,
+          "checksum_sayisi": 108,
+          "ilk": "2017-08",
+          "son": "2026-07",
+          "ara_eksik_ay": []
+        },
+        "spot|BTCUSDT|5m": {
+          "dosya_sayisi": 108,
+          "checksum_sayisi": 108,
+          "ilk": "2017-08",
+          "son": "2026-07",
+          "ara_eksik_ay": []
+        },
+        "spot|BTCUSDT|1h": {
+          "dosya_sayisi": 108,
+          "checksum_sayisi": 108,
+          "ilk": "2017-08",
+          "son": "2026-07",
+          "ara_eksik_ay": []
+        },
+        "spot|BTCUSDT|1d": {
+          "dosya_sayisi": 108,
+          "checksum_sayisi": 108,
+          "ilk": "2017-08",
+          "son": "2026-07",
+          "ara_eksik_ay": []
+        },
+        "spot|ETHUSDT|1m": {
+          "dosya_sayisi": 108,
+          "checksum_sayisi": 108,
+          "ilk": "2017-08",
+          "son": "2026-07",
+          "ara_eksik_ay": []
+        },
+        "spot|ETHUSDT|5m": {
+          "dosya_sayisi": 108,
+          "checksum_sayisi": 108,
+          "ilk": "2017-08",
+          "son": "2026-07",
+          "ara_eksik_ay": []
+        },
+        "spot|ETHUSDT|1h": {
+          "dosya_sayisi": 108,
+          "checksum_sayisi": 108,
+          "ilk": "2017-08",
+          "son": "2026-07",
+          "ara_eksik_ay": []
+        },
+        "spot|ETHUSDT|1d": {
+          "dosya_sayisi": 108,
+          "checksum_sayisi": 108,
+          "ilk": "2017-08",
+          "son": "2026-07",
+          "ara_eksik_ay": []
+        },
+        "usdt_vadeli|BTCUSDT|1m": {
+          "dosya_sayisi": 79,
+          "checksum_sayisi": 79,
+          "ilk": "2020-01",
+          "son": "2026-07",
+          "ara_eksik_ay": []
+        },
+        "usdt_vadeli|BTCUSDT|5m": {
+          "dosya_sayisi": 79,
+          "checksum_sayisi": 79,
+          "ilk": "2020-01",
+          "son": "2026-07",
+          "ara_eksik_ay": []
+        },
+        "usdt_vadeli|BTCUSDT|1h": {
+          "dosya_sayisi": 79,
+          "checksum_sayisi": 79,
+          "ilk": "2020-01",
+          "son": "2026-07",
+          "ara_eksik_ay": []
+        },
+        "usdt_vadeli|BTCUSDT|1d": {
+          "dosya_sayisi": 79,
+          "checksum_sayisi": 79,
+          "ilk": "2020-01",
+          "son": "2026-07",
+          "ara_eksik_ay": []
+        },
+        "usdt_vadeli|ETHUSDT|1m": {
+          "dosya_sayisi": 79,
+          "checksum_sayisi": 79,
+          "ilk": "2020-01",
+          "son": "2026-07",
+          "ara_eksik_ay": []
+        },
+        "usdt_vadeli|ETHUSDT|5m": {
+          "dosya_sayisi": 79,
+          "checksum_sayisi": 79,
+          "ilk": "2020-01",
+          "son": "2026-07",
+          "ara_eksik_ay": []
+        },
+        "usdt_vadeli|ETHUSDT|1h": {
+          "dosya_sayisi": 79,
+          "checksum_sayisi": 79,
+          "ilk": "2020-01",
+          "son": "2026-07",
+          "ara_eksik_ay": []
+        },
+        "usdt_vadeli|ETHUSDT|1d": {
+          "dosya_sayisi": 79,
+          "checksum_sayisi": 79,
+          "ilk": "2020-01",
+          "son": "2026-07",
+          "ara_eksik_ay": []
+        }
+      },
+      "gunluk_tamamlayici": {
+        "dosya_sayisi": 3287,
+        "ilk": "BTCUSDT-1m-2017-08-17.zip",
+        "son": "BTCUSDT-1m-2026-08-16.zip"
+      },
+      "checksum": {
+        "sunuluyor": true,
+        "algoritma": "sha256",
+        "beklenen": "5bb9ba06a86363aef0c7481148ecf00d96383b1bc794f28454c1177ee500a61b",
+        "hesaplanan": "5bb9ba06a86363aef0c7481148ecf00d96383b1bc794f28454c1177ee500a61b",
+        "dogrulandi": true,
+        "dosya_boyutu": 21363
+      },
+      "ornek_satir": "1704067200000,42283.58000000,42554.57000000,42261.02000000,42475.23000000,1271.68108000,1704070799999,53957248.97378900,47134,682.57581000,28957416.81964500,0",
+      "baslik_satiri_var": false,
+      "sutun_sirasi": "acilis_ms, ACILIS, YUKSEK, DUSUK, KAPANIS, hacim, kapanis_ms, kote_hacim, islem_sayisi, alici_taban, alici_kote, yoksay",
+      "bicim_dogrulama": {
+        "satir_sayisi": 744,
+        "ters_kronolojik": false,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "kapanis_n_esittir_acilis_n1": "352/743 (47.4%)",
+        "ters_hipotez_esitligi": "0/743 (0.0%)",
+        "hipotez_tutarli": true
+      },
+      "zaman_birimi": "milisaniye"
+    },
+    "kucoin": {
+      "ad": "KuCoin",
+      "taban_url": "https://historical-data.kucoin.com/",
+      "veri_turu": "hazır mum (kline)",
+      "toplu_birim": "yalnızca günlük — aylık toplu dosya YOK",
+      "kapsam": {
+        "spot|BTCUSDT|1m": {
+          "ilk": "2022-12-31",
+          "son": "2026-08-16",
+          "gun_sayisi_aralik": 1325
+        },
+        "spot|BTCUSDT|5m": {
+          "ilk": "2022-12-31",
+          "son": "2026-08-16",
+          "gun_sayisi_aralik": 1325
+        },
+        "spot|BTCUSDT|1h": {
+          "ilk": "2022-12-31",
+          "son": "2026-08-16",
+          "gun_sayisi_aralik": 1325
+        },
+        "spot|BTCUSDT|1d": {
+          "ilk": "2022-12-31",
+          "son": "2026-08-16",
+          "gun_sayisi_aralik": 1325
+        },
+        "spot|ETHUSDT|1m": {
+          "ilk": "2022-12-31",
+          "son": "2026-08-16",
+          "gun_sayisi_aralik": 1325
+        },
+        "spot|ETHUSDT|5m": {
+          "ilk": "2022-12-31",
+          "son": "2026-08-16",
+          "gun_sayisi_aralik": 1325
+        },
+        "spot|ETHUSDT|1h": {
+          "ilk": "2022-12-31",
+          "son": "2026-08-16",
+          "gun_sayisi_aralik": 1325
+        },
+        "spot|ETHUSDT|1d": {
+          "ilk": "2022-12-31",
+          "son": "2026-08-16",
+          "gun_sayisi_aralik": 1325
+        }
+      },
+      "bosluk_orneklemesi": {
+        "orneklenen_gun": 60,
+        "eksik": []
+      },
+      "checksum": {
+        "sunuluyor": true,
+        "algoritma": "md5",
+        "beklenen": "37c44eaacf4847aa30c3a64942096692",
+        "hesaplanan": "37c44eaacf4847aa30c3a64942096692",
+        "dogrulandi": true,
+        "dosya_boyutu": 1142
+      },
+      "ornek_satir": "time,open,close,high,low,volume,turnover || 1705356000,42715.00000000000000000000,42623.40000000000000000000,42808.30000000000000000000,42348.50000000000000000000,125.47429465000000000000,5341727.79558469300000000000",
+      "baslik_satiri_var": true,
+      "sutun_sirasi": "time, ACILIS, KAPANIS, YUKSEK, DUSUK, hacim, ciro",
+      "bicim_dogrulama": {
+        "satir_sayisi": 24,
+        "ters_kronolojik": true,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "kapanis_n_esittir_acilis_n1": "1/23 (4.3%)",
+        "ters_hipotez_esitligi": "0/23 (0.0%)",
+        "hipotez_tutarli": true
+      },
+      "zaman_birimi": "saniye",
+      "vadeli_deneme_kodlari": {
+        "XBTUSDTM": 404,
+        "BTCUSDTM": 200,
+        "BTCUSDT": 404,
+        "ETHUSDTM": 200
+      },
+      "vadeli_calisan_semboller": [
+        "BTCUSDTM",
+        "ETHUSDTM"
+      ],
+      "vadeli_kapsam": {
+        "usdt_vadeli|BTCUSDTM|1m": {
+          "ilk": "2023-01-01",
+          "son": "2026-08-16",
+          "gun_sayisi_aralik": 1324
+        },
+        "usdt_vadeli|BTCUSDTM|5m": {
+          "ilk": "2023-01-01",
+          "son": "2026-08-16",
+          "gun_sayisi_aralik": 1324
+        },
+        "usdt_vadeli|BTCUSDTM|1h": {
+          "ilk": "2023-01-01",
+          "son": "2026-08-16",
+          "gun_sayisi_aralik": 1324
+        },
+        "usdt_vadeli|BTCUSDTM|1d": {
+          "ilk": "2023-01-01",
+          "son": "2026-08-16",
+          "gun_sayisi_aralik": 1324
+        },
+        "usdt_vadeli|ETHUSDTM|1m": {
+          "ilk": "2023-01-01",
+          "son": "2026-08-16",
+          "gun_sayisi_aralik": 1324
+        },
+        "usdt_vadeli|ETHUSDTM|5m": {
+          "ilk": "2023-01-01",
+          "son": "2026-08-16",
+          "gun_sayisi_aralik": 1324
+        },
+        "usdt_vadeli|ETHUSDTM|1h": {
+          "ilk": "2023-01-01",
+          "son": "2026-08-16",
+          "gun_sayisi_aralik": 1324
+        },
+        "usdt_vadeli|ETHUSDTM|1d": {
+          "ilk": "2023-01-01",
+          "son": "2026-08-16",
+          "gun_sayisi_aralik": 1324
+        }
+      }
+    },
+    "gateio": {
+      "ad": "Gate.io (gatedata)",
+      "taban_url": "https://download.gatedata.org/",
+      "veri_turu": "hazır mum (candlesticks) + ham işlem (deals)",
+      "toplu_birim": "aylık",
+      "kapsam": {
+        "spot|BTC_USDT|1m": {
+          "dosya_sayisi": 79,
+          "ilk": "201710",
+          "son": "202405",
+          "ara_eksik_ay": [
+            "202404"
+          ]
+        },
+        "spot|BTC_USDT|5m": {
+          "dosya_sayisi": 79,
+          "ilk": "201710",
+          "son": "202405",
+          "ara_eksik_ay": [
+            "202404"
+          ]
+        },
+        "spot|BTC_USDT|1h": {
+          "dosya_sayisi": 106,
+          "ilk": "201710",
+          "son": "202607",
+          "ara_eksik_ay": []
+        },
+        "spot|BTC_USDT|1d": {
+          "dosya_sayisi": 115,
+          "ilk": "201701",
+          "son": "202607",
+          "ara_eksik_ay": []
+        },
+        "spot|ETH_USDT|1m": {
+          "dosya_sayisi": 79,
+          "ilk": "201710",
+          "son": "202405",
+          "ara_eksik_ay": [
+            "202404"
+          ]
+        },
+        "spot|ETH_USDT|5m": {
+          "dosya_sayisi": 79,
+          "ilk": "201710",
+          "son": "202405",
+          "ara_eksik_ay": [
+            "202404"
+          ]
+        },
+        "spot|ETH_USDT|1h": {
+          "dosya_sayisi": 106,
+          "ilk": "201710",
+          "son": "202607",
+          "ara_eksik_ay": []
+        },
+        "spot|ETH_USDT|1d": {
+          "dosya_sayisi": 115,
+          "ilk": "201701",
+          "son": "202607",
+          "ara_eksik_ay": []
+        },
+        "futures_usdt|BTC_USDT|1m": {
+          "dosya_sayisi": 80,
+          "ilk": "201911",
+          "son": "202607",
+          "ara_eksik_ay": [
+            "201912"
+          ]
+        },
+        "futures_usdt|BTC_USDT|5m": {
+          "dosya_sayisi": 80,
+          "ilk": "201911",
+          "son": "202607",
+          "ara_eksik_ay": [
+            "201912"
+          ]
+        },
+        "futures_usdt|BTC_USDT|1h": {
+          "dosya_sayisi": 80,
+          "ilk": "201911",
+          "son": "202607",
+          "ara_eksik_ay": [
+            "201912"
+          ]
+        },
+        "futures_usdt|BTC_USDT|1d": {
+          "dosya_sayisi": 80,
+          "ilk": "201911",
+          "son": "202607",
+          "ara_eksik_ay": [
+            "201912"
+          ]
+        },
+        "futures_usdt|ETH_USDT|1m": {
+          "dosya_sayisi": 80,
+          "ilk": "201911",
+          "son": "202607",
+          "ara_eksik_ay": [
+            "201912"
+          ]
+        },
+        "futures_usdt|ETH_USDT|5m": {
+          "dosya_sayisi": 80,
+          "ilk": "201911",
+          "son": "202607",
+          "ara_eksik_ay": [
+            "201912"
+          ]
+        },
+        "futures_usdt|ETH_USDT|1h": {
+          "dosya_sayisi": 80,
+          "ilk": "201911",
+          "son": "202607",
+          "ara_eksik_ay": [
+            "201912"
+          ]
+        },
+        "futures_usdt|ETH_USDT|1d": {
+          "dosya_sayisi": 80,
+          "ilk": "201911",
+          "son": "202607",
+          "ara_eksik_ay": [
+            "201912"
+          ]
+        }
+      },
+      "checksum": {
+        "sunuluyor": false,
+        "denenen_uzantilar": {
+          ".md5": 404,
+          ".sha256": 404,
+          ".CHECKSUM": 404
+        }
+      },
+      "ornek_satir": "1704067200,155.9576628968,42472.0,42554.9,42262.8,42285.5",
+      "baslik_satiri_var": false,
+      "sutun_sirasi": "unix_saniye, TABAN_HACIM, KAPANIS, YUKSEK, DUSUK, ACILIS",
+      "bicim_dogrulama": {
+        "satir_sayisi": 744,
+        "ters_kronolojik": false,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "kapanis_n_esittir_acilis_n1": "287/743 (38.6%)",
+        "ters_hipotez_esitligi": "0/743 (0.0%)",
+        "hipotez_tutarli": true
+      },
+      "canli_api_ornek": [
+        "1787000400",
+        "5948537.73069830",
+        "64383.3",
+        "64436.6",
+        "64294.8",
+        "64396",
+        "92.40613500",
+        "true"
+      ],
+      "zaman_birimi": "saniye",
+      "deals_2026_07": {
+        "http_kodu": 200,
+        "boyut_bayt": 39170643
+      }
+    },
+    "bybit": {
+      "ad": "Bybit",
+      "taban_url": "https://public.bybit.com/",
+      "veri_turu": "HAM İŞLEM (tick) — hazır mum YOK",
+      "toplu_birim": "günlük (erken spot dosyaları aylık)",
+      "kapsam": {
+        "usdt_vadeli|BTCUSDT": {
+          "dosya_sayisi": 2336,
+          "ilk": "BTCUSDT2020-03-25.csv.gz",
+          "son": "BTCUSDT2026-08-16.csv.gz"
+        },
+        "usdt_vadeli|ETHUSDT": {
+          "dosya_sayisi": 2126,
+          "ilk": "ETHUSDT2020-10-21.csv.gz",
+          "son": "ETHUSDT2026-08-16.csv.gz"
+        },
+        "spot|BTCUSDT": {
+          "dosya_sayisi": 1421,
+          "ilk": "BTCUSDT-2022-11.csv.gz",
+          "son": "BTCUSDT_2026-08-16.csv.gz"
+        },
+        "spot|ETHUSDT": {
+          "dosya_sayisi": 1421,
+          "ilk": "ETHUSDT-2022-11.csv.gz",
+          "son": "ETHUSDT_2026-08-16.csv.gz"
+        }
+      },
+      "checksum": {
+        "sunuluyor": false
+      },
+      "spot_baslik": "id,timestamp,price,volume,side,rpi",
+      "spot_ornek_satir": "1,1786752001558,63039.3,0.001,buy,0",
+      "spot_gunluk_satir_sayisi": 113938,
+      "mum_icin_gereken": "İşlemlerden mum üretilmesi gerekir; bu, kendi toplama varsayımlarımızı (mum sınırı, boş aralıkta ne yapılacağı, fiyat/hacim yuvarlaması) veriye sokar. Hazır mum yayınlayan kaynaklarla birebir karşılaştırılamaz.",
+      "mt4_klines": "kline_for_metatrader4/ dizini mevcut, yıl klasörleri zip döndürmedi"
+    },
+    "okx": {
+      "ad": "OKX",
+      "taban_url": "https://static.okx.com/cdn/okex/traderecords/",
+      "veri_turu": "HAM İŞLEM (tick) — hazır mum YOK",
+      "toplu_birim": "günlük",
+      "kapsam": {
+        "spot|BTC-USDT|trades": {
+          "ilk": "2021-09-01",
+          "son": "2026-08-17"
+        }
+      },
+      "checksum": {
+        "sunuluyor": false,
+        "not": "CHECKSUM/md5 nesnesi bulunamadı"
+      },
+      "aggtrades_deneme_kodlari": {
+        "2024-01-02": 200,
+        "2026-08-01": 404,
+        "2026-08-15": 404
+      }
+    }
+  },
+  "lisans_tarama": {
+    "binance": {
+      "http_kodu": 200,
+      "metin_uzunlugu": 364,
+      "lisans_anahtar_kelimeleri": [],
+      "metin_basi": "Binance Data Collection Market Data Item Size Last Modified var S3BL_IGNORE_PATH = true; var BUCKET_URL = 'https://s3-ap-northeast-1.amazonaws.com/data.binance.vision'; var BUCKET_WEBSITE_URL = 'https://data.binance.vision' var S3B_SORT = 'A2Z'; var EXCLUDE_FILE = 'index.html'; var S3B_ROOT_DIR = 'd"
+    },
+    "kucoin": {
+      "http_kodu": 200,
+      "metin_uzunlugu": 296,
+      "lisans_anahtar_kelimeleri": [],
+      "metin_basi": "Kucoin Data Collection Market Data --> Item Size Last Modified var S3BL_IGNORE_PATH = true; var S3B_SORT = 'A2Z'; var EXCLUDE_FILE = 'index.html'; var S3B_ROOT_DIR = 'data/'; $(function () { $.fn.extend({ safeHtml(str) { $(this).html(filterXSS(str)) } }) $('[data-toggle=\"tooltip\"]').tooltip() })"
+    },
+    "bybit": {
+      "http_kodu": 200,
+      "metin_uzunlugu": 112,
+      "lisans_anahtar_kelimeleri": [],
+      "metin_basi": "Directory listing for / Directory listing for / kline_for_metatrader4/ premium_index/ spot_index/ trading/ spot/"
+    },
+    "gateio": {
+      "http_kodu": 200,
+      "metin_uzunlugu": 152829,
+      "lisans_anahtar_kelimeleri": [],
+      "metin_basi": "gateio-public-data 1000 true delivery_usdt/orderbooks/202305/BTC_USDT_20230512-2023050508.csv.gz 2023-05-05T09:30:20.000Z &quot;7d17bc3d854b9cf8ed2776fbd123e1d2&quot; 315 STANDARD delivery_usdt/orderbooks/202305/BTC_USDT_20230512-2023050509.csv.gz 2023-05-05T10:30:59.000Z &quot;df22408240b446873cfcb"
+    },
+    "okx": {
+      "http_kodu": 200,
+      "metin_uzunlugu": 0,
+      "lisans_anahtar_kelimeleri": [],
+      "metin_basi": ""
+    }
+  },
+  "guncelleme_notu": "KuCoin bolumu 2026-08-18'de yeniden yoklandi: ilk turda vadeli sembol adlandirmasi cozulememisti, BTCUSDTM/ETHUSDTM calisiyor."
+}

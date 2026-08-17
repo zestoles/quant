@@ -55,6 +55,13 @@ def kur(cfg: Config, script_adi: str) -> logging.Logger:
     dosya.setFormatter(bicimlendirici)
     kok_logger.addHandler(dosya)
 
+    # Üçüncü taraf kütüphanelerin DEBUG gürültüsü, kendi loglarımızı okunamaz
+    # hale getiriyor: her HTTP isteği için urllib3 bir satır yazıyor ve uzun
+    # ölçümlerde bu, log dosyasının neredeyse tamamını dolduruyor.
+    # WARNING ve üstü korunur — gerçek bir ağ sorunu hâlâ görünür.
+    for gurultulu in ("urllib3", "requests", "charset_normalizer", "matplotlib"):
+        logging.getLogger(gurultulu).setLevel(logging.WARNING)
+
     logger = logging.getLogger(script_adi)
     logger.info("Loglama kuruldu · log dosyası: %s", log_dosyasi)
     logger.info("Yapılandırma kaynağı: %s", cfg.kaynak_dosya)
