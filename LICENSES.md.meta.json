@@ -1,0 +1,48 @@
+{
+  "meta_surum": 1,
+  "uretildi_utc": "2026-08-17T18:55:23Z",
+  "script": "01_lisans_listesi",
+  "aciklama": "Tüm bağımlılıkların lisans listesi",
+  "komut_satiri": "C:\\quant\\scripts\\01_lisans_listesi.py",
+  "parametreler": {
+    "requirements_dosyasi": "requirements.txt",
+    "paket_sayisi": 39,
+    "dogrudan_sayisi": 8
+  },
+  "git": {
+    "mevcut": false,
+    "not": "git deposu bulunamadı veya commit yok"
+  },
+  "ortam": {
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "makine": "AMD64",
+    "islemci_sayisi": 8
+  },
+  "paket_surumleri": {
+    "requests": "2.34.2",
+    "PyYAML": "6.0.3",
+    "pandas": "3.0.5",
+    "pyarrow": "25.0.1",
+    "ccxt": "4.5.74",
+    "matplotlib": "3.11.1",
+    "psutil": "7.2.2"
+  },
+  "girdiler": [
+    {
+      "yol": "requirements.txt",
+      "sha256": "9c5e3f614100e89ba37f3e43736e95149375dbb975d0f9dbf7e2a8e63e79c85a",
+      "boyut_bayt": 830
+    },
+    {
+      "yol": "requirements.lock.txt",
+      "sha256": "0af2b5732a52694399fcefe4222c4b727889148eac1c2825085953f913648e2a",
+      "boyut_bayt": 742
+    }
+  ],
+  "cikti": {
+    "yol": "LICENSES.md",
+    "sha256": "45255f894bf45fcf46b66b12f6b363c1d4c1e132fab12a2c111e8dd65a5668be",
+    "boyut_bayt": 5970
+  }
+}

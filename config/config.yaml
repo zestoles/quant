@@ -1,0 +1,152 @@
+# =============================================================================
+#  MERKEZÎ YAPILANDIRMA
+#  Bu dosya projedeki TEK parametre kaynağıdır. Kodun içinde sabit değer yok.
+#  Bir şeyi değiştirmek istiyorsan burayı değiştir, kodu değil.
+#
+#  Oluşturulma: 2026-08-17
+#  Faz: 0 — altyapı, veri, ölçüm. Trading mantığı YOK.
+# =============================================================================
+
+proje:
+  ad: "quant-faz0"
+  faz: 0
+  # Tüm zaman damgaları istisnasız UTC'dir. Yerel saat hiçbir yerde kullanılmaz.
+  zaman_dilimi: "UTC"
+
+yollar:
+  # Kök, config dosyasının bulunduğu klasörün bir üstü olarak çözülür.
+  # Aşağıdakiler köke göre görecelidir.
+  ham_veri: "data/raw"
+  islenmis_veri: "data/processed"
+  olcumler: "measurements"
+  raporlar: "reports"
+  loglar: "logs"
+
+loglama:
+  seviye: "INFO"           # DEBUG | INFO | WARNING | ERROR
+  konsol_seviye: "INFO"
+  dosya_seviye: "DEBUG"
+  # Her log dosyası bu boyuta ulaşınca döner
+  max_dosya_mb: 20
+  yedek_sayisi: 10
+
+# -----------------------------------------------------------------------------
+#  VERİ KAPSAMI
+#  Borsa listesi Adım 2'deki arşiv araştırması bitince kesinleşecek.
+#  Aşağıdaki liste ARAŞTIRMA ADAYI'dır, henüz doğrulanmış değildir.
+# -----------------------------------------------------------------------------
+veri:
+  semboller:
+    - "BTC/USDT"
+    - "ETH/USDT"
+
+  zaman_dilimleri:
+    - "1m"
+    - "5m"
+    - "1h"
+    - "1d"
+
+  piyasa_turleri:
+    - "spot"
+    - "usdt_vadeli"     # USDT ile teminatlandırılmış süresiz vadeli
+
+  # Adım 2 raporundan sonra doldurulacak. Şu an bilerek boş.
+  # Her girdi şu alanları taşıyacak: id, toplu_arsiv_url, format, checksum_var_mi,
+  # fiili_baslangic, kapsanan_zaman_dilimleri, kullanim_sartlari_url
+  kaynaklar: []
+
+  # İndirilen arşivlerin bütünlük doğrulaması
+  dogrulama:
+    checksum_zorunlu: true      # kaynak checksum sunuyorsa doğrulanmadan kabul edilmez
+    checksum_yoksa_uyar: true   # sunmuyorsa rapora ayrıca not düşülür
+
+indirme:
+  # Kesintiye uğrayan indirme kaldığı yerden devam eder; bu ayarlar onu yönetir.
+  zaman_asimi_saniye: 60
+  yeniden_deneme_sayisi: 5
+  yeniden_deneme_bekleme_saniye: 5     # üstel artar: 5, 10, 20, 40, 80
+  es_zamanli_indirme: 4                # aynı anda kaç dosya
+  istekler_arasi_min_bekleme_saniye: 0.2   # kaynak sunucuya nazik davranma
+
+# -----------------------------------------------------------------------------
+#  VERİ KALİTE DENETİMİ EŞİKLERİ
+#  Bunlar "sorun" tanımı değil, "rapora ayrıca vurgula" eşiğidir.
+#  Bulunan her sorun eşikten bağımsız olarak ham dökümde yer alır.
+# -----------------------------------------------------------------------------
+kalite:
+  donmus_fiyat_min_mum: 5          # art arda kaç mum aynı kapanış = donmuş sayılır
+  sifir_hacim_min_mum: 3           # art arda kaç sıfır hacimli mum vurgulanır
+  borsalar_arasi_sapma_uyari_bps: 50   # baz puan; aşan anlar ayrıca listelenir
+  eksik_mum_orani_uyari_yuzde: 1.0
+
+# -----------------------------------------------------------------------------
+#  MALİYET DUVARI HESABI (Adım 5)
+#  Sadece aritmetik. Strateji değil.
+# -----------------------------------------------------------------------------
+maliyet_duvari:
+  # "1 tur" = 1 alım + 1 satım = 2 ayrı işlem
+  tur_basina_islem: 2
+  aylik_tur_senaryolari: [1, 5, 20, 100]
+  # Sermayenin tamamının her işlemde kullanıldığı varsayılır.
+  varsayilan_sermaye_usd: 300
+  # Slipaj ayrı sütun olarak gösterilir, komisyona karıştırılmaz.
+  slipaj_senaryolari_bps: [0, 5, 20]
+
+# -----------------------------------------------------------------------------
+#  7/24 DAYANIKLILIK ÖLÇÜMÜ (Adım 6)
+# -----------------------------------------------------------------------------
+dayaniklilik:
+  toplam_sure_saat: 72
+  sonda_araligi_saniye: 15
+
+  # Sadece kimlik doğrulaması gerektirmeyen, herkese açık uçlar.
+  dns_hedefleri:
+    - "example.com"
+    - "cloudflare.com"
+
+  tcp_hedefleri:
+    - { ad: "cloudflare-dns",  host: "1.1.1.1",  port: 443 }
+    - { ad: "google-dns",      host: "8.8.8.8",  port: 443 }
+
+  # Referans amaçlı Avrupa uçları. Kritik değil, gecikme/jitter için.
+  http_hedefleri:
+    - { ad: "cloudflare-anycast",     url: "https://1.1.1.1/",                    bolge: "anycast" }
+    - { ad: "hetzner-nbg-de",         url: "https://nbg.icmp.hetzner.com/100MB.bin", bolge: "DE/Nürnberg", sadece_head: true }
+    - { ad: "hetzner-hel-fi",         url: "https://hel.icmp.hetzner.com/100MB.bin", bolge: "FI/Helsinki", sadece_head: true }
+    - { ad: "ovh-gra-fr",             url: "https://proof.ovh.net/files/1Mb.dat",  bolge: "FR/Gravelines", sadece_head: true }
+
+  # Kesinti tanımı: art arda bu kadar başarısız tur = bir kesinti olayı
+  kesinti_esigi_ardisik_hata: 2
+
+  # Windows olay günlüğünden çekilecek olaylar (uyku/uyanma/yeniden başlatma)
+  windows_olaylari:
+    - { log: "System", saglayici: "Microsoft-Windows-Kernel-Power",   id: 42,   aciklama: "Sistem uyku moduna giriyor" }
+    - { log: "System", saglayici: "Microsoft-Windows-Kernel-Power",   id: 107,  aciklama: "Sistem uykudan uyandı" }
+    - { log: "System", saglayici: "Microsoft-Windows-Kernel-Power",   id: 41,   aciklama: "Beklenmedik kapanma / temiz olmayan yeniden başlatma" }
+    - { log: "System", saglayici: "Microsoft-Windows-Kernel-General", id: 12,   aciklama: "İşletim sistemi başladı" }
+    - { log: "System", saglayici: "Microsoft-Windows-Kernel-General", id: 13,   aciklama: "İşletim sistemi kapandı" }
+    - { log: "System", saglayici: "User32",                           id: 1074, aciklama: "Kapatma/yeniden başlatma isteği" }
+    - { log: "System", saglayici: "EventLog",                         id: 6008, aciklama: "Önceki kapanma beklenmedikti" }
+
+# -----------------------------------------------------------------------------
+#  SOLANA ARŞİV KAYDI (Adım 7)
+#  Kapalı bir yolun kayda geçirilmesi. Üzerine bir şey inşa edilmeyecek.
+#  Kimlik doğrulaması gerektirmeyen public uç. SINIRLI KAPSAM.
+# -----------------------------------------------------------------------------
+solana_arsiv:
+  toplam_sure_saat: 6
+  sonda_araligi_saniye: 5
+
+  # Ölçülen uç
+  hedef_uc: "https://api.mainnet-beta.solana.com"
+  # Referans slot için ikinci bağımsız public uç (slot gecikmesi farkı için)
+  referans_uc: "https://solana-rpc.publicnode.com"
+
+  zaman_asimi_saniye: 10
+  yuzdelikler: [50, 95, 99]
+
+rapor:
+  cikti_dosyasi: "reports/00_final_report.md"
+  grafik_dpi: 130
+  # Rapor yalnızca ölçüm sonucu gösterir; yorum ve tavsiye içermez.
+  yorum_ekle: false

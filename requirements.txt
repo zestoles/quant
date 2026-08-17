@@ -1,0 +1,15 @@
+# Doğrudan bağımlılıklar — sürümler sabitlenmiştir.
+# Geçişli (transitive) bağımlılıkların tam listesi: requirements.lock.txt
+# Kurulum:  .venv\Scripts\python.exe -m pip install -r requirements.txt
+# Bire bir aynı ortamı yeniden kurmak için:  -r requirements.lock.txt kullan.
+#
+# Oluşturulma tarihi: 2026-08-17  ·  Python 3.14.6  ·  Windows 11
+
+requests==2.34.2        # HTTP indirme, ölçüm sondaları
+PyYAML==6.0.3           # config/config.yaml okuma
+pandas==3.0.5           # veri çerçeveleri, kalite denetimi
+pyarrow==25.0.1         # parquet okuma/yazma
+ccxt==4.5.74            # SADECE güncel veri çekme ve arşiv çapraz doğrulaması
+matplotlib==3.11.1      # rapor grafikleri
+psutil==7.2.2           # makine çalışma süresi, süreç durumu
+pip-licenses==5.5.5     # LICENSES.md üretimi

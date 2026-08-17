@@ -1,0 +1,22 @@
+# --- Python ---
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# --- Veri: git'e ASLA girmez, boyutu GB mertebesindedir ---
+# Yeniden üretilebilirliği git değil, manifest + .meta.json dosyaları sağlar.
+data/raw/
+data/processed/
+
+# --- Loglar: makineye özgü, gürültülü, yeniden üretilebilir ---
+logs/
+
+# --- İşletim sistemi ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# NOT: measurements/ ve reports/ BİLEREK takip ediliyor.
+# Ölçüm çıktıları küçüktür (MB mertebesi) ve tekrarlanamaz —
+# denetlenebilirlik için depoda durmaları gerekir.

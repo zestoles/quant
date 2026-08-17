@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant-faz0"
+version = "0.1.0"
+description = "Faz 0 — altyapı, veri toplama ve ölçüm. Trading mantığı içermez."
+requires-python = ">=3.12"
+
+# Bağımlılıklar bilerek buraya değil requirements.txt'e yazıldı:
+# sürümlerin tek bir yerde, sabitlenmiş halde durmasını istiyoruz.
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
