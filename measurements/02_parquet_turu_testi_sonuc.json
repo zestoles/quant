@@ -1,0 +1,126 @@
+{
+  "calistirildi_utc": "2026-08-17T19:12:30Z",
+  "surumler": {
+    "python": "3.14.6",
+    "pandas": "3.0.5",
+    "pyarrow": "25.0.1",
+    "numpy": "2.5.2"
+  },
+  "toplam_kontrol": 9,
+  "gecen": 9,
+  "kalan": 0,
+  "sonuclar": [
+    {
+      "kontrol": "sekil_ve_satir_sirasi",
+      "gecti": true,
+      "detay": "şekil (500, 11) -> (500, 11); sütun sırası ve zaman sırası korunuyor"
+    },
+    {
+      "kontrol": "veri_tipleri_korunuyor",
+      "gecti": true,
+      "detay": "tüm tipler aynı"
+    },
+    {
+      "kontrol": "floatlar_bit_bit_ayni",
+      "gecti": true,
+      "detay": "5 float sütunun tamamı bit seviyesinde aynı"
+    },
+    {
+      "kontrol": "zor_float_degerleri",
+      "gecti": true,
+      "detay": "9 zor değerin tamamı korunuyor (subnormal, -0.0, NaN, 1 ULP dâhil)"
+    },
+    {
+      "kontrol": "nan_ve_sifir_hacim",
+      "gecti": true,
+      "detay": "NaN sayısı orijinal=1 geri=1; sıfır hacimli 3 mum korundu=True"
+    },
+    {
+      "kontrol": "zaman_damgasi_utc_ve_hassasiyet",
+      "gecti": true,
+      "detay": "ms sütunu dtype=datetime64[ms, UTC], ns sütunu dtype=datetime64[ns, UTC]; ham değerler aynı=True; saat dilimi UTC korunuyor; ms/UTC tutarlılığı=True; ns kalıntısı yuvarlanmadı=True"
+    },
+    {
+      "kontrol": "kunye_sema_metadatasinda",
+      "gecti": true,
+      "detay": "metadata anahtarları=['pandas', 'quant_kunye']; gömülü config kopyası birebir eşleşiyor=True"
+    },
+    {
+      "kontrol": "kodekler_arasi_tutarlilik",
+      "gecti": true,
+      "detay": "snappy ve zstd aynı float bitlerini döndürüyor; boyutlar: snappy=51.9KB, zstd=45.7KB"
+    },
+    {
+      "kontrol": "yazma_determinizmi",
+      "gecti": true,
+      "detay": "metadatasız iki yazma sha256: 20796f14183b1b13... / 20796f14183b1b13... aynı"
+    }
+  ],
+  "zor_deger_ayrintisi": {
+    "0.1+0.2": {
+      "orijinal": "np.float64(0.30000000000000004)",
+      "geri_okunan": "np.float64(0.30000000000000004)",
+      "ayni": true
+    },
+    "1e-8": {
+      "orijinal": "np.float64(1e-08)",
+      "geri_okunan": "np.float64(1e-08)",
+      "ayni": true
+    },
+    "buyuk_uzun_ondalik": {
+      "orijinal": "np.float64(99999999.12345679)",
+      "geri_okunan": "np.float64(99999999.12345679)",
+      "ayni": true
+    },
+    "bir_ulp_komsusu": {
+      "orijinal": "np.float64(4261.4800000000005)",
+      "geri_okunan": "np.float64(4261.4800000000005)",
+      "ayni": true
+    },
+    "en_kucuk_normal": {
+      "orijinal": "np.float64(2.2250738585072014e-308)",
+      "geri_okunan": "np.float64(2.2250738585072014e-308)",
+      "ayni": true
+    },
+    "subnormal": {
+      "orijinal": "np.float64(5e-324)",
+      "geri_okunan": "np.float64(5e-324)",
+      "ayni": true
+    },
+    "sifir": {
+      "orijinal": "np.float64(0.0)",
+      "geri_okunan": "np.float64(0.0)",
+      "ayni": true
+    },
+    "eksi_sifir": {
+      "orijinal": "np.float64(-0.0)",
+      "geri_okunan": "np.float64(-0.0)",
+      "ayni": true
+    },
+    "nan": {
+      "orijinal": "np.float64(nan)",
+      "geri_okunan": "np.float64(nan)",
+      "ayni": true
+    }
+  },
+  "zaman_sutunu_ayrintisi": {
+    "acilis_zamani_utc": {
+      "dtype_orijinal": "datetime64[ms, UTC]",
+      "dtype_geri": "datetime64[ms, UTC]",
+      "dtype_ayni": true,
+      "ham_degerler_ayni": true,
+      "saat_dilimi": "UTC"
+    },
+    "ns_hassas_zaman": {
+      "dtype_orijinal": "datetime64[ns, UTC]",
+      "dtype_geri": "datetime64[ns, UTC]",
+      "dtype_ayni": true,
+      "ham_degerler_ayni": true,
+      "saat_dilimi": "UTC"
+    }
+  },
+  "dosya_boyutlari_bayt": {
+    "snappy": 53140,
+    "zstd": 46791
+  }
+}

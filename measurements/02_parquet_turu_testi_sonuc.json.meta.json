@@ -1,0 +1,235 @@
+{
+  "meta_surum": 1,
+  "uretildi_utc": "2026-08-17T19:12:30Z",
+  "script": "02_parquet_turu_testi",
+  "aciklama": "Parquet gidiş-dönüş uyumluluk testi sonuçları",
+  "komut_satiri": "C:\\quant\\scripts\\02_parquet_turu_testi.py",
+  "parametreler": {
+    "satir_sayisi": 500,
+    "kodekler": [
+      "snappy",
+      "zstd"
+    ],
+    "tam_config": {
+      "proje": {
+        "ad": "quant-faz0",
+        "faz": 0,
+        "zaman_dilimi": "UTC"
+      },
+      "yollar": {
+        "ham_veri": "data/raw",
+        "islenmis_veri": "data/processed",
+        "olcumler": "measurements",
+        "raporlar": "reports",
+        "loglar": "logs"
+      },
+      "loglama": {
+        "seviye": "INFO",
+        "konsol_seviye": "INFO",
+        "dosya_seviye": "DEBUG",
+        "max_dosya_mb": 20,
+        "yedek_sayisi": 10
+      },
+      "veri": {
+        "semboller": [
+          "BTC/USDT",
+          "ETH/USDT"
+        ],
+        "zaman_dilimleri": [
+          "1m",
+          "5m",
+          "1h",
+          "1d"
+        ],
+        "piyasa_turleri": [
+          "spot",
+          "usdt_vadeli"
+        ],
+        "kaynaklar": [],
+        "dogrulama": {
+          "checksum_zorunlu": true,
+          "checksum_yoksa_uyar": true
+        }
+      },
+      "indirme": {
+        "zaman_asimi_saniye": 60,
+        "yeniden_deneme_sayisi": 5,
+        "yeniden_deneme_bekleme_saniye": 5,
+        "es_zamanli_indirme": 4,
+        "istekler_arasi_min_bekleme_saniye": 0.2
+      },
+      "kalite": {
+        "donmus_fiyat_min_mum": 5,
+        "sifir_hacim_min_mum": 3,
+        "borsalar_arasi_sapma_uyari_bps": 50,
+        "eksik_mum_orani_uyari_yuzde": 1.0
+      },
+      "maliyet_duvari": {
+        "tur_basina_islem": 2,
+        "aylik_tur_senaryolari": [
+          1,
+          5,
+          20,
+          100
+        ],
+        "varsayilan_sermaye_usd": 300,
+        "slipaj_senaryolari_bps": [
+          0,
+          5,
+          20
+        ]
+      },
+      "dayaniklilik": {
+        "toplam_sure_saat": 72,
+        "sonda_araligi_saniye": 15,
+        "dns_hedefleri": [
+          "example.com",
+          "cloudflare.com"
+        ],
+        "tcp_hedefleri": [
+          {
+            "ad": "cloudflare-dns",
+            "host": "1.1.1.1",
+            "port": 443
+          },
+          {
+            "ad": "google-dns",
+            "host": "8.8.8.8",
+            "port": 443
+          }
+        ],
+        "http_hedefleri": [
+          {
+            "ad": "cloudflare-anycast",
+            "url": "https://1.1.1.1/",
+            "bolge": "anycast"
+          },
+          {
+            "ad": "hetzner-nbg-de",
+            "url": "https://nbg.icmp.hetzner.com/100MB.bin",
+            "bolge": "DE/Nürnberg",
+            "sadece_head": true
+          },
+          {
+            "ad": "hetzner-hel-fi",
+            "url": "https://hel.icmp.hetzner.com/100MB.bin",
+            "bolge": "FI/Helsinki",
+            "sadece_head": true
+          },
+          {
+            "ad": "ovh-gra-fr",
+            "url": "https://proof.ovh.net/files/1Mb.dat",
+            "bolge": "FR/Gravelines",
+            "sadece_head": true
+          }
+        ],
+        "kesinti_esigi_ardisik_hata": 2,
+        "windows_olaylari": [
+          {
+            "log": "System",
+            "saglayici": "Microsoft-Windows-Kernel-Power",
+            "id": 42,
+            "aciklama": "Sistem uyku moduna giriyor"
+          },
+          {
+            "log": "System",
+            "saglayici": "Microsoft-Windows-Kernel-Power",
+            "id": 107,
+            "aciklama": "Sistem uykudan uyandı"
+          },
+          {
+            "log": "System",
+            "saglayici": "Microsoft-Windows-Kernel-Power",
+            "id": 41,
+            "aciklama": "Beklenmedik kapanma / temiz olmayan yeniden başlatma"
+          },
+          {
+            "log": "System",
+            "saglayici": "Microsoft-Windows-Kernel-General",
+            "id": 12,
+            "aciklama": "İşletim sistemi başladı"
+          },
+          {
+            "log": "System",
+            "saglayici": "Microsoft-Windows-Kernel-General",
+            "id": 13,
+            "aciklama": "İşletim sistemi kapandı"
+          },
+          {
+            "log": "System",
+            "saglayici": "User32",
+            "id": 1074,
+            "aciklama": "Kapatma/yeniden başlatma isteği"
+          },
+          {
+            "log": "System",
+            "saglayici": "EventLog",
+            "id": 6008,
+            "aciklama": "Önceki kapanma beklenmedikti"
+          }
+        ]
+      },
+      "solana_arsiv": {
+        "toplam_sure_saat": 6,
+        "sonda_araligi_saniye": 5,
+        "hedef_uc": "https://api.mainnet-beta.solana.com",
+        "referans_uc": "https://solana-rpc.publicnode.com",
+        "zaman_asimi_saniye": 10,
+        "yuzdelikler": [
+          50,
+          95,
+          99
+        ]
+      },
+      "rapor": {
+        "cikti_dosyasi": "reports/00_final_report.md",
+        "grafik_dpi": 130,
+        "yorum_ekle": false
+      }
+    }
+  },
+  "git": {
+    "mevcut": true,
+    "commit": "1ac2f57d8a7cc7eb93615a1087d2fb47f9002900",
+    "dal": "main",
+    "calisma_agaci_temiz": false,
+    "kirli_dosyalar": [
+      {
+        "durum": "??",
+        "yol": "measurements/02_parquet_turu_testi_sonuc.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/02_parquet_turu_testi_sonuc.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/parquet_turu_testi/"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/02_parquet_turu_testi.py"
+      }
+    ]
+  },
+  "ortam": {
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "makine": "AMD64",
+    "islemci_sayisi": 8
+  },
+  "paket_surumleri": {
+    "requests": "2.34.2",
+    "PyYAML": "6.0.3",
+    "pandas": "3.0.5",
+    "pyarrow": "25.0.1",
+    "ccxt": "4.5.74",
+    "matplotlib": "3.11.1",
+    "psutil": "7.2.2"
+  },
+  "cikti": {
+    "yol": "02_parquet_turu_testi_sonuc.json",
+    "sha256": "c8466538df13e87ac96397bc6df4709d280db43fc2776683d0e0c491dcda0072",
+    "boyut_bayt": 3618
+  }
+}

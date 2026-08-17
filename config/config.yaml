@@ -97,26 +97,82 @@ maliyet_duvari:
 # -----------------------------------------------------------------------------
 dayaniklilik:
   toplam_sure_saat: 72
-  sonda_araligi_saniye: 15
 
-  # Sadece kimlik doğrulaması gerektirmeyen, herkese açık uçlar.
-  dns_hedefleri:
-    - "example.com"
-    - "cloudflare.com"
+  # ---------------------------------------------------------------------------
+  #  ÖLÇÜM KOŞULU — rapora aynen yazılır.
+  #  Bu ölçüm "ideal koşulda makine"yi değil, "gerçek kullanımda makine"yi ölçer.
+  # ---------------------------------------------------------------------------
+  olcum_kosulu: >-
+    Ölçüm boyunca bilgisayar normal şekilde kullanılmaya devam edilmiştir.
+    Ölçüm için hiçbir davranış değişikliği yapılmamıştır: uyku ayarları
+    değiştirilmemiş, uygulamalar kapatılmamış, ağ kullanımı kısıtlanmamıştır.
+    Görülen gecikme, jitter, kesinti ve uyku olayları bu gerçek kullanım
+    koşulunun sonucudur.
 
-  tcp_hedefleri:
-    - { ad: "cloudflare-dns",  host: "1.1.1.1",  port: 443 }
-    - { ad: "google-dns",      host: "8.8.8.8",  port: 443 }
+  # ---------------------------------------------------------------------------
+  #  SONDA SIKLIĞI — bilerek muhafazakâr.
+  #  Gerekçe: ölçümün kendisi ölçtüğü şeyi bozmamalı ve hiçbir hedefte
+  #  engellenme riski yaratmamalı. Bu yüzden gecikme ölçümü HTTP ile değil
+  #  TCP connect ile yapılır: tek SYN/SYN-ACK, sunucuda işlem yükü yok,
+  #  gövde indirilmez, TLS el sıkışması yapılmaz.
+  #
+  #  72 saatlik toplam istek sayıları (hedef başına):
+  #    - dns katmanı        : 30 sn  -> 8.640  (çoğu işletim sistemi önbelleğinden)
+  #    - tcp_baglanti       : 30 sn  -> 8.640  (anycast altyapı; bu hacim önemsiz)
+  #    - tcp_avrupa_dc      : 60 sn  -> 4.320  (saatte 60 bağlantı)
+  #    - http_tam_yigin     : 300 sn ->   864  (saatte 12 istek)
+  # ---------------------------------------------------------------------------
 
-  # Referans amaçlı Avrupa uçları. Kritik değil, gecikme/jitter için.
-  http_hedefleri:
-    - { ad: "cloudflare-anycast",     url: "https://1.1.1.1/",                    bolge: "anycast" }
-    - { ad: "hetzner-nbg-de",         url: "https://nbg.icmp.hetzner.com/100MB.bin", bolge: "DE/Nürnberg", sadece_head: true }
-    - { ad: "hetzner-hel-fi",         url: "https://hel.icmp.hetzner.com/100MB.bin", bolge: "FI/Helsinki", sadece_head: true }
-    - { ad: "ovh-gra-fr",             url: "https://proof.ovh.net/files/1Mb.dat",  bolge: "FR/Gravelines", sadece_head: true }
+  katmanlar:
+    dns:
+      aralik_saniye: 30
+      hedefler:
+        - "example.com"
+        - "cloudflare.com"
 
-  # Kesinti tanımı: art arda bu kadar başarısız tur = bir kesinti olayı
+    # Bağlantı kesintisi tespiti. Anycast altyapı, yüksek sorgu hacmi için tasarlanmış.
+    tcp_baglanti:
+      aralik_saniye: 30
+      hedefler:
+        - { ad: "cloudflare-dns", host: "1.1.1.1", port: 443, bolge: "anycast" }
+        - { ad: "google-dns",     host: "8.8.8.8", port: 443, bolge: "anycast" }
+
+    # Avrupa veri merkezi gecikme/jitter referansı. Kritik değil.
+    # Hepsi 2026-08-17'de TCP 443 üzerinden erişilebilir olduğu doğrulandı.
+    tcp_avrupa_dc:
+      aralik_saniye: 60
+      hedefler:
+        - { ad: "hetzner-fsn-de", host: "fsn1-speed.hetzner.com", port: 443, bolge: "DE/Falkenstein" }
+        - { ad: "hetzner-nbg-de", host: "nbg1-speed.hetzner.com", port: 443, bolge: "DE/Nürnberg" }
+        - { ad: "hetzner-hel-fi", host: "hel1-speed.hetzner.com", port: 443, bolge: "FI/Helsinki" }
+        - { ad: "ovh-gra-fr",     host: "proof.ovh.net",          port: 443, bolge: "FR/Gravelines" }
+
+    # Tam yığın (DNS + TCP + TLS + sunucu) gecikmesi. En seyrek katman.
+    # Yalnızca HEAD'i kabul eden hedefler; gövde asla indirilmez.
+    http_tam_yigin:
+      aralik_saniye: 300
+      hedefler:
+        - { ad: "ovh-gra-fr",         url: "https://proof.ovh.net/files/1Mb.dat", bolge: "FR/Gravelines" }
+        - { ad: "cloudflare-anycast", url: "https://1.1.1.1/",                    bolge: "anycast" }
+
+  # 2026-08-17'de sınanıp ELENEN hedefler. Kayıt için burada duruyorlar.
+  elenen_hedefler:
+    - { ad: "hetzner-nbg-icmp", uc: "nbg.icmp.hetzner.com", sebep: "TLS sertifikası bu ana bilgisayar adı için geçerli değil" }
+    - { ad: "hetzner-hel-icmp", uc: "hel.icmp.hetzner.com", sebep: "TLS sertifikası bu ana bilgisayar adı için geçerli değil" }
+    - { ad: "scaleway-par-fr",  uc: "ping.online.net",      sebep: "TCP 443 bağlantı zaman aşımı" }
+    - { ad: "tele2-se",         uc: "speedtest.tele2.net",  sebep: "TCP 443 bağlantı reddedildi" }
+    - { ad: "leaseweb-ams-nl",  uc: "mirror.nl.leaseweb.net", sebep: "HTTP 404" }
+
+  # Kesinti tanımı: art arda bu kadar başarısız tur = bir kesinti olayı.
+  # Tek tek başarısızlıklar eşikten bağımsız olarak ham veriye yazılır.
   kesinti_esigi_ardisik_hata: 2
+
+  # Bir tur ile bir sonraki tur arasında beklenen sürenin bu kadar katından
+  # fazla geçmişse, makinenin uyuduğu/donduğu varsayılır ve olay kaydedilir.
+  zaman_atlamasi_carpani: 3.0
+
+  # Windows olay günlüğü bu sıklıkla taranır (yeni olaylar eklenir)
+  olay_gunlugu_tarama_araligi_saniye: 900
 
   # Windows olay günlüğünden çekilecek olaylar (uyku/uyanma/yeniden başlatma)
   windows_olaylari:
@@ -135,15 +191,46 @@ dayaniklilik:
 # -----------------------------------------------------------------------------
 solana_arsiv:
   toplam_sure_saat: 6
-  sonda_araligi_saniye: 5
+
+  # Sonda sıklığı — muhafazakâr.
+  # Public RPC uçları sıkı hız sınırlıdır. 10 saniye = dakikada 6 istek =
+  # 6 saatte uç başına 2.160 istek. Bu, p50/p95/p99 için fazlasıyla yeterli
+  # örnek verir ve bilinen hız sınırlarının çok altında kalır.
+  sonda_araligi_saniye: 10
 
   # Ölçülen uç
   hedef_uc: "https://api.mainnet-beta.solana.com"
-  # Referans slot için ikinci bağımsız public uç (slot gecikmesi farkı için)
+  # Referans slot için ikinci bağımsız public uç (slot gecikmesi farkı için).
+  # 2026-08-17'de her ikisi de kimlik doğrulaması olmadan yanıt verdi.
   referans_uc: "https://solana-rpc.publicnode.com"
+
+  # 2026-08-17'de sınanıp elenen: rpc.ankr.com/solana -> HTTP 403, API anahtarı istiyor.
+  elenen_uclar:
+    - { uc: "https://rpc.ankr.com/solana", sebep: "HTTP 403 — API anahtarı gerektiriyor" }
 
   zaman_asimi_saniye: 10
   yuzdelikler: [50, 95, 99]
+
+# -----------------------------------------------------------------------------
+#  HIZ SINIRI / ENGELLENME DAVRANIŞI — her iki sonda için ortak
+#
+#  KURAL: 429 veya engellenme SESSİZCE geçiştirilmez ve hedef listeden
+#  ÇIKARILMAZ. Her olay ayrı bir olay kaydına yazılır.
+#
+#  429 alındığında hedef sıradan çıkarılmaz; yalnızca geçici olarak
+#  yavaşlatılır ve bu yavaşlatma da bir olay olarak kaydedilir. Süre dolunca
+#  hedef normal sıklığına döner. Ölçüm sonunda toplam 429 sayısı ve toplam
+#  geri çekilme süresi rapora yazılır.
+# -----------------------------------------------------------------------------
+hiz_siniri:
+  # 429 (veya 403/503) alındığında o hedef için kaç saniye seyrekleştirilir
+  geri_cekilme_saniye: 60
+  # Art arda 429 gelirse geri çekilme bu katsayıyla büyür
+  geri_cekilme_carpani: 2.0
+  # Geri çekilme bu süreyi aşamaz
+  maks_geri_cekilme_saniye: 900
+  # Bu HTTP kodları hız sınırı/engelleme sayılır
+  hiz_siniri_kodlari: [429, 403, 503]
 
 rapor:
   cikti_dosyasi: "reports/00_final_report.md"
