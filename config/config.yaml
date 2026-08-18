@@ -50,10 +50,107 @@ veri:
     - "spot"
     - "usdt_vadeli"     # USDT ile teminatlandırılmış süresiz vadeli
 
-  # Adım 2 raporundan sonra doldurulacak. Şu an bilerek boş.
-  # Her girdi şu alanları taşıyacak: id, toplu_arsiv_url, format, checksum_var_mi,
-  # fiili_baslangic, kapsanan_zaman_dilimleri, kullanim_sartlari_url
-  kaynaklar: []
+  # -------------------------------------------------------------------------
+  #  KAYNAK KARARI — 2026-08-18, Adım 2 raporuna dayanarak kullanıcı tarafından
+  #  verildi. Kapsam ve biçim bilgileri reports/01_veri_kaynaklari.md'de
+  #  canlı HTTP istekleriyle doğrulanmıştır.
+  # -------------------------------------------------------------------------
+  kaynaklar:
+    - id: "binance"
+      rol: "birincil"                # araştırma bunun üstünde yürür
+      ad: "Binance Vision"
+      taban_url: "https://data.binance.vision/"
+      listeleme_url: "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
+      veri_turu: "hazir_mum"
+      toplu_birim: "aylik"
+      gunluk_tamamlayici: true       # aylık arşivin bittiği aydan sonrası günlük
+      piyasalar:
+        spot:        { yol: "data/spot/monthly/klines",        fiili_baslangic: "2017-08" }
+        usdt_vadeli: { yol: "data/futures/um/monthly/klines",  fiili_baslangic: "2020-01" }
+      semboller: ["BTCUSDT", "ETHUSDT"]
+      zaman_dilimleri: ["1m", "5m", "1h", "1d"]
+      checksum: { var: true, algoritma: "sha256", uzanti: ".CHECKSUM", dogrulandi: true }
+      zaman_birimi: "milisaniye"
+      baslik_satiri: false
+      # DOĞRULANMIŞ sütun sırası — reports/01_veri_kaynaklari.md §2
+      sutunlar: ["acilis_ms", "acilis", "yuksek", "dusuk", "kapanis", "hacim",
+                 "kapanis_ms", "kote_hacim", "islem_sayisi", "alici_taban",
+                 "alici_kote", "yoksay"]
+      ters_kronolojik: false
+
+    - id: "kucoin"
+      rol: "denetci"                 # kesişen dönemde çapraz doğrulama
+      ad: "KuCoin"
+      taban_url: "https://historical-data.kucoin.com/"
+      veri_turu: "hazir_mum"
+      toplu_birim: "gunluk"          # aylık toplu dosya YOK
+      piyasalar:
+        spot:        { yol: "data/spot/daily/klines",    fiili_baslangic: "2022-12-31" }
+        usdt_vadeli: { yol: "data/futures/daily/klines", fiili_baslangic: "2023-01-01",
+                       sembol_soneki: "M" }   # BTCUSDT -> BTCUSDTM
+      semboller: ["BTCUSDT", "ETHUSDT"]
+      zaman_dilimleri: ["1m", "5m", "1h", "1d"]
+      checksum: { var: true, algoritma: "md5", uzanti: ".CHECKSUM", dogrulandi: true }
+      zaman_birimi: "saniye"
+      baslik_satiri: true
+      # DİKKAT: açılış/kapanış, yüksek/düşükten ÖNCE gelir
+      sutunlar: ["zaman_s", "acilis", "kapanis", "yuksek", "dusuk", "hacim", "ciro"]
+      ters_kronolojik: true          # satırlar yeniden eskiye sıralı
+
+    - id: "gateio"
+      rol: "denetci"
+      ad: "Gate.io (gatedata)"
+      taban_url: "https://download.gatedata.org/"
+      veri_turu: "hazir_mum"
+      toplu_birim: "aylik"
+      piyasalar:
+        spot:         { yol: "spot",         fiili_baslangic: "2017-01" }
+        usdt_vadeli:  { yol: "futures_usdt", fiili_baslangic: "2019-11" }
+      semboller: ["BTC_USDT", "ETH_USDT"]
+      # KARAR: yalnızca 1h ve 1d. Spot 1m/5m 2024-05'te kesiliyor; denetçi
+      # rolünde bu zaman dilimlerine ihtiyaç yok, boşluk bilerek kabul edildi.
+      zaman_dilimleri: ["1h", "1d"]
+      checksum:
+        var: false
+        telafi: >-
+          Checksum sunulmuyor. Bütünlük, diğer iki kaynakla çapraz
+          karşılaştırma yoluyla denetlenir.
+      zaman_birimi: "saniye"
+      baslik_satiri: false
+      # DİKKAT: kapanış açılıştan ÖNCE gelir; hacim TABAN (BTC) cinsinden
+      sutunlar: ["zaman_s", "taban_hacim", "kapanis", "yuksek", "dusuk", "acilis"]
+      ters_kronolojik: false
+
+  # Faz 0'da İNDİRİLMEYECEK ama ileride dönülecek kaynaklar.
+  ertelenen_kaynaklar:
+    - id: "bybit"
+      ad: "Bybit"
+      taban_url: "https://public.bybit.com/"
+      veri_turu: "ham_islem_tick"
+      not: "Faz 4 dolum/kayma modellemesi için tick kaynağı"
+      kapsam: "perp BTC 2020-03-25'ten, ETH 2020-10-21'den; spot 2022-11'den"
+    - id: "okx"
+      ad: "OKX"
+      taban_url: "https://static.okx.com/cdn/okex/traderecords/"
+      veri_turu: "ham_islem_tick"
+      not: "Faz 4 dolum/kayma modellemesi için tick kaynağı"
+      kapsam: "spot trades 2021-09-01'den"
+
+  # -------------------------------------------------------------------------
+  #  VERİNİN YENİDEN DAĞITILMASI — YASAK
+  #  Adım 2 araştırması, incelenen hiçbir kaynağın arşivin yanında açık bir
+  #  lisans veya kullanım şartı yayınlamadığını tespit etti. Hiçbir kaynağın
+  #  şartlarını karşıladığımız DOĞRULANMIŞ DEĞİLDİR.
+  # -------------------------------------------------------------------------
+  yeniden_dagitim:
+    izin: false
+    kural: >-
+      İndirilen veri yalnızca bu makinede yerel araştırma için kullanılır.
+      Proje paylaşılırsa YALNIZCA kod paylaşılır, veri paylaşılmaz.
+
+  # Ham arşivler dönüşümden sonra SİLİNMEZ: parquet bozulursa veya dönüşümde
+  # hata bulunursa yeniden türetebilmek için saklanır.
+  ham_arsivleri_sakla: true
 
   # İndirilen arşivlerin bütünlük doğrulaması
   dogrulama:
@@ -166,6 +263,19 @@ dayaniklilik:
   # Kesinti tanımı: art arda bu kadar başarısız tur = bir kesinti olayı.
   # Tek tek başarısızlıklar eşikten bağımsız olarak ham veriye yazılır.
   kesinti_esigi_ardisik_hata: 2
+
+  # Tek bir HEDEF art arda bu kadar başarısız olursa ayrı bir olay yazılır.
+  # Hedef listeden ÇIKARILMAZ; yalnızca durumu bildirilir. Bu, HTTP 429 dışında
+  # kalan engellenme/erişilemezlik durumlarının rapora yansımasını sağlar.
+  hedef_saglik_esigi_ardisik_hata: 5
+
+  # TCP bağlantısında adres ailesi denenme sırası. TESADÜFE BIRAKILMAZ.
+  # Önceki sürümde adresler alfabetik sıralanıp ilki seçiliyordu; bu, IPv6
+  # adresi "2a01:..." olan hedeflerde (Hetzner) hep IPv6'nın seçilmesine ve
+  # bu makinede IPv6 yönlendirmesi olmadığı için ölçümlerin %99,8'inin
+  # "erişilemez" çıkmasına yol açtı. Artık sıra açık, ilki başarısız olursa
+  # diğerine düşülüyor ve hangi ailenin kullanıldığı kaydediliyor.
+  tcp_adres_ailesi_sirasi: ["v4", "v6"]
 
   # Bir tur ile bir sonraki tur arasında beklenen sürenin bu kadar katından
   # fazla geçmişse, makinenin uyuduğu/donduğu varsayılır ve olay kaydedilir.

@@ -1,1 +1,2 @@
 {"zaman_utc":"2026-08-17T19:27:06Z","olay":"oturum_basladi","oturum_id":"d895127aa2f0","onceki_sonda_satiri":0}
+{"zaman_utc":"2026-08-18T01:27:06Z","olay":"oturum_bitti","bu_oturumda_yazilan":2156,"toplam_satir":2156,"olcum_tamamlandi":true,"tur_sayisi":2156,"rtt_ornek_sayisi":1962,"rtt_yuzdelikleri_ms":{"p50":85.273,"p95":841.653,"p99":1573.834},"slot_farki_ornek_sayisi":1960,"slot_farki_yuzdelikleri":{"p50":0.0,"p95":0.0,"p99":1.0},"http_kodu_dagilimi":{"200":1962,"None":194},"429_orani_yuzde":0.0,"hiz_siniri_ozeti":{},"oturum_id":"d895127aa2f0"}

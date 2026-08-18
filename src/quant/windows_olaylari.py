@@ -63,20 +63,42 @@ def olaylari_getir(olay_tanimlari: list[dict[str, Any]],
         "}catch{'HATA:'+$_.Exception.Message}"
     )
 
+    # PowerShell varsayılan olarak sistem ANSI kod sayfasında yazar; Türkçe
+    # olay metinleri UTF-8 olarak çözülemeyip okuma iş parçacığını çökertiyordu
+    # ve fonksiyon SESSİZCE "hiç olay yok" döndürüyordu. Çıktı kodlaması
+    # PowerShell tarafında UTF-8'e sabitlenir, çözme hataları da yutulmaz.
+    ps = ("[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;"
+          "$OutputEncoding=[System.Text.Encoding]::UTF8;" + ps)
     try:
         p = subprocess.run(
             ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", ps],
-            capture_output=True, text=True, encoding="utf-8", timeout=zaman_asimi,
+            capture_output=True, timeout=zaman_asimi,   # bayt olarak al, kendimiz çözelim
         )
     except subprocess.TimeoutExpired:
         return {"olaylar": [], "hata": "Get-WinEvent zaman aşımına uğradı"}
 
-    ham = (p.stdout or "").strip()
-    if p.returncode != 0 or ham.startswith("HATA:"):
+    try:
+        cikti = p.stdout.decode("utf-8")
+    except UnicodeDecodeError as e:
+        # Çözülemeyen bayt varsa kaybetme: yerine koyarak çöz ve DURUMU BİLDİR.
+        cikti = p.stdout.decode("utf-8", errors="replace")
+        _bozuk_kodlama = f"UTF-8 çözme hatası ({e}); bozuk baytlar değiştirildi"
+    else:
+        _bozuk_kodlama = None
+
+    ham = cikti.strip()
+
+    # PowerShell hiç olay yoksa '[]' yazar. Tamamen boş çıktı + sıfır dönüş kodu
+    # "olay yok" DEĞİL, "bir şeyler ters gitti" demektir; bunu gizleme.
+    if not ham and p.returncode == 0:
         return {"olaylar": [],
-                "hata": (ham[6:] if ham.startswith("HATA:") else (p.stderr or "").strip())[:400]}
-    if not ham:
-        return {"olaylar": [], "hata": None}
+                "hata": "PowerShell boş çıktı döndürdü (beklenen en az '[]'). "
+                        "Olay günlüğü OKUNAMADI — 'olay yok' ile karıştırılmamalı. "
+                        f"stderr={p.stderr.decode('utf-8', errors='replace')[:200]!r}"}
+    if p.returncode != 0 or ham.startswith("HATA:"):
+        stderr = p.stderr.decode("utf-8", errors="replace").strip()
+        return {"olaylar": [],
+                "hata": (ham[6:] if ham.startswith("HATA:") else stderr)[:400]}
 
     try:
         veri = json.loads(ham)
@@ -88,7 +110,7 @@ def olaylari_getir(olay_tanimlari: list[dict[str, Any]],
 
     for o in veri:
         o["aciklama"] = aciklamalar.get(o.get("id"), "")
-    return {"olaylar": veri, "hata": None}
+    return {"olaylar": veri, "hata": _bozuk_kodlama}
 
 
 def olay_anahtari(o: dict[str, Any]) -> str:

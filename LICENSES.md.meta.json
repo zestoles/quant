@@ -1,17 +1,93 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-17T18:55:23Z",
+  "uretildi_utc": "2026-08-18T22:12:15Z",
   "script": "01_lisans_listesi",
   "aciklama": "Tüm bağımlılıkların lisans listesi",
-  "komut_satiri": "C:\\quant\\scripts\\01_lisans_listesi.py",
+  "komut_satiri": "scripts/01_lisans_listesi.py",
   "parametreler": {
     "requirements_dosyasi": "requirements.txt",
     "paket_sayisi": 39,
     "dogrudan_sayisi": 8
   },
   "git": {
-    "mevcut": false,
-    "not": "git deposu bulunamadı veya commit yok"
+    "mevcut": true,
+    "commit": "a013c242bc13faee3ae034cde28bcea730da66ce",
+    "dal": "main",
+    "calisma_agaci_temiz": false,
+    "kirli_dosyalar": [
+      {
+        "durum": " M",
+        "yol": "LICENSES.md"
+      },
+      {
+        "durum": " M",
+        "yol": "README.md"
+      },
+      {
+        "durum": " M",
+        "yol": "config/config.yaml"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_durum.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_olaylar.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_olaylar.jsonl.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_sondalar.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_sondalar.jsonl.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/04_solana_durum.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/04_solana_olaylar.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/04_solana_sondalar.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "scripts/01_lisans_listesi.py"
+      },
+      {
+        "durum": " M",
+        "yol": "scripts/03_dayaniklilik_sondasi.py"
+      },
+      {
+        "durum": " M",
+        "yol": "src/quant/sonda.py"
+      },
+      {
+        "durum": " M",
+        "yol": "src/quant/windows_olaylari.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/06_boyut_tahmini.py"
+      }
+    ]
   },
   "ortam": {
     "python": "3.14.6",
@@ -42,7 +118,7 @@
   ],
   "cikti": {
     "yol": "LICENSES.md",
-    "sha256": "45255f894bf45fcf46b66b12f6b363c1d4c1e132fab12a2c111e8dd65a5668be",
-    "boyut_bayt": 5970
+    "sha256": "9a4ead2394c207471a2b6113def4b9976f0ff00c9e19160fd1f196351ed9a82e",
+    "boyut_bayt": 6838
   }
 }

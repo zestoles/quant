@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-17T19:27:06Z",
+  "uretildi_utc": "2026-08-18T22:08:09Z",
   "script": "03_dayaniklilik_sondasi",
   "aciklama": "72 saatlik dayanıklılık ölçümü — olaylar (kesinti, hız sınırı, zaman atlaması)",
   "komut_satiri": "C:\\quant\\scripts\\03_dayaniklilik_sondasi.py",
@@ -178,6 +178,11 @@
           }
         ],
         "kesinti_esigi_ardisik_hata": 2,
+        "hedef_saglik_esigi_ardisik_hata": 5,
+        "tcp_adres_ailesi_sirasi": [
+          "v4",
+          "v6"
+        ],
         "zaman_atlamasi_carpani": 3.0,
         "olay_gunlugu_tarama_araligi_saniye": 900,
         "windows_olaylari": [
@@ -262,45 +267,53 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "249993df506e7dc863d9f8f777a01d8cc7bdf7e5",
+    "commit": "a013c242bc13faee3ae034cde28bcea730da66ce",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
       {
-        "durum": "??",
+        "durum": " M",
+        "yol": "config/config.yaml"
+      },
+      {
+        "durum": " M",
         "yol": "measurements/03_dayaniklilik_durum.json"
       },
       {
-        "durum": "??",
+        "durum": " M",
         "yol": "measurements/03_dayaniklilik_olaylar.jsonl"
       },
       {
-        "durum": "??",
+        "durum": " M",
         "yol": "measurements/03_dayaniklilik_sondalar.jsonl"
       },
       {
-        "durum": "??",
+        "durum": " M",
         "yol": "measurements/03_dayaniklilik_sondalar.jsonl.meta.json"
       },
       {
-        "durum": "??",
-        "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl"
-      },
-      {
-        "durum": "??",
+        "durum": " M",
         "yol": "measurements/04_solana_durum.json"
       },
       {
-        "durum": "??",
+        "durum": " M",
         "yol": "measurements/04_solana_olaylar.jsonl"
       },
       {
-        "durum": "??",
+        "durum": " M",
         "yol": "measurements/04_solana_sondalar.jsonl"
       },
       {
-        "durum": "??",
-        "yol": "measurements/04_solana_sondalar.jsonl.meta.json"
+        "durum": " M",
+        "yol": "scripts/03_dayaniklilik_sondasi.py"
+      },
+      {
+        "durum": " M",
+        "yol": "src/quant/sonda.py"
+      },
+      {
+        "durum": " M",
+        "yol": "src/quant/windows_olaylari.py"
       }
     ]
   },

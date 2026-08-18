@@ -8,6 +8,12 @@
       "baslangic_utc": "2026-08-17T19:27:06Z",
       "onceki_sonda_satiri": 0,
       "makine_acilis_utc": "2026-08-17T12:50:13Z"
+    },
+    {
+      "oturum_id": "08a3d390d893",
+      "baslangic_utc": "2026-08-18T22:08:08Z",
+      "onceki_sonda_satiri": 6206,
+      "makine_acilis_utc": "2026-08-18T21:45:32Z"
     }
   ]
 }

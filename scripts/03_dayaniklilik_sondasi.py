@@ -90,6 +90,61 @@ class Kesinti:
             self.kesintiler.append(self.acik_kesinti)
 
 
+class HedefSagligi:
+    """Hedef bazında sürekli başarısızlığı OLAY olarak kaydeder.
+
+    Hız sınırı yöneticisi yalnızca HTTP durum kodlarına bakar; DNS ve TCP
+    katmanındaki sürekli başarısızlıklar (erişilemez ağ, bağlantı reddi,
+    engellenme) hiçbir olay üretmiyordu. O durumda ham veride görünüyor ama
+    rapora "bu hedef ölçülemedi" olarak yansımıyordu.
+
+    Hedef ASLA listeden çıkarılmaz; yalnızca durumu bildirilir.
+    """
+
+    def __init__(self, esik: int, olay_yaz):
+        self.esik = esik
+        self._olay_yaz = olay_yaz
+        self._ardisik: dict[str, int] = {}
+        self._bildirildi: set[str] = set()
+        self.ozet: dict[str, dict[str, Any]] = {}
+
+    def sonuc(self, hedef: str, r: dict[str, Any]) -> None:
+        d = self.ozet.setdefault(hedef, {"basarili": 0, "basarisiz": 0,
+                                         "hata_turleri": {}, "aileler": {}})
+        if r.get("basarili"):
+            d["basarili"] += 1
+            if aile := r.get("adres_ailesi"):
+                d["aileler"][aile] = d["aileler"].get(aile, 0) + 1
+            if self._ardisik.get(hedef, 0) >= self.esik and hedef in self._bildirildi:
+                self._olay_yaz({
+                    "zaman_utc": provenance.simdi_utc(),
+                    "olay": "hedef_geri_geldi", "hedef": hedef,
+                    "onceki_ardisik_hata": self._ardisik[hedef],
+                })
+                self._bildirildi.discard(hedef)
+            self._ardisik[hedef] = 0
+            return
+
+        d["basarisiz"] += 1
+        t = r.get("hata_turu") or "bilinmiyor"
+        d["hata_turleri"][t] = d["hata_turleri"].get(t, 0) + 1
+        self._ardisik[hedef] = self._ardisik.get(hedef, 0) + 1
+
+        if self._ardisik[hedef] == self.esik and hedef not in self._bildirildi:
+            self._bildirildi.add(hedef)
+            self._olay_yaz({
+                "zaman_utc": provenance.simdi_utc(),
+                "olay": "hedef_surekli_erisilemiyor",
+                "hedef": hedef,
+                "ardisik_hata": self._ardisik[hedef],
+                "hata_turu": t,
+                "hata": str(r.get("hata"))[:200],
+                "denemeler": r.get("denemeler"),
+                "not": "Hedef listeden CIKARILMADI; ayni siklikta sorgulanmaya "
+                       "devam ediyor. Bu olay, ham veride kaybolmasin diye yazildi.",
+            })
+
+
 def durum_yukle(yol: Path, toplam_saat: float, yeniden: bool, log) -> dict[str, Any]:
     """Ölçümün özgün başlangıç/bitiş zamanını korur; yeniden başlatmaya izin verir."""
     if yol.is_file() and not yeniden:
@@ -198,8 +253,11 @@ def main() -> int:
 
     hiz = sonda.HizSiniriYoneticisi(cfg["hiz_siniri"], olay_yaz)
     kesinti = Kesinti(int(d_cfg["kesinti_esigi_ardisik_hata"]), olay_yaz)
+    saglik = HedefSagligi(int(d_cfg.get("hedef_saglik_esigi_ardisik_hata", 5)), olay_yaz)
     oturum = sonda.oturum_olustur()
 
+    aile_sirasi = tuple(d_cfg.get("tcp_adres_ailesi_sirasi", ["v4", "v6"]))
+    log.info("TCP adres ailesi deneme sırası: %s", aile_sirasi)
     zaman_carpani = float(d_cfg["zaman_atlamasi_carpani"])
     en_kisa_aralik = min(float(k["aralik_saniye"]) for k in katman_cfg.values())
 
@@ -256,19 +314,21 @@ def main() -> int:
                                      "katman": "dns", "hedef": ad, **r})
                     sayac["sonda"] += 1
                     sayac["basarisiz"] += 0 if r["basarili"] else 1
+                    saglik.sonuc("dns:" + ad, r)
 
             # --- TCP bağlantı katmanı (kesinti tespiti) -----------------
             if katmanlar["tcp_baglanti"].hazir_mi(simdi_m):
                 for h in katman_cfg["tcp_baglanti"]["hedefler"]:
                     if hiz.askida_mi(h["ad"], simdi_m):
                         continue
-                    r = sonda.tcp_baglan(h["host"], h["port"])
+                    r = sonda.tcp_baglan(h["host"], h["port"], aile_sirasi=aile_sirasi)
                     sonda_kaydi.yaz({"zaman_utc": provenance.simdi_utc(),
                                      "katman": "tcp_baglanti", "hedef": h["ad"],
                                      "bolge": h["bolge"], "host": h["host"],
                                      "port": h["port"], **r})
                     sayac["sonda"] += 1
                     sayac["basarisiz"] += 0 if r["basarili"] else 1
+                    saglik.sonuc(h["ad"], r)
                     tur_sonuclari.append(r["basarili"])
 
             # --- TCP Avrupa DC katmanı (gecikme/jitter referansı) -------
@@ -276,13 +336,14 @@ def main() -> int:
                 for h in katman_cfg["tcp_avrupa_dc"]["hedefler"]:
                     if hiz.askida_mi(h["ad"], simdi_m):
                         continue
-                    r = sonda.tcp_baglan(h["host"], h["port"])
+                    r = sonda.tcp_baglan(h["host"], h["port"], aile_sirasi=aile_sirasi)
                     sonda_kaydi.yaz({"zaman_utc": provenance.simdi_utc(),
                                      "katman": "tcp_avrupa_dc", "hedef": h["ad"],
                                      "bolge": h["bolge"], "host": h["host"],
                                      "port": h["port"], **r})
                     sayac["sonda"] += 1
                     sayac["basarisiz"] += 0 if r["basarili"] else 1
+                    saglik.sonuc(h["ad"], r)
 
             # --- HTTP tam yığın katmanı ---------------------------------
             if katmanlar["http_tam_yigin"].hazir_mi(simdi_m):
@@ -295,6 +356,7 @@ def main() -> int:
                                      "bolge": h["bolge"], "url": h["url"], **r})
                     sayac["sonda"] += 1
                     sayac["basarisiz"] += 0 if r["basarili"] else 1
+                    saglik.sonuc("http:" + h["ad"], r)
                     hiz.sonucu_isle(h["ad"], r.get("http_kodu"), simdi_m,
                                     ek={"url": h["url"],
                                         "hiz_siniri_basliklari": r.get("hiz_siniri_basliklari")})
@@ -358,6 +420,7 @@ def main() -> int:
             "basarisiz_sonda": sayac["basarisiz"],
             "kesinti_sayisi": len(kesinti.kesintiler),
             "hiz_siniri_ozeti": hiz.ozet(),
+            "hedef_saglik_ozeti": saglik.ozet,
             "atlanan_tur": {a: k.atlanan_tur for a, k in katmanlar.items()},
             "olcum_tamamlandi": bitti,
         })

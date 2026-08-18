@@ -2,6 +2,28 @@
 
 Otomatik trading **araştırma** sistemi — Faz 0.
 
+## ⚠️ VERİ YENİDEN DAĞITILMAZ
+
+Adım 2 araştırması, kullanılan beş veri arşivinin **hiçbirinin** arşivin yanında
+açık bir lisans veya kullanım şartı yayınlamadığını tespit etti
+([reports/01_veri_kaynaklari.md](reports/01_veri_kaynaklari.md) §7). Hiçbir
+kaynağın kullanım şartlarını karşıladığımız **doğrulanmış değildir**.
+
+Bu yüzden kural:
+
+> **İndirilen piyasa verisi yeniden dağıtılmaz.** Yalnızca bu makinede yerel
+> araştırma için kullanılır. Proje ileride paylaşılırsa **yalnızca kod paylaşılır,
+> veri paylaşılmaz.**
+
+Bu, `.gitignore` ile teknik olarak da uygulanır: `data/raw/` ve `data/processed/`
+git'e hiçbir zaman girmez. Kural `config/config.yaml` içinde
+`veri.yeniden_dagitim.izin: false` olarak da kayıtlıdır.
+
+`LICENSES.md` yalnızca **yazılım bağımlılıklarının** lisanslarını listeler; veri
+lisanslarını kapsamaz çünkü yayınlanmış bir veri lisansı yoktur.
+
+---
+
 ## Bu proje ne DEĞİL
 
 Bu depoda trading mantığı **yoktur ve olmayacaktır**. Sinyal, strateji, gösterge,
@@ -54,7 +76,7 @@ Ortamı **birebir** yeniden kurmak için (geçişli bağımlılıklar dâhil):
 | `config/` | `config.yaml` — **tek** parametre kaynağı | ✅ |
 | `src/quant/` | Ortak kütüphane: yapılandırma, loglama, künye, kayıt | ✅ |
 | `scripts/` | Çalıştırılabilir adımlar (numaralı, sırayla) | ✅ |
-| `data/raw/` | Borsalardan indirilen ham arşivler (zip/csv). Dokunulmaz. | ❌ (GB) |
+| `data/raw/` | Borsalardan indirilen ham arşivler (zip/csv). **Dönüşümden sonra silinmez** — parquet bozulursa yeniden türetmek için saklanır. | ❌ (GB) |
 | `data/processed/` | Doğrulanmış, parquet'e çevrilmiş veri | ❌ (GB) |
 | `measurements/` | Ölçümlerin **ham** çıktıları (JSONL/JSON/CSV) | ✅ |
 | `reports/` | İnsan okuyacak markdown raporlar + grafikler | ✅ |
@@ -124,12 +146,14 @@ Numara sırasıyla çalıştırılır.
 |---|---|---|
 | `00_temel_dogrula.py` | Altyapının çalıştığını fiilen test eder | ✅ hazır |
 | `01_lisans_listesi.py` | `LICENSES.md` üretir | ✅ hazır |
-| *(Adım 2)* | Toplu veri arşivi araştırması → `reports/01_data_sources.md` | ⏳ |
+| `05_veri_kaynagi_arastirmasi.py` | Toplu veri arşivi araştırması → `reports/01_veri_kaynaklari.md` | ✅ hazır |
+| `02_parquet_turu_testi.py` | Parquet uyumluluk kapısı (9/9) | ✅ hazır |
+| `06_boyut_tahmini.py` | İndirme boyutu tahmini → `reports/02_boyut_tahmini.md` | ✅ hazır |
 | *(Adım 3)* | Arşiv indirme + parquet dönüşümü + çapraz doğrulama | ⏳ |
 | *(Adım 4)* | Veri kalite denetimi → `reports/02_data_quality.md` | ⏳ |
 | *(Adım 5)* | Maliyet envanteri + maliyet duvarı → `reports/03_cost_inventory.md` | ⏳ |
-| *(Adım 6)* | 72 saatlik dayanıklılık ölçümü | ⏳ |
-| *(Adım 7)* | 6 saatlik Solana arşiv kaydı | ⏳ |
+| `03_dayaniklilik_sondasi.py` | 72 saatlik dayanıklılık ölçümü | 🔄 çalışıyor |
+| `04_solana_arsiv_sondasi.py` | 6 saatlik Solana arşiv kaydı | ✅ tamamlandı |
 | *(Adım 8)* | Nihai rapor → `reports/00_final_report.md` | ⏳ |
 
 ---

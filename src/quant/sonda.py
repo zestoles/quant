@@ -155,46 +155,85 @@ class HizSiniriYoneticisi:
 # ---------------------------------------------------------------------------
 
 def dns_coz(ana_bilgisayar: str, zaman_asimi: float = 10.0) -> dict[str, Any]:
-    """Ad çözümlemesini ölçer. Süre, sistem çözümleyicisinin önbelleğine bağlıdır."""
+    """Ad çözümlemesini ölçer. Süre, sistem çözümleyicisinin önbelleğine bağlıdır.
+
+    Adresler aile (IPv4 / IPv6) bazında AYRI döndürülür.
+
+    Neden: önceki sürüm `sorted()` ile tek bir liste döndürüyor ve bağlantı
+    listenin ilk elemanına kuruluyordu. Alfabetik sıralamada `2a01:...` (IPv6)
+    `78.46...` (IPv4) öncesine düştüğü için Hetzner hedeflerine hep IPv6'dan
+    bağlanılmaya çalışıldı; bu makinede IPv6 yönlendirmesi olmadığından
+    ölçümlerin %99,8'i "erişilemez" olarak kaydedildi. OVH'de IPv4 alfabetik
+    olarak önce geldiği için aynı hata orada görünmedi. Yani hangi ailenin
+    ölçüldüğünü ana bilgisayar adının harfleri belirliyordu.
+    """
     socket.setdefaulttimeout(zaman_asimi)
     t0 = time.perf_counter()
     try:
         bilgi = socket.getaddrinfo(ana_bilgisayar, None, proto=socket.IPPROTO_TCP)
         ms = (time.perf_counter() - t0) * 1000
-        adresler = sorted({b[4][0] for b in bilgi})
-        return {"basarili": True, "sure_ms": round(ms, 3), "adresler": adresler}
+        v4 = sorted({b[4][0] for b in bilgi if b[0] == socket.AF_INET})
+        v6 = sorted({b[4][0] for b in bilgi if b[0] == socket.AF_INET6})
+        return {"basarili": True, "sure_ms": round(ms, 3),
+                "adresler_v4": v4, "adresler_v6": v6,
+                "adresler": v4 + v6}   # geriye dönük okunabilirlik için
     except Exception as e:
         ms = (time.perf_counter() - t0) * 1000
         return {"basarili": False, "sure_ms": round(ms, 3),
                 "hata_turu": type(e).__name__, "hata": str(e)[:200]}
 
 
-def tcp_baglan(ana_bilgisayar: str, port: int,
-               zaman_asimi: float = 10.0) -> dict[str, Any]:
+def tcp_baglan(ana_bilgisayar: str, port: int, zaman_asimi: float = 10.0,
+               aile_sirasi: tuple[str, ...] = ("v4", "v6")) -> dict[str, Any]:
     """DNS ve TCP el sıkışmasını AYRI ayrı ölçer.
 
     Bağlantı kurulur kurulmaz kapatılır; veri gönderilmez, TLS yapılmaz.
     Sunucu tarafındaki maliyeti tek bir SYN/SYN-ACK kadardır.
+
+    Adres ailesi TESADÜFE bırakılmaz: `aile_sirasi` ile açıkça belirtilir ve
+    ilk aile başarısız olursa diğerine düşülür. Hangi ailenin kullanıldığı ve
+    denenen ailelerin tek tek sonucu kayda geçer — böylece "hedef erişilemez"
+    ile "bu makinede o adres ailesi çalışmıyor" birbirine karışmaz.
     """
     dns = dns_coz(ana_bilgisayar, zaman_asimi)
     if not dns["basarili"]:
         return {"basarili": False, "asama": "dns", "dns": dns,
                 "hata_turu": dns.get("hata_turu"), "hata": dns.get("hata")}
 
-    ip = dns["adresler"][0]
-    t0 = time.perf_counter()
-    try:
-        s = socket.create_connection((ip, port), timeout=zaman_asimi)
-        ms = (time.perf_counter() - t0) * 1000
-        s.close()
-        return {"basarili": True, "asama": "tcp", "ip": ip,
+    adaylar = {"v4": dns.get("adresler_v4") or [], "v6": dns.get("adresler_v6") or []}
+    denemeler: list[dict[str, Any]] = []
+
+    for aile in aile_sirasi:
+        if not adaylar[aile]:
+            continue
+        ip = adaylar[aile][0]
+        t0 = time.perf_counter()
+        try:
+            s = socket.create_connection((ip, port), timeout=zaman_asimi)
+            ms = (time.perf_counter() - t0) * 1000
+            s.close()
+            return {
+                "basarili": True, "asama": "tcp", "ip": ip, "adres_ailesi": aile,
                 "tcp_ms": round(ms, 3), "dns_ms": dns["sure_ms"],
-                "toplam_ms": round(ms + dns["sure_ms"], 3)}
-    except Exception as e:
-        ms = (time.perf_counter() - t0) * 1000
-        return {"basarili": False, "asama": "tcp", "ip": ip,
-                "tcp_ms": round(ms, 3), "dns_ms": dns["sure_ms"],
-                "hata_turu": type(e).__name__, "hata": str(e)[:200]}
+                "toplam_ms": round(ms + dns["sure_ms"], 3),
+                "denemeler": denemeler or None,
+            }
+        except Exception as e:
+            ms = (time.perf_counter() - t0) * 1000
+            denemeler.append({"adres_ailesi": aile, "ip": ip, "tcp_ms": round(ms, 3),
+                              "hata_turu": type(e).__name__, "hata": str(e)[:150]})
+
+    if not denemeler:
+        return {"basarili": False, "asama": "dns", "dns_ms": dns["sure_ms"],
+                "hata_turu": "AdresYok",
+                "hata": "Çözümleme başarılı ama istenen ailelerde adres yok"}
+
+    son = denemeler[-1]
+    return {"basarili": False, "asama": "tcp", "ip": son["ip"],
+            "adres_ailesi": son["adres_ailesi"],
+            "tcp_ms": son["tcp_ms"], "dns_ms": dns["sure_ms"],
+            "hata_turu": son["hata_turu"], "hata": son["hata"],
+            "denemeler": denemeler}
 
 
 def http_head(url: str, oturum: requests.Session,

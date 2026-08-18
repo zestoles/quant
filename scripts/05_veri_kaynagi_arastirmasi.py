@@ -600,6 +600,27 @@ Hazır mum yayınlayan üç kaynak var: **Binance, KuCoin, Gate.io**. Bybit ve O
 yalnızca ham işlem (tick) yayınlıyor; bunlardan mum üretmek kendi toplama
 varsayımlarımızı veriye sokar.
 
+### Kaynak kararı (2026-08-18, kullanıcı)
+
+| Kaynak | Rol | Kapsam |
+|---|---|---|
+| **Binance Vision** | **birincil** — araştırma bunun üstünde yürür | spot + USDT vadeli, dört zaman dilimi, tam geçmiş |
+| **KuCoin** | denetçi | dört zaman dilimi, kesişen dönemde çapraz doğrulama |
+| **Gate.io** | denetçi | **yalnızca 1h ve 1d**, 2017'den. 1m/5m boşluğu bilerek kabul edildi; denetçi rolünde bu zaman dilimlerine ihtiyaç yok. Checksum sunmaması çapraz karşılaştırmayla telafi edilir. |
+| **Bybit** | 🔖 ertelendi | Faz 4 dolum/kayma modellemesi için tick kaynağı |
+| **OKX** | 🔖 ertelendi | Faz 4 dolum/kayma modellemesi için tick kaynağı |
+
+Karar `config/config.yaml` → `veri.kaynaklar` ve `veri.ertelenen_kaynaklar`
+altında makinece okunabilir biçimde kayıtlıdır.
+
+### Beklenen davranış — hata değildir
+
+`kapanış[n] == açılış[n+1]` eşleşme oranı üç kaynakta da **%38–47** civarındadır.
+Bu bir bozukluk **değildir**: gerçek borsa mumlarında bir mumun açılışı, önceki
+mumun kapanışına eşit olmak zorunda değildir (mum sınırında işlem olmayabilir ya
+da borsa açılışı aralıktaki ilk işlem fiyatı olarak tanımlar). Veri kalite
+denetiminde bu oran **bozukluk olarak işaretlenmeyecektir**.
+
 ---
 
 ## 2. BINANCE VISION
@@ -692,7 +713,15 @@ Doğrulama: `{json.dumps(b['gateio']['bicim_dogrulama'], ensure_ascii=False)}`
 
 ---
 
-## 5. BYBIT
+## 5. BYBIT — 🔖 FAZ 4 İÇİN İŞARETLENDİ
+
+> **DURUM: Faz 0'da İNDİRİLMİYOR.**
+> Bybit, **Faz 4 dolum/kayma (fill/slippage) modellemesi için tick kaynağı**
+> olarak işaretlenmiştir. Hazır mum yayınlamadığı için Faz 0'ın mum tabanlı
+> çapraz doğrulamasında kullanılamaz, ancak emir dolumunun gerçekte hangi
+> fiyattan olacağını modellemek işlem seviyesinde veri gerektirir — o iş bu
+> arşive dönecektir.
+> Yapılandırmadaki karşılığı: `veri.ertelenen_kaynaklar[bybit]`
 
 - **Taban:** <{b['bybit']['taban_url']}>
 - **Veri türü:** **{b['bybit']['veri_turu']}**
@@ -710,7 +739,14 @@ Tek günde satır sayısı: **{b['bybit']['spot_gunluk_satir_sayisi']:,}**
 
 ---
 
-## 6. OKX
+## 6. OKX — 🔖 FAZ 4 İÇİN İŞARETLENDİ
+
+> **DURUM: Faz 0'da İNDİRİLMİYOR.**
+> OKX de **Faz 4 dolum/kayma modellemesi için tick kaynağı** olarak
+> işaretlenmiştir; Bybit ile aynı gerekçe geçerlidir. İki bağımsız tick
+> kaynağının olması, dolum varsayımlarının tek bir borsanın mikroyapısına
+> bağlı kalmamasını sağlar.
+> Yapılandırmadaki karşılığı: `veri.ertelenen_kaynaklar[okx]`
 
 - **Taban:** <{b['okx']['taban_url']}>
 - **Veri türü:** **{b['okx']['veri_turu']}**

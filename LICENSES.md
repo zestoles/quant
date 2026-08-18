@@ -1,7 +1,23 @@
 # BAĞIMLILIK LİSANSLARI
 
+> ## ⚠️ BU DOSYA VERİYİ KAPSAMAZ
+>
+> Aşağıdaki liste yalnızca **yazılım bağımlılıklarının** lisanslarıdır.
+>
+> **İndirilen piyasa verisinin lisansı yoktur.** Adım 2 araştırması, kullanılan
+> beş veri arşivinin hiçbirinin arşivin yanında bir lisans veya kullanım şartı
+> yayınlamadığını tespit etti (`reports/01_veri_kaynaklari.md` §7). Hiçbir
+> kaynağın kullanım şartlarını karşıladığımız **doğrulanmış değildir**.
+>
+> Bu yüzden kural: **veri yeniden dağıtılmaz.** Yalnızca yerel araştırma için
+> kullanılır. Proje paylaşılırsa yalnızca kod paylaşılır, veri paylaşılmaz.
+> (`config/config.yaml` → `veri.yeniden_dagitim.izin: false`)
+>
+> Not: `binance/binance-public-data` deposu MIT lisanslıdır, ancak bu lisans o
+> deponun **indirme scriptlerini** kapsar — verinin kendisini değil.
+
 Bu dosya `scripts/01_lisans_listesi.py` tarafından üretilir; elle düzenlenmez.
-Üretim anı (UTC): **2026-08-17T18:55:23Z**
+Üretim anı (UTC): **2026-08-18T22:12:15Z**
 Toplam paket: **39** (doğrudan: 8, geçişli: 31)
 
 Sürüm bilgisi `requirements.txt` (doğrudan) ve `requirements.lock.txt` (tam ortam)
