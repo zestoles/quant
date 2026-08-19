@@ -118,11 +118,20 @@ def gateio_isleri(k: dict, ham_kok: Path, son_ay: str,
     isler: list[Indirilecek] = []
     taban = k["taban_url"].rstrip("/")
 
+    bilinen_eksik = k.get("bilinen_eksik_aylar", {})
     for piyasa, p in k["piyasalar"].items():
+        eksikler = set(bilinen_eksik.get(piyasa, []))
         for sem in k["semboller"]:
             for zd in zdler:
-                for ay in _aylar(p["fiili_baslangic"], son_ay):
+                # Başlangıç zaman dilimine göre değişir; yoksa piyasa tabanına düş.
+                bas = (p.get("zaman_dilimi_baslangici") or {}).get(
+                    zd, p["fiili_baslangic"])
+                for ay in _aylar(bas, son_ay):
                     ay_kompakt = ay.replace("-", "")
+                    if ay_kompakt in eksikler:
+                        # Kaynakta yok — iş listesine hiç girmez. Bu bir
+                        # "başarısız indirme" değil, belgelenmiş bir boşluktur.
+                        continue
                     ad = f"{sem}-{ay_kompakt}.csv.gz"
                     url = (f"{taban}/{p['yol']}/candlesticks_{zd}"
                            f"/{ay_kompakt}/{ad}")

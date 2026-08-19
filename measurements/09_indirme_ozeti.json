@@ -1,0 +1,23 @@
+{
+  "calistirildi_utc": "2026-08-19T11:29:20Z",
+  "is_sayisi": 1646,
+  "mutabakat": {
+    "duzeltilen": [],
+    "silinen_part": [],
+    "journalden_kurtarilan": 0
+  },
+  "sayac": {
+    "indirilen": 0,
+    "atlanan": 1646,
+    "basarisiz": 0,
+    "yeniden_denenen": 0,
+    "bayt": 0
+  },
+  "manifest_tamam": 1646,
+  "checksum_dogrulanan": 884,
+  "checksum_dogrulanmayan": 762,
+  "basarisiz_anahtarlar": [],
+  "basarisiz_sayisi": 0,
+  "son_ay": "2026-07",
+  "son_gun": "2026-08-17"
+}

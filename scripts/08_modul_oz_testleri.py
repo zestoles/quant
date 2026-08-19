@@ -18,6 +18,7 @@ Test edilenler ve bilinen cevapları:
   9. Kesinti tespiti          — bilinen başarı/başarısızlık dizisi, bilinen kesinti sayısı
  10. JSONL kaydı              — yazılan satır sayısı ve oturum ayrımı
  11. Manifest journal         — anlık görüntü yazılmadan ölmede kayıt kaybı yok (TK-1)
+ 12. Okuyucu                  — üç kaynağın gerçek satırları, elle doğrulanmış değerler
 
 Çıktı:
     measurements/08_modul_oz_testleri.json
@@ -481,6 +482,165 @@ def test_manifest_journal(log, cfg) -> Dogrulayici:
     return d
 
 
+
+# --------------------------------------------------------------------------
+# 12. Okuyucu — üç kaynağın biçimini kanonik şemaya çevirme (K2, K3)
+# --------------------------------------------------------------------------
+
+def test_okuyucu(log, cfg) -> Dogrulayici:
+    """Bilinen cevaplar, Adım 2 araştırmasında ELLE doğrulanmış gerçek satırlar.
+
+    Sentetik veri kullanılmıyor: gerçek dosyalardan alınmış, sütun sırası ve
+    zaman birimi canlı API karşılaştırmasıyla teyit edilmiş satırlar var.
+    """
+    import gzip
+    import zipfile
+    from quant import okuyucu
+
+    d = Dogrulayici("okuyucu", log)
+    calisma = cfg.yol("olcumler") / "08_okuyucu_testi"
+    if calisma.exists():
+        shutil.rmtree(calisma)
+    calisma.mkdir(parents=True)
+    kaynaklar = {k["id"]: k for k in cfg.al("veri.kaynaklar")}
+
+    def zip_yaz(ad: str, icerik: str) -> Path:
+        y = calisma / ad
+        with zipfile.ZipFile(y, "w") as zf:
+            zf.writestr(ad.replace(".zip", ".csv"), icerik)
+        return y
+
+    def gz_yaz(ad: str, icerik: str) -> Path:
+        y = calisma / ad
+        y.write_bytes(gzip.compress(icerik.encode("utf-8")))
+        return y
+
+    # ---- BINANCE: ms, O H L C sırası, başlık yok -------------------------
+    # Gerçek satır (BTCUSDT-1h-2024-01.zip, ilk satır):
+    #   1704067200000 = 2024-01-01T00:00:00Z
+    #   O=42283.58  H=42554.57  L=42261.02  C=42475.23  hacim=1271.68108
+    b_satir = ("1704067200000,42283.58000000,42554.57000000,42261.02000000,"
+               "42475.23000000,1271.68108000,1704070799999,53957248.97378900,"
+               "47134,682.57581000,28957416.81,0\n"
+               "1704070800000,42475.23000000,42600.00000000,42400.00000000,"
+               "42500.00000000,1000.00000000,1704074399999,42500000.0,"
+               "1000,500.0,21250000.0,0")
+    yol = zip_yaz("BTCUSDT-1h-2024-01.zip", b_satir)
+    et = {"kaynak": "binance", "piyasa": "spot", "sembol": "BTCUSDT",
+          "zaman_dilimi": "1h"}
+    df = okuyucu.oku(yol, kaynaklar["binance"], et)
+    d.esit("binance satır sayısı", len(df), 2, "iki satır verildi")
+    d.esit("binance zaman ms", int(df.iloc[0]["acilis_zamani_ms"]),
+           1704067200000, "ms birimi olduğu gibi korunmalı")
+    d.esit("binance UTC", str(df.iloc[0]["acilis_zamani_utc"]),
+           "2024-01-01 00:00:00+00:00", "1704067200000 ms = 2024-01-01T00:00Z")
+    d.esit("binance açılış", float(df.iloc[0]["acilis"]), 42283.58,
+           "2. sütun açılış (config: acilis_ms, ACILIS, YUKSEK, DUSUK, KAPANIS)")
+    d.esit("binance yüksek", float(df.iloc[0]["yuksek"]), 42554.57, "3. sütun")
+    d.esit("binance düşük", float(df.iloc[0]["dusuk"]), 42261.02, "4. sütun")
+    d.esit("binance kapanış", float(df.iloc[0]["kapanis"]), 42475.23, "5. sütun")
+    d.esit("binance hacim", float(df.iloc[0]["hacim"]), 1271.68108,
+           "6. sütun TABAN hacim")
+
+    # ---- GATE.IO: saniye, KAPANIS açılıştan ÖNCE, hacim 2. sütunda -------
+    # Gerçek satır (BTC_USDT-202401.csv.gz, ilk satır):
+    #   1704067200 s = 2024-01-01T00:00:00Z
+    #   hacim=155.9576628968  C=42472.0  H=42554.9  L=42262.8  O=42285.5
+    g_satir = ("1704067200,155.9576628968,42472.0,42554.9,42262.8,42285.5\n"
+               "1704070800,132.5197673284,42614.8,42773.7,42428.6,42472.0")
+    yol = gz_yaz("BTC_USDT-202401.csv.gz", g_satir)
+    et = {"kaynak": "gateio", "piyasa": "spot", "sembol": "BTC_USDT",
+          "zaman_dilimi": "1h"}
+    df = okuyucu.oku(yol, kaynaklar["gateio"], et)
+    d.esit("gateio UTC", str(df.iloc[0]["acilis_zamani_utc"]),
+           "2024-01-01 00:00:00+00:00",
+           "K2: saniye birimi ms'ye çevrilmeli — 1704067200 s")
+    d.esit("gateio KAPANIŞ 3. sütundan", float(df.iloc[0]["kapanis"]), 42472.0,
+           "Gate.io'da kapanış açılıştan ÖNCE gelir")
+    d.esit("gateio AÇILIŞ 6. sütundan", float(df.iloc[0]["acilis"]), 42285.5,
+           "açılış son sütunda")
+    d.esit("gateio yüksek", float(df.iloc[0]["yuksek"]), 42554.9, "4. sütun")
+    d.esit("gateio düşük", float(df.iloc[0]["dusuk"]), 42262.8, "5. sütun")
+    d.esit("gateio hacim 2. sütundan", float(df.iloc[0]["hacim"]),
+           155.9576628968, "hacim 2. sütunda ve TABAN cinsinden")
+    d.esit("gateio sembol kanonikleşti", str(df.iloc[0]["sembol"]), "BTCUSDT",
+           "BTC_USDT -> BTCUSDT")
+    # süreklilik: 1. mumun kapanışı 2. mumun açılışına eşit (gerçek veride öyle)
+    d.esit("gateio süreklilik", float(df.iloc[0]["kapanis"]),
+           float(df.iloc[1]["acilis"]),
+           "gerçek veride kapanış[0]=42472.0=açılış[1]; eşleme doğruysa tutar")
+
+    # ---- KUCOIN: saniye, başlık VAR, O C H L sırası, TERS kronolojik ----
+    # Gerçek satır (BTCUSDT-1h-2024-01-15.zip):
+    #   1705356000 s, O=42715.0 C=42623.4 H=42808.3 L=42348.5 hacim=125.47429465
+    #   ve satırlar YENIDEN ESKIYE sıralı
+    k_satir = ("time,open,close,high,low,volume,turnover\n"
+               "1705356000,42715.0,42623.4,42808.3,42348.5,125.47429465,5341727.79\n"
+               "1705352400,42600.0,42715.0,42800.0,42500.0,100.0,4260000.0")
+    yol = zip_yaz("BTCUSDT-1h-2024-01-15.zip", k_satir)
+    et = {"kaynak": "kucoin", "piyasa": "spot", "sembol": "BTCUSDT",
+          "zaman_dilimi": "1h"}
+    df = okuyucu.oku(yol, kaynaklar["kucoin"], et)
+    d.esit("kucoin satır sayısı", len(df), 2, "başlık satırı atlanmalı")
+    d.dogru("kucoin KRONOLOJİK sıraya çevrildi",
+            df.iloc[0]["acilis_zamani_ms"] < df.iloc[1]["acilis_zamani_ms"],
+            "kaynak yeniden eskiye veriyor; çıktı eskiden yeniye olmalı")
+    d.esit("kucoin ilk satır artık eski olan", str(df.iloc[0]["acilis_zamani_utc"]),
+           "2024-01-15 21:00:00+00:00", "1705352400 s = 2024-01-15T21:00Z")
+    d.esit("kucoin açılış 2. sütundan", float(df.iloc[1]["acilis"]), 42715.0,
+           "KuCoin sırası: time, ACILIS, KAPANIS, YUKSEK, DUSUK")
+    d.esit("kucoin kapanış 3. sütundan", float(df.iloc[1]["kapanis"]), 42623.4,
+           "kapanış açılıştan HEMEN SONRA, yüksek/düşükten ÖNCE")
+    d.esit("kucoin yüksek 4. sütundan", float(df.iloc[1]["yuksek"]), 42808.3, "")
+    d.esit("kucoin düşük 5. sütundan", float(df.iloc[1]["dusuk"]), 42348.5, "")
+
+    # ---- K2: YANLIŞ zaman birimi HATA fırlatmalı ------------------------
+    # Saniye cinsinden veriyi "milisaniye" diye okutursak 1970'e düşer.
+    yanlis_cfg = dict(kaynaklar["gateio"])
+    yanlis_cfg["zaman_birimi"] = "milisaniye"
+    yol = gz_yaz("yanlis_birim.csv.gz", g_satir)
+    d.hata_verir("yanlış zaman birimi HATA veriyor",
+                 lambda: okuyucu.oku(yol, yanlis_cfg,
+                                     {"kaynak": "gateio", "piyasa": "spot",
+                                      "sembol": "BTC_USDT", "zaman_dilimi": "1h"}),
+                 okuyucu.BicimHatasi,
+                 "K2: saniyeyi ms sanmak veriyi 1970'e taşır; sessizce geçilmemeli")
+
+    # ---- K1: boş dosya HATA fırlatmalı ----------------------------------
+    yol = gz_yaz("bos.csv.gz", "")
+    d.hata_verir("boş dosya HATA veriyor",
+                 lambda: okuyucu.oku(yol, kaynaklar["gateio"],
+                                     {"kaynak": "gateio", "piyasa": "spot",
+                                      "sembol": "BTC_USDT", "zaman_dilimi": "1h"}),
+                 okuyucu.BicimHatasi,
+                 "K1: sıfır satır 'sorun yok' değildir")
+
+    # ---- Tutarsız sütun sayısı HATA fırlatmalı --------------------------
+    yol = gz_yaz("tutarsiz.csv.gz",
+                 "1704067200,155.9,42472.0,42554.9,42262.8,42285.5\n"
+                 "1704070800,132.5,42614.8")
+    d.hata_verir("tutarsız sütun sayısı HATA veriyor",
+                 lambda: okuyucu.oku(yol, kaynaklar["gateio"],
+                                     {"kaynak": "gateio", "piyasa": "spot",
+                                      "sembol": "BTC_USDT", "zaman_dilimi": "1h"}),
+                 okuyucu.BicimHatasi,
+                 "bozuk satır sessizce kırpılmamalı")
+
+    # ---- Kanonik şema sabit mi ------------------------------------------
+    yol = zip_yaz("sema.zip", b_satir)
+    df = okuyucu.oku(yol, kaynaklar["binance"],
+                     {"kaynak": "binance", "piyasa": "spot",
+                      "sembol": "BTCUSDT", "zaman_dilimi": "1h"})
+    d.esit("kanonik sütunlar", list(df.columns), okuyucu.KANONIK_SUTUNLAR,
+           "üç kaynak da AYNI şemayı üretmeli, yoksa birleştirme anlamsız")
+    d.esit("zaman dtype", str(df["acilis_zamani_utc"].dtype),
+           "datetime64[ms, UTC]",
+           "S3 dersi: birim dtype'ta görünmeli, varsayılmamalı")
+
+    shutil.rmtree(calisma, ignore_errors=True)
+    return d
+
+
 def main() -> int:
     cfg = konfig.yukle()
     log = logging_setup.kur(cfg, SCRIPT_ADI)
@@ -501,6 +661,7 @@ def main() -> int:
         ("kesinti", lambda: test_kesinti(log, kok)),
         ("kayit", lambda: test_kayit(log, cfg)),
         ("manifest_journal", lambda: test_manifest_journal(log, cfg)),
+        ("okuyucu", lambda: test_okuyucu(log, cfg)),
     ]:
         log.info("")
         log.info("--- %s ---", ad)

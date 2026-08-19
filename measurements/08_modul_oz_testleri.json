@@ -1,8 +1,8 @@
 {
-  "calistirildi_utc": "2026-08-19T11:15:55Z",
+  "calistirildi_utc": "2026-08-19T11:33:07Z",
   "kural": "K6 — docs/sessiz_hata_kurallari.md",
-  "toplam_test": 74,
-  "gecen": 74,
+  "toplam_test": 102,
+  "gecen": 102,
   "kalan": 0,
   "tum_moduller_guvenilir": true,
   "moduller": [
@@ -683,6 +683,263 @@
           "beklenen": false,
           "alinan": false,
           "gerekce": "yarım yazılmış kayıt tamamlanmış sayılmamalı"
+        }
+      ]
+    },
+    {
+      "modul": "okuyucu",
+      "toplam": 28,
+      "gecen": 28,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "okuyucu",
+          "test": "binance satır sayısı",
+          "gecti": true,
+          "beklenen": 2,
+          "alinan": 2,
+          "gerekce": "iki satır verildi"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "binance zaman ms",
+          "gecti": true,
+          "beklenen": 1704067200000,
+          "alinan": 1704067200000,
+          "gerekce": "ms birimi olduğu gibi korunmalı"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "binance UTC",
+          "gecti": true,
+          "beklenen": "2024-01-01 00:00:00+00:00",
+          "alinan": "2024-01-01 00:00:00+00:00",
+          "gerekce": "1704067200000 ms = 2024-01-01T00:00Z"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "binance açılış",
+          "gecti": true,
+          "beklenen": 42283.58,
+          "alinan": 42283.58,
+          "gerekce": "2. sütun açılış (config: acilis_ms, ACILIS, YUKSEK, DUSUK, KAPANIS)"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "binance yüksek",
+          "gecti": true,
+          "beklenen": 42554.57,
+          "alinan": 42554.57,
+          "gerekce": "3. sütun"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "binance düşük",
+          "gecti": true,
+          "beklenen": 42261.02,
+          "alinan": 42261.02,
+          "gerekce": "4. sütun"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "binance kapanış",
+          "gecti": true,
+          "beklenen": 42475.23,
+          "alinan": 42475.23,
+          "gerekce": "5. sütun"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "binance hacim",
+          "gecti": true,
+          "beklenen": 1271.68108,
+          "alinan": 1271.68108,
+          "gerekce": "6. sütun TABAN hacim"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "gateio UTC",
+          "gecti": true,
+          "beklenen": "2024-01-01 00:00:00+00:00",
+          "alinan": "2024-01-01 00:00:00+00:00",
+          "gerekce": "K2: saniye birimi ms'ye çevrilmeli — 1704067200 s"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "gateio KAPANIŞ 3. sütundan",
+          "gecti": true,
+          "beklenen": 42472.0,
+          "alinan": 42472.0,
+          "gerekce": "Gate.io'da kapanış açılıştan ÖNCE gelir"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "gateio AÇILIŞ 6. sütundan",
+          "gecti": true,
+          "beklenen": 42285.5,
+          "alinan": 42285.5,
+          "gerekce": "açılış son sütunda"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "gateio yüksek",
+          "gecti": true,
+          "beklenen": 42554.9,
+          "alinan": 42554.9,
+          "gerekce": "4. sütun"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "gateio düşük",
+          "gecti": true,
+          "beklenen": 42262.8,
+          "alinan": 42262.8,
+          "gerekce": "5. sütun"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "gateio hacim 2. sütundan",
+          "gecti": true,
+          "beklenen": 155.9576628968,
+          "alinan": 155.9576628968,
+          "gerekce": "hacim 2. sütunda ve TABAN cinsinden"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "gateio sembol kanonikleşti",
+          "gecti": true,
+          "beklenen": "BTCUSDT",
+          "alinan": "BTCUSDT",
+          "gerekce": "BTC_USDT -> BTCUSDT"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "gateio süreklilik",
+          "gecti": true,
+          "beklenen": 42472.0,
+          "alinan": 42472.0,
+          "gerekce": "gerçek veride kapanış[0]=42472.0=açılış[1]; eşleme doğruysa tutar"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "kucoin satır sayısı",
+          "gecti": true,
+          "beklenen": 2,
+          "alinan": 2,
+          "gerekce": "başlık satırı atlanmalı"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "kucoin KRONOLOJİK sıraya çevrildi",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "kaynak yeniden eskiye veriyor; çıktı eskiden yeniye olmalı"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "kucoin ilk satır artık eski olan",
+          "gecti": true,
+          "beklenen": "2024-01-15 21:00:00+00:00",
+          "alinan": "2024-01-15 21:00:00+00:00",
+          "gerekce": "1705352400 s = 2024-01-15T21:00Z"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "kucoin açılış 2. sütundan",
+          "gecti": true,
+          "beklenen": 42715.0,
+          "alinan": 42715.0,
+          "gerekce": "KuCoin sırası: time, ACILIS, KAPANIS, YUKSEK, DUSUK"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "kucoin kapanış 3. sütundan",
+          "gecti": true,
+          "beklenen": 42623.4,
+          "alinan": 42623.4,
+          "gerekce": "kapanış açılıştan HEMEN SONRA, yüksek/düşükten ÖNCE"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "kucoin yüksek 4. sütundan",
+          "gecti": true,
+          "beklenen": 42808.3,
+          "alinan": 42808.3,
+          "gerekce": ""
+        },
+        {
+          "modul": "okuyucu",
+          "test": "kucoin düşük 5. sütundan",
+          "gecti": true,
+          "beklenen": 42348.5,
+          "alinan": 42348.5,
+          "gerekce": ""
+        },
+        {
+          "modul": "okuyucu",
+          "test": "yanlış zaman birimi HATA veriyor",
+          "gecti": true,
+          "beklenen": "BicimHatasi",
+          "alinan": "BicimHatasi: yanlis_birim.csv.gz: zaman damgaları makul aralığın dışında (1970-01-20 17:21:07",
+          "gerekce": "K2: saniyeyi ms sanmak veriyi 1970'e taşır; sessizce geçilmemeli"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "boş dosya HATA veriyor",
+          "gecti": true,
+          "beklenen": "BicimHatasi",
+          "alinan": "BicimHatasi: dosyada hiç veri satırı yok: bos.csv.gz",
+          "gerekce": "K1: sıfır satır 'sorun yok' değildir"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "tutarsız sütun sayısı HATA veriyor",
+          "gecti": true,
+          "beklenen": "BicimHatasi",
+          "alinan": "BicimHatasi: tutarsiz.csv.gz: satırların sütun sayısı tutarsız: [3, 6]",
+          "gerekce": "bozuk satır sessizce kırpılmamalı"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "kanonik sütunlar",
+          "gecti": true,
+          "beklenen": [
+            "acilis_zamani_ms",
+            "acilis_zamani_utc",
+            "acilis",
+            "yuksek",
+            "dusuk",
+            "kapanis",
+            "hacim",
+            "kaynak",
+            "piyasa",
+            "sembol",
+            "zaman_dilimi"
+          ],
+          "alinan": [
+            "acilis_zamani_ms",
+            "acilis_zamani_utc",
+            "acilis",
+            "yuksek",
+            "dusuk",
+            "kapanis",
+            "hacim",
+            "kaynak",
+            "piyasa",
+            "sembol",
+            "zaman_dilimi"
+          ],
+          "gerekce": "üç kaynak da AYNI şemayı üretmeli, yoksa birleştirme anlamsız"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "zaman dtype",
+          "gecti": true,
+          "beklenen": "datetime64[ms, UTC]",
+          "alinan": "datetime64[ms, UTC]",
+          "gerekce": "S3 dersi: birim dtype'ta görünmeli, varsayılmamalı"
         }
       ]
     }

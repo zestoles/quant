@@ -122,7 +122,29 @@ class Dogrulayici:
         }
 
 
+def _sadelestir(x: Any) -> Any:
+    """numpy/pandas skalerlerini Python türlerine indirger.
+
+    Gerekçe: `numpy.bool_` ve `numpy.int64` JSON'a yazılamıyor. Testler geçtiği
+    hâlde sonuç dosyası yazılamamış ve script hata vermişti — ölçüm sonucunun
+    diske ulaşmaması, ölçümün kendisi kadar ciddi bir kayıptır (TK-1).
+    """
+    if hasattr(x, "item") and getattr(x, "shape", None) == ():
+        try:
+            return x.item()
+        except Exception:
+            return repr(x)
+    if isinstance(x, (list, tuple)):
+        return [_sadelestir(v) for v in x]
+    if isinstance(x, dict):
+        return {str(k): _sadelestir(v) for k, v in x.items()}
+    if isinstance(x, (str, int, float, bool, type(None))):
+        return x
+    return repr(x)
+
+
 def _kisalt(x: Any, n: int = 160) -> Any:
+    x = _sadelestir(x)
     s = repr(x)
     return x if len(s) <= n else s[:n] + "…"
 

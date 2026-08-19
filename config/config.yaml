@@ -104,8 +104,32 @@ veri:
       veri_turu: "hazir_mum"
       toplu_birim: "aylik"
       piyasalar:
-        spot:         { yol: "spot",         fiili_baslangic: "2017-01" }
-        usdt_vadeli:  { yol: "futures_usdt", fiili_baslangic: "2019-11" }
+        # DİKKAT: Gate.io'da fiili başlangıç ZAMAN DİLİMİNE GÖRE DEĞİŞİYOR.
+        # 1h 2017-10'da, 1d 2017-01'de başlıyor. Tek bir başlangıç tarihi
+        # varsaymak 18 adet HTTP 404 üretti (reports/01_veri_kaynaklari.md §4).
+        spot:
+          yol: "spot"
+          fiili_baslangic: "2017-01"          # geriye dönük uyum için taban
+          zaman_dilimi_baslangici:
+            "1m": "2017-10"
+            "5m": "2017-10"
+            "1h": "2017-10"
+            "1d": "2017-01"
+        usdt_vadeli:
+          yol: "futures_usdt"
+          fiili_baslangic: "2019-11"
+          zaman_dilimi_baslangici:
+            "1m": "2019-11"
+            "5m": "2019-11"
+            "1h": "2019-11"
+            "1d": "2019-11"
+
+      # Kaynakta OLMAYAN aylar. Adım 2 araştırmasında canlı HTTP ile tespit
+      # edildi. İş listesinden ÇIKARILIR — ama silinmez: veri kalite raporunda
+      # "kaynakta yok" olarak görünmesi gerekiyor, "indiremedik" olarak değil.
+      bilinen_eksik_aylar:
+        usdt_vadeli: ["201912"]
+        spot: []
       semboller: ["BTC_USDT", "ETH_USDT"]
       # KARAR: yalnızca 1h ve 1d. Spot 1m/5m 2024-05'te kesiliyor; denetçi
       # rolünde bu zaman dilimlerine ihtiyaç yok, boşluk bilerek kabul edildi.
