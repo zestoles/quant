@@ -212,6 +212,203 @@
       "toplam_zip_bayt": 242713648,
       "toplam_checksum_bayt": 1262824,
       "dosya_sayisi": 42448
+    },
+    "gateio": {
+      "kombinasyonlar": {
+        "spot|BTC_USDT|1h": {
+          "dosya": 106,
+          "zip_bayt": 1805460,
+          "zip_mb": 1.7,
+          "checksum_bayt": 0
+        },
+        "spot|BTC_USDT|1d": {
+          "dosya": 115,
+          "zip_bayt": 94323,
+          "zip_mb": 0.1,
+          "checksum_bayt": 0
+        },
+        "spot|ETH_USDT|1h": {
+          "dosya": 106,
+          "zip_bayt": 1698896,
+          "zip_mb": 1.6,
+          "checksum_bayt": 0
+        },
+        "spot|ETH_USDT|1d": {
+          "dosya": 115,
+          "zip_bayt": 90818,
+          "zip_mb": 0.1,
+          "checksum_bayt": 0
+        },
+        "usdt_vadeli|BTC_USDT|1h": {
+          "dosya": 80,
+          "zip_bayt": 1126925,
+          "zip_mb": 1.1,
+          "checksum_bayt": 0
+        },
+        "usdt_vadeli|BTC_USDT|1d": {
+          "dosya": 80,
+          "zip_bayt": 56348,
+          "zip_mb": 0.1,
+          "checksum_bayt": 0
+        },
+        "usdt_vadeli|ETH_USDT|1h": {
+          "dosya": 80,
+          "zip_bayt": 1003863,
+          "zip_mb": 1.0,
+          "checksum_bayt": 0
+        },
+        "usdt_vadeli|ETH_USDT|1d": {
+          "dosya": 80,
+          "zip_bayt": 52464,
+          "zip_mb": 0.1,
+          "checksum_bayt": 0
+        }
+      },
+      "toplam_zip_bayt": 5929097,
+      "toplam_checksum_bayt": 0,
+      "dosya_sayisi": 762
+    }
+  },
+  "parquet_orani": {
+    "olcumler": [
+      {
+        "zaman_dilimi": "1m",
+        "ay": "2018-06",
+        "kodek": "zstd",
+        "satir": 42495,
+        "zip_bayt": 2042278,
+        "csv_bayt": 6091009,
+        "parquet_bayt": 3173961,
+        "parquet_bolu_zip": 1.5541,
+        "parquet_bolu_csv": 0.5211
+      },
+      {
+        "zaman_dilimi": "1m",
+        "ay": "2022-06",
+        "kodek": "zstd",
+        "satir": 43200,
+        "zip_bayt": 2158139,
+        "csv_bayt": 6511883,
+        "parquet_bayt": 3447216,
+        "parquet_bolu_zip": 1.5973,
+        "parquet_bolu_csv": 0.5294
+      },
+      {
+        "zaman_dilimi": "1m",
+        "ay": "2026-06",
+        "kodek": "zstd",
+        "satir": 43200,
+        "zip_bayt": 2092027,
+        "csv_bayt": 6711196,
+        "parquet_bayt": 3417547,
+        "parquet_bolu_zip": 1.6336,
+        "parquet_bolu_csv": 0.5092
+      },
+      {
+        "zaman_dilimi": "5m",
+        "ay": "2018-06",
+        "kodek": "zstd",
+        "satir": 8499,
+        "zip_bayt": 435306,
+        "csv_bayt": 1248297,
+        "parquet_bayt": 581328,
+        "parquet_bolu_zip": 1.3354,
+        "parquet_bolu_csv": 0.4657
+      },
+      {
+        "zaman_dilimi": "5m",
+        "ay": "2022-06",
+        "kodek": "zstd",
+        "satir": 8640,
+        "zip_bayt": 458989,
+        "csv_bayt": 1335776,
+        "parquet_bayt": 621199,
+        "parquet_bolu_zip": 1.3534,
+        "parquet_bolu_csv": 0.465
+      },
+      {
+        "zaman_dilimi": "5m",
+        "ay": "2026-06",
+        "kodek": "zstd",
+        "satir": 8640,
+        "zip_bayt": 449138,
+        "csv_bayt": 1375238,
+        "parquet_bayt": 700466,
+        "parquet_bolu_zip": 1.5596,
+        "parquet_bolu_csv": 0.5093
+      },
+      {
+        "zaman_dilimi": "1h",
+        "ay": "2018-06",
+        "kodek": "zstd",
+        "satir": 709,
+        "zip_bayt": 40629,
+        "csv_bayt": 108054,
+        "parquet_bayt": 57446,
+        "parquet_bolu_zip": 1.4139,
+        "parquet_bolu_csv": 0.5316
+      },
+      {
+        "zaman_dilimi": "1h",
+        "ay": "2022-06",
+        "kodek": "zstd",
+        "satir": 720,
+        "zip_bayt": 42662,
+        "csv_bayt": 115309,
+        "parquet_bayt": 60137,
+        "parquet_bolu_zip": 1.4096,
+        "parquet_bolu_csv": 0.5215
+      },
+      {
+        "zaman_dilimi": "1h",
+        "ay": "2026-06",
+        "kodek": "zstd",
+        "satir": 720,
+        "zip_bayt": 42265,
+        "csv_bayt": 118767,
+        "parquet_bayt": 61856,
+        "parquet_bolu_zip": 1.4635,
+        "parquet_bolu_csv": 0.5208
+      },
+      {
+        "zaman_dilimi": "1d",
+        "ay": "2018-06",
+        "kodek": "zstd",
+        "satir": 30,
+        "zip_bayt": 2099,
+        "csv_bayt": 4818,
+        "parquet_bayt": 10286,
+        "parquet_bolu_zip": 4.9004,
+        "parquet_bolu_csv": 2.1349
+      },
+      {
+        "zaman_dilimi": "1d",
+        "ay": "2022-06",
+        "kodek": "zstd",
+        "satir": 30,
+        "zip_bayt": 2169,
+        "csv_bayt": 5025,
+        "parquet_bayt": 10352,
+        "parquet_bolu_zip": 4.7727,
+        "parquet_bolu_csv": 2.0601
+      },
+      {
+        "zaman_dilimi": "1d",
+        "ay": "2026-06",
+        "kodek": "zstd",
+        "satir": 30,
+        "zip_bayt": 2144,
+        "csv_bayt": 5161,
+        "parquet_bayt": 10427,
+        "parquet_bolu_zip": 4.8633,
+        "parquet_bolu_csv": 2.0203
+      }
+    ],
+    "zaman_dilimi_orani": {
+      "1m": 1.595,
+      "5m": 1.4161,
+      "1h": 1.429,
+      "1d": 4.8455
     }
   }
 }

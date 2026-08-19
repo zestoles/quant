@@ -46,6 +46,8 @@ S.headers.update({"User-Agent": sonda.KULLANICI_AJANI})
 # Parquet oranı ölçümü için indirilecek temsili dosyalar.
 # Erken / orta / geç dönem seçildi: sıkıştırma oranı volatiliteyle değişir.
 ORNEK_AYLAR = ["2018-06", "2022-06", "2026-06"]
+# Oran zaman dilimine gore degisir; her biri ayri olculur.
+ORNEK_ZAMAN_DILIMLERI = ["1m", "5m", "1h", "1d"]
 
 
 def s3_nesneler(taban: str, prefix: str) -> list[dict[str, Any]]:
@@ -216,42 +218,188 @@ BINANCE_SUTUNLAR = ["acilis_ms", "acilis", "yuksek", "dusuk", "kapanis", "hacim"
 
 
 def binance_parquet_orani(log, gecici_klasor) -> dict[str, Any]:
-    """Temsilî Binance 1m dosyalarını indirip parquet'e çevirir, oranı ölçer."""
+    """Temsilî Binance dosyalarını indirip parquet'e çevirir, oranı ölçer.
+
+    Oran ZAMAN DİLİMİ BAZINDA ölçülür. Tek bir zaman diliminden ölçülüp
+    hepsine uygulanması hatalı olurdu: 1m dosyalarında satır sayısı yüksek ve
+    sütunlar iyi sıkışır, 1d dosyalarında satır sayısı düşüktür ve parquet'in
+    sabit üstbilgi/altbilgi maliyeti oransal olarak büyür.
+    """
     olcumler = []
-    for ay in ORNEK_AYLAR:
-        u = ("https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1m/"
-             f"BTCUSDT-1m-{ay}.zip")
-        r = S.get(u, timeout=180)
-        if r.status_code != 200:
-            log.warning("  örnek ay alınamadı: %s (HTTP %s)", ay, r.status_code)
-            continue
-        zip_bayt = len(r.content)
-        with zipfile.ZipFile(io.BytesIO(r.content)) as zf:
-            ham = zf.read(zf.namelist()[0])
-        csv_bayt = len(ham)
+    for zd in ORNEK_ZAMAN_DILIMLERI:
+        for ay in ORNEK_AYLAR:
+            u = ("https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/"
+                 f"{zd}/BTCUSDT-{zd}-{ay}.zip")
+            r = S.get(u, timeout=180)
+            if r.status_code != 200:
+                log.warning("  örnek alınamadı: %s %s (HTTP %s)", zd, ay, r.status_code)
+                continue
+            zip_bayt = len(r.content)
+            with zipfile.ZipFile(io.BytesIO(r.content)) as zf:
+                ham = zf.read(zf.namelist()[0])
+            csv_bayt = len(ham)
 
-        df = pd.read_csv(io.BytesIO(ham), header=None, names=BINANCE_SUTUNLAR)
-        # Projenin kullanacağı şema: zaman damgaları ayrıca UTC sütunu olarak
-        df["acilis_zamani_utc"] = pd.to_datetime(df["acilis_ms"], unit="ms", utc=True)
-        df = df.drop(columns=["yoksay"])
+            df = pd.read_csv(io.BytesIO(ham), header=None, names=BINANCE_SUTUNLAR)
+            df["acilis_zamani_utc"] = pd.to_datetime(df["acilis_ms"], unit="ms", utc=True)
+            df = df.drop(columns=["yoksay"])
 
-        for kodek in ["zstd", "snappy"]:
-            yol = gecici_klasor / f"ornek_{ay}_{kodek}.parquet"
+            yol = gecici_klasor / f"ornek_{zd}_{ay}.parquet"
             pq.write_table(pa.Table.from_pandas(df, preserve_index=False),
-                           yol, compression=kodek)
+                           yol, compression="zstd")
+            pb = yol.stat().st_size
             olcumler.append({
-                "ay": ay, "kodek": kodek, "satir": len(df),
-                "zip_bayt": zip_bayt, "csv_bayt": csv_bayt,
-                "parquet_bayt": yol.stat().st_size,
-                "parquet_bolu_zip": round(yol.stat().st_size / zip_bayt, 3),
-                "parquet_bolu_csv": round(yol.stat().st_size / csv_bayt, 3),
+                "zaman_dilimi": zd, "ay": ay, "kodek": "zstd", "satir": len(df),
+                "zip_bayt": zip_bayt, "csv_bayt": csv_bayt, "parquet_bayt": pb,
+                "parquet_bolu_zip": round(pb / zip_bayt, 4),
+                "parquet_bolu_csv": round(pb / csv_bayt, 4),
             })
-            log.info("  %s %-7s: satır=%6d zip=%7.1fMB csv=%7.1fMB parquet=%7.1fMB "
-                     "(parquet/zip=%.2f)", ay, kodek, len(df), mb(zip_bayt),
-                     mb(csv_bayt), mb(yol.stat().st_size),
-                     yol.stat().st_size / zip_bayt)
+            log.info("  %-3s %s: satır=%6d zip=%7.2fMB csv=%7.2fMB parquet=%7.2fMB "
+                     "(parquet/zip=%.3f)", zd, ay, len(df), mb(zip_bayt),
+                     mb(csv_bayt), mb(pb), pb / zip_bayt)
             yol.unlink()
-    return {"olcumler": olcumler}
+
+    # Zaman dilimi bazında ortalama oran
+    zd_oran: dict[str, float] = {}
+    for zd in ORNEK_ZAMAN_DILIMLERI:
+        o = [x["parquet_bolu_zip"] for x in olcumler if x["zaman_dilimi"] == zd]
+        if o:
+            zd_oran[zd] = round(sum(o) / len(o), 4)
+    log.info("  zaman dilimi bazında oran: %s", zd_oran)
+    return {"olcumler": olcumler, "zaman_dilimi_orani": zd_oran}
+
+
+
+def rapor_yaz(d: dict, hedef, cfg) -> None:
+    o = d["ozet"]
+    zdo = o.get("zaman_dilimi_bazinda_oran", {})
+    zdd = d.get("zaman_dilimi_dagilimi", {})
+
+    kaynak_satir = []
+    for ad, k in d["kaynaklar"].items():
+        g = k.get("gunluk_tamamlayici", {}).get("bayt", 0)
+        kaynak_satir.append(
+            "| **" + ad + "** | " + str(k["dosya_sayisi"]) + " | "
+            + "%.1f" % mb(k["toplam_zip_bayt"]) + " | "
+            + "%.2f" % mb(k["toplam_checksum_bayt"]) + " | "
+            + ("%.1f" % mb(g) if g else "—") + " |")
+
+    zd_satir = []
+    for zd in ["1m", "5m", "1h", "1d"]:
+        if zd not in zdd:
+            continue
+        v = zdd[zd]
+        pay = 100 * v["zip_bayt"] / max(1, sum(x["zip_bayt"] for x in zdd.values()))
+        zd_satir.append(
+            "| `" + zd + "` | " + "%.1f" % mb(v["zip_bayt"]) + " | "
+            + "%.1f" % pay + "% | " + str(zdo.get(zd, "—")) + " | "
+            + "%.1f" % mb(v["parquet_bayt"]) + " |")
+
+    orn_satir = []
+    for x in d["parquet_orani"]["olcumler"]:
+        orn_satir.append(
+            "| `" + x["zaman_dilimi"] + "` | " + x["ay"] + " | "
+            + str(x["satir"]) + " | " + "%.2f" % mb(x["zip_bayt"]) + " | "
+            + "%.2f" % mb(x["csv_bayt"]) + " | " + "%.2f" % mb(x["parquet_bayt"])
+            + " | " + str(x["parquet_bolu_zip"]) + " |")
+
+    kaynaklar = {k["id"]: k for k in cfg.al("veri.kaynaklar")}
+    md = f"""# ADIM 3 ÖN ADIMI — İNDİRME BOYUTU
+
+**Üretim anı (UTC):** {d['uretildi_utc']}
+**Üreten:** `scripts/06_boyut_tahmini.py`
+**Ham veri:** `measurements/06_boyut_tahmini.json`
+
+Bu rapor **tahmin değil ölçümdür**. Sıkıştırılmış boyutlar S3 listelemesinin
+`Size` alanından ve `Content-Length` başlığından alınmıştır. Parquet oranı,
+temsilî dosyalar **gerçekten indirilip projenin kullanacağı şemayla parquet'e
+çevrilerek** ölçülmüştür.
+
+---
+
+## 1. SONUÇ
+
+| Büyüklük | Değer |
+|---|---|
+| Ham arşiv (sıkıştırılmış) | **{o['ham_arsiv_gb']} GB** |
+| Dosya sayısı | {o['dosya_sayisi']:,} |
+| Parquet (ağırlıklı tahmin) | **{o['parquet_tahmini_gb']} GB** |
+| **TOPLAM DİSK** | **{o['toplam_disk_gb']} GB** |
+
+Ham arşivler dönüşümden sonra **silinmez** (`veri.ham_arsivleri_sakla: true`),
+bu yüzden toplam = ham + parquet.
+
+---
+
+## 2. KAYNAK BAZINDA
+
+| Kaynak | Dosya | Zip (MB) | Checksum (MB) | Günlük tamamlayıcı (MB) |
+|---|---|---|---|---|
+{chr(10).join(kaynak_satir)}
+
+- **binance** — birincil; spot + USDT vadeli, dört zaman dilimi, 2017-08'den.
+- **kucoin** — denetçi; dört zaman dilimi ama **günlük dosyalar** olduğu için
+  dosya sayısı çok yüksek ({d['kaynaklar']['kucoin']['dosya_sayisi']:,} nesne).
+- **gateio** — denetçi; yalnızca 1h + 1d indirileceği için toplam çok küçük.
+
+---
+
+## 3. ZAMAN DİLİMİ BAZINDA
+
+| ZD | Zip (MB) | Pay | Parquet/zip oranı | Parquet (MB) |
+|---|---|---|---|---|
+{chr(10).join(zd_satir)}
+
+**1m tek başına toplamın büyük bölümünü oluşturuyor.** Karar gereği 1m
+indirilecek ancak trend takibi araştırması 1h/1d üzerinde yürüyecek; 1m şimdilik
+**arşiv** niteliğinde ve Faz 4 için saklanıyor.
+
+---
+
+## 4. PARQUET ORANI — ÖLÇÜM
+
+Oran zaman dilimi bazında **ayrı ayrı** ölçüldü. Tek bir zaman diliminden ölçüp
+hepsine uygulamak hatalı olurdu.
+
+| ZD | Ay | Satır | Zip (MB) | CSV (MB) | Parquet (MB) | parquet/zip |
+|---|---|---|---|---|---|---|
+{chr(10).join(orn_satir)}
+
+### Parquet neden zip'ten BÜYÜK?
+
+Oranların hepsi 1'in üzerinde: parquet dosyaları kaynak zip'ten büyük çıkıyor.
+Sebep, iki dosyanın farklı şeyler saklaması:
+
+- **Zip**, metin CSV saklıyor. Fiyatlar `42283.58000000` gibi ondalık metin;
+  tekrar eden sıfırlar ve rakam örüntüleri deflate ile çok iyi sıkışıyor.
+- **Parquet**, aynı değerleri `float64` ikili sayı olarak saklıyor. İkili
+  gösterimin entropisi yüksek, sıkıştırma payı düşük. Ayrıca projenin şeması
+  ek bir `acilis_zamani_utc` sütunu taşıyor.
+
+Bu bir sorun değil, bir takas: parquet sütun bazlı okuma, tip güvenliği ve
+şemaya gömülü künye sağlıyor.
+
+### `1d` oranı neden çok yüksek ({zdo.get('1d', '—')})?
+
+Bir aylık 1d dosyası yalnızca ~30 satır. Parquet'in şema, sütun üstbilgileri ve
+altbilgi maliyeti sabittir; satır sayısı düştükçe bu sabit maliyet oransal
+olarak büyür. Mutlak büyüklük önemsiz (toplam 1d verisi
+{("%.1f" % mb(zdd.get('1d', {}).get('zip_bayt', 0)))} MB), bu yüzden toplam
+üzerinde etkisi yok.
+
+---
+
+## 5. YÖNTEM
+
+- Binance ve KuCoin: S3 listelemesi (`marker` sayfalaması) her nesnenin `Size`
+  alanını döndürüyor → sıkıştırılmış toplam **kesin**.
+- Gate.io: listeleme sunmuyor → her ay için `HEAD` ile `Content-Length`.
+- Parquet: 4 zaman dilimi × 3 dönem (2018-06 / 2022-06 / 2026-06) = 12 dosya
+  indirilip gerçekten dönüştürüldü. Erken/orta/geç dönem seçildi çünkü
+  sıkıştırma oranı piyasa volatilitesine göre değişiyor.
+- Sayfalama, `docs/sessiz_hata_kurallari.md` **K4** gereği ilerleme kontrolü
+  yapıyor; ilerlemezse `RuntimeError` fırlatıyor (bkz. **S4**, **S9**).
+"""
+    provenance.atomik_yaz(hedef, md.encode("utf-8"))
 
 
 def main() -> int:
@@ -299,18 +447,38 @@ def main() -> int:
         kaydet()
 
     # --- Toplam çıkarım -----------------------------------------------------
-    zstd = [o for o in sonuc["parquet_orani"]["olcumler"] if o["kodek"] == "zstd"]
-    oran = (sum(o["parquet_bolu_zip"] for o in zstd) / len(zstd)) if zstd else None
+    zd_oran = sonuc["parquet_orani"].get("zaman_dilimi_orani", {})
+
+    # Parquet toplamı ZAMAN DİLİMİ BAZINDA ağırlıklandırılır: her kombinasyonun
+    # sıkıştırılmış boyutu, kendi zaman diliminin ölçülmüş oranıyla çarpılır.
+    parquet_toplam = 0.0
+    zd_dagilim: dict[str, dict[str, float]] = {}
+    for kad, k in sonuc["kaynaklar"].items():
+        for anahtar, v in k["kombinasyonlar"].items():
+            zd = anahtar.split("|")[2]
+            o = zd_oran.get(zd)
+            if o is None:
+                continue
+            parquet_toplam += v["zip_bayt"] * o
+            d = zd_dagilim.setdefault(zd, {"zip_bayt": 0.0, "parquet_bayt": 0.0})
+            d["zip_bayt"] += v["zip_bayt"]
+            d["parquet_bayt"] += v["zip_bayt"] * o
+
     ham_toplam = sum(sonuc["kaynaklar"][k]["toplam_zip_bayt"]
                      + sonuc["kaynaklar"][k]["toplam_checksum_bayt"]
                      for k in sonuc["kaynaklar"])
-    ham_toplam += sonuc["kaynaklar"]["binance"]["gunluk_tamamlayici"]["bayt"]
-    parquet_toplam = ham_toplam * oran if oran else None
+    gunluk = sonuc["kaynaklar"]["binance"]["gunluk_tamamlayici"]["bayt"]
+    ham_toplam += gunluk
+    # Günlük tamamlayıcı 1m ağırlıklı; onun oranıyla eklenir.
+    parquet_toplam += gunluk * zd_oran.get("1m", 1.0)
+    oran = parquet_toplam / ham_toplam if ham_toplam else None
+    sonuc["zaman_dilimi_dagilimi"] = zd_dagilim
 
     sonuc["ozet"] = {
         "ham_arsiv_bayt": ham_toplam,
         "ham_arsiv_gb": gb(ham_toplam),
-        "parquet_zip_orani_zstd": round(oran, 3) if oran else None,
+        "parquet_zip_orani_zstd_agirlikli": round(oran, 3) if oran else None,
+        "zaman_dilimi_bazinda_oran": zd_oran,
         "parquet_tahmini_bayt": int(parquet_toplam) if parquet_toplam else None,
         "parquet_tahmini_gb": gb(parquet_toplam) if parquet_toplam else None,
         "toplam_disk_gb": gb(ham_toplam + (parquet_toplam or 0)),
@@ -333,7 +501,14 @@ def main() -> int:
     log.info("  parquet tahmini  : %8.2f GB", sonuc["ozet"]["parquet_tahmini_gb"] or -1)
     log.info("  TOPLAM DİSK      : %8.2f GB", sonuc["ozet"]["toplam_disk_gb"])
     log.info("=" * 74)
+    rp = cfg.yol("raporlar") / "02_boyut_tahmini.md"
+    rapor_yaz(sonuc, rp, cfg)
+    provenance.kunye_yaz(rp, provenance.kunye(
+        script=SCRIPT_ADI, aciklama="İndirme boyutu raporu",
+        parametreler={"ornek_aylar": ORNEK_AYLAR, "tam_config": cfg.ham},
+        girdiler=[ham], cikti=rp))
     log.info("Ham sonuç: %s", ham)
+    log.info("Rapor     : %s", rp)
     return 0
 
 

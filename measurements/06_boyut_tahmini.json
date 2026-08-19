@@ -1,0 +1,448 @@
+{
+  "uretildi_utc": "2026-08-19T10:31:53Z",
+  "kaynaklar": {
+    "binance": {
+      "kombinasyonlar": {
+        "spot|BTCUSDT|1m": {
+          "dosya": 108,
+          "zip_bayt": 230815730,
+          "zip_mb": 220.1,
+          "checksum_bayt": 9504
+        },
+        "spot|BTCUSDT|5m": {
+          "dosya": 108,
+          "zip_bayt": 49531376,
+          "zip_mb": 47.2,
+          "checksum_bayt": 9504
+        },
+        "spot|BTCUSDT|1h": {
+          "dosya": 108,
+          "zip_bayt": 4620394,
+          "zip_mb": 4.4,
+          "checksum_bayt": 9504
+        },
+        "spot|BTCUSDT|1d": {
+          "dosya": 108,
+          "zip_bayt": 233496,
+          "zip_mb": 0.2,
+          "checksum_bayt": 9504
+        },
+        "spot|ETHUSDT|1m": {
+          "dosya": 108,
+          "zip_bayt": 214925497,
+          "zip_mb": 205.0,
+          "checksum_bayt": 9504
+        },
+        "spot|ETHUSDT|5m": {
+          "dosya": 108,
+          "zip_bayt": 46355087,
+          "zip_mb": 44.2,
+          "checksum_bayt": 9504
+        },
+        "spot|ETHUSDT|1h": {
+          "dosya": 108,
+          "zip_bayt": 4348674,
+          "zip_mb": 4.1,
+          "checksum_bayt": 9504
+        },
+        "spot|ETHUSDT|1d": {
+          "dosya": 108,
+          "zip_bayt": 223083,
+          "zip_mb": 0.2,
+          "checksum_bayt": 9504
+        },
+        "usdt_vadeli|BTCUSDT|1m": {
+          "dosya": 79,
+          "zip_bayt": 148208799,
+          "zip_mb": 141.3,
+          "checksum_bayt": 7031
+        },
+        "usdt_vadeli|BTCUSDT|5m": {
+          "dosya": 79,
+          "zip_bayt": 31835047,
+          "zip_mb": 30.4,
+          "checksum_bayt": 7031
+        },
+        "usdt_vadeli|BTCUSDT|1h": {
+          "dosya": 79,
+          "zip_bayt": 2999175,
+          "zip_mb": 2.9,
+          "checksum_bayt": 7031
+        },
+        "usdt_vadeli|BTCUSDT|1d": {
+          "dosya": 79,
+          "zip_bayt": 163848,
+          "zip_mb": 0.2,
+          "checksum_bayt": 7031
+        },
+        "usdt_vadeli|ETHUSDT|1m": {
+          "dosya": 79,
+          "zip_bayt": 147953293,
+          "zip_mb": 141.1,
+          "checksum_bayt": 7031
+        },
+        "usdt_vadeli|ETHUSDT|5m": {
+          "dosya": 79,
+          "zip_bayt": 31789419,
+          "zip_mb": 30.3,
+          "checksum_bayt": 7031
+        },
+        "usdt_vadeli|ETHUSDT|1h": {
+          "dosya": 79,
+          "zip_bayt": 2996729,
+          "zip_mb": 2.9,
+          "checksum_bayt": 7031
+        },
+        "usdt_vadeli|ETHUSDT|1d": {
+          "dosya": 79,
+          "zip_bayt": 163522,
+          "zip_mb": 0.2,
+          "checksum_bayt": 7031
+        }
+      },
+      "toplam_zip_bayt": 917163169,
+      "toplam_checksum_bayt": 132280,
+      "dosya_sayisi": 2992,
+      "gunluk_tamamlayici": {
+        "dosya": 960,
+        "bayt": 19121164,
+        "mb": 18.2,
+        "not": "aylık arşiv sonrası son 60 gün"
+      }
+    },
+    "kucoin": {
+      "kombinasyonlar": {
+        "spot|BTCUSDT|1m": {
+          "dosya": 1327,
+          "zip_bayt": 63859612,
+          "zip_mb": 60.9,
+          "checksum_bayt": 78293
+        },
+        "spot|BTCUSDT|5m": {
+          "dosya": 1327,
+          "zip_bayt": 13858605,
+          "zip_mb": 13.2,
+          "checksum_bayt": 78293
+        },
+        "spot|BTCUSDT|1h": {
+          "dosya": 1327,
+          "zip_bayt": 1535570,
+          "zip_mb": 1.5,
+          "checksum_bayt": 78293
+        },
+        "spot|BTCUSDT|1d": {
+          "dosya": 1327,
+          "zip_bayt": 360286,
+          "zip_mb": 0.3,
+          "checksum_bayt": 78293
+        },
+        "spot|ETHUSDT|1m": {
+          "dosya": 1327,
+          "zip_bayt": 63436305,
+          "zip_mb": 60.5,
+          "checksum_bayt": 78293
+        },
+        "spot|ETHUSDT|5m": {
+          "dosya": 1327,
+          "zip_bayt": 13853432,
+          "zip_mb": 13.2,
+          "checksum_bayt": 78293
+        },
+        "spot|ETHUSDT|1h": {
+          "dosya": 1327,
+          "zip_bayt": 1566620,
+          "zip_mb": 1.5,
+          "checksum_bayt": 78293
+        },
+        "spot|ETHUSDT|1d": {
+          "dosya": 1327,
+          "zip_bayt": 360785,
+          "zip_mb": 0.3,
+          "checksum_bayt": 78293
+        },
+        "usdt_vadeli|BTCUSDTM|1m": {
+          "dosya": 1326,
+          "zip_bayt": 32988112,
+          "zip_mb": 31.5,
+          "checksum_bayt": 79560
+        },
+        "usdt_vadeli|BTCUSDTM|5m": {
+          "dosya": 1326,
+          "zip_bayt": 7665276,
+          "zip_mb": 7.3,
+          "checksum_bayt": 79560
+        },
+        "usdt_vadeli|BTCUSDTM|1h": {
+          "dosya": 1326,
+          "zip_bayt": 998053,
+          "zip_mb": 1.0,
+          "checksum_bayt": 79560
+        },
+        "usdt_vadeli|BTCUSDTM|1d": {
+          "dosya": 1326,
+          "zip_bayt": 324022,
+          "zip_mb": 0.3,
+          "checksum_bayt": 79560
+        },
+        "usdt_vadeli|ETHUSDTM|1m": {
+          "dosya": 1326,
+          "zip_bayt": 32863110,
+          "zip_mb": 31.3,
+          "checksum_bayt": 79560
+        },
+        "usdt_vadeli|ETHUSDTM|5m": {
+          "dosya": 1326,
+          "zip_bayt": 7702438,
+          "zip_mb": 7.3,
+          "checksum_bayt": 79560
+        },
+        "usdt_vadeli|ETHUSDTM|1h": {
+          "dosya": 1326,
+          "zip_bayt": 1017705,
+          "zip_mb": 1.0,
+          "checksum_bayt": 79560
+        },
+        "usdt_vadeli|ETHUSDTM|1d": {
+          "dosya": 1326,
+          "zip_bayt": 323717,
+          "zip_mb": 0.3,
+          "checksum_bayt": 79560
+        }
+      },
+      "toplam_zip_bayt": 242713648,
+      "toplam_checksum_bayt": 1262824,
+      "dosya_sayisi": 42448
+    },
+    "gateio": {
+      "kombinasyonlar": {
+        "spot|BTC_USDT|1h": {
+          "dosya": 106,
+          "zip_bayt": 1805460,
+          "zip_mb": 1.7,
+          "checksum_bayt": 0
+        },
+        "spot|BTC_USDT|1d": {
+          "dosya": 115,
+          "zip_bayt": 94323,
+          "zip_mb": 0.1,
+          "checksum_bayt": 0
+        },
+        "spot|ETH_USDT|1h": {
+          "dosya": 106,
+          "zip_bayt": 1698896,
+          "zip_mb": 1.6,
+          "checksum_bayt": 0
+        },
+        "spot|ETH_USDT|1d": {
+          "dosya": 115,
+          "zip_bayt": 90818,
+          "zip_mb": 0.1,
+          "checksum_bayt": 0
+        },
+        "usdt_vadeli|BTC_USDT|1h": {
+          "dosya": 80,
+          "zip_bayt": 1126925,
+          "zip_mb": 1.1,
+          "checksum_bayt": 0
+        },
+        "usdt_vadeli|BTC_USDT|1d": {
+          "dosya": 80,
+          "zip_bayt": 56348,
+          "zip_mb": 0.1,
+          "checksum_bayt": 0
+        },
+        "usdt_vadeli|ETH_USDT|1h": {
+          "dosya": 80,
+          "zip_bayt": 1003863,
+          "zip_mb": 1.0,
+          "checksum_bayt": 0
+        },
+        "usdt_vadeli|ETH_USDT|1d": {
+          "dosya": 80,
+          "zip_bayt": 52464,
+          "zip_mb": 0.1,
+          "checksum_bayt": 0
+        }
+      },
+      "toplam_zip_bayt": 5929097,
+      "toplam_checksum_bayt": 0,
+      "dosya_sayisi": 762
+    }
+  },
+  "parquet_orani": {
+    "olcumler": [
+      {
+        "zaman_dilimi": "1m",
+        "ay": "2018-06",
+        "kodek": "zstd",
+        "satir": 42495,
+        "zip_bayt": 2042278,
+        "csv_bayt": 6091009,
+        "parquet_bayt": 3173961,
+        "parquet_bolu_zip": 1.5541,
+        "parquet_bolu_csv": 0.5211
+      },
+      {
+        "zaman_dilimi": "1m",
+        "ay": "2022-06",
+        "kodek": "zstd",
+        "satir": 43200,
+        "zip_bayt": 2158139,
+        "csv_bayt": 6511883,
+        "parquet_bayt": 3447216,
+        "parquet_bolu_zip": 1.5973,
+        "parquet_bolu_csv": 0.5294
+      },
+      {
+        "zaman_dilimi": "1m",
+        "ay": "2026-06",
+        "kodek": "zstd",
+        "satir": 43200,
+        "zip_bayt": 2092027,
+        "csv_bayt": 6711196,
+        "parquet_bayt": 3417547,
+        "parquet_bolu_zip": 1.6336,
+        "parquet_bolu_csv": 0.5092
+      },
+      {
+        "zaman_dilimi": "5m",
+        "ay": "2018-06",
+        "kodek": "zstd",
+        "satir": 8499,
+        "zip_bayt": 435306,
+        "csv_bayt": 1248297,
+        "parquet_bayt": 581328,
+        "parquet_bolu_zip": 1.3354,
+        "parquet_bolu_csv": 0.4657
+      },
+      {
+        "zaman_dilimi": "5m",
+        "ay": "2022-06",
+        "kodek": "zstd",
+        "satir": 8640,
+        "zip_bayt": 458989,
+        "csv_bayt": 1335776,
+        "parquet_bayt": 621199,
+        "parquet_bolu_zip": 1.3534,
+        "parquet_bolu_csv": 0.465
+      },
+      {
+        "zaman_dilimi": "5m",
+        "ay": "2026-06",
+        "kodek": "zstd",
+        "satir": 8640,
+        "zip_bayt": 449138,
+        "csv_bayt": 1375238,
+        "parquet_bayt": 700466,
+        "parquet_bolu_zip": 1.5596,
+        "parquet_bolu_csv": 0.5093
+      },
+      {
+        "zaman_dilimi": "1h",
+        "ay": "2018-06",
+        "kodek": "zstd",
+        "satir": 709,
+        "zip_bayt": 40629,
+        "csv_bayt": 108054,
+        "parquet_bayt": 57446,
+        "parquet_bolu_zip": 1.4139,
+        "parquet_bolu_csv": 0.5316
+      },
+      {
+        "zaman_dilimi": "1h",
+        "ay": "2022-06",
+        "kodek": "zstd",
+        "satir": 720,
+        "zip_bayt": 42662,
+        "csv_bayt": 115309,
+        "parquet_bayt": 60137,
+        "parquet_bolu_zip": 1.4096,
+        "parquet_bolu_csv": 0.5215
+      },
+      {
+        "zaman_dilimi": "1h",
+        "ay": "2026-06",
+        "kodek": "zstd",
+        "satir": 720,
+        "zip_bayt": 42265,
+        "csv_bayt": 118767,
+        "parquet_bayt": 61856,
+        "parquet_bolu_zip": 1.4635,
+        "parquet_bolu_csv": 0.5208
+      },
+      {
+        "zaman_dilimi": "1d",
+        "ay": "2018-06",
+        "kodek": "zstd",
+        "satir": 30,
+        "zip_bayt": 2099,
+        "csv_bayt": 4818,
+        "parquet_bayt": 10286,
+        "parquet_bolu_zip": 4.9004,
+        "parquet_bolu_csv": 2.1349
+      },
+      {
+        "zaman_dilimi": "1d",
+        "ay": "2022-06",
+        "kodek": "zstd",
+        "satir": 30,
+        "zip_bayt": 2169,
+        "csv_bayt": 5025,
+        "parquet_bayt": 10352,
+        "parquet_bolu_zip": 4.7727,
+        "parquet_bolu_csv": 2.0601
+      },
+      {
+        "zaman_dilimi": "1d",
+        "ay": "2026-06",
+        "kodek": "zstd",
+        "satir": 30,
+        "zip_bayt": 2144,
+        "csv_bayt": 5161,
+        "parquet_bayt": 10427,
+        "parquet_bolu_zip": 4.8633,
+        "parquet_bolu_csv": 2.0203
+      }
+    ],
+    "zaman_dilimi_orani": {
+      "1m": 1.595,
+      "5m": 1.4161,
+      "1h": 1.429,
+      "1d": 4.8455
+    }
+  },
+  "zaman_dilimi_dagilimi": {
+    "1m": {
+      "zip_bayt": 935050458.0,
+      "parquet_bayt": 1491405480.51
+    },
+    "5m": {
+      "zip_bayt": 202590680.0,
+      "parquet_bayt": 286888661.948
+    },
+    "1h": {
+      "zip_bayt": 25718064.0,
+      "parquet_bayt": 36751113.45600001
+    },
+    "1d": {
+      "zip_bayt": 2446712.0,
+      "parquet_bayt": 11855542.996000001
+    }
+  },
+  "ozet": {
+    "ham_arsiv_bayt": 1186322182,
+    "ham_arsiv_gb": 1.1,
+    "parquet_zip_orani_zstd_agirlikli": 1.566,
+    "zaman_dilimi_bazinda_oran": {
+      "1m": 1.595,
+      "5m": 1.4161,
+      "1h": 1.429,
+      "1d": 4.8455
+    },
+    "parquet_tahmini_bayt": 1857399055,
+    "parquet_tahmini_gb": 1.73,
+    "toplam_disk_gb": 2.83,
+    "not": "Ham arşivler dönüşümden sonra SAKLANIR (veri.ham_arsivleri_sakla), bu yüzden toplam disk = ham + parquet.",
+    "dosya_sayisi": 46202
+  }
+}
