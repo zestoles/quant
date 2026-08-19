@@ -1,6 +1,10 @@
 # quant-faz0
 
-Otomatik trading **araştırma** sistemi — Faz 0.
+Otomatik trading **araştırma** sistemi.
+
+> **Nereden başlamalı:** [`docs/DURUM.md`](docs/DURUM.md) — devir
+> dokümanı. Projenin nerede olduğunu, hangi veriyle ne yapılabileceğini
+> ve hangi dosyaların hangi sırayla okunacağını tek sayfada anlatır.
 
 ## ⚠️ VERİ YENİDEN DAĞITILMAZ
 
