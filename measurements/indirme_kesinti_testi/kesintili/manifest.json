@@ -1,0 +1,250 @@
+{
+ "manifest_surumu": 1,
+ "olusturuldu_utc": "2026-08-19T11:05:06Z",
+ "guncellendi_utc": "2026-08-19T11:05:39Z",
+ "kayit_sayisi": 11,
+ "kayitlar": {
+  "binance|spot|BTCUSDT|1h|aylik|2017-08": {
+   "durum": "tamam",
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2017-08.zip",
+   "dosya": "BTCUSDT-1h-2017-08.zip",
+   "boyut_bayt": 21363,
+   "indirildi_utc": "2026-08-19T11:05:08Z",
+   "sure_saniye": 0.8,
+   "deneme_sayisi": 1,
+   "dogrulama": {
+    "yontem": "sha256",
+    "dogrulandi": true,
+    "ozet": "5bb9ba06a86363aef0c7481148ecf00d96383b1bc794f28454c1177ee500a61b"
+   },
+   "etiketler": {
+    "kaynak": "binance",
+    "piyasa": "spot",
+    "sembol": "BTCUSDT",
+    "zaman_dilimi": "1h",
+    "birim": "aylik",
+    "donem": "2017-08"
+   }
+  },
+  "binance|spot|BTCUSDT|1h|aylik|2017-09": {
+   "durum": "tamam",
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2017-09.zip",
+   "dosya": "BTCUSDT-1h-2017-09.zip",
+   "boyut_bayt": 42670,
+   "indirildi_utc": "2026-08-19T11:05:10Z",
+   "sure_saniye": 1.02,
+   "deneme_sayisi": 1,
+   "dogrulama": {
+    "yontem": "sha256",
+    "dogrulandi": true,
+    "ozet": "d1e21aef67c8cd565e57fd422c7faab3fe709d0d5f04e85fbce8aafe0b1c6cdd"
+   },
+   "etiketler": {
+    "kaynak": "binance",
+    "piyasa": "spot",
+    "sembol": "BTCUSDT",
+    "zaman_dilimi": "1h",
+    "birim": "aylik",
+    "donem": "2017-09"
+   }
+  },
+  "binance|spot|BTCUSDT|1h|aylik|2017-10": {
+   "durum": "tamam",
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2017-10.zip",
+   "dosya": "BTCUSDT-1h-2017-10.zip",
+   "boyut_bayt": 44624,
+   "indirildi_utc": "2026-08-19T11:05:15Z",
+   "sure_saniye": 0.53,
+   "deneme_sayisi": 1,
+   "dogrulama": {
+    "yontem": "sha256",
+    "dogrulandi": true,
+    "ozet": "8b3de5650f1aebe4c923eda13aca8a25b5b73b95fa4e0b6cf47fd5abfac00eca"
+   },
+   "etiketler": {
+    "kaynak": "binance",
+    "piyasa": "spot",
+    "sembol": "BTCUSDT",
+    "zaman_dilimi": "1h",
+    "birim": "aylik",
+    "donem": "2017-10"
+   }
+  },
+  "binance|spot|BTCUSDT|1h|aylik|2017-11": {
+   "durum": "tamam",
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2017-11.zip",
+   "dosya": "BTCUSDT-1h-2017-11.zip",
+   "boyut_bayt": 44942,
+   "indirildi_utc": "2026-08-19T11:05:21Z",
+   "sure_saniye": 0.53,
+   "deneme_sayisi": 1,
+   "dogrulama": {
+    "yontem": "sha256",
+    "dogrulandi": true,
+    "ozet": "3df1d2c3378f0aab1b7bb64901e87f2f4cf71fccecbb12a48cd917770a7ba77c"
+   },
+   "etiketler": {
+    "kaynak": "binance",
+    "piyasa": "spot",
+    "sembol": "BTCUSDT",
+    "zaman_dilimi": "1h",
+    "birim": "aylik",
+    "donem": "2017-11"
+   }
+  },
+  "binance|spot|BTCUSDT|1h|aylik|2017-12": {
+   "durum": "tamam",
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2017-12.zip",
+   "dosya": "BTCUSDT-1h-2017-12.zip",
+   "boyut_bayt": 46065,
+   "indirildi_utc": "2026-08-19T11:05:23Z",
+   "sure_saniye": 0.57,
+   "deneme_sayisi": 1,
+   "dogrulama": {
+    "yontem": "sha256",
+    "dogrulandi": true,
+    "ozet": "9b86b43c9a649065cc1e7f3b8fe4825e614d9e8ca43808b74a0efe96465bd90c"
+   },
+   "etiketler": {
+    "kaynak": "binance",
+    "piyasa": "spot",
+    "sembol": "BTCUSDT",
+    "zaman_dilimi": "1h",
+    "birim": "aylik",
+    "donem": "2017-12"
+   }
+  },
+  "binance|spot|BTCUSDT|1h|aylik|2018-01": {
+   "durum": "tamam",
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2018-01.zip",
+   "dosya": "BTCUSDT-1h-2018-01.zip",
+   "boyut_bayt": 43217,
+   "indirildi_utc": "2026-08-19T11:05:38Z",
+   "sure_saniye": 1.05,
+   "deneme_sayisi": 1,
+   "dogrulama": {
+    "yontem": "sha256",
+    "dogrulandi": true,
+    "ozet": "b649198039645124717f334443ae550d1060661ee03c5fb605cf067fab26dc85"
+   },
+   "etiketler": {
+    "kaynak": "binance",
+    "piyasa": "spot",
+    "sembol": "BTCUSDT",
+    "zaman_dilimi": "1h",
+    "birim": "aylik",
+    "donem": "2018-01"
+   }
+  },
+  "binance|spot|BTCUSDT|1h|aylik|2018-02": {
+   "durum": "tamam",
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2018-02.zip",
+   "dosya": "BTCUSDT-1h-2018-02.zip",
+   "boyut_bayt": 37572,
+   "indirildi_utc": "2026-08-19T11:05:28Z",
+   "sure_saniye": 1.09,
+   "deneme_sayisi": 1,
+   "dogrulama": {
+    "yontem": "sha256",
+    "dogrulandi": true,
+    "ozet": "4e040b57a38af99b1f86efb12d95aed406b575af67b8038831523ff6362225d1"
+   },
+   "etiketler": {
+    "kaynak": "binance",
+    "piyasa": "spot",
+    "sembol": "BTCUSDT",
+    "zaman_dilimi": "1h",
+    "birim": "aylik",
+    "donem": "2018-02"
+   }
+  },
+  "binance|spot|BTCUSDT|1h|aylik|2018-03": {
+   "durum": "tamam",
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2018-03.zip",
+   "dosya": "BTCUSDT-1h-2018-03.zip",
+   "boyut_bayt": 42999,
+   "indirildi_utc": "2026-08-19T11:05:30Z",
+   "sure_saniye": 1.02,
+   "deneme_sayisi": 1,
+   "dogrulama": {
+    "yontem": "sha256",
+    "dogrulandi": true,
+    "ozet": "a3f45f20d28eab88292d1baac72402ebf59f4462d0bb834288f69b59a65cbf5f"
+   },
+   "etiketler": {
+    "kaynak": "binance",
+    "piyasa": "spot",
+    "sembol": "BTCUSDT",
+    "zaman_dilimi": "1h",
+    "birim": "aylik",
+    "donem": "2018-03"
+   }
+  },
+  "binance|spot|BTCUSDT|1h|aylik|2018-04": {
+   "durum": "tamam",
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2018-04.zip",
+   "dosya": "BTCUSDT-1h-2018-04.zip",
+   "boyut_bayt": 41169,
+   "indirildi_utc": "2026-08-19T11:05:32Z",
+   "sure_saniye": 1.02,
+   "deneme_sayisi": 1,
+   "dogrulama": {
+    "yontem": "sha256",
+    "dogrulandi": true,
+    "ozet": "d0fe439f2afab8677e423c9748bc96ef9694b8d60bf8a59790fd776d8ed18d87"
+   },
+   "etiketler": {
+    "kaynak": "binance",
+    "piyasa": "spot",
+    "sembol": "BTCUSDT",
+    "zaman_dilimi": "1h",
+    "birim": "aylik",
+    "donem": "2018-04"
+   }
+  },
+  "binance|spot|BTCUSDT|1h|aylik|2018-05": {
+   "durum": "tamam",
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2018-05.zip",
+   "dosya": "BTCUSDT-1h-2018-05.zip",
+   "boyut_bayt": 42573,
+   "indirildi_utc": "2026-08-19T11:05:34Z",
+   "sure_saniye": 1.02,
+   "deneme_sayisi": 1,
+   "dogrulama": {
+    "yontem": "sha256",
+    "dogrulandi": true,
+    "ozet": "a365154fb49c29060df5f5b6a79181e4e667ca1bac049df26a067faa634ffa62"
+   },
+   "etiketler": {
+    "kaynak": "binance",
+    "piyasa": "spot",
+    "sembol": "BTCUSDT",
+    "zaman_dilimi": "1h",
+    "birim": "aylik",
+    "donem": "2018-05"
+   }
+  },
+  "binance|spot|BTCUSDT|1h|aylik|2018-06": {
+   "durum": "tamam",
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2018-06.zip",
+   "dosya": "BTCUSDT-1h-2018-06.zip",
+   "boyut_bayt": 40629,
+   "indirildi_utc": "2026-08-19T11:05:36Z",
+   "sure_saniye": 1.08,
+   "deneme_sayisi": 1,
+   "dogrulama": {
+    "yontem": "sha256",
+    "dogrulandi": true,
+    "ozet": "20894cb34d1049cbdd93df83be5f218c6ae1b5ca27b689b1b076ac5bc809fb81"
+   },
+   "etiketler": {
+    "kaynak": "binance",
+    "piyasa": "spot",
+    "sembol": "BTCUSDT",
+    "zaman_dilimi": "1h",
+    "birim": "aylik",
+    "donem": "2018-06"
+   }
+  }
+ }
+}

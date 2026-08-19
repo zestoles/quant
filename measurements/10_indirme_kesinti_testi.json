@@ -1,0 +1,169 @@
+{
+  "calistirildi_utc": "2026-08-19T11:05:39Z",
+  "kural": "TK-1 madde 6 — ölmeye dayanıklılık test edilir",
+  "test_is_sayisi": 11,
+  "tohum": 20260819,
+  "tur_sayisi": 12,
+  "oldurme_noktalari_saniye": [
+    1.88,
+    1.98,
+    2.16,
+    1.5,
+    1.7,
+    2.34,
+    1.63,
+    0.87,
+    1.05,
+    2.54,
+    2.01,
+    1.41
+  ],
+  "kontrol_kosusu_sayac": {
+    "indirilen": 11,
+    "atlanan": 0,
+    "basarisiz": 0,
+    "yeniden_denenen": 0,
+    "bayt": 447823
+  },
+  "yeniden_calistirma_sayac": {
+    "indirilen": 0,
+    "atlanan": 11,
+    "basarisiz": 0,
+    "yeniden_denenen": 0,
+    "bayt": 0
+  },
+  "mutabakat_sonrasi_sayac": {
+    "indirilen": 1,
+    "atlanan": 10,
+    "basarisiz": 0,
+    "yeniden_denenen": 0,
+    "bayt": 43217
+  },
+  "modul": "indirme_kesinti_dayanikliligi",
+  "toplam": 15,
+  "gecen": 15,
+  "kalan": 0,
+  "hepsi_gecti": true,
+  "testler": [
+    {
+      "modul": "indirme_kesinti_dayanikliligi",
+      "test": "kontrol koşusu tüm dosyaları indirdi",
+      "gecti": true,
+      "beklenen": 11,
+      "alinan": 11,
+      "gerekce": "kesintisiz koşuda her dosya bir kez indirilmeli"
+    },
+    {
+      "modul": "indirme_kesinti_dayanikliligi",
+      "test": "kontrol koşusunda başarısız yok",
+      "gecti": true,
+      "beklenen": 0,
+      "alinan": 0,
+      "gerekce": "referans küme temiz olmalı"
+    },
+    {
+      "modul": "indirme_kesinti_dayanikliligi",
+      "test": "kontrol dosya sayısı",
+      "gecti": true,
+      "beklenen": 11,
+      "alinan": 11,
+      "gerekce": "hepsi diskte olmalı"
+    },
+    {
+      "modul": "indirme_kesinti_dayanikliligi",
+      "test": "en az bir kez gerçekten öldürüldü",
+      "gecti": true,
+      "beklenen": "> 0",
+      "alinan": "12 öğe",
+      "gerekce": "test anlamlı olması için süreç gerçekten kesilmeli"
+    },
+    {
+      "modul": "indirme_kesinti_dayanikliligi",
+      "test": "tüm dosyalar tamamlandı",
+      "gecti": true,
+      "beklenen": 11,
+      "alinan": 11,
+      "gerekce": "kesintilere rağmen hepsi indirilmiş olmalı"
+    },
+    {
+      "modul": "indirme_kesinti_dayanikliligi",
+      "test": "bozuk/doğrulanmamış dosya yok",
+      "gecti": true,
+      "beklenen": 0,
+      "alinan": 0,
+      "gerekce": "kesinti sonrası bütünlük bozulmamalı; bulunan: []"
+    },
+    {
+      "modul": "indirme_kesinti_dayanikliligi",
+      "test": "dosya kümeleri aynı",
+      "gecti": true,
+      "beklenen": "['BTCUSDT-1h-2017-08.zip', 'BTCUSDT-1h-2017-09.zip', 'BTCUSDT-1h-2017-10.zip', 'BTCUSDT-1h-2017-11.zip', 'BTCUSDT-1h-2017-12.zip', 'BTCUSDT-1h-2018-01.zip', 'BT…",
+      "alinan": "['BTCUSDT-1h-2017-08.zip', 'BTCUSDT-1h-2017-09.zip', 'BTCUSDT-1h-2017-10.zip', 'BTCUSDT-1h-2017-11.zip', 'BTCUSDT-1h-2017-12.zip', 'BTCUSDT-1h-2018-01.zip', 'BT…",
+      "gerekce": "kesintili koşu kontrol koşusuyla aynı dosyaları üretmeli"
+    },
+    {
+      "modul": "indirme_kesinti_dayanikliligi",
+      "test": "içerikler bayt bayt aynı",
+      "gecti": true,
+      "beklenen": 0,
+      "alinan": 0,
+      "gerekce": "kesinti içeriği değiştirmemeli; farklı: []"
+    },
+    {
+      "modul": "indirme_kesinti_dayanikliligi",
+      "test": "artık .part dosyası yok",
+      "gecti": true,
+      "beklenen": 0,
+      "alinan": 0,
+      "gerekce": "yarım dosya bırakılmamalı; bulunan: []"
+    },
+    {
+      "modul": "indirme_kesinti_dayanikliligi",
+      "test": "yeniden çalıştırmada hiç indirme yok",
+      "gecti": true,
+      "beklenen": 0,
+      "alinan": 0,
+      "gerekce": "tamamlanmış dosyalar bir daha indirilmemeli — MÜKERRER İŞ YOK"
+    },
+    {
+      "modul": "indirme_kesinti_dayanikliligi",
+      "test": "hepsi atlandı",
+      "gecti": true,
+      "beklenen": 11,
+      "alinan": 11,
+      "gerekce": "her iş 'zaten tamam' diye atlanmalı"
+    },
+    {
+      "modul": "indirme_kesinti_dayanikliligi",
+      "test": "indirme damgaları değişmedi",
+      "gecti": true,
+      "beklenen": 0,
+      "alinan": 0,
+      "gerekce": "damga değiştiyse dosya yeniden indirilmiş demektir"
+    },
+    {
+      "modul": "indirme_kesinti_dayanikliligi",
+      "test": "mutabakat boyut uyuşmazlığını yakaladı",
+      "gecti": true,
+      "beklenen": true,
+      "alinan": true,
+      "gerekce": "manifest 'tamam' diyor ama disk farklı — sessizce kabul edilmemeli"
+    },
+    {
+      "modul": "indirme_kesinti_dayanikliligi",
+      "test": "bozuk dosya yeniden indirildi",
+      "gecti": true,
+      "beklenen": 1,
+      "alinan": 1,
+      "gerekce": "mutabakatta işaretlenen tek dosya yeniden indirilmeli"
+    },
+    {
+      "modul": "indirme_kesinti_dayanikliligi",
+      "test": "düzeltilen dosya kontrolle aynı",
+      "gecti": true,
+      "beklenen": "b649198039645124717f334443ae550d1060661ee03c5fb605cf067fab26dc85",
+      "alinan": "b649198039645124717f334443ae550d1060661ee03c5fb605cf067fab26dc85",
+      "gerekce": "yeniden indirme doğru içeriği geri getirmeli"
+    }
+  ]
+}
