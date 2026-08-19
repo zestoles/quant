@@ -5,3 +5,5 @@
 {"zaman_utc":"2026-08-17T21:15:08Z","olay":"kesinti_bitti","baslangic_utc":"2026-08-17T21:14:36Z","esik_ardisik_hata":2,"ilk_hata_ayrintisi":{"tcp_baglanti_sonuclari":[false,false]},"bitis_utc":"2026-08-17T21:15:08Z","sure_saniye":32.0,"oturum_id":"9c413420bd42"}
 {"zaman_utc":"2026-08-18T22:08:08Z","olay":"oturum_basladi","oturum_id":"08a3d390d893","baslangic_utc":"2026-08-18T22:08:08Z","onceki_sonda_satiri":6206,"makine_acilis_utc":"2026-08-18T21:45:32Z","makine_calisma_suresi_saat":0.38}
 {"zaman_utc":"2026-08-18T22:08:10Z","olay":"windows_olaylari_bulundu","yeni_olay":20,"oturum_id":"08a3d390d893"}
+{"zaman_utc":"2026-08-19T10:25:54Z","olay":"oturum_basladi","oturum_id":"1d8180a85eaa","baslangic_utc":"2026-08-19T10:25:54Z","onceki_sonda_satiri":6444,"makine_acilis_utc":"2026-08-19T10:23:20Z","makine_calisma_suresi_saat":0.04}
+{"zaman_utc":"2026-08-19T10:26:04Z","olay":"windows_olaylari_bulundu","yeni_olay":5,"oturum_id":"1d8180a85eaa"}

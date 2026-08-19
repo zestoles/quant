@@ -46,10 +46,14 @@ def olaylari_getir(olay_tanimlari: list[dict[str, Any]],
         "$ErrorActionPreference='Stop';"
         f"$ids=@({','.join(str(i) for i in idler)});"
         f"$logs=@({','.join(repr(l) for l in loglar).replace(chr(39), chr(39))});"
-        f"$baslangic=[datetime]::ParseExact('{baslangic_utc.strftime('%Y-%m-%dT%H:%M:%SZ')}',"
+        # DİKKAT: Get-WinEvent -FilterHashtable, StartTime/EndTime değerinin
+        # DateTimeKind alanını YOK SAYAR ve duvar saatini YEREL kabul eder.
+        # UTC bir DateTime verilirse pencere, yerel saat farkı kadar kayar ve
+        # sorgu sessizce boş döner. Bu yüzden UTC'den yerele çevriliyor.
+        f"$baslangic=([datetime]::ParseExact('{baslangic_utc.strftime('%Y-%m-%dT%H:%M:%SZ')}',"
         "'yyyy-MM-ddTHH:mm:ssZ',[System.Globalization.CultureInfo]::InvariantCulture,"
         "[System.Globalization.DateTimeStyles]::AdjustToUniversal -bor "
-        "[System.Globalization.DateTimeStyles]::AssumeUniversal);"
+        "[System.Globalization.DateTimeStyles]::AssumeUniversal)).ToLocalTime();"
         "try{"
         "$e=Get-WinEvent -FilterHashtable @{LogName=$logs;ID=$ids;StartTime=$baslangic} "
         "-ErrorAction SilentlyContinue;"
@@ -116,3 +120,50 @@ def olaylari_getir(olay_tanimlari: list[dict[str, Any]],
 def olay_anahtari(o: dict[str, Any]) -> str:
     """Aynı olayın iki kez kaydedilmesini engellemek için tekil anahtar."""
     return f"{o.get('zaman_utc')}|{o.get('id')}|{o.get('saglayici')}"
+
+# ---------------------------------------------------------------------------
+#  Genel PowerShell köprüsü
+# ---------------------------------------------------------------------------
+
+def ps_json(betik: str, zaman_asimi: int = 180) -> dict[str, Any]:
+    """PowerShell betiği çalıştırır ve JSON çıktısını çözer.
+
+    PROJE KURALI — BOŞ SONUÇ "SORUN YOK" DEĞİLDİR:
+    Bu köprü, boş çıktıyı asla "veri yok" olarak yorumlamaz. Çağıran taraf
+    hiçbir sonuç yokken bile betiğin açıkça '[]' yazmasını sağlamalıdır;
+    tamamen boş çıktı HATA olarak döner. Bu kuralın nedeni, olay günlüğü
+    okuyucusunun bir kodlama çökmesini "hiç yeniden başlatma olmadı" diye
+    raporlamış olmasıdır — yanlış ama makul görünen bir cevap, en tehlikeli
+    hata sınıfıdır.
+
+    Dönüş: {"veri": <çözülmüş JSON veya None>, "hata": <str veya None>}
+    """
+    tam = ("[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;"
+           "$OutputEncoding=[System.Text.Encoding]::UTF8;"
+           "$ErrorActionPreference='Stop';"
+           "try{" + betik + "}catch{'HATA:'+$_.Exception.Message}")
+    try:
+        p = subprocess.run(
+            ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", tam],
+            capture_output=True, timeout=zaman_asimi,
+        )
+    except subprocess.TimeoutExpired:
+        return {"veri": None, "hata": f"PowerShell zaman aşımı ({zaman_asimi} sn)"}
+
+    cikti = p.stdout.decode("utf-8", errors="replace").strip()
+    stderr = p.stderr.decode("utf-8", errors="replace").strip()
+
+    if cikti.startswith("HATA:"):
+        return {"veri": None, "hata": cikti[5:][:500]}
+    if not cikti:
+        # BOŞ ÇIKTI = HATA. "Sonuç yok" ile karıştırılmaz.
+        return {"veri": None,
+                "hata": "PowerShell boş çıktı döndürdü — betik en az '[]' yazmalıydı. "
+                        f"dönüş_kodu={p.returncode} stderr={stderr[:300]!r}"}
+    try:
+        veri = json.loads(cikti)
+    except json.JSONDecodeError as e:
+        return {"veri": None, "hata": f"JSON çözülemedi: {e}; ham={cikti[:300]!r}"}
+    if isinstance(veri, dict):
+        veri = [veri]
+    return {"veri": veri, "hata": None}

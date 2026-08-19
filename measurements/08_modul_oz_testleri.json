@@ -1,0 +1,553 @@
+{
+  "calistirildi_utc": "2026-08-19T10:31:25Z",
+  "kural": "K6 — docs/sessiz_hata_kurallari.md",
+  "toplam_test": 58,
+  "gecen": 58,
+  "kalan": 0,
+  "tum_moduller_guvenilir": true,
+  "moduller": [
+    {
+      "modul": "yuzdelik",
+      "toplam": 8,
+      "gecen": 8,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "yuzdelik",
+          "test": "p50 [1..5]",
+          "gecti": true,
+          "beklenen": 3.0,
+          "alinan": 3.0,
+          "gerekce": "5 elemanlı sıralı dizinin ortancası ortadaki eleman: 3"
+        },
+        {
+          "modul": "yuzdelik",
+          "test": "p0 [1..5]",
+          "gecti": true,
+          "beklenen": 1.0,
+          "alinan": 1.0,
+          "gerekce": "en küçük eleman"
+        },
+        {
+          "modul": "yuzdelik",
+          "test": "p100 [1..5]",
+          "gecti": true,
+          "beklenen": 5.0,
+          "alinan": 5.0,
+          "gerekce": "en büyük eleman"
+        },
+        {
+          "modul": "yuzdelik",
+          "test": "p50 [1,2,3,4]",
+          "gecti": true,
+          "beklenen": 2.5,
+          "alinan": 2.5,
+          "gerekce": "çift elemanlı dizide ortanca iki ortanın interpolasyonu"
+        },
+        {
+          "modul": "yuzdelik",
+          "test": "sırasız girdi",
+          "gecti": true,
+          "beklenen": 3.0,
+          "alinan": 3.0,
+          "gerekce": "fonksiyon girdiyi kendi sıralamalı"
+        },
+        {
+          "modul": "yuzdelik",
+          "test": "tek eleman",
+          "gecti": true,
+          "beklenen": 42.0,
+          "alinan": 42.0,
+          "gerekce": "tek elemanlı dizide her yüzdelik o eleman"
+        },
+        {
+          "modul": "yuzdelik",
+          "test": "boş dizi",
+          "gecti": true,
+          "beklenen": null,
+          "alinan": null,
+          "gerekce": "boş girdide None döner, 0 DEĞİL"
+        },
+        {
+          "modul": "yuzdelik",
+          "test": "boş dizi 0 döndürmüyor",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "K1: boş sonuç 'sıfır' olarak raporlanmamalı"
+        }
+      ]
+    },
+    {
+      "modul": "sutun_sirasi_dogrula",
+      "toplam": 7,
+      "gecen": 7,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "sutun_sirasi_dogrula",
+          "test": "doğru sırayı KABUL ediyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "açılış/kapanış aralık içinde ve kapanış[n]==açılış[n+1] %100"
+        },
+        {
+          "modul": "sutun_sirasi_dogrula",
+          "test": "süreklilik oranı %100",
+          "gecti": true,
+          "beklenen": "4/4 (100.0%)",
+          "alinan": "4/4 (100.0%)",
+          "gerekce": "sentetik veride süreklilik bilerek tam sağlandı"
+        },
+        {
+          "modul": "sutun_sirasi_dogrula",
+          "test": "ters hipotez %0",
+          "gecti": true,
+          "beklenen": "0/4 (0.0%)",
+          "alinan": "0/4 (0.0%)",
+          "gerekce": "açılış[n]==kapanış[n+1] sentetik veride sağlanmıyor"
+        },
+        {
+          "modul": "sutun_sirasi_dogrula",
+          "test": "ters kronolojik değil",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "zaman damgaları artan sırada üretildi"
+        },
+        {
+          "modul": "sutun_sirasi_dogrula",
+          "test": "yanlış hipotezde süreklilik %0",
+          "gecti": true,
+          "beklenen": "0/4 (0.0%)",
+          "alinan": "0/4 (0.0%)",
+          "gerekce": "S6 dersi: yanlış sütun eşlemesi ayırt edilebilmeli"
+        },
+        {
+          "modul": "sutun_sirasi_dogrula",
+          "test": "ters kronolojik veriyi TESPİT ediyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "KuCoin verisi ters sırada geliyor; tespit edilmezse tüm analiz bozulur"
+        },
+        {
+          "modul": "sutun_sirasi_dogrula",
+          "test": "ters sıralı veri düzeltilince tutarlı",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "fonksiyon kronolojik sıraya çevirip değerlendirmeli"
+        }
+      ]
+    },
+    {
+      "modul": "sonda",
+      "toplam": 13,
+      "gecen": 13,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "sonda",
+          "test": "bilinen ad çözülüyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "example.com IANA tarafından ayrılmış, daima çözülür"
+        },
+        {
+          "modul": "sonda",
+          "test": "çözülen adres sayısı",
+          "gecti": true,
+          "beklenen": "> 0",
+          "alinan": "4 öğe",
+          "gerekce": "K1: başarılı çözümlemede adres listesi boş olmamalı"
+        },
+        {
+          "modul": "sonda",
+          "test": "v4/v6 ayrı raporlanıyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "S6 dersi: aile bazında ayrım olmadan seçim tesadüfe kalır"
+        },
+        {
+          "modul": "sonda",
+          "test": "olmayan ad çözülmüyor",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": ".invalid RFC 2606 gereği asla çözülmez"
+        },
+        {
+          "modul": "sonda",
+          "test": "başarısızlıkta hata türü kaydediliyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": "gaierror",
+          "gerekce": "K1: başarısızlık sessizce boş sonuca dönüşmemeli"
+        },
+        {
+          "modul": "sonda",
+          "test": "erişilebilir uca bağlanıyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "1.1.1.1:443 Cloudflare DoH, herkese açık"
+        },
+        {
+          "modul": "sonda",
+          "test": "kullanılan aile kaydediliyor",
+          "gecti": true,
+          "beklenen": "v4",
+          "alinan": "v4",
+          "gerekce": "S6: hangi ailenin kullanıldığı kayıtta görünmeli"
+        },
+        {
+          "modul": "sonda",
+          "test": "tcp süresi ölçülüyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "bağlantı süresi pozitif olmalı"
+        },
+        {
+          "modul": "sonda",
+          "test": "erişilemez uca bağlanmıyor",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "192.0.2.1 RFC 5737 TEST-NET-1, internette yönlendirilmez"
+        },
+        {
+          "modul": "sonda",
+          "test": "başarısızlıkta hata kaydediliyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": "TimeoutError",
+          "gerekce": "K1: başarısızlık ayırt edilebilir olmalı"
+        },
+        {
+          "modul": "sonda",
+          "test": "zaman aşımına uyuluyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "3 sn zaman aşımı verildi; sonda takılıp kalmamalı"
+        },
+        {
+          "modul": "sonda",
+          "test": "v4-only istendiğinde v4 kullanılıyor",
+          "gecti": true,
+          "beklenen": "v4",
+          "alinan": "v4",
+          "gerekce": "S6: aile sırası yapılandırmadan gelmeli, alfabeden değil"
+        },
+        {
+          "modul": "sonda",
+          "test": "v6 önce denendiğinde deneme kaydı tutuluyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "hangi ailelerin denendiği ham veriye yazılmalı"
+        }
+      ]
+    },
+    {
+      "modul": "windows_olaylari",
+      "toplam": 9,
+      "gecen": 9,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "windows_olaylari",
+          "test": "bilinen hesap doğru",
+          "gecti": true,
+          "beklenen": 4,
+          "alinan": 4,
+          "gerekce": "2+2=4 — köprünün çıktı çözümlemesi doğru çalışmalı"
+        },
+        {
+          "modul": "windows_olaylari",
+          "test": "hata alanı boş",
+          "gecti": true,
+          "beklenen": null,
+          "alinan": null,
+          "gerekce": "başarılı çağrıda hata olmamalı"
+        },
+        {
+          "modul": "windows_olaylari",
+          "test": "Türkçe karakterler bozulmuyor",
+          "gecti": true,
+          "beklenen": "ÇĞİÖŞÜçğıöşü",
+          "alinan": "ÇĞİÖŞÜçğıöşü",
+          "gerekce": "S7: kodlama açıkça UTF-8'e sabitlendi"
+        },
+        {
+          "modul": "windows_olaylari",
+          "test": "boş çıktı HATA olarak dönüyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": "PowerShell boş çıktı döndürdü — betik en az '[]' yazmalıydı. dönüş_kodu=0 stderr=''",
+          "gerekce": "K1: boş çıktı 'veri yok' değil, 'sorgu başarısız' demektir"
+        },
+        {
+          "modul": "windows_olaylari",
+          "test": "boş çıktıda veri None",
+          "gecti": true,
+          "beklenen": null,
+          "alinan": null,
+          "gerekce": "boş çıktı sessizce boş listeye dönüşmemeli"
+        },
+        {
+          "modul": "windows_olaylari",
+          "test": "olay sorgusu hatasız",
+          "gecti": true,
+          "beklenen": null,
+          "alinan": null,
+          "gerekce": "sorgu çalışmalı"
+        },
+        {
+          "modul": "windows_olaylari",
+          "test": "açılışı içeren pencerede olay var",
+          "gecti": true,
+          "beklenen": "> 0",
+          "alinan": "3 öğe",
+          "gerekce": "S8: makine az önce açıldı, 'OS başladı' olayı bu pencerede OLMAK ZORUNDA. Sıfır dönerse zaman dilimi hatası vardır."
+        },
+        {
+          "modul": "windows_olaylari",
+          "test": "açılış olayı (id=12) bulundu",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "bilinen cevap: makine açıldıysa Kernel-General 12 kaydı olmalı"
+        },
+        {
+          "modul": "windows_olaylari",
+          "test": "gelecek pencerede olay yok",
+          "gecti": true,
+          "beklenen": 0,
+          "alinan": 0,
+          "gerekce": "10 yıl sonrası için kayıt olamaz — test gerçekten ayırt edici mi"
+        }
+      ]
+    },
+    {
+      "modul": "s3_sayfalama",
+      "toplam": 6,
+      "gecen": 6,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "s3_sayfalama",
+          "test": "Binance listesi 1000'i aşan kovada tam",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "bilinen cevap: 2017-08..2026-07 arası en az 108 aylık dosya"
+        },
+        {
+          "modul": "s3_sayfalama",
+          "test": "boyut alanı okunuyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "Size alanı olmadan boyut ölçümü yapılamaz"
+        },
+        {
+          "modul": "s3_sayfalama",
+          "test": "KuCoin listesi 1000 nesnede KESİLMİYOR",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "S4: bu kovada listeleme sessizce 1000'de kesiliyordu"
+        },
+        {
+          "modul": "s3_sayfalama",
+          "test": "KuCoin son dosyası güncel",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "bilinen cevap: 2022-12-31'den bugüne 1300+ günlük dosya olmalı"
+        },
+        {
+          "modul": "s3_sayfalama",
+          "test": "son dosya 2026 tarihli",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "S4: arşiv güncel olmalı; bulunan son dosya=BTCUSDT-1m-2026-08-18.zip"
+        },
+        {
+          "modul": "s3_sayfalama",
+          "test": "ilerlemeyen sayfalamada hata fırlatılıyor",
+          "gecti": true,
+          "beklenen": "RuntimeError",
+          "alinan": "RuntimeError: S3 sayfalaması ilerlemiyor (prefix='p/', tur=2, son anahtar='k0999'). Kova 'mark",
+          "gerekce": "S9: aynı 1000 nesne dönüyorsa sonsuz döngü değil HATA"
+        }
+      ]
+    },
+    {
+      "modul": "kesinti_tespiti",
+      "toplam": 9,
+      "gecen": 9,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "kesinti_tespiti",
+          "test": "kesinti sayısı",
+          "gecti": true,
+          "beklenen": 2,
+          "alinan": 2,
+          "gerekce": "elle sayıldı: 3'lü ve 2'li iki başarısızlık öbeği, eşik=2"
+        },
+        {
+          "modul": "kesinti_tespiti",
+          "test": "kesinti_basladi olayı",
+          "gecti": true,
+          "beklenen": 2,
+          "alinan": 2,
+          "gerekce": "her kesinti için tam bir başlangıç olayı"
+        },
+        {
+          "modul": "kesinti_tespiti",
+          "test": "kesinti_bitti olayı",
+          "gecti": true,
+          "beklenen": 2,
+          "alinan": 2,
+          "gerekce": "iki kesinti de kapandı"
+        },
+        {
+          "modul": "kesinti_tespiti",
+          "test": "tek başarısızlıklar kesinti değil",
+          "gecti": true,
+          "beklenen": 0,
+          "alinan": 0,
+          "gerekce": "eşik 2; art arda 2 başarısızlık yok, kesinti olmamalı"
+        },
+        {
+          "modul": "kesinti_tespiti",
+          "test": "açık kesinti kapatılıyor",
+          "gecti": true,
+          "beklenen": 1,
+          "alinan": 1,
+          "gerekce": "ölçüm biterken süren kesinti kaydedilmeli, yutulmamalı"
+        },
+        {
+          "modul": "kesinti_tespiti",
+          "test": "kapatılan kesintide bitiş yok",
+          "gecti": true,
+          "beklenen": null,
+          "alinan": null,
+          "gerekce": "bitmemiş kesinti 'bitti' gibi gösterilmemeli"
+        },
+        {
+          "modul": "kesinti_tespiti",
+          "test": "sürekli erişilemezlik olayı 1 kez",
+          "gecti": true,
+          "beklenen": 1,
+          "alinan": 1,
+          "gerekce": "eşik aşıldığında tek olay; her turda tekrar yazılmamalı"
+        },
+        {
+          "modul": "kesinti_tespiti",
+          "test": "geri gelme olayı",
+          "gecti": true,
+          "beklenen": 1,
+          "alinan": 1,
+          "gerekce": "hedef düzelince bu da kayda geçmeli"
+        },
+        {
+          "modul": "kesinti_tespiti",
+          "test": "özet başarısız sayısı",
+          "gecti": true,
+          "beklenen": 5,
+          "alinan": 5,
+          "gerekce": "5 başarısızlık sayıldı"
+        }
+      ]
+    },
+    {
+      "modul": "kayit",
+      "toplam": 6,
+      "gecen": 6,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "kayit",
+          "test": "yazılan satır sayısı",
+          "gecti": true,
+          "beklenen": 7,
+          "alinan": 7,
+          "gerekce": "7 kayıt yazıldı"
+        },
+        {
+          "modul": "kayit",
+          "test": "değerler korunuyor",
+          "gecti": true,
+          "beklenen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "alinan": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "gerekce": "sıra ve içerik bozulmamalı"
+        },
+        {
+          "modul": "kayit",
+          "test": "ekleme sonrası toplam",
+          "gecti": true,
+          "beklenen": 10,
+          "alinan": 10,
+          "gerekce": "ikinci oturum üstüne yazmamalı, eklemeli"
+        },
+        {
+          "modul": "kayit",
+          "test": "oturum kimlikleri farklı",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "her çalıştırma ayrı oturum_id almalı"
+        },
+        {
+          "modul": "kayit",
+          "test": "iki oturum görünüyor",
+          "gecti": true,
+          "beklenen": 2,
+          "alinan": 2,
+          "gerekce": "kesintinin nerede olduğu ham veriden çıkarılabilmeli"
+        },
+        {
+          "modul": "kayit",
+          "test": "bozuk satır işaretlendi",
+          "gecti": true,
+          "beklenen": 1,
+          "alinan": 1,
+          "gerekce": "K1: bozuk satır sessizce yok sayılmamalı"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,458 @@
+"""K6 — Ölçüm modüllerinin bilinen cevaplı öz-testleri.
+
+`docs/sessiz_hata_kurallari.md` K6:
+    Kendi aracına güvenmeden onunla ölçüm yapma.
+
+Bu script, ölçüm yapan HER modülü cevabı önceden bilinen bir girdiyle sınar.
+Testler modülün kendi kodunu çağırır; ayrı bir taklit uygulama yazılmaz.
+
+Test edilenler ve bilinen cevapları:
+  1. Yüzdelik hesabı          — elle hesaplanmış diziler
+  2. Sütun sırası doğrulayıcı — sentetik OHLC; doğru sırayı kabul, ters sırayı RET
+  3. DNS sondası              — çözülmesi kesin ad + çözülmemesi kesin ad
+  4. TCP sondası              — erişilebilir uç + ayrılmış (erişilemez) uç
+  5. Adres ailesi seçimi      — istenen ailenin seçildiği doğrulanır (S6)
+  6. PowerShell köprüsü       — cevabı bilinen hesap + boş çıktının HATA sayılması (S7)
+  7. Olay günlüğü penceresi   — kesin olay içeren pencere sıfır dönmemeli (S8)
+  8. S3 sayfalaması           — iki kovada da ilerlemeli; ilerlemezse hata (S4/S9)
+  9. Kesinti tespiti          — bilinen başarı/başarısızlık dizisi, bilinen kesinti sayısı
+ 10. JSONL kaydı              — yazılan satır sayısı ve oturum ayrımı
+
+Çıktı:
+    measurements/08_modul_oz_testleri.json
+
+Çıkış kodu 0 = tüm modüller ölçüm için kullanılabilir.
+Çıkış kodu 1 = EN AZ BİR MODÜL GÜVENİLİR DEĞİL, ölçüm yapma.
+
+Çalıştırma:
+    .venv\\Scripts\\python.exe scripts\\08_modul_oz_testleri.py
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import socket
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from quant import config as konfig
+from quant import kayit, logging_setup, provenance, sonda
+from quant import windows_olaylari as wo
+from quant.dogrulama import Dogrulayici, yuzdelik
+
+SCRIPT_ADI = "08_modul_oz_testleri"
+
+
+def _modul_yukle(ad: str, yol: Path):
+    spec = importlib.util.spec_from_file_location(ad, yol)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+# --------------------------------------------------------------------------
+# 1. Yüzdelik
+# --------------------------------------------------------------------------
+
+def test_yuzdelik(log) -> Dogrulayici:
+    d = Dogrulayici("yuzdelik", log)
+    # 1..5 sıralı: ortanca 3. p0=1, p100=5.
+    d.esit("p50 [1..5]", yuzdelik([1, 2, 3, 4, 5], 50), 3.0,
+           "5 elemanlı sıralı dizinin ortancası ortadaki eleman: 3")
+    d.esit("p0 [1..5]", yuzdelik([1, 2, 3, 4, 5], 0), 1.0, "en küçük eleman")
+    d.esit("p100 [1..5]", yuzdelik([1, 2, 3, 4, 5], 100), 5.0, "en büyük eleman")
+    # 4 elemanlı: p50 = 2 ve 3 arasının ortası = 2.5
+    d.esit("p50 [1,2,3,4]", yuzdelik([1, 2, 3, 4], 50), 2.5,
+           "çift elemanlı dizide ortanca iki ortanın interpolasyonu")
+    # sıralanmamış girdi de aynı sonucu vermeli
+    d.esit("sırasız girdi", yuzdelik([5, 1, 4, 2, 3], 50), 3.0,
+           "fonksiyon girdiyi kendi sıralamalı")
+    d.esit("tek eleman", yuzdelik([42], 95), 42.0, "tek elemanlı dizide her yüzdelik o eleman")
+    d.esit("boş dizi", yuzdelik([], 50), None, "boş girdide None döner, 0 DEĞİL")
+    # 0 ile None karışmamalı — K1
+    d.yanlis("boş dizi 0 döndürmüyor", yuzdelik([], 50) == 0,
+             "K1: boş sonuç 'sıfır' olarak raporlanmamalı")
+    return d
+
+
+# --------------------------------------------------------------------------
+# 2. Sütun sırası doğrulayıcı
+# --------------------------------------------------------------------------
+
+def test_sutun_sirasi(log, kok: Path) -> Dogrulayici:
+    d = Dogrulayici("sutun_sirasi_dogrula", log)
+    m = _modul_yukle("arastirma", kok / "scripts" / "05_veri_kaynagi_arastirmasi.py")
+
+    # Sentetik mumlar: kapanış[n] == açılış[n+1] BİLEREK sağlanıyor.
+    # Sıra: zaman, ACILIS, YUKSEK, DUSUK, KAPANIS
+    kapanislar = [100.0, 101.0, 99.5, 102.0, 103.5]
+    satirlar = []
+    acilis = 99.0
+    for i, k in enumerate(kapanislar):
+        y = max(acilis, k) + 0.5
+        dus = min(acilis, k) - 0.5
+        satirlar.append(f"{1700000000 + i * 60},{acilis},{y},{dus},{k}")
+        acilis = k  # bir sonraki mumun açılışı bu mumun kapanışı
+
+    dogru_idx = {"zaman": 0, "acilis": 1, "yuksek": 2, "dusuk": 3, "kapanis": 4}
+    r = m.sutun_sirasi_dogrula(satirlar, dogru_idx, atla_baslik=False)
+    d.dogru("doğru sırayı KABUL ediyor", r.get("hipotez_tutarli"),
+            "açılış/kapanış aralık içinde ve kapanış[n]==açılış[n+1] %100")
+    d.esit("süreklilik oranı %100", r.get("kapanis_n_esittir_acilis_n1"),
+           "4/4 (100.0%)", "sentetik veride süreklilik bilerek tam sağlandı")
+    d.esit("ters hipotez %0", r.get("ters_hipotez_esitligi"), "0/4 (0.0%)",
+           "açılış[n]==kapanış[n+1] sentetik veride sağlanmıyor")
+    d.yanlis("ters kronolojik değil", r.get("ters_kronolojik"),
+             "zaman damgaları artan sırada üretildi")
+
+    # Açılış ve kapanış YER DEĞİŞTİRİLMİŞ hipotez REDDEDİLMELİ
+    ters_idx = {"zaman": 0, "acilis": 4, "yuksek": 2, "dusuk": 3, "kapanis": 1}
+    r2 = m.sutun_sirasi_dogrula(satirlar, ters_idx, atla_baslik=False)
+    d.esit("yanlış hipotezde süreklilik %0", r2.get("kapanis_n_esittir_acilis_n1"),
+           "0/4 (0.0%)", "S6 dersi: yanlış sütun eşlemesi ayırt edilebilmeli")
+
+    # Ters kronolojik veriyi tespit etmeli
+    r3 = m.sutun_sirasi_dogrula(satirlar[::-1], dogru_idx, atla_baslik=False)
+    d.dogru("ters kronolojik veriyi TESPİT ediyor", r3.get("ters_kronolojik"),
+            "KuCoin verisi ters sırada geliyor; tespit edilmezse tüm analiz bozulur")
+    d.dogru("ters sıralı veri düzeltilince tutarlı", r3.get("hipotez_tutarli"),
+            "fonksiyon kronolojik sıraya çevirip değerlendirmeli")
+    return d
+
+
+# --------------------------------------------------------------------------
+# 3-5. Ağ sondaları
+# --------------------------------------------------------------------------
+
+def test_sondalar(log) -> Dogrulayici:
+    d = Dogrulayici("sonda", log)
+
+    # --- DNS: çözülmesi kesin / çözülmemesi kesin ---
+    r = sonda.dns_coz("example.com")
+    d.dogru("bilinen ad çözülüyor", r["basarili"],
+            "example.com IANA tarafından ayrılmış, daima çözülür")
+    d.sifirdan_buyuk("çözülen adres sayısı", r.get("adresler"),
+                     "K1: başarılı çözümlemede adres listesi boş olmamalı")
+    d.dogru("v4/v6 ayrı raporlanıyor",
+            "adresler_v4" in r and "adresler_v6" in r,
+            "S6 dersi: aile bazında ayrım olmadan seçim tesadüfe kalır")
+
+    yok = sonda.dns_coz("bu-ad-kesinlikle-yok-quant-faz0.invalid")
+    d.yanlis("olmayan ad çözülmüyor", yok["basarili"],
+             ".invalid RFC 2606 gereği asla çözülmez")
+    d.dogru("başarısızlıkta hata türü kaydediliyor", yok.get("hata_turu"),
+            "K1: başarısızlık sessizce boş sonuca dönüşmemeli")
+
+    # --- TCP: erişilebilir uç ---
+    ok = sonda.tcp_baglan("1.1.1.1", 443)
+    d.dogru("erişilebilir uca bağlanıyor", ok["basarili"],
+            "1.1.1.1:443 Cloudflare DoH, herkese açık")
+    d.esit("kullanılan aile kaydediliyor", ok.get("adres_ailesi"), "v4",
+           "S6: hangi ailenin kullanıldığı kayıtta görünmeli")
+    d.dogru("tcp süresi ölçülüyor", (ok.get("tcp_ms") or 0) > 0,
+            "bağlantı süresi pozitif olmalı")
+
+    # --- TCP: erişilemez uç (TEST-NET-1, RFC 5737 — yönlendirilmez) ---
+    t0 = time.perf_counter()
+    kotu = sonda.tcp_baglan("192.0.2.1", 443, zaman_asimi=3.0)
+    gecen = time.perf_counter() - t0
+    d.yanlis("erişilemez uca bağlanmıyor", kotu["basarili"],
+             "192.0.2.1 RFC 5737 TEST-NET-1, internette yönlendirilmez")
+    d.dogru("başarısızlıkta hata kaydediliyor", kotu.get("hata_turu"),
+            "K1: başarısızlık ayırt edilebilir olmalı")
+    d.dogru("zaman aşımına uyuluyor", gecen < 15,
+            "3 sn zaman aşımı verildi; sonda takılıp kalmamalı")
+
+    # --- Adres ailesi seçimi açıkça kontrol ediliyor mu (S6) ---
+    v6_once = sonda.tcp_baglan("fsn1-speed.hetzner.com", 443,
+                               zaman_asimi=5.0, aile_sirasi=("v6", "v4"))
+    v4_once = sonda.tcp_baglan("fsn1-speed.hetzner.com", 443,
+                               zaman_asimi=5.0, aile_sirasi=("v4",))
+    d.esit("v4-only istendiğinde v4 kullanılıyor", v4_once.get("adres_ailesi"), "v4",
+           "S6: aile sırası yapılandırmadan gelmeli, alfabeden değil")
+    d.dogru("v6 önce denendiğinde deneme kaydı tutuluyor",
+            v6_once.get("basarili") is False or v6_once.get("denemeler") is not None
+            or v6_once.get("adres_ailesi") == "v6",
+            "hangi ailelerin denendiği ham veriye yazılmalı")
+    return d
+
+
+# --------------------------------------------------------------------------
+# 6-7. PowerShell köprüsü ve olay günlüğü
+# --------------------------------------------------------------------------
+
+def test_powershell(log, cfg) -> Dogrulayici:
+    d = Dogrulayici("windows_olaylari", log)
+
+    r = wo.ps_json("@{sonuc=(2+2)} | ConvertTo-Json -Compress")
+    d.esit("bilinen hesap doğru", (r["veri"] or [{}])[0].get("sonuc"), 4,
+           "2+2=4 — köprünün çıktı çözümlemesi doğru çalışmalı")
+    d.esit("hata alanı boş", r["hata"], None, "başarılı çağrıda hata olmamalı")
+
+    # Türkçe karakter geri gelmeli (S7)
+    r2 = wo.ps_json("@{m='ÇĞİÖŞÜçğıöşü'} | ConvertTo-Json -Compress")
+    d.esit("Türkçe karakterler bozulmuyor", (r2["veri"] or [{}])[0].get("m"),
+           "ÇĞİÖŞÜçğıöşü", "S7: kodlama açıkça UTF-8'e sabitlendi")
+
+    # BOŞ ÇIKTI HATA SAYILMALI (S7 + K1)
+    r3 = wo.ps_json("$null")
+    d.dogru("boş çıktı HATA olarak dönüyor", r3["hata"],
+            "K1: boş çıktı 'veri yok' değil, 'sorgu başarısız' demektir")
+    d.esit("boş çıktıda veri None", r3["veri"], None,
+           "boş çıktı sessizce boş listeye dönüşmemeli")
+
+    # --- Olay günlüğü zaman penceresi (S8) ---
+    # Makinenin en son açılışı BİLİNEN bir olaydır; onu içeren pencere
+    # kesinlikle sıfırdan fazla kayıt döndürmelidir.
+    c = wo.makine_calisma_suresi()
+    acilis = datetime.strptime(c["acilis_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(
+        tzinfo=timezone.utc)
+    r4 = wo.olaylari_getir(cfg.al("dayaniklilik.windows_olaylari"),
+                           acilis - timedelta(minutes=5))
+    d.esit("olay sorgusu hatasız", r4["hata"], None, "sorgu çalışmalı")
+    d.sifirdan_buyuk("açılışı içeren pencerede olay var", r4["olaylar"],
+                     "S8: makine az önce açıldı, 'OS başladı' olayı bu pencerede "
+                     "OLMAK ZORUNDA. Sıfır dönerse zaman dilimi hatası vardır.")
+    idler = {o.get("id") for o in (r4["olaylar"] or [])}
+    d.dogru("açılış olayı (id=12) bulundu", 12 in idler,
+            "bilinen cevap: makine açıldıysa Kernel-General 12 kaydı olmalı")
+
+    # Gelecekteki bir pencere BOŞ dönmeli — testin ayırt ediciliği
+    ileri = datetime.now(timezone.utc) + timedelta(days=3650)
+    r5 = wo.olaylari_getir(cfg.al("dayaniklilik.windows_olaylari"), ileri)
+    d.esit("gelecek pencerede olay yok", len(r5["olaylar"] or []), 0,
+           "10 yıl sonrası için kayıt olamaz — test gerçekten ayırt edici mi")
+    return d
+
+
+# --------------------------------------------------------------------------
+# 8. S3 sayfalaması
+# --------------------------------------------------------------------------
+
+def test_s3_sayfalama(log, kok: Path) -> Dogrulayici:
+    d = Dogrulayici("s3_sayfalama", log)
+    m = _modul_yukle("boyut", kok / "scripts" / "06_boyut_tahmini.py")
+
+    # Binance: 1m spot BTCUSDT -> 108 zip + 108 CHECKSUM = 216 nesne (bilinen)
+    b = m.s3_nesneler("https://s3-ap-northeast-1.amazonaws.com/data.binance.vision",
+                      "data/spot/monthly/klines/BTCUSDT/1m/")
+    bz = [x for x in b if x["anahtar"].endswith(".zip")]
+    d.dogru("Binance listesi 1000'i aşan kovada tam", len(bz) >= 108,
+            "bilinen cevap: 2017-08..2026-07 arası en az 108 aylık dosya")
+    d.dogru("boyut alanı okunuyor", all(x["boyut"] > 0 for x in bz),
+            "Size alanı olmadan boyut ölçümü yapılamaz")
+
+    # KuCoin: 1000 nesne sınırını AŞAN dizin — S4/S9'un yaşandığı yer
+    k = m.s3_nesneler("https://historical-data.kucoin.com",
+                      "data/spot/daily/klines/BTCUSDT/1m/")
+    kz = [x for x in k if x["anahtar"].endswith(".zip")]
+    d.dogru("KuCoin listesi 1000 nesnede KESİLMİYOR", len(k) > 1000,
+            "S4: bu kovada listeleme sessizce 1000'de kesiliyordu")
+    d.dogru("KuCoin son dosyası güncel", len(kz) > 1300,
+            "bilinen cevap: 2022-12-31'den bugüne 1300+ günlük dosya olmalı")
+    son = sorted(x["anahtar"] for x in kz)[-1]
+    d.dogru("son dosya 2026 tarihli", "2026-" in son,
+            f"S4: arşiv güncel olmalı; bulunan son dosya={son.split('/')[-1]}")
+
+    # İlerlemeyen sayfalama HATA fırlatmalı (S9) — sahte kova ile sınanır
+    class SahteYanit:
+        text = ('<?xml version="1.0"?><ListBucketResult '
+                'xmlns="http://s3.amazonaws.com/doc/2006-03-01/">'
+                + "".join(f"<Contents><Key>k{i:04d}</Key><Size>1</Size></Contents>"
+                          for i in range(1000))
+                + "</ListBucketResult>")
+
+    class SahteOturum:
+        headers: dict = {}
+
+        def get(self, *a, **k):
+            return SahteYanit()
+
+    gercek = m.S
+    m.S = SahteOturum()
+    try:
+        d.hata_verir("ilerlemeyen sayfalamada hata fırlatılıyor",
+                     lambda: m.s3_nesneler("http://sahte", "p/"),
+                     RuntimeError,
+                     "S9: aynı 1000 nesne dönüyorsa sonsuz döngü değil HATA")
+    finally:
+        m.S = gercek
+    return d
+
+
+# --------------------------------------------------------------------------
+# 9. Kesinti tespiti
+# --------------------------------------------------------------------------
+
+def test_kesinti(log, kok: Path) -> Dogrulayici:
+    d = Dogrulayici("kesinti_tespiti", log)
+    m = _modul_yukle("sondascript", kok / "scripts" / "03_dayaniklilik_sondasi.py")
+
+    olaylar: list[dict] = []
+    k = m.Kesinti(esik=2, olay_yaz=olaylar.append)
+    # Bilinen dizi: OK OK FAIL FAIL FAIL OK OK FAIL FAIL OK
+    #               -> eşik 2 ile TAM 2 kesinti
+    dizi = [True, True, False, False, False, True, True, False, False, True]
+    for x in dizi:
+        k.tur_sonucu(x, {"test": True})
+    d.esit("kesinti sayısı", len(k.kesintiler), 2,
+           "elle sayıldı: 3'lü ve 2'li iki başarısızlık öbeği, eşik=2")
+    d.esit("kesinti_basladi olayı", sum(1 for o in olaylar
+                                        if o["olay"] == "kesinti_basladi"), 2,
+           "her kesinti için tam bir başlangıç olayı")
+    d.esit("kesinti_bitti olayı", sum(1 for o in olaylar
+                                      if o["olay"] == "kesinti_bitti"), 2,
+           "iki kesinti de kapandı")
+
+    # Eşiğin ALTINDA kalan tek başarısızlık kesinti SAYILMAMALI
+    olaylar2: list[dict] = []
+    k2 = m.Kesinti(esik=2, olay_yaz=olaylar2.append)
+    for x in [True, False, True, False, True]:
+        k2.tur_sonucu(x, {})
+    d.esit("tek başarısızlıklar kesinti değil", len(k2.kesintiler), 0,
+           "eşik 2; art arda 2 başarısızlık yok, kesinti olmamalı")
+
+    # Açık kesinti kapat() ile yarım bırakılmamalı
+    k3 = m.Kesinti(esik=1, olay_yaz=lambda o: None)
+    k3.tur_sonucu(False, {})
+    k3.kapat()
+    d.esit("açık kesinti kapatılıyor", len(k3.kesintiler), 1,
+           "ölçüm biterken süren kesinti kaydedilmeli, yutulmamalı")
+    d.esit("kapatılan kesintide bitiş yok", k3.kesintiler[0]["bitis_utc"], None,
+           "bitmemiş kesinti 'bitti' gibi gösterilmemeli")
+
+    # HedefSagligi: bilinen ardışık hata sayısında TAM bir olay
+    olaylar3: list[dict] = []
+    hs = m.HedefSagligi(esik=3, olay_yaz=olaylar3.append)
+    for _ in range(5):
+        hs.sonuc("h1", {"basarili": False, "hata_turu": "OSError"})
+    d.esit("sürekli erişilemezlik olayı 1 kez", sum(
+        1 for o in olaylar3 if o["olay"] == "hedef_surekli_erisilemiyor"), 1,
+        "eşik aşıldığında tek olay; her turda tekrar yazılmamalı")
+    hs.sonuc("h1", {"basarili": True, "adres_ailesi": "v4"})
+    d.esit("geri gelme olayı", sum(1 for o in olaylar3
+                                   if o["olay"] == "hedef_geri_geldi"), 1,
+           "hedef düzelince bu da kayda geçmeli")
+    d.esit("özet başarısız sayısı", hs.ozet["h1"]["basarisiz"], 5,
+           "5 başarısızlık sayıldı")
+    return d
+
+
+# --------------------------------------------------------------------------
+# 10. JSONL kaydı
+# --------------------------------------------------------------------------
+
+def test_kayit(log, cfg) -> Dogrulayici:
+    d = Dogrulayici("kayit", log)
+    yol = cfg.yol("olcumler") / "08_oz_test_kayit.jsonl"
+    if yol.exists():
+        yol.unlink()
+
+    with kayit.JsonlKaydedici(yol) as k1:
+        for i in range(7):
+            k1.yaz({"i": i})
+        oturum1 = k1.oturum_id
+    okunan = [x for x in kayit.oku(yol) if not x.get("_bozuk_satir")]
+    d.esit("yazılan satır sayısı", len(okunan), 7, "7 kayıt yazıldı")
+    d.esit("değerler korunuyor", [x["i"] for x in okunan], list(range(7)),
+           "sıra ve içerik bozulmamalı")
+
+    with kayit.JsonlKaydedici(yol) as k2:
+        for i in range(7, 10):
+            k2.yaz({"i": i})
+        oturum2 = k2.oturum_id
+    okunan2 = [x for x in kayit.oku(yol) if not x.get("_bozuk_satir")]
+    d.esit("ekleme sonrası toplam", len(okunan2), 10,
+           "ikinci oturum üstüne yazmamalı, eklemeli")
+    d.yanlis("oturum kimlikleri farklı", oturum1 == oturum2,
+             "her çalıştırma ayrı oturum_id almalı")
+    d.esit("iki oturum görünüyor",
+           len({x["oturum_id"] for x in okunan2}), 2,
+           "kesintinin nerede olduğu ham veriden çıkarılabilmeli")
+
+    # Bozuk satır sessizce atlanmamalı, işaretlenmeli
+    with open(yol, "ab") as f:
+        f.write(b'{"bozuk": ')
+    hepsi = list(kayit.oku(yol))
+    d.esit("bozuk satır işaretlendi",
+           sum(1 for x in hepsi if x.get("_bozuk_satir")), 1,
+           "K1: bozuk satır sessizce yok sayılmamalı")
+    yol.unlink()
+    return d
+
+
+# --------------------------------------------------------------------------
+
+def main() -> int:
+    cfg = konfig.yukle()
+    log = logging_setup.kur(cfg, SCRIPT_ADI)
+    kok = konfig.KOK
+
+    log.info("=" * 78)
+    log.info("K6 — BİLİNEN CEVAPLI MODÜL ÖZ-TESTLERİ")
+    log.info("Kural: kendi aracına güvenmeden onunla ölçüm yapma.")
+    log.info("=" * 78)
+
+    dogrulayicilar = []
+    for ad, fn in [
+        ("yuzdelik", lambda: test_yuzdelik(log)),
+        ("sutun_sirasi", lambda: test_sutun_sirasi(log, kok)),
+        ("sondalar", lambda: test_sondalar(log)),
+        ("powershell_olay", lambda: test_powershell(log, cfg)),
+        ("s3_sayfalama", lambda: test_s3_sayfalama(log, kok)),
+        ("kesinti", lambda: test_kesinti(log, kok)),
+        ("kayit", lambda: test_kayit(log, cfg)),
+    ]:
+        log.info("")
+        log.info("--- %s ---", ad)
+        try:
+            dogrulayicilar.append(fn())
+        except Exception as e:
+            log.exception("%s test grubu ÇÖKTÜ", ad)
+            d = Dogrulayici(ad, log)
+            d._ekle("test grubu çalıştı", False, "hatasız",
+                    f"{type(e).__name__}: {e}", "test grubunun kendisi çökmemeli")
+            dogrulayicilar.append(d)
+
+    ozetler = [d.ozet() for d in dogrulayicilar]
+    toplam = sum(o["toplam"] for o in ozetler)
+    gecen = sum(o["gecen"] for o in ozetler)
+    hepsi = all(o["hepsi_gecti"] for o in ozetler)
+
+    sonuc = {
+        "calistirildi_utc": provenance.simdi_utc(),
+        "kural": "K6 — docs/sessiz_hata_kurallari.md",
+        "toplam_test": toplam,
+        "gecen": gecen,
+        "kalan": toplam - gecen,
+        "tum_moduller_guvenilir": hepsi,
+        "moduller": ozetler,
+    }
+    hedef = cfg.yol("olcumler") / "08_modul_oz_testleri.json"
+    provenance.atomik_yaz(hedef, json.dumps(sonuc, ensure_ascii=False,
+                                            indent=2).encode("utf-8"))
+    provenance.kunye_yaz(hedef, provenance.kunye(
+        script=SCRIPT_ADI, aciklama="Ölçüm modüllerinin bilinen cevaplı öz-testleri",
+        parametreler={"tam_config": cfg.ham}, cikti=hedef))
+
+    log.info("")
+    log.info("=" * 78)
+    for o in ozetler:
+        log.info("%-24s %2d/%-2d  %s", o["modul"], o["gecen"], o["toplam"],
+                 "GEÇTİ" if o["hepsi_gecti"] else "*** KALDI ***")
+    log.info("=" * 78)
+    log.info("TOPLAM: %d/%d", gecen, toplam)
+    if hepsi:
+        log.info("Tüm modüller ölçüm için kullanılabilir.")
+    else:
+        log.error("EN AZ BİR MODÜL GÜVENİLİR DEĞİL — bu modülle ölçüm YAPMA.")
+    log.info("Ham sonuç: %s", hedef)
+    return 0 if hepsi else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

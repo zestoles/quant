@@ -70,15 +70,22 @@ def s3_tum_anahtarlar(taban: str, prefix: str, log) -> list[str]:
     tum: list[str] = []
     son = ""
     while True:
-        u = f"{taban}?list-type=2&delimiter=/&max-keys=1000&prefix={prefix}"
+        # `marker` (S3 v1) kullanılır: `NextContinuationToken` ve `start-after`
+        # KuCoin kovasında yok sayılıyor (biri sessizce kesiyor, diğeri sonsuz
+        # döngüye sokuyor). Bkz. scripts/06_boyut_tahmini.py açıklaması.
+        u = f"{taban}?delimiter=/&max-keys=1000&prefix={prefix}"
         if son:
-            u += f"&start-after={requests.utils.quote(son, safe='')}"
+            u += f"&marker={requests.utils.quote(son, safe='')}"
         r = S.get(u, timeout=40)
         kok = ET.fromstring(r.text)
         parti = [k.text for k in kok.findall(".//s3:Contents/s3:Key", NS)]
         if not parti:
             return tum
         tum += parti
+        if parti[-1] == son:
+            raise RuntimeError(
+                f"S3 sayfalaması ilerlemiyor (prefix={prefix!r}). "
+                "Eksik veriyle devam edilmiyor.")
         son = parti[-1]
         if len(parti) < 1000:
             return tum

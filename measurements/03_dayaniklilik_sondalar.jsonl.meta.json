@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-18T22:08:08Z",
+  "uretildi_utc": "2026-08-19T10:25:54Z",
   "script": "03_dayaniklilik_sondasi",
   "aciklama": "72 saatlik dayanıklılık ölçümü — ham sonda kayıtları",
   "komut_satiri": "C:\\quant\\scripts\\03_dayaniklilik_sondasi.py",
@@ -43,7 +43,172 @@
           "spot",
           "usdt_vadeli"
         ],
-        "kaynaklar": [],
+        "kaynaklar": [
+          {
+            "id": "binance",
+            "rol": "birincil",
+            "ad": "Binance Vision",
+            "taban_url": "https://data.binance.vision/",
+            "listeleme_url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision",
+            "veri_turu": "hazir_mum",
+            "toplu_birim": "aylik",
+            "gunluk_tamamlayici": true,
+            "piyasalar": {
+              "spot": {
+                "yol": "data/spot/monthly/klines",
+                "fiili_baslangic": "2017-08"
+              },
+              "usdt_vadeli": {
+                "yol": "data/futures/um/monthly/klines",
+                "fiili_baslangic": "2020-01"
+              }
+            },
+            "semboller": [
+              "BTCUSDT",
+              "ETHUSDT"
+            ],
+            "zaman_dilimleri": [
+              "1m",
+              "5m",
+              "1h",
+              "1d"
+            ],
+            "checksum": {
+              "var": true,
+              "algoritma": "sha256",
+              "uzanti": ".CHECKSUM",
+              "dogrulandi": true
+            },
+            "zaman_birimi": "milisaniye",
+            "baslik_satiri": false,
+            "sutunlar": [
+              "acilis_ms",
+              "acilis",
+              "yuksek",
+              "dusuk",
+              "kapanis",
+              "hacim",
+              "kapanis_ms",
+              "kote_hacim",
+              "islem_sayisi",
+              "alici_taban",
+              "alici_kote",
+              "yoksay"
+            ],
+            "ters_kronolojik": false
+          },
+          {
+            "id": "kucoin",
+            "rol": "denetci",
+            "ad": "KuCoin",
+            "taban_url": "https://historical-data.kucoin.com/",
+            "veri_turu": "hazir_mum",
+            "toplu_birim": "gunluk",
+            "piyasalar": {
+              "spot": {
+                "yol": "data/spot/daily/klines",
+                "fiili_baslangic": "2022-12-31"
+              },
+              "usdt_vadeli": {
+                "yol": "data/futures/daily/klines",
+                "fiili_baslangic": "2023-01-01",
+                "sembol_soneki": "M"
+              }
+            },
+            "semboller": [
+              "BTCUSDT",
+              "ETHUSDT"
+            ],
+            "zaman_dilimleri": [
+              "1m",
+              "5m",
+              "1h",
+              "1d"
+            ],
+            "checksum": {
+              "var": true,
+              "algoritma": "md5",
+              "uzanti": ".CHECKSUM",
+              "dogrulandi": true
+            },
+            "zaman_birimi": "saniye",
+            "baslik_satiri": true,
+            "sutunlar": [
+              "zaman_s",
+              "acilis",
+              "kapanis",
+              "yuksek",
+              "dusuk",
+              "hacim",
+              "ciro"
+            ],
+            "ters_kronolojik": true
+          },
+          {
+            "id": "gateio",
+            "rol": "denetci",
+            "ad": "Gate.io (gatedata)",
+            "taban_url": "https://download.gatedata.org/",
+            "veri_turu": "hazir_mum",
+            "toplu_birim": "aylik",
+            "piyasalar": {
+              "spot": {
+                "yol": "spot",
+                "fiili_baslangic": "2017-01"
+              },
+              "usdt_vadeli": {
+                "yol": "futures_usdt",
+                "fiili_baslangic": "2019-11"
+              }
+            },
+            "semboller": [
+              "BTC_USDT",
+              "ETH_USDT"
+            ],
+            "zaman_dilimleri": [
+              "1h",
+              "1d"
+            ],
+            "checksum": {
+              "var": false,
+              "telafi": "Checksum sunulmuyor. Bütünlük, diğer iki kaynakla çapraz karşılaştırma yoluyla denetlenir."
+            },
+            "zaman_birimi": "saniye",
+            "baslik_satiri": false,
+            "sutunlar": [
+              "zaman_s",
+              "taban_hacim",
+              "kapanis",
+              "yuksek",
+              "dusuk",
+              "acilis"
+            ],
+            "ters_kronolojik": false
+          }
+        ],
+        "ertelenen_kaynaklar": [
+          {
+            "id": "bybit",
+            "ad": "Bybit",
+            "taban_url": "https://public.bybit.com/",
+            "veri_turu": "ham_islem_tick",
+            "not": "Faz 4 dolum/kayma modellemesi için tick kaynağı",
+            "kapsam": "perp BTC 2020-03-25'ten, ETH 2020-10-21'den; spot 2022-11'den"
+          },
+          {
+            "id": "okx",
+            "ad": "OKX",
+            "taban_url": "https://static.okx.com/cdn/okex/traderecords/",
+            "veri_turu": "ham_islem_tick",
+            "not": "Faz 4 dolum/kayma modellemesi için tick kaynağı",
+            "kapsam": "spot trades 2021-09-01'den"
+          }
+        ],
+        "yeniden_dagitim": {
+          "izin": false,
+          "kural": "İndirilen veri yalnızca bu makinede yerel araştırma için kullanılır. Proje paylaşılırsa YALNIZCA kod paylaşılır, veri paylaşılmaz."
+        },
+        "ham_arsivleri_sakla": true,
         "dogrulama": {
           "checksum_zorunlu": true,
           "checksum_yoksa_uyar": true
@@ -267,14 +432,10 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "a013c242bc13faee3ae034cde28bcea730da66ce",
+    "commit": "e31a2640c77284673cf479650e8fb0cf60c158b6",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
-      {
-        "durum": " M",
-        "yol": "config/config.yaml"
-      },
       {
         "durum": " M",
         "yol": "measurements/03_dayaniklilik_durum.json"
@@ -289,27 +450,27 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/04_solana_durum.json"
+        "yol": "scripts/05_veri_kaynagi_arastirmasi.py"
       },
       {
         "durum": " M",
-        "yol": "measurements/04_solana_olaylar.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/04_solana_sondalar.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/03_dayaniklilik_sondasi.py"
-      },
-      {
-        "durum": " M",
-        "yol": "src/quant/sonda.py"
+        "yol": "scripts/06_boyut_tahmini.py"
       },
       {
         "durum": " M",
         "yol": "src/quant/windows_olaylari.py"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/07_kesinti_adli_analiz.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/07_kesinti_adli_analiz.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/07_kesinti_adli_analiz.py"
       }
     ]
   },

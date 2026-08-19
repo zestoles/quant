@@ -14,6 +14,12 @@
       "baslangic_utc": "2026-08-18T22:08:08Z",
       "onceki_sonda_satiri": 6206,
       "makine_acilis_utc": "2026-08-18T21:45:32Z"
+    },
+    {
+      "oturum_id": "1d8180a85eaa",
+      "baslangic_utc": "2026-08-19T10:25:54Z",
+      "onceki_sonda_satiri": 6444,
+      "makine_acilis_utc": "2026-08-19T10:23:20Z"
     }
   ]
 }

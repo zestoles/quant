@@ -1,0 +1,217 @@
+{
+  "uretildi_utc": "2026-08-19T10:31:53Z",
+  "kaynaklar": {
+    "binance": {
+      "kombinasyonlar": {
+        "spot|BTCUSDT|1m": {
+          "dosya": 108,
+          "zip_bayt": 230815730,
+          "zip_mb": 220.1,
+          "checksum_bayt": 9504
+        },
+        "spot|BTCUSDT|5m": {
+          "dosya": 108,
+          "zip_bayt": 49531376,
+          "zip_mb": 47.2,
+          "checksum_bayt": 9504
+        },
+        "spot|BTCUSDT|1h": {
+          "dosya": 108,
+          "zip_bayt": 4620394,
+          "zip_mb": 4.4,
+          "checksum_bayt": 9504
+        },
+        "spot|BTCUSDT|1d": {
+          "dosya": 108,
+          "zip_bayt": 233496,
+          "zip_mb": 0.2,
+          "checksum_bayt": 9504
+        },
+        "spot|ETHUSDT|1m": {
+          "dosya": 108,
+          "zip_bayt": 214925497,
+          "zip_mb": 205.0,
+          "checksum_bayt": 9504
+        },
+        "spot|ETHUSDT|5m": {
+          "dosya": 108,
+          "zip_bayt": 46355087,
+          "zip_mb": 44.2,
+          "checksum_bayt": 9504
+        },
+        "spot|ETHUSDT|1h": {
+          "dosya": 108,
+          "zip_bayt": 4348674,
+          "zip_mb": 4.1,
+          "checksum_bayt": 9504
+        },
+        "spot|ETHUSDT|1d": {
+          "dosya": 108,
+          "zip_bayt": 223083,
+          "zip_mb": 0.2,
+          "checksum_bayt": 9504
+        },
+        "usdt_vadeli|BTCUSDT|1m": {
+          "dosya": 79,
+          "zip_bayt": 148208799,
+          "zip_mb": 141.3,
+          "checksum_bayt": 7031
+        },
+        "usdt_vadeli|BTCUSDT|5m": {
+          "dosya": 79,
+          "zip_bayt": 31835047,
+          "zip_mb": 30.4,
+          "checksum_bayt": 7031
+        },
+        "usdt_vadeli|BTCUSDT|1h": {
+          "dosya": 79,
+          "zip_bayt": 2999175,
+          "zip_mb": 2.9,
+          "checksum_bayt": 7031
+        },
+        "usdt_vadeli|BTCUSDT|1d": {
+          "dosya": 79,
+          "zip_bayt": 163848,
+          "zip_mb": 0.2,
+          "checksum_bayt": 7031
+        },
+        "usdt_vadeli|ETHUSDT|1m": {
+          "dosya": 79,
+          "zip_bayt": 147953293,
+          "zip_mb": 141.1,
+          "checksum_bayt": 7031
+        },
+        "usdt_vadeli|ETHUSDT|5m": {
+          "dosya": 79,
+          "zip_bayt": 31789419,
+          "zip_mb": 30.3,
+          "checksum_bayt": 7031
+        },
+        "usdt_vadeli|ETHUSDT|1h": {
+          "dosya": 79,
+          "zip_bayt": 2996729,
+          "zip_mb": 2.9,
+          "checksum_bayt": 7031
+        },
+        "usdt_vadeli|ETHUSDT|1d": {
+          "dosya": 79,
+          "zip_bayt": 163522,
+          "zip_mb": 0.2,
+          "checksum_bayt": 7031
+        }
+      },
+      "toplam_zip_bayt": 917163169,
+      "toplam_checksum_bayt": 132280,
+      "dosya_sayisi": 2992,
+      "gunluk_tamamlayici": {
+        "dosya": 960,
+        "bayt": 19121164,
+        "mb": 18.2,
+        "not": "aylık arşiv sonrası son 60 gün"
+      }
+    },
+    "kucoin": {
+      "kombinasyonlar": {
+        "spot|BTCUSDT|1m": {
+          "dosya": 1327,
+          "zip_bayt": 63859612,
+          "zip_mb": 60.9,
+          "checksum_bayt": 78293
+        },
+        "spot|BTCUSDT|5m": {
+          "dosya": 1327,
+          "zip_bayt": 13858605,
+          "zip_mb": 13.2,
+          "checksum_bayt": 78293
+        },
+        "spot|BTCUSDT|1h": {
+          "dosya": 1327,
+          "zip_bayt": 1535570,
+          "zip_mb": 1.5,
+          "checksum_bayt": 78293
+        },
+        "spot|BTCUSDT|1d": {
+          "dosya": 1327,
+          "zip_bayt": 360286,
+          "zip_mb": 0.3,
+          "checksum_bayt": 78293
+        },
+        "spot|ETHUSDT|1m": {
+          "dosya": 1327,
+          "zip_bayt": 63436305,
+          "zip_mb": 60.5,
+          "checksum_bayt": 78293
+        },
+        "spot|ETHUSDT|5m": {
+          "dosya": 1327,
+          "zip_bayt": 13853432,
+          "zip_mb": 13.2,
+          "checksum_bayt": 78293
+        },
+        "spot|ETHUSDT|1h": {
+          "dosya": 1327,
+          "zip_bayt": 1566620,
+          "zip_mb": 1.5,
+          "checksum_bayt": 78293
+        },
+        "spot|ETHUSDT|1d": {
+          "dosya": 1327,
+          "zip_bayt": 360785,
+          "zip_mb": 0.3,
+          "checksum_bayt": 78293
+        },
+        "usdt_vadeli|BTCUSDTM|1m": {
+          "dosya": 1326,
+          "zip_bayt": 32988112,
+          "zip_mb": 31.5,
+          "checksum_bayt": 79560
+        },
+        "usdt_vadeli|BTCUSDTM|5m": {
+          "dosya": 1326,
+          "zip_bayt": 7665276,
+          "zip_mb": 7.3,
+          "checksum_bayt": 79560
+        },
+        "usdt_vadeli|BTCUSDTM|1h": {
+          "dosya": 1326,
+          "zip_bayt": 998053,
+          "zip_mb": 1.0,
+          "checksum_bayt": 79560
+        },
+        "usdt_vadeli|BTCUSDTM|1d": {
+          "dosya": 1326,
+          "zip_bayt": 324022,
+          "zip_mb": 0.3,
+          "checksum_bayt": 79560
+        },
+        "usdt_vadeli|ETHUSDTM|1m": {
+          "dosya": 1326,
+          "zip_bayt": 32863110,
+          "zip_mb": 31.3,
+          "checksum_bayt": 79560
+        },
+        "usdt_vadeli|ETHUSDTM|5m": {
+          "dosya": 1326,
+          "zip_bayt": 7702438,
+          "zip_mb": 7.3,
+          "checksum_bayt": 79560
+        },
+        "usdt_vadeli|ETHUSDTM|1h": {
+          "dosya": 1326,
+          "zip_bayt": 1017705,
+          "zip_mb": 1.0,
+          "checksum_bayt": 79560
+        },
+        "usdt_vadeli|ETHUSDTM|1d": {
+          "dosya": 1326,
+          "zip_bayt": 323717,
+          "zip_mb": 0.3,
+          "checksum_bayt": 79560
+        }
+      },
+      "toplam_zip_bayt": 242713648,
+      "toplam_checksum_bayt": 1262824,
+      "dosya_sayisi": 42448
+    }
+  }
+}

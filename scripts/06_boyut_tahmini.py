@@ -49,13 +49,26 @@ ORNEK_AYLAR = ["2018-06", "2022-06", "2026-06"]
 
 
 def s3_nesneler(taban: str, prefix: str) -> list[dict[str, Any]]:
-    """S3 listelemesi — anahtar ve BOYUT birlikte, `start-after` ile sayfalanır."""
+    """S3 listelemesi — anahtar ve BOYUT birlikte.
+
+    SAYFALAMA UYARISI (acı deneyimle öğrenildi):
+      * `NextContinuationToken` KuCoin kovasında dönmüyor -> listeleme sessizce
+        ilk 1000 nesnede kesiliyordu ve arşiv "2024'te durmuş" gibi görünüyordu.
+      * `start-after` de aynı kovada YOK SAYILIYOR -> aynı 1000 nesne sonsuza
+        kadar dönüyor, sonsuz döngü.
+      * `marker` (S3 v1) her iki kovada da doğru ilerliyor.
+
+    Bu yüzden `marker` kullanılır ve ilerlemenin durduğu SESSİZCE kabul edilmez;
+    RuntimeError fırlatılır. Eksik veriyle devam etmektense durmak yeğdir.
+    """
     out: list[dict[str, Any]] = []
     son = ""
+    tur = 0
     while True:
-        u = f"{taban}?list-type=2&delimiter=/&max-keys=1000&prefix={prefix}"
+        tur += 1
+        u = f"{taban}?delimiter=/&max-keys=1000&prefix={prefix}"
         if son:
-            u += f"&start-after={requests.utils.quote(son, safe='')}"
+            u += f"&marker={requests.utils.quote(son, safe='')}"
         kok = ET.fromstring(S.get(u, timeout=40).text)
         parti = kok.findall(".//s3:Contents", NS)
         if not parti:
@@ -63,9 +76,17 @@ def s3_nesneler(taban: str, prefix: str) -> list[dict[str, Any]]:
         for c in parti:
             out.append({"anahtar": c.findtext("s3:Key", namespaces=NS),
                         "boyut": int(c.findtext("s3:Size", namespaces=NS) or 0)})
-        son = out[-1]["anahtar"]
+        yeni_son = out[-1]["anahtar"]
+        if yeni_son == son:
+            raise RuntimeError(
+                f"S3 sayfalaması ilerlemiyor (prefix={prefix!r}, tur={tur}, "
+                f"son anahtar={son!r}). Kova 'marker' parametresini de yok "
+                "sayıyor olabilir. Eksik veriyle devam edilmiyor.")
+        son = yeni_son
         if len(parti) < 1000:
             return out
+        if tur > 500:
+            raise RuntimeError(f"S3 listelemesi 500 turu aştı: {prefix!r}")
 
 
 def mb(b: float) -> float:
@@ -241,27 +262,41 @@ def main() -> int:
     gecici = cfg.yol("olcumler") / "boyut_tahmini_gecici"
     gecici.mkdir(parents=True, exist_ok=True)
 
-    sonuc: dict[str, Any] = {"uretildi_utc": provenance.simdi_utc(), "kaynaklar": {}}
+    # Kısmi sonuç dosyası: ölçüm süreç öldürülse bile baştan başlamaz.
+    # (Makine gece kapandığı için bu gerçek bir risk.)
+    kismi_yol = gecici / "kismi_sonuc.json"
+    if kismi_yol.is_file():
+        sonuc = json.loads(kismi_yol.read_text(encoding="utf-8"))
+        log.info("Kısmi sonuç bulundu, tamamlanmış bölümler atlanacak: %s",
+                 list(sonuc.get("kaynaklar", {})))
+    else:
+        sonuc = {"uretildi_utc": provenance.simdi_utc(), "kaynaklar": {}}
 
-    log.info("=" * 74)
-    log.info("BINANCE (birincil) — sıkıştırılmış toplam")
-    log.info("=" * 74)
-    sonuc["kaynaklar"]["binance"] = binance_boyut(kaynaklar["binance"], log)
+    def kaydet() -> None:
+        provenance.atomik_yaz(
+            kismi_yol, json.dumps(sonuc, ensure_ascii=False, indent=2).encode("utf-8"))
 
-    log.info("=" * 74)
-    log.info("KUCOIN (denetçi) — sıkıştırılmış toplam")
-    log.info("=" * 74)
-    sonuc["kaynaklar"]["kucoin"] = kucoin_boyut(kaynaklar["kucoin"], log)
+    for ad, baslik, fn in [
+        ("binance", "BINANCE (birincil)", lambda: binance_boyut(kaynaklar["binance"], log)),
+        ("kucoin", "KUCOIN (denetçi)", lambda: kucoin_boyut(kaynaklar["kucoin"], log)),
+        ("gateio", "GATE.IO (denetçi, yalnızca 1h+1d)",
+         lambda: gateio_boyut(kaynaklar["gateio"], log)),
+    ]:
+        if ad in sonuc["kaynaklar"]:
+            log.info("%s zaten ölçülmüş, atlanıyor.", baslik)
+            continue
+        log.info("=" * 74)
+        log.info("%s — sıkıştırılmış toplam", baslik)
+        log.info("=" * 74)
+        sonuc["kaynaklar"][ad] = fn()
+        kaydet()
 
-    log.info("=" * 74)
-    log.info("GATE.IO (denetçi, yalnızca 1h+1d) — sıkıştırılmış toplam")
-    log.info("=" * 74)
-    sonuc["kaynaklar"]["gateio"] = gateio_boyut(kaynaklar["gateio"], log)
-
-    log.info("=" * 74)
-    log.info("PARQUET ORANI — gerçek dönüşümle ölçülüyor")
-    log.info("=" * 74)
-    sonuc["parquet_orani"] = binance_parquet_orani(log, gecici)
+    if "parquet_orani" not in sonuc:
+        log.info("=" * 74)
+        log.info("PARQUET ORANI — gerçek dönüşümle ölçülüyor")
+        log.info("=" * 74)
+        sonuc["parquet_orani"] = binance_parquet_orani(log, gecici)
+        kaydet()
 
     # --- Toplam çıkarım -----------------------------------------------------
     zstd = [o for o in sonuc["parquet_orani"]["olcumler"] if o["kodek"] == "zstd"]
