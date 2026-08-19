@@ -1,8 +1,8 @@
 {
-  "calistirildi_utc": "2026-08-19T11:33:07Z",
+  "calistirildi_utc": "2026-08-19T11:44:37Z",
   "kural": "K6 — docs/sessiz_hata_kurallari.md",
-  "toplam_test": 102,
-  "gecen": 102,
+  "toplam_test": 114,
+  "gecen": 114,
   "kalan": 0,
   "tum_moduller_guvenilir": true,
   "moduller": [
@@ -688,8 +688,8 @@
     },
     {
       "modul": "okuyucu",
-      "toplam": 28,
-      "gecen": 28,
+      "toplam": 40,
+      "gecen": 40,
       "kalan": 0,
       "hepsi_gecti": true,
       "testler": [
@@ -879,11 +879,35 @@
         },
         {
           "modul": "okuyucu",
-          "test": "yanlış zaman birimi HATA veriyor",
+          "test": "yanlış yapılandırmaya rağmen doğru birim tespit edildi",
+          "gecti": true,
+          "beklenen": "saniye",
+          "alinan": "saniye",
+          "gerekce": "1704067200 büyüklüğü yalnızca saniye aralığına uyar"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "uyuşmazlık kayda geçti",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "K1: yapılandırma ile gerçek arasındaki fark sessizce yutulmamalı"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "veri doğru tarihte",
+          "gecti": true,
+          "beklenen": "2024-01-01 00:00:00+00:00",
+          "alinan": "2024-01-01 00:00:00+00:00",
+          "gerekce": "yanlış yapılandırma veriyi 1970'e taşımamalı"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "tanınmayan zaman büyüklüğü HATA veriyor",
           "gecti": true,
           "beklenen": "BicimHatasi",
-          "alinan": "BicimHatasi: yanlis_birim.csv.gz: zaman damgaları makul aralığın dışında (1970-01-20 17:21:07",
-          "gerekce": "K2: saniyeyi ms sanmak veriyi 1970'e taşır; sessizce geçilmemeli"
+          "alinan": "BicimHatasi: zaman damgası hiçbir bilinen birime uymuyor: 42.0 (2010–2050 penceresinde saniye",
+          "gerekce": "42 hiçbir epoch birimine uymaz; tahmin edilmeye çalışılmamalı"
         },
         {
           "modul": "okuyucu",
@@ -940,6 +964,78 @@
           "beklenen": "datetime64[ms, UTC]",
           "alinan": "datetime64[ms, UTC]",
           "gerekce": "S3 dersi: birim dtype'ta görünmeli, varsayılmamalı"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "S10: mikrosaniye tespit edildi",
+          "gecti": true,
+          "beklenen": "mikrosaniye",
+          "alinan": "mikrosaniye",
+          "gerekce": "1735689600000000 -> 2025-01-01, ms olarak okunursa 56000 yılı"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "S10: yapılandırmayla uyuşmuyor olarak işaretlendi",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "config 'milisaniye' diyor; uyuşmazlık kayda geçmeli, yutulmamalı"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "S10: doğru tarihe çevrildi",
+          "gecti": true,
+          "beklenen": "2025-01-01 00:00:00+00:00",
+          "alinan": "2025-01-01 00:00:00+00:00",
+          "gerekce": "mikrosaniye ms'ye bölünmeli"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "S11: başlık satırı tespit edildi",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "2022-01'den itibaren vadeli dosyalarda CSV başlığı var"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "S11: yapılandırmayla uyuşmuyor olarak işaretlendi",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "config 'baslik_satiri: false' diyor; uyuşmazlık kayda geçmeli"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "S11: başlık veriye karışmadı",
+          "gecti": true,
+          "beklenen": 1,
+          "alinan": 1,
+          "gerekce": "bir veri satırı var; başlık satır sayılmamalı"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "S11: değerler doğru",
+          "gecti": true,
+          "beklenen": 46216.93,
+          "alinan": 46216.93,
+          "gerekce": "başlık atlandıktan sonra ilk veri satırı okunmalı"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "başlıksız dosyada başlık tespit edilmiyor",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "ilk alan sayı ise başlık yoktur; veri satırı yenmemeli"
+        },
+        {
+          "modul": "okuyucu",
+          "test": "başlıksız dosyada satır sayısı",
+          "gecti": true,
+          "beklenen": 2,
+          "alinan": 2,
+          "gerekce": "iki satır korunmalı"
         }
       ]
     }

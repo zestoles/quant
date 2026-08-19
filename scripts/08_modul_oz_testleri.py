@@ -594,17 +594,36 @@ def test_okuyucu(log, cfg) -> Dogrulayici:
     d.esit("kucoin yüksek 4. sütundan", float(df.iloc[1]["yuksek"]), 42808.3, "")
     d.esit("kucoin düşük 5. sütundan", float(df.iloc[1]["dusuk"]), 42348.5, "")
 
-    # ---- K2: YANLIŞ zaman birimi HATA fırlatmalı ------------------------
-    # Saniye cinsinden veriyi "milisaniye" diye okutursak 1970'e düşer.
+    # ---- K2: yapılandırmadaki birim YANLIŞSA doğrusu tespit edilmeli -----
+    # Okuyucu birimi büyüklükten tespit ediyor; yapılandırma yalnızca BEKLENEN.
+    # Yanlış yapılandırma veriyi bozmamalı ama uyuşmazlık KAYDA GEÇMELİ.
     yanlis_cfg = dict(kaynaklar["gateio"])
-    yanlis_cfg["zaman_birimi"] = "milisaniye"
+    yanlis_cfg["zaman_birimi"] = "milisaniye"     # gerçekte saniye
     yol = gz_yaz("yanlis_birim.csv.gz", g_satir)
-    d.hata_verir("yanlış zaman birimi HATA veriyor",
-                 lambda: okuyucu.oku(yol, yanlis_cfg,
+    r_yanlis: dict = {}
+    df_y = okuyucu.oku(yol, yanlis_cfg,
+                       {"kaynak": "gateio", "piyasa": "spot",
+                        "sembol": "BTC_USDT", "zaman_dilimi": "1h"},
+                       rapor=r_yanlis)
+    d.esit("yanlış yapılandırmaya rağmen doğru birim tespit edildi",
+           r_yanlis["tespit_edilen_birim"], "saniye",
+           "1704067200 büyüklüğü yalnızca saniye aralığına uyar")
+    d.yanlis("uyuşmazlık kayda geçti", r_yanlis["uyusuyor"],
+             "K1: yapılandırma ile gerçek arasındaki fark sessizce yutulmamalı")
+    d.esit("veri doğru tarihte", str(df_y.iloc[0]["acilis_zamani_utc"]),
+           "2024-01-01 00:00:00+00:00",
+           "yanlış yapılandırma veriyi 1970'e taşımamalı")
+
+    # ---- Hiçbir birime uymayan zaman damgası HATA fırlatmalı ------------
+    yol = gz_yaz("sacma_zaman.csv.gz",
+                 "42,155.9,42472.0,42554.9,42262.8,42285.5\\n"
+                 "43,132.5,42614.8,42773.7,42428.6,42472.0")
+    d.hata_verir("tanınmayan zaman büyüklüğü HATA veriyor",
+                 lambda: okuyucu.oku(yol, kaynaklar["gateio"],
                                      {"kaynak": "gateio", "piyasa": "spot",
                                       "sembol": "BTC_USDT", "zaman_dilimi": "1h"}),
                  okuyucu.BicimHatasi,
-                 "K2: saniyeyi ms sanmak veriyi 1970'e taşır; sessizce geçilmemeli")
+                 "42 hiçbir epoch birimine uymaz; tahmin edilmeye çalışılmamalı")
 
     # ---- K1: boş dosya HATA fırlatmalı ----------------------------------
     yol = gz_yaz("bos.csv.gz", "")
@@ -636,6 +655,55 @@ def test_okuyucu(log, cfg) -> Dogrulayici:
     d.esit("zaman dtype", str(df["acilis_zamani_utc"].dtype),
            "datetime64[ms, UTC]",
            "S3 dersi: birim dtype'ta görünmeli, varsayılmamalı")
+
+
+    # ---- S10/S11: biçim DEĞİŞİKLİĞİ dosya bazında tespit ediliyor mu ----
+    # Binance 2025-01'den itibaren mikrosaniyeye geçti, vadelide 2022-01'den
+    # itibaren başlık satırı var. Yapılandırmada tek değer yazıyor; okuyucu
+    # dosya bazında tespit etmeli.
+    b_mikro = ("1735689600000000,93576.00000000,94509.42000000,93489.03000000,"
+               "94401.14000000,755.99010000,1735693199999,71000000.0,"
+               "500000,377.0,35000000.0,0")
+    yol = zip_yaz("BTCUSDT-1h-2025-01.zip", b_mikro)
+    r = {}
+    df = okuyucu.oku(yol, kaynaklar["binance"],
+                     {"kaynak": "binance", "piyasa": "spot",
+                      "sembol": "BTCUSDT", "zaman_dilimi": "1h"}, rapor=r)
+    d.esit("S10: mikrosaniye tespit edildi", r["tespit_edilen_birim"],
+           "mikrosaniye", "1735689600000000 -> 2025-01-01, ms olarak okunursa 56000 yılı")
+    d.yanlis("S10: yapılandırmayla uyuşmuyor olarak işaretlendi", r["uyusuyor"],
+             "config 'milisaniye' diyor; uyuşmazlık kayda geçmeli, yutulmamalı")
+    d.esit("S10: doğru tarihe çevrildi", str(df.iloc[0]["acilis_zamani_utc"]),
+           "2025-01-01 00:00:00+00:00", "mikrosaniye ms'ye bölünmeli")
+
+    b_baslikli = ("open_time,open,high,low,close,volume,close_time,quote_volume,"
+                  "count,taker_buy_volume,taker_buy_quote_volume,ignore\n"
+                  "1640995200000,46216.93,47954.63,46208.37,47733.99,50000.0,"
+                  "1640998799999,2000000000.0,100000,25000.0,1000000000.0,0")
+    yol = zip_yaz("BTCUSDT-1h-2022-01.zip", b_baslikli)
+    r2 = {}
+    df2 = okuyucu.oku(yol, kaynaklar["binance"],
+                      {"kaynak": "binance", "piyasa": "usdt_vadeli",
+                       "sembol": "BTCUSDT", "zaman_dilimi": "1h"}, rapor=r2)
+    d.dogru("S11: başlık satırı tespit edildi", r2["baslik_var"],
+            "2022-01'den itibaren vadeli dosyalarda CSV başlığı var")
+    d.yanlis("S11: yapılandırmayla uyuşmuyor olarak işaretlendi",
+             r2["baslik_yapilandirmayla_uyusuyor"],
+             "config 'baslik_satiri: false' diyor; uyuşmazlık kayda geçmeli")
+    d.esit("S11: başlık veriye karışmadı", len(df2), 1,
+           "bir veri satırı var; başlık satır sayılmamalı")
+    d.esit("S11: değerler doğru", float(df2.iloc[0]["acilis"]), 46216.93,
+           "başlık atlandıktan sonra ilk veri satırı okunmalı")
+
+    # Başlıksız dosyada yanlışlıkla ilk satır atlanmamalı
+    r3 = {}
+    yol = zip_yaz("baslıksiz.zip", b_satir)
+    df3 = okuyucu.oku(yol, kaynaklar["binance"],
+                      {"kaynak": "binance", "piyasa": "spot",
+                       "sembol": "BTCUSDT", "zaman_dilimi": "1h"}, rapor=r3)
+    d.yanlis("başlıksız dosyada başlık tespit edilmiyor", r3["baslik_var"],
+             "ilk alan sayı ise başlık yoktur; veri satırı yenmemeli")
+    d.esit("başlıksız dosyada satır sayısı", len(df3), 2, "iki satır korunmalı")
 
     shutil.rmtree(calisma, ignore_errors=True)
     return d

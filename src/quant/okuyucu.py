@@ -57,6 +57,20 @@ KANONIK_SUTUNLAR = [
 EN_ERKEN_MS = 1_262_304_000_000    # 2010-01-01
 EN_GEC_MS = 2_524_608_000_000      # 2050-01-01
 
+# Birim tespiti için ham değer aralıkları. 2010–2050 penceresinde bu aralıklar
+# ÇAKIŞMAZ, dolayısıyla tespit belirsiz değildir.
+BIRIM_ARALIKLARI = {
+    "saniye":      (EN_ERKEN_MS // 1000,        EN_GEC_MS // 1000),
+    "milisaniye":  (EN_ERKEN_MS,                EN_GEC_MS),
+    "mikrosaniye": (EN_ERKEN_MS * 1000,         EN_GEC_MS * 1000),
+    "nanosaniye":  (EN_ERKEN_MS * 1_000_000,    EN_GEC_MS * 1_000_000),
+}
+
+BIRIM_CARPANI_MS = {
+    "saniye": 1000, "milisaniye": 1, "mikrosaniye": 1 / 1000,
+    "nanosaniye": 1 / 1_000_000,
+}
+
 
 class BicimHatasi(ValueError):
     """Ham dosya beklenen biçimde değil. Sessizce geçilmez."""
@@ -75,38 +89,86 @@ def _ham_metin(yol: Path) -> str:
     raise BicimHatasi(f"bilinmeyen arşiv türü: {yol.name}")
 
 
-def _zaman_ms(seri: pd.Series, birim: str, yol: Path) -> pd.Series:
-    """Zaman damgasını milisaniyeye çevirir ve MAKUL olduğunu doğrular (K2)."""
+def _sayi_mi(alan: str) -> bool:
+    try:
+        float(alan)
+        return True
+    except ValueError:
+        return False
+
+
+def baslik_tespit(satirlar: list[str], beklenen: bool) -> tuple[bool, bool]:
+    """Başlık satırını DOSYA BAZINDA tespit eder.
+
+    Neden yapılandırmaya güvenilmiyor: Binance USDT vadeli arşivleri 2022-01'den
+    itibaren CSV başlığı eklemiş; 2021-12 ve öncesi başlıksız. Tek bir
+    `baslik_satiri` bayrağı, aynı kaynağın yarısını bozardı.
+
+    Dönüş: (başlık_var, beklenenle_uyuşuyor_mu)
+    """
+    if not satirlar:
+        return beklenen, True
+    ilk_alan = satirlar[0].split(",")[0].strip()
+    var = not _sayi_mi(ilk_alan)
+    return var, (var == bool(beklenen))
+
+
+def birim_tespit(ilk_deger: float, beklenen: str) -> tuple[str, bool]:
+    """Zaman birimini BÜYÜKLÜKTEN tespit eder.
+
+    Neden yapılandırmaya güvenilmiyor: Binance spot arşivleri 2025-01'den
+    itibaren zaman damgalarını MİKROSANİYE'ye çevirmiş; 2024-12 ve öncesi
+    milisaniye. Tek bir `zaman_birimi` değeri, aynı kaynağın son iki yılını
+    56.000 yılına taşırdı.
+
+    Dönüş: (tespit_edilen_birim, beklenenle_uyuşuyor_mu)
+    """
+    for birim, (alt, ust) in BIRIM_ARALIKLARI.items():
+        if alt <= ilk_deger <= ust:
+            return birim, (birim == beklenen)
+    raise BicimHatasi(
+        f"zaman damgası hiçbir bilinen birime uymuyor: {ilk_deger!r} "
+        f"(2010–2050 penceresinde saniye/ms/µs/ns aralıklarının dışında)")
+
+
+def _zaman_ms(seri: pd.Series, beklenen_birim: str, yol: Path
+              ) -> tuple[pd.Series, dict[str, Any]]:
+    """Zaman damgasını milisaniyeye çevirir; birimi tespit eder ve DOĞRULAR (K2)."""
     ham = pd.to_numeric(seri, errors="coerce")
     if ham.isna().any():
         raise BicimHatasi(f"zaman sütununda sayıya çevrilemeyen değer: {yol.name}")
 
-    if birim == "milisaniye":
-        ms = ham.astype("int64")
-    elif birim == "saniye":
-        ms = (ham.astype("int64") * 1000)
-    elif birim == "mikrosaniye":
-        ms = (ham.astype("int64") // 1000)
-    else:
-        raise BicimHatasi(f"bilinmeyen zaman birimi: {birim!r}")
+    birim, uyusuyor = birim_tespit(float(ham.iloc[0]), beklenen_birim)
+    carpan = BIRIM_CARPANI_MS[birim]
+    ms = (ham * carpan).round().astype("int64")
 
-    # K2: birim doğru mu — sonucu FİİLEN sına.
+    # K2: tespit doğru mu — sonucu FİİLEN sına.
     en_kucuk, en_buyuk = int(ms.min()), int(ms.max())
     if not (EN_ERKEN_MS <= en_kucuk and en_buyuk <= EN_GEC_MS):
         raise BicimHatasi(
             f"{yol.name}: zaman damgaları makul aralığın dışında "
             f"({pd.to_datetime(en_kucuk, unit='ms', utc=True)} .. "
-            f"{pd.to_datetime(en_buyuk, unit='ms', utc=True)}). "
-            f"Yapılandırmadaki birim {birim!r} yanlış olabilir.")
-    return ms
+            f"{pd.to_datetime(en_buyuk, unit='ms', utc=True)}); "
+            f"tespit edilen birim {birim!r}")
+
+    return ms, {"tespit_edilen_birim": birim,
+                "yapilandirmadaki_birim": beklenen_birim,
+                "uyusuyor": uyusuyor}
 
 
-def oku(yol: Path, kaynak_cfg: dict[str, Any], etiketler: dict[str, str]
-        ) -> pd.DataFrame:
-    """Tek bir ham arşiv dosyasını kanonik şemaya çevirir."""
+def oku(yol: Path, kaynak_cfg: dict[str, Any], etiketler: dict[str, str],
+        rapor: dict[str, Any] | None = None) -> pd.DataFrame:
+    """Tek bir ham arşiv dosyasını kanonik şemaya çevirir.
+
+    `rapor` verilirse, dosya bazında tespit edilen başlık/birim bilgisi oraya
+    yazılır. Bu bilgi sessizce yutulmaz; künyeye taşınır.
+    """
     metin = _ham_metin(yol)
     satirlar = [s for s in metin.splitlines() if s.strip()]
-    if kaynak_cfg.get("baslik_satiri"):
+
+    baslik_var, baslik_uyusuyor = baslik_tespit(
+        satirlar, bool(kaynak_cfg.get("baslik_satiri")))
+    if baslik_var:
         satirlar = satirlar[1:]
     if not satirlar:
         # K1: boş dosya "sorun yok" değildir.
@@ -128,7 +190,12 @@ def oku(yol: Path, kaynak_cfg: dict[str, Any], etiketler: dict[str, str]
 
     # --- zaman ---
     zaman_sutunu = "acilis_ms" if "acilis_ms" in sutunlar else "zaman_s"
-    ms = _zaman_ms(df[zaman_sutunu], kaynak_cfg["zaman_birimi"], yol)
+    ms, birim_bilgi = _zaman_ms(df[zaman_sutunu], kaynak_cfg["zaman_birimi"], yol)
+
+    if rapor is not None:
+        rapor["baslik_var"] = baslik_var
+        rapor["baslik_yapilandirmayla_uyusuyor"] = baslik_uyusuyor
+        rapor.update(birim_bilgi)
 
     # --- fiyat/hacim ---
     hacim_sutunu = "taban_hacim" if "taban_hacim" in sutunlar else "hacim"

@@ -238,6 +238,63 @@ sayfalamanın ilerleyip ilerlemediği tek başına test edildi.
 
 ---
 
+### S10 — Binance zaman damgası birimini ORTA YERDE değiştirmiş
+
+**Ne oldu.** Binance spot arşivleri **2025-01'den itibaren** zaman damgalarını
+milisaniyeden **mikrosaniyeye** çevirmiş. 2024-12 dosyasında `1733011200000`,
+2025-01 dosyasında `1735689600000000`. Yapılandırmada tek bir
+`zaman_birimi: milisaniye` vardı.
+
+**Neden zordu.** Aynı kaynağın, aynı sembolün, aynı zaman diliminin dosyaları.
+Adım 2 araştırmasında biçim doğrulaması **2024-01** dosyasıyla yapılmıştı ve
+doğruydu. Bir kaynağın biçimini bir kez doğrulamak, o kaynağın **tüm geçmişi**
+için yeterli değil.
+
+Fark edilmeseydi: 2025 ve 2026 verisi **56.000 yılına** tarihlenirdi. Fiyatlar
+doğru, hacimler doğru, satır sayısı doğru — yalnızca tarihler saçma. Ve
+kronolojik sıralama yapıldığı için bu satırlar dosyanın SONUNA giderdi;
+"en yeni veri" gibi görünürlerdi.
+
+**Nasıl yakalandı.** K2 uyarınca konan makul-tarih kapısı (2010–2050). Kapı
+olmasaydı hata sessizdi.
+
+**Kural.** K2. Ek olarak: birim artık **dosya bazında büyüklükten tespit
+ediliyor**, yapılandırmadaki değer yalnızca "beklenen" olarak kullanılıyor ve
+uyuşmazlık künyeye yazılıyor.
+
+---
+
+### S11 — Binance vadeli arşivlerine sonradan CSV başlığı eklenmiş
+
+**Ne oldu.** Binance USDT vadeli arşivleri **2022-01'den itibaren** dosyalara
+`open_time,open,high,...` başlık satırı eklemiş. 2021-12 ve öncesi başlıksız.
+Yapılandırmada tek bir `baslik_satiri: false` vardı.
+
+**Neden zordu.** S10 ile aynı sınıf: aynı kaynak, biçim ortada değişiyor.
+Başlık satırı sayıya çevrilemediği için `NaN` üretirdi; `errors="coerce"` ile
+okunsaydı tek bir bozuk satır olarak veriye karışır ve fark edilmezdi.
+
+**Nasıl yakalandı.** Zaman sütununda katı sayı dönüşümü (`errors="raise"`
+etkisi): "sayıya çevrilemeyen değer" hatası.
+
+**Kural.** K1 + K3. Başlık artık **dosya bazında** tespit ediliyor.
+
+---
+
+### S10–S11 ORTAK DERSİ
+
+> **Bir kaynağın biçimini bir kez doğrulamak yetmez. Kaynaklar biçim değiştirir
+> ve bunu duyurmaz.**
+
+Bu yüzden biçim varsayımları artık:
+1. Yapılandırmada **beklenen** olarak durur, **dayatma** olarak değil.
+2. Her dosyada **fiilen tespit edilir**.
+3. Beklenenle uyuşmazlık **künyeye yazılır** ve log'a uyarı düşer.
+
+Ölçüm sonucu: Binance spot 1h'te 89 dosya milisaniye, 36 dosya mikrosaniye;
+vadelide 96 dosyanın 72'si başlıklı. Bu değişiklikler artık her parquet
+dosyasının künyesinde `bicim_degisiklikleri` altında kayıtlı.
+
 ## ÖRÜNTÜ
 
 Dokuz olayın ortak yanı: **hepsi makul görünen bir sonuç üretti.**
@@ -249,6 +306,8 @@ Dokuz olayın ortak yanı: **hepsi makul görünen bir sonuç üretti.**
 | S6 | "Hetzner veri merkezleri bizi engelliyor" |
 | S7 | "Ölçüm boyunca hiç yeniden başlatma olmadı" |
 | S8 | "Kapanmadan önce hiçbir hata kaydı yok" |
+| S10 | "2025–2026 verisi indi ve işlendi" (gerçekte 56.000 yılına tarihlendi) |
+| S11 | "Dosya okundu, bir satır eksik" (gerçekte başlık satırı veriye karıştı) |
 
 Hiçbiri istisna fırlatmadı. Hiçbiri log'a uyarı yazmadı. Beşi de rapora
 girseydi, sonraki kararlar yanlış temele oturacaktı.

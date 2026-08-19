@@ -1,0 +1,1217 @@
+{
+  "calistirildi_utc": "2026-08-19T11:40:48Z",
+  "kombinasyon_sayisi": 16,
+  "donusturulen": 16,
+  "toplam_satir": 567159,
+  "toplam_bayt": 24329181,
+  "sirasiz_kombinasyonlar": {},
+  "checksum_dogrulanmayan_kombinasyonlar": [
+    "gateio|spot|BTC_USDT|1d",
+    "gateio|spot|BTC_USDT|1h",
+    "gateio|spot|ETH_USDT|1d",
+    "gateio|spot|ETH_USDT|1h",
+    "gateio|usdt_vadeli|BTC_USDT|1d",
+    "gateio|usdt_vadeli|BTC_USDT|1h",
+    "gateio|usdt_vadeli|ETH_USDT|1d",
+    "gateio|usdt_vadeli|ETH_USDT|1h"
+  ],
+  "hatali": {},
+  "kombinasyonlar": {
+    "binance|spot|BTCUSDT|1d": {
+      "durum": "tamam",
+      "dosya": "data\\processed\\binance\\spot\\BTCUSDT\\1d.parquet",
+      "satir": 3288,
+      "girdi_dosya": 125,
+      "okunamayan": [],
+      "checksum_dogrulanan_dosya": 125,
+      "kaynak_checksum_dogrulandi": true,
+      "sira_dogrulamasi": {
+        "satir": 3288,
+        "artan": true,
+        "kesin_artan": true,
+        "geri_adim_sayisi": 0,
+        "tekrarlanan_zaman_damgasi": 0,
+        "ilk_utc": "2017-08-17 00:00:00+00:00",
+        "son_utc": "2026-08-17 00:00:00+00:00",
+        "beklenen_aralik_ms": 86400000,
+        "tam_araliktaki_gecis": 3287,
+        "tam_aralik_orani": 1.0,
+        "bosluk_sayisi": 0,
+        "eksik_mum_tahmini": 0,
+        "tekrar_eden_satir": 0
+      },
+      "bicim_degisiklikleri": {
+        "tespit_edilen_birimler": {
+          "milisaniye": 89,
+          "mikrosaniye": 36
+        },
+        "baslikli_dosya": 0,
+        "baslıksiz_dosya": 125,
+        "yapilandirmayla_uyusmayan_dosya": 36,
+        "uyusmayan_ornekleri": [
+          {
+            "dosya": "BTCUSDT-1d-2025-01.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "BTCUSDT-1d-2025-02.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "BTCUSDT-1d-2025-03.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "BTCUSDT-1d-2025-04.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "BTCUSDT-1d-2025-05.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "BTCUSDT-1d-2025-06.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "BTCUSDT-1d-2025-07.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "BTCUSDT-1d-2025-08.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "BTCUSDT-1d-2025-09.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "BTCUSDT-1d-2025-10.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          }
+        ]
+      },
+      "boyut_bayt": 186250
+    },
+    "binance|spot|BTCUSDT|1h": {
+      "durum": "tamam",
+      "dosya": "data\\processed\\binance\\spot\\BTCUSDT\\1h.parquet",
+      "satir": 78781,
+      "girdi_dosya": 125,
+      "okunamayan": [],
+      "checksum_dogrulanan_dosya": 125,
+      "kaynak_checksum_dogrulandi": true,
+      "sira_dogrulamasi": {
+        "satir": 78781,
+        "artan": true,
+        "kesin_artan": true,
+        "geri_adim_sayisi": 0,
+        "tekrarlanan_zaman_damgasi": 0,
+        "ilk_utc": "2017-08-17 04:00:00+00:00",
+        "son_utc": "2026-08-17 23:00:00+00:00",
+        "beklenen_aralik_ms": 3600000,
+        "tam_araliktaki_gecis": 78751,
+        "tam_aralik_orani": 0.999632,
+        "bosluk_sayisi": 28,
+        "eksik_mum_tahmini": 127,
+        "tekrar_eden_satir": 0
+      },
+      "bicim_degisiklikleri": {
+        "tespit_edilen_birimler": {
+          "milisaniye": 89,
+          "mikrosaniye": 36
+        },
+        "baslikli_dosya": 0,
+        "baslıksiz_dosya": 125,
+        "yapilandirmayla_uyusmayan_dosya": 36,
+        "uyusmayan_ornekleri": [
+          {
+            "dosya": "BTCUSDT-1h-2025-01.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "BTCUSDT-1h-2025-02.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "BTCUSDT-1h-2025-03.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "BTCUSDT-1h-2025-04.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "BTCUSDT-1h-2025-05.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "BTCUSDT-1h-2025-06.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "BTCUSDT-1h-2025-07.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "BTCUSDT-1h-2025-08.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "BTCUSDT-1h-2025-09.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "BTCUSDT-1h-2025-10.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          }
+        ]
+      },
+      "boyut_bayt": 3858074
+    },
+    "binance|spot|ETHUSDT|1d": {
+      "durum": "tamam",
+      "dosya": "data\\processed\\binance\\spot\\ETHUSDT\\1d.parquet",
+      "satir": 3288,
+      "girdi_dosya": 125,
+      "okunamayan": [],
+      "checksum_dogrulanan_dosya": 125,
+      "kaynak_checksum_dogrulandi": true,
+      "sira_dogrulamasi": {
+        "satir": 3288,
+        "artan": true,
+        "kesin_artan": true,
+        "geri_adim_sayisi": 0,
+        "tekrarlanan_zaman_damgasi": 0,
+        "ilk_utc": "2017-08-17 00:00:00+00:00",
+        "son_utc": "2026-08-17 00:00:00+00:00",
+        "beklenen_aralik_ms": 86400000,
+        "tam_araliktaki_gecis": 3287,
+        "tam_aralik_orani": 1.0,
+        "bosluk_sayisi": 0,
+        "eksik_mum_tahmini": 0,
+        "tekrar_eden_satir": 0
+      },
+      "bicim_degisiklikleri": {
+        "tespit_edilen_birimler": {
+          "milisaniye": 89,
+          "mikrosaniye": 36
+        },
+        "baslikli_dosya": 0,
+        "baslıksiz_dosya": 125,
+        "yapilandirmayla_uyusmayan_dosya": 36,
+        "uyusmayan_ornekleri": [
+          {
+            "dosya": "ETHUSDT-1d-2025-01.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "ETHUSDT-1d-2025-02.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "ETHUSDT-1d-2025-03.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "ETHUSDT-1d-2025-04.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "ETHUSDT-1d-2025-05.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "ETHUSDT-1d-2025-06.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "ETHUSDT-1d-2025-07.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "ETHUSDT-1d-2025-08.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "ETHUSDT-1d-2025-09.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "ETHUSDT-1d-2025-10.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          }
+        ]
+      },
+      "boyut_bayt": 174018
+    },
+    "binance|spot|ETHUSDT|1h": {
+      "durum": "tamam",
+      "dosya": "data\\processed\\binance\\spot\\ETHUSDT\\1h.parquet",
+      "satir": 78781,
+      "girdi_dosya": 125,
+      "okunamayan": [],
+      "checksum_dogrulanan_dosya": 125,
+      "kaynak_checksum_dogrulandi": true,
+      "sira_dogrulamasi": {
+        "satir": 78781,
+        "artan": true,
+        "kesin_artan": true,
+        "geri_adim_sayisi": 0,
+        "tekrarlanan_zaman_damgasi": 0,
+        "ilk_utc": "2017-08-17 04:00:00+00:00",
+        "son_utc": "2026-08-17 23:00:00+00:00",
+        "beklenen_aralik_ms": 3600000,
+        "tam_araliktaki_gecis": 78751,
+        "tam_aralik_orani": 0.999632,
+        "bosluk_sayisi": 28,
+        "eksik_mum_tahmini": 127,
+        "tekrar_eden_satir": 0
+      },
+      "bicim_degisiklikleri": {
+        "tespit_edilen_birimler": {
+          "milisaniye": 89,
+          "mikrosaniye": 36
+        },
+        "baslikli_dosya": 0,
+        "baslıksiz_dosya": 125,
+        "yapilandirmayla_uyusmayan_dosya": 36,
+        "uyusmayan_ornekleri": [
+          {
+            "dosya": "ETHUSDT-1h-2025-01.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "ETHUSDT-1h-2025-02.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "ETHUSDT-1h-2025-03.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "ETHUSDT-1h-2025-04.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "ETHUSDT-1h-2025-05.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "ETHUSDT-1h-2025-06.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "ETHUSDT-1h-2025-07.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "ETHUSDT-1h-2025-08.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "ETHUSDT-1h-2025-09.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          },
+          {
+            "dosya": "ETHUSDT-1h-2025-10.zip",
+            "baslik_var": false,
+            "baslik_yapilandirmayla_uyusuyor": true,
+            "tespit_edilen_birim": "mikrosaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": false
+          }
+        ]
+      },
+      "boyut_bayt": 3173165
+    },
+    "binance|usdt_vadeli|BTCUSDT|1d": {
+      "durum": "tamam",
+      "dosya": "data\\processed\\binance\\usdt_vadeli\\BTCUSDT\\1d.parquet",
+      "satir": 2421,
+      "girdi_dosya": 96,
+      "okunamayan": [],
+      "checksum_dogrulanan_dosya": 96,
+      "kaynak_checksum_dogrulandi": true,
+      "sira_dogrulamasi": {
+        "satir": 2421,
+        "artan": true,
+        "kesin_artan": true,
+        "geri_adim_sayisi": 0,
+        "tekrarlanan_zaman_damgasi": 0,
+        "ilk_utc": "2020-01-01 00:00:00+00:00",
+        "son_utc": "2026-08-17 00:00:00+00:00",
+        "beklenen_aralik_ms": 86400000,
+        "tam_araliktaki_gecis": 2420,
+        "tam_aralik_orani": 1.0,
+        "bosluk_sayisi": 0,
+        "eksik_mum_tahmini": 0,
+        "tekrar_eden_satir": 0
+      },
+      "bicim_degisiklikleri": {
+        "tespit_edilen_birimler": {
+          "milisaniye": 96
+        },
+        "baslikli_dosya": 72,
+        "baslıksiz_dosya": 24,
+        "yapilandirmayla_uyusmayan_dosya": 72,
+        "uyusmayan_ornekleri": [
+          {
+            "dosya": "BTCUSDT-1d-2022-01.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "BTCUSDT-1d-2022-02.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "BTCUSDT-1d-2022-03.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "BTCUSDT-1d-2022-04.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "BTCUSDT-1d-2022-05.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "BTCUSDT-1d-2022-06.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "BTCUSDT-1d-2022-07.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "BTCUSDT-1d-2022-08.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "BTCUSDT-1d-2022-09.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "BTCUSDT-1d-2022-10.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          }
+        ]
+      },
+      "boyut_bayt": 141560
+    },
+    "binance|usdt_vadeli|BTCUSDT|1h": {
+      "durum": "tamam",
+      "dosya": "data\\processed\\binance\\usdt_vadeli\\BTCUSDT\\1h.parquet",
+      "satir": 58104,
+      "girdi_dosya": 96,
+      "okunamayan": [],
+      "checksum_dogrulanan_dosya": 96,
+      "kaynak_checksum_dogrulandi": true,
+      "sira_dogrulamasi": {
+        "satir": 58104,
+        "artan": true,
+        "kesin_artan": true,
+        "geri_adim_sayisi": 0,
+        "tekrarlanan_zaman_damgasi": 0,
+        "ilk_utc": "2020-01-01 00:00:00+00:00",
+        "son_utc": "2026-08-17 23:00:00+00:00",
+        "beklenen_aralik_ms": 3600000,
+        "tam_araliktaki_gecis": 58103,
+        "tam_aralik_orani": 1.0,
+        "bosluk_sayisi": 0,
+        "eksik_mum_tahmini": 0,
+        "tekrar_eden_satir": 0
+      },
+      "bicim_degisiklikleri": {
+        "tespit_edilen_birimler": {
+          "milisaniye": 96
+        },
+        "baslikli_dosya": 72,
+        "baslıksiz_dosya": 24,
+        "yapilandirmayla_uyusmayan_dosya": 72,
+        "uyusmayan_ornekleri": [
+          {
+            "dosya": "BTCUSDT-1h-2022-01.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "BTCUSDT-1h-2022-02.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "BTCUSDT-1h-2022-03.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "BTCUSDT-1h-2022-04.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "BTCUSDT-1h-2022-05.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "BTCUSDT-1h-2022-06.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "BTCUSDT-1h-2022-07.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "BTCUSDT-1h-2022-08.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "BTCUSDT-1h-2022-09.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "BTCUSDT-1h-2022-10.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          }
+        ]
+      },
+      "boyut_bayt": 2667180
+    },
+    "binance|usdt_vadeli|ETHUSDT|1d": {
+      "durum": "tamam",
+      "dosya": "data\\processed\\binance\\usdt_vadeli\\ETHUSDT\\1d.parquet",
+      "satir": 2421,
+      "girdi_dosya": 96,
+      "okunamayan": [],
+      "checksum_dogrulanan_dosya": 96,
+      "kaynak_checksum_dogrulandi": true,
+      "sira_dogrulamasi": {
+        "satir": 2421,
+        "artan": true,
+        "kesin_artan": true,
+        "geri_adim_sayisi": 0,
+        "tekrarlanan_zaman_damgasi": 0,
+        "ilk_utc": "2020-01-01 00:00:00+00:00",
+        "son_utc": "2026-08-17 00:00:00+00:00",
+        "beklenen_aralik_ms": 86400000,
+        "tam_araliktaki_gecis": 2420,
+        "tam_aralik_orani": 1.0,
+        "bosluk_sayisi": 0,
+        "eksik_mum_tahmini": 0,
+        "tekrar_eden_satir": 0
+      },
+      "bicim_degisiklikleri": {
+        "tespit_edilen_birimler": {
+          "milisaniye": 96
+        },
+        "baslikli_dosya": 72,
+        "baslıksiz_dosya": 24,
+        "yapilandirmayla_uyusmayan_dosya": 72,
+        "uyusmayan_ornekleri": [
+          {
+            "dosya": "ETHUSDT-1d-2022-01.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "ETHUSDT-1d-2022-02.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "ETHUSDT-1d-2022-03.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "ETHUSDT-1d-2022-04.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "ETHUSDT-1d-2022-05.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "ETHUSDT-1d-2022-06.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "ETHUSDT-1d-2022-07.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "ETHUSDT-1d-2022-08.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "ETHUSDT-1d-2022-09.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "ETHUSDT-1d-2022-10.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          }
+        ]
+      },
+      "boyut_bayt": 137286
+    },
+    "binance|usdt_vadeli|ETHUSDT|1h": {
+      "durum": "tamam",
+      "dosya": "data\\processed\\binance\\usdt_vadeli\\ETHUSDT\\1h.parquet",
+      "satir": 58104,
+      "girdi_dosya": 96,
+      "okunamayan": [],
+      "checksum_dogrulanan_dosya": 96,
+      "kaynak_checksum_dogrulandi": true,
+      "sira_dogrulamasi": {
+        "satir": 58104,
+        "artan": true,
+        "kesin_artan": true,
+        "geri_adim_sayisi": 0,
+        "tekrarlanan_zaman_damgasi": 0,
+        "ilk_utc": "2020-01-01 00:00:00+00:00",
+        "son_utc": "2026-08-17 23:00:00+00:00",
+        "beklenen_aralik_ms": 3600000,
+        "tam_araliktaki_gecis": 58103,
+        "tam_aralik_orani": 1.0,
+        "bosluk_sayisi": 0,
+        "eksik_mum_tahmini": 0,
+        "tekrar_eden_satir": 0
+      },
+      "bicim_degisiklikleri": {
+        "tespit_edilen_birimler": {
+          "milisaniye": 96
+        },
+        "baslikli_dosya": 72,
+        "baslıksiz_dosya": 24,
+        "yapilandirmayla_uyusmayan_dosya": 72,
+        "uyusmayan_ornekleri": [
+          {
+            "dosya": "ETHUSDT-1h-2022-01.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "ETHUSDT-1h-2022-02.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "ETHUSDT-1h-2022-03.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "ETHUSDT-1h-2022-04.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "ETHUSDT-1h-2022-05.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "ETHUSDT-1h-2022-06.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "ETHUSDT-1h-2022-07.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "ETHUSDT-1h-2022-08.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "ETHUSDT-1h-2022-09.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          },
+          {
+            "dosya": "ETHUSDT-1h-2022-10.zip",
+            "baslik_var": true,
+            "baslik_yapilandirmayla_uyusuyor": false,
+            "tespit_edilen_birim": "milisaniye",
+            "yapilandirmadaki_birim": "milisaniye",
+            "uyusuyor": true
+          }
+        ]
+      },
+      "boyut_bayt": 2453364
+    },
+    "gateio|spot|BTC_USDT|1d": {
+      "durum": "tamam",
+      "dosya": "data\\processed\\gateio\\spot\\BTC_USDT\\1d.parquet",
+      "satir": 3482,
+      "girdi_dosya": 115,
+      "okunamayan": [],
+      "checksum_dogrulanan_dosya": 0,
+      "kaynak_checksum_dogrulandi": false,
+      "sira_dogrulamasi": {
+        "satir": 3482,
+        "artan": true,
+        "kesin_artan": true,
+        "geri_adim_sayisi": 0,
+        "tekrarlanan_zaman_damgasi": 0,
+        "ilk_utc": "2017-01-01 00:00:00+00:00",
+        "son_utc": "2026-07-31 00:00:00+00:00",
+        "beklenen_aralik_ms": 86400000,
+        "tam_araliktaki_gecis": 3476,
+        "tam_aralik_orani": 0.998564,
+        "bosluk_sayisi": 5,
+        "eksik_mum_tahmini": 17,
+        "tekrar_eden_satir": 0
+      },
+      "bicim_degisiklikleri": {
+        "tespit_edilen_birimler": {
+          "saniye": 115
+        },
+        "baslikli_dosya": 0,
+        "baslıksiz_dosya": 115,
+        "yapilandirmayla_uyusmayan_dosya": 0,
+        "uyusmayan_ornekleri": []
+      },
+      "boyut_bayt": 186546
+    },
+    "gateio|spot|BTC_USDT|1h": {
+      "durum": "tamam",
+      "dosya": "data\\processed\\gateio\\spot\\BTC_USDT\\1h.parquet",
+      "satir": 77115,
+      "girdi_dosya": 106,
+      "okunamayan": [],
+      "checksum_dogrulanan_dosya": 0,
+      "kaynak_checksum_dogrulandi": false,
+      "sira_dogrulamasi": {
+        "satir": 77115,
+        "artan": true,
+        "kesin_artan": true,
+        "geri_adim_sayisi": 0,
+        "tekrarlanan_zaman_damgasi": 0,
+        "ilk_utc": "2017-10-12 08:00:00+00:00",
+        "son_utc": "2026-07-31 23:00:00+00:00",
+        "beklenen_aralik_ms": 3600000,
+        "tam_araliktaki_gecis": 77102,
+        "tam_aralik_orani": 0.999844,
+        "bosluk_sayisi": 12,
+        "eksik_mum_tahmini": 37,
+        "tekrar_eden_satir": 0
+      },
+      "bicim_degisiklikleri": {
+        "tespit_edilen_birimler": {
+          "saniye": 106
+        },
+        "baslikli_dosya": 0,
+        "baslıksiz_dosya": 106,
+        "yapilandirmayla_uyusmayan_dosya": 0,
+        "uyusmayan_ornekleri": []
+      },
+      "boyut_bayt": 3592434
+    },
+    "gateio|spot|ETH_USDT|1d": {
+      "durum": "tamam",
+      "dosya": "data\\processed\\gateio\\spot\\ETH_USDT\\1d.parquet",
+      "satir": 3483,
+      "girdi_dosya": 115,
+      "okunamayan": [],
+      "checksum_dogrulanan_dosya": 0,
+      "kaynak_checksum_dogrulandi": false,
+      "sira_dogrulamasi": {
+        "satir": 3483,
+        "artan": true,
+        "kesin_artan": true,
+        "geri_adim_sayisi": 0,
+        "tekrarlanan_zaman_damgasi": 0,
+        "ilk_utc": "2017-01-01 00:00:00+00:00",
+        "son_utc": "2026-07-31 00:00:00+00:00",
+        "beklenen_aralik_ms": 86400000,
+        "tam_araliktaki_gecis": 3478,
+        "tam_aralik_orani": 0.998851,
+        "bosluk_sayisi": 4,
+        "eksik_mum_tahmini": 16,
+        "tekrar_eden_satir": 0
+      },
+      "bicim_degisiklikleri": {
+        "tespit_edilen_birimler": {
+          "saniye": 115
+        },
+        "baslikli_dosya": 0,
+        "baslıksiz_dosya": 115,
+        "yapilandirmayla_uyusmayan_dosya": 0,
+        "uyusmayan_ornekleri": []
+      },
+      "boyut_bayt": 181449
+    },
+    "gateio|spot|ETH_USDT|1h": {
+      "durum": "tamam",
+      "dosya": "data\\processed\\gateio\\spot\\ETH_USDT\\1h.parquet",
+      "satir": 77103,
+      "girdi_dosya": 106,
+      "okunamayan": [],
+      "checksum_dogrulanan_dosya": 0,
+      "kaynak_checksum_dogrulandi": false,
+      "sira_dogrulamasi": {
+        "satir": 77103,
+        "artan": true,
+        "kesin_artan": true,
+        "geri_adim_sayisi": 0,
+        "tekrarlanan_zaman_damgasi": 0,
+        "ilk_utc": "2017-10-12 08:00:00+00:00",
+        "son_utc": "2026-07-31 23:00:00+00:00",
+        "beklenen_aralik_ms": 3600000,
+        "tam_araliktaki_gecis": 77085,
+        "tam_aralik_orani": 0.99978,
+        "bosluk_sayisi": 17,
+        "eksik_mum_tahmini": 49,
+        "tekrar_eden_satir": 0
+      },
+      "bicim_degisiklikleri": {
+        "tespit_edilen_birimler": {
+          "saniye": 106
+        },
+        "baslikli_dosya": 0,
+        "baslıksiz_dosya": 106,
+        "yapilandirmayla_uyusmayan_dosya": 0,
+        "uyusmayan_ornekleri": []
+      },
+      "boyut_bayt": 3165313
+    },
+    "gateio|usdt_vadeli|BTC_USDT|1d": {
+      "durum": "tamam",
+      "dosya": "data\\processed\\gateio\\usdt_vadeli\\BTC_USDT\\1d.parquet",
+      "satir": 2417,
+      "girdi_dosya": 80,
+      "okunamayan": [],
+      "checksum_dogrulanan_dosya": 0,
+      "kaynak_checksum_dogrulandi": false,
+      "sira_dogrulamasi": {
+        "satir": 2417,
+        "artan": true,
+        "kesin_artan": true,
+        "geri_adim_sayisi": 0,
+        "tekrarlanan_zaman_damgasi": 0,
+        "ilk_utc": "2019-11-18 00:00:00+00:00",
+        "son_utc": "2026-07-31 00:00:00+00:00",
+        "beklenen_aralik_ms": 86400000,
+        "tam_araliktaki_gecis": 2415,
+        "tam_aralik_orani": 0.999586,
+        "bosluk_sayisi": 1,
+        "eksik_mum_tahmini": 31,
+        "tekrar_eden_satir": 0
+      },
+      "bicim_degisiklikleri": {
+        "tespit_edilen_birimler": {
+          "saniye": 80
+        },
+        "baslikli_dosya": 0,
+        "baslıksiz_dosya": 80,
+        "yapilandirmayla_uyusmayan_dosya": 0,
+        "uyusmayan_ornekleri": []
+      },
+      "boyut_bayt": 124145
+    },
+    "gateio|usdt_vadeli|BTC_USDT|1h": {
+      "durum": "tamam",
+      "dosya": "data\\processed\\gateio\\usdt_vadeli\\BTC_USDT\\1h.parquet",
+      "satir": 58002,
+      "girdi_dosya": 80,
+      "okunamayan": [],
+      "checksum_dogrulanan_dosya": 0,
+      "kaynak_checksum_dogrulandi": false,
+      "sira_dogrulamasi": {
+        "satir": 58002,
+        "artan": true,
+        "kesin_artan": true,
+        "geri_adim_sayisi": 0,
+        "tekrarlanan_zaman_damgasi": 0,
+        "ilk_utc": "2019-11-18 04:00:00+00:00",
+        "son_utc": "2026-07-31 23:00:00+00:00",
+        "beklenen_aralik_ms": 3600000,
+        "tam_araliktaki_gecis": 57998,
+        "tam_aralik_orani": 0.999948,
+        "bosluk_sayisi": 3,
+        "eksik_mum_tahmini": 746,
+        "tekrar_eden_satir": 0
+      },
+      "bicim_degisiklikleri": {
+        "tespit_edilen_birimler": {
+          "saniye": 80
+        },
+        "baslikli_dosya": 0,
+        "baslıksiz_dosya": 80,
+        "yapilandirmayla_uyusmayan_dosya": 0,
+        "uyusmayan_ornekleri": []
+      },
+      "boyut_bayt": 2254121
+    },
+    "gateio|usdt_vadeli|ETH_USDT|1d": {
+      "durum": "tamam",
+      "dosya": "data\\processed\\gateio\\usdt_vadeli\\ETH_USDT\\1d.parquet",
+      "satir": 2415,
+      "girdi_dosya": 80,
+      "okunamayan": [],
+      "checksum_dogrulanan_dosya": 0,
+      "kaynak_checksum_dogrulandi": false,
+      "sira_dogrulamasi": {
+        "satir": 2415,
+        "artan": true,
+        "kesin_artan": true,
+        "geri_adim_sayisi": 0,
+        "tekrarlanan_zaman_damgasi": 0,
+        "ilk_utc": "2019-11-20 00:00:00+00:00",
+        "son_utc": "2026-07-31 00:00:00+00:00",
+        "beklenen_aralik_ms": 86400000,
+        "tam_araliktaki_gecis": 2413,
+        "tam_aralik_orani": 0.999586,
+        "bosluk_sayisi": 1,
+        "eksik_mum_tahmini": 31,
+        "tekrar_eden_satir": 0
+      },
+      "bicim_degisiklikleri": {
+        "tespit_edilen_birimler": {
+          "saniye": 80
+        },
+        "baslikli_dosya": 0,
+        "baslıksiz_dosya": 80,
+        "yapilandirmayla_uyusmayan_dosya": 0,
+        "uyusmayan_ornekleri": []
+      },
+      "boyut_bayt": 119430
+    },
+    "gateio|usdt_vadeli|ETH_USDT|1h": {
+      "durum": "tamam",
+      "dosya": "data\\processed\\gateio\\usdt_vadeli\\ETH_USDT\\1h.parquet",
+      "satir": 57954,
+      "girdi_dosya": 80,
+      "okunamayan": [],
+      "checksum_dogrulanan_dosya": 0,
+      "kaynak_checksum_dogrulandi": false,
+      "sira_dogrulamasi": {
+        "satir": 57954,
+        "artan": true,
+        "kesin_artan": true,
+        "geri_adim_sayisi": 0,
+        "tekrarlanan_zaman_damgasi": 0,
+        "ilk_utc": "2019-11-20 06:00:00+00:00",
+        "son_utc": "2026-07-31 23:00:00+00:00",
+        "beklenen_aralik_ms": 3600000,
+        "tam_araliktaki_gecis": 57952,
+        "tam_aralik_orani": 0.999983,
+        "bosluk_sayisi": 1,
+        "eksik_mum_tahmini": 744,
+        "tekrar_eden_satir": 0
+      },
+      "bicim_degisiklikleri": {
+        "tespit_edilen_birimler": {
+          "saniye": 80
+        },
+        "baslikli_dosya": 0,
+        "baslıksiz_dosya": 80,
+        "yapilandirmayla_uyusmayan_dosya": 0,
+        "uyusmayan_ornekleri": []
+      },
+      "boyut_bayt": 1914846
+    }
+  }
+}
