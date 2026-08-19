@@ -1,8 +1,8 @@
 {
-  "calistirildi_utc": "2026-08-19T11:44:37Z",
+  "calistirildi_utc": "2026-08-19T12:06:30Z",
   "kural": "K6 — docs/sessiz_hata_kurallari.md",
-  "toplam_test": 114,
-  "gecen": 114,
+  "toplam_test": 129,
+  "gecen": 129,
   "kalan": 0,
   "tum_moduller_guvenilir": true,
   "moduller": [
@@ -1036,6 +1036,153 @@
           "beklenen": 2,
           "alinan": 2,
           "gerekce": "iki satır korunmalı"
+        }
+      ]
+    },
+    {
+      "modul": "saglik_kapilari",
+      "toplam": 15,
+      "gecen": 15,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "saglik_kapilari",
+          "test": "dönem YYYY-MM-DD",
+          "gecti": true,
+          "beklenen": [
+            "2026-08-17",
+            true
+          ],
+          "alinan": [
+            "2026-08-17",
+            true
+          ],
+          "gerekce": "günlük dosya etiketi"
+        },
+        {
+          "modul": "saglik_kapilari",
+          "test": "dönem YYYY-MM",
+          "gecti": true,
+          "beklenen": [
+            "2026-07-01",
+            false
+          ],
+          "alinan": [
+            "2026-07-01",
+            false
+          ],
+          "gerekce": "Binance aylık etiketi"
+        },
+        {
+          "modul": "saglik_kapilari",
+          "test": "dönem YYYYMM",
+          "gecti": true,
+          "beklenen": [
+            "2026-07-01",
+            false
+          ],
+          "alinan": [
+            "2026-07-01",
+            false
+          ],
+          "gerekce": "Gate.io aylık etiketi"
+        },
+        {
+          "modul": "saglik_kapilari",
+          "test": "bilinmeyen dönem None",
+          "gecti": true,
+          "beklenen": null,
+          "alinan": null,
+          "gerekce": "K1: tanınmayan biçim tahmin edilmez, None döner"
+        },
+        {
+          "modul": "saglik_kapilari",
+          "test": "S10 imzası YAKALANDI",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "veri 2024-12'de bitiyor ama 2026-07'ye kadar dosya var — kapı kalmalı"
+        },
+        {
+          "modul": "saglik_kapilari",
+          "test": "kapı sebebi yazıldı",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": "'Veri 2024-12-31T00:00:00Z tarihinde bitiyor ama en geç indirilen dönem 2026-07-01. Aradaki fark 578.0 gün. Bu, dosyaların bir kısmının okunamadığına ya da biçi…",
+          "gerekce": "neden kaldığı açıkça belirtilmeli"
+        },
+        {
+          "modul": "saglik_kapilari",
+          "test": "bitiş sapması büyük",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "yaklaşık 1.5 yıllık eksik kapsam ölçülmeli"
+        },
+        {
+          "modul": "saglik_kapilari",
+          "test": "tam kapsamda kapı GEÇİYOR",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "yanlış alarm olmamalı: veri indirilen son döneme kadar gidiyor"
+        },
+        {
+          "modul": "saglik_kapilari",
+          "test": "kapsama oranı ~1",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "günlük veride beklenen mum sayısı gerçekleşene yakın olmalı"
+        },
+        {
+          "modul": "saglik_kapilari",
+          "test": "hacim ölçek sıçraması YAKALANDI",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "1000 kat hacim düşüşü piyasa hareketi olamaz"
+        },
+        {
+          "modul": "saglik_kapilari",
+          "test": "sıçrama hacim sütununda",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "hangi sütunun sıçradığı belirtilmeli"
+        },
+        {
+          "modul": "saglik_kapilari",
+          "test": "normal piyasa hareketi işaretlenmiyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "2 kat fiyat/hacim artışı gerçek piyasada olur; yanlış alarm olmamalı"
+        },
+        {
+          "modul": "saglik_kapilari",
+          "test": "ondalık hassasiyet sıçraması YAKALANDI",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "1 haneden 6 haneye geçiş piyasa hareketi değil, kaynak değişikliği"
+        },
+        {
+          "modul": "saglik_kapilari",
+          "test": "hassasiyet sıçraması kaydedildi",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "ayrı bir liste olarak raporlanmalı"
+        },
+        {
+          "modul": "saglik_kapilari",
+          "test": "sabit hassasiyette yanlış alarm yok",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "ondalık hane değişmiyorsa işaretlenmemeli"
         }
       ]
     }

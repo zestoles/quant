@@ -79,6 +79,34 @@ Bir modülle ölçüm yapmadan önce, o modülün **cevabı önceden bilinen** b
 
 > **Kendi aracına güvenmeden onunla ölçüm yapma.**
 
+**Test eskirse gevşetilmez.** Bir test kalıyorsa iki ihtimal vardır: kod
+bozuktur, ya da davranış bilerek değişmiştir. İkincisi ise test yeni davranışa
+göre yeniden yazılır ve **neden değiştiği gerekçesiyle** kaydedilir. "Test
+kaldı, testi değiştireyim" refleksi yasaktır; hangi tarafın yanlış olduğu
+araştırılmadan test değiştirilmez.
+
+
+### K7 — Dış kaynakların biçimi zamanla değişir ve bu duyurulmaz
+
+**Bir kaynağı bir kez doğrulamak, o kaynağın tüm geçmişini doğrulamak
+değildir.** Aynı borsanın, aynı sembolün, aynı zaman diliminin arşivi, farklı
+dönemlerde farklı biçimde olabilir.
+
+- Biçim varsayımları yapılandırmada **"beklenen"** olarak tutulur, **"dayatma"**
+  olarak değil.
+- Her dosyada biçim **fiilen tespit edilir**: başlık satırı var mı, zaman
+  damgasının birimi ne, sütun sırası tutuyor mu, satırlar hangi yönde sıralı.
+- Beklenenle uyuşmazlık **kaydedilir** — log'a uyarı, künyeye alan. Sessizce
+  düzeltilip geçilmez; düzeltildiği de yazılır.
+- Doğrulama örneği **rastgele bir dosya** değil, **dönem dönem** seçilir:
+  en eski, orta ve en yeni. Tek bir dosyadan çıkarılan biçim, arşivin
+  tamamı için delil sayılmaz.
+
+Bu kural S10 ve S11'den sonra kondu: Binance zaman damgası birimini 2025-01'de
+milisaniyeden mikrosaniyeye çevirmiş, vadeli arşivlerine 2022-01'de CSV başlığı
+eklemişti. Adım 2'deki biçim doğrulaması **2024-01** dosyasıyla yapılmış ve
+doğru sonuç vermişti — ama o dosya, arşivin geri kalanını temsil etmiyordu.
+
 ---
 
 ## YAŞANMIŞ SESSİZ HATALAR

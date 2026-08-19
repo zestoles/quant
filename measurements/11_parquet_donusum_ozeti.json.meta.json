@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-19T11:40:48Z",
+  "uretildi_utc": "2026-08-19T12:04:00Z",
   "script": "11_parquet_donustur",
   "aciklama": "Parquet dönüşüm özeti",
   "komut_satiri": "scripts/11_parquet_donustur.py --zaman-dilimi 1h 1d --kaynak binance gateio --yeniden",
@@ -455,29 +455,33 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "b1925aa9a7c8fb5f675356c34c3cde3081cb8dbf",
+    "commit": "08d5cf4a37dd0fa52355f1172384f7d53c7a3b1a",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
+      {
+        "durum": " M",
+        "yol": "docs/sessiz_hata_kurallari.md"
+      },
       {
         "durum": " M",
         "yol": "measurements/03_dayaniklilik_sondalar.jsonl"
       },
       {
         "durum": " M",
-        "yol": "src/quant/okuyucu.py"
-      },
-      {
-        "durum": "??",
         "yol": "measurements/11_parquet_donusum_ozeti.json"
       },
       {
-        "durum": "??",
+        "durum": " M",
         "yol": "measurements/11_parquet_donusum_ozeti.json.meta.json"
       },
       {
-        "durum": "??",
+        "durum": " M",
         "yol": "scripts/11_parquet_donustur.py"
+      },
+      {
+        "durum": "??",
+        "yol": "src/quant/saglik.py"
       }
     ]
   },
@@ -498,7 +502,7 @@
   },
   "cikti": {
     "yol": "11_parquet_donusum_ozeti.json",
-    "sha256": "38bc23f235ddc94222b590c71fa2cd4c58b08bc0cf01e18a27c71e3157802c72",
-    "boyut_bayt": 40841
+    "sha256": "560156fce7e17e1e0c811c23813960dacd68a5635605f676bef440da7acf542d",
+    "boyut_bayt": 77400
   }
 }

@@ -32,7 +32,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from quant import config as konfig
-from quant import logging_setup, okuyucu, provenance
+from quant import logging_setup, okuyucu, provenance, saglik
 
 SCRIPT_ADI = "11_parquet_donustur"
 
@@ -151,6 +151,29 @@ def donustur(grup_anahtari: tuple, kayitlar: list[dict], cfg, kaynaklar: dict,
     tekrar = df["acilis_zamani_ms"].duplicated(keep=False)
     sira["tekrar_eden_satir"] = int(tekrar.sum())
 
+    # --- OTOMATİK SAĞLIK KAPILARI (K7) ---
+    donemler = [k["etiketler"]["donem"] for k in kayitlar
+                if k["dosya"] not in {o["dosya"] for o in okunamayan}]
+    birimler_liste = [k["etiketler"].get("birim", "aylik") for k in kayitlar]
+    kapsam = saglik.kapsam_kapisi(df, zd, donemler, birimler_liste)
+    olcek = saglik.olcek_kapisi(df)
+    if not kapsam["gecti"]:
+        log.error("  %s|%s|%s|%s KAPSAM KAPISI KALDI: %s",
+                  kaynak, piyasa, sembol, zd, kapsam["sebep"])
+    if not olcek["gecti"]:
+        for hs in olcek.get("hassasiyet_sicramalari", [])[:3]:
+            log.error("  %s|%s|%s|%s ONDALIK HASSASİYET SIÇRAMASI: %s sütunu "
+                      "%s -> %s ortalama hane %.2f -> %.2f",
+                      kaynak, piyasa, sembol, zd, hs["sutun"],
+                      hs["onceki_ay"], hs["ay"], hs["onceki_ortalama_hane"],
+                      hs["ortalama_hane"])
+        for sc in olcek["sicramalar"][:3]:
+            log.error("  %s|%s|%s|%s ÖLÇEK SIÇRAMASI: %s sütunu %s -> %s "
+                      "medyan %.6g -> %.6g (x%.4g)",
+                      kaynak, piyasa, sembol, zd, sc["sutun"],
+                      sc["onceki_ay"], sc["ay"], sc["onceki_medyan"],
+                      sc["medyan"], sc["oran"])
+
     # --- biçim değişiklikleri: kaynak içinde birim/başlık DEĞİŞMİŞ olabilir ---
     from collections import Counter
     birimler = Counter(r.get("tespit_edilen_birim") for r in bicim_raporlari)
@@ -194,7 +217,8 @@ def donustur(grup_anahtari: tuple, kayitlar: list[dict], cfg, kaynaklar: dict,
             "tam_config": cfg.ham,
         },
         ek={"sira_dogrulamasi": sira, "okunamayan": okunamayan[:50],
-            "bicim_degisiklikleri": bicim_ozeti},
+            "bicim_degisiklikleri": bicim_ozeti,
+            "kapsam_kapisi": kapsam, "olcek_kapisi": olcek},
     )
 
     tablo = pa.Table.from_pandas(df, preserve_index=False)
@@ -217,7 +241,8 @@ def donustur(grup_anahtari: tuple, kayitlar: list[dict], cfg, kaynaklar: dict,
         cikti=hedef,
         ek={"sira_dogrulamasi": sira, "okunamayan": okunamayan[:50],
             "kaynak_checksum_dogrulandi": tumu_dogrulandi,
-            "bicim_degisiklikleri": bicim_ozeti}))
+            "bicim_degisiklikleri": bicim_ozeti,
+            "kapsam_kapisi": kapsam, "olcek_kapisi": olcek}))
 
     log.info("  %-8s %-12s %-8s %-3s : %7d satır  %s..%s  "
              "checksum=%s  boşluk=%s",
@@ -237,6 +262,8 @@ def donustur(grup_anahtari: tuple, kayitlar: list[dict], cfg, kaynaklar: dict,
         "kaynak_checksum_dogrulandi": tumu_dogrulandi,
         "sira_dogrulamasi": sira,
         "bicim_degisiklikleri": bicim_ozeti,
+        "kapsam_kapisi": kapsam,
+        "olcek_kapisi": olcek,
         "boyut_bayt": hedef.stat().st_size,
     }
 
@@ -290,6 +317,13 @@ def main() -> int:
     dogrulanmayan = [a for a, v in sonuclar.items()
                      if v.get("durum") == "tamam"
                      and not v.get("kaynak_checksum_dogrulandi")]
+    kapsam_kalan = {a: v["kapsam_kapisi"] for a, v in sonuclar.items()
+                    if v.get("durum") == "tamam"
+                    and not v["kapsam_kapisi"]["gecti"]}
+    olcek_kalan = {a: {"buyukluk": v["olcek_kapisi"]["sicramalar"],
+                       "hassasiyet": v["olcek_kapisi"].get("hassasiyet_sicramalari", [])}
+                   for a, v in sonuclar.items()
+                   if v.get("durum") == "tamam" and not v["olcek_kapisi"]["gecti"]}
 
     ozet = {
         "calistirildi_utc": provenance.simdi_utc(),
@@ -298,6 +332,8 @@ def main() -> int:
         "toplam_satir": sum(v["satir"] for v in tamam),
         "toplam_bayt": sum(v["boyut_bayt"] for v in tamam),
         "sirasiz_kombinasyonlar": sirasiz,
+        "kapsam_kapisi_kalanlar": kapsam_kalan,
+        "olcek_kapisi_kalanlar": olcek_kalan,
         "checksum_dogrulanmayan_kombinasyonlar": dogrulanmayan,
         "hatali": hatali,
         "kombinasyonlar": sonuclar,
@@ -320,10 +356,16 @@ def main() -> int:
                     len(dogrulanmayan), dogrulanmayan[:4])
     if sirasiz:
         log.error("SIRASIZ %d kombinasyon: %s", len(sirasiz), list(sirasiz)[:4])
+    if kapsam_kalan:
+        log.error("KAPSAM KAPISI KALAN %d kombinasyon: %s",
+                  len(kapsam_kalan), list(kapsam_kalan)[:4])
+    if olcek_kalan:
+        log.error("ÖLÇEK SIÇRAMASI olan %d kombinasyon: %s",
+                  len(olcek_kalan), list(olcek_kalan)[:4])
     if hatali:
         log.error("HATALI %d kombinasyon: %s", len(hatali), list(hatali)[:4])
     log.info("Özet: %s", hedef)
-    return 0 if not (hatali or sirasiz) else 1
+    return 0 if not (hatali or sirasiz or kapsam_kalan) else 1
 
 
 if __name__ == "__main__":

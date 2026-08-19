@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-19T11:44:37Z",
+  "uretildi_utc": "2026-08-19T12:06:30Z",
   "script": "08_modul_oz_testleri",
   "aciklama": "Ölçüm modüllerinin bilinen cevaplı öz-testleri",
   "komut_satiri": "scripts/08_modul_oz_testleri.py",
@@ -447,7 +447,7 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "b1925aa9a7c8fb5f675356c34c3cde3081cb8dbf",
+    "commit": "08d5cf4a37dd0fa52355f1172384f7d53c7a3b1a",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
@@ -469,23 +469,23 @@
       },
       {
         "durum": " M",
+        "yol": "measurements/11_parquet_donusum_ozeti.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/11_parquet_donusum_ozeti.json.meta.json"
+      },
+      {
+        "durum": " M",
         "yol": "scripts/08_modul_oz_testleri.py"
       },
       {
         "durum": " M",
-        "yol": "src/quant/okuyucu.py"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/11_parquet_donusum_ozeti.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/11_parquet_donusum_ozeti.json.meta.json"
-      },
-      {
-        "durum": "??",
         "yol": "scripts/11_parquet_donustur.py"
+      },
+      {
+        "durum": "??",
+        "yol": "src/quant/saglik.py"
       }
     ]
   },
@@ -506,7 +506,7 @@
   },
   "cikti": {
     "yol": "08_modul_oz_testleri.json",
-    "sha256": "975cb414f671419eda9351b2017d964818049f55c13d640cd3725079b7daadab",
-    "boyut_bayt": 32051
+    "sha256": "0a7516b6b83feb28a123b0754547113a5cc925a474ca169970bf0bd396a5be4a",
+    "boyut_bayt": 36581
   }
 }

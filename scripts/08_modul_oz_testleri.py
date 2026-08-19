@@ -19,6 +19,7 @@ Test edilenler ve bilinen cevapları:
  10. JSONL kaydı              — yazılan satır sayısı ve oturum ayrımı
  11. Manifest journal         — anlık görüntü yazılmadan ölmede kayıt kaybı yok (TK-1)
  12. Okuyucu                  — üç kaynağın gerçek satırları, elle doğrulanmış değerler
+ 13. Sağlık kapıları          — S10 imzasını yakalıyor VE yanlış alarm vermiyor (K7)
 
 Çıktı:
     measurements/08_modul_oz_testleri.json
@@ -709,6 +710,115 @@ def test_okuyucu(log, cfg) -> Dogrulayici:
     return d
 
 
+
+# --------------------------------------------------------------------------
+# 13. Sağlık kapıları — kapsam ve ölçek (K7)
+# --------------------------------------------------------------------------
+
+def test_saglik(log, cfg) -> Dogrulayici:
+    """S10'un imzasını otomatik yakalıyor mu, ve YANLIŞ ALARM veriyor mu?
+
+    Bir dedektörün iki yönü de sınanır: gerçek sorunu yakalaması VE normal
+    veriyi sorun sanmaması. Yalnızca ilkini sınamak, her şeye "sorun" diyen
+    bir dedektörü de geçirir.
+    """
+    import numpy as np
+    import pandas as pd
+    from quant import saglik
+
+    d = Dogrulayici("saglik_kapilari", log)
+
+    def cerceve(bas: str, gun: int, fiyat: float = 100.0, hacim: float = 10.0,
+                ondalik: int = 2) -> pd.DataFrame:
+        ms = pd.date_range(bas, periods=gun, freq="D", tz="UTC")
+        # DİKKAT (S3 dersi): pandas 3.x'te DatetimeIndex çözünürlüğü ns
+        # OLMAYABİLİR; `astype("int64") // 10**6` varsayımı değerleri 1970'e
+        # düşürüyordu. Epoch milisaniye açıkça hesaplanır, çözünürlükten
+        # bağımsız olarak.
+        epoch_ms = [int(t.timestamp() * 1000) for t in ms]
+        return pd.DataFrame({
+            "acilis_zamani_ms": epoch_ms,
+            "acilis_zamani_utc": ms,
+            "acilis": np.round(np.linspace(fiyat, fiyat * 1.1, gun), ondalik),
+            "yuksek": np.round(np.linspace(fiyat, fiyat * 1.1, gun) * 1.01, ondalik),
+            "dusuk": np.round(np.linspace(fiyat, fiyat * 1.1, gun) * 0.99, ondalik),
+            "kapanis": np.round(np.linspace(fiyat, fiyat * 1.1, gun), ondalik),
+            "hacim": np.linspace(hacim, hacim * 1.2, gun),
+        })
+
+    # ---- dönem etiketi ayrıştırma: üç biçim + bilinmeyen ----
+    d.esit("dönem YYYY-MM-DD", saglik._donem_normalle("2026-08-17"),
+           ("2026-08-17", True), "günlük dosya etiketi")
+    d.esit("dönem YYYY-MM", saglik._donem_normalle("2026-07"),
+           ("2026-07-01", False), "Binance aylık etiketi")
+    d.esit("dönem YYYYMM", saglik._donem_normalle("202607"),
+           ("2026-07-01", False), "Gate.io aylık etiketi")
+    d.esit("bilinmeyen dönem None", saglik._donem_normalle("2026/07"), None,
+           "K1: tanınmayan biçim tahmin edilmez, None döner")
+
+    # ---- KAPSAM KAPISI: S10'un imzası ----
+    # 2017-08'den 2026-07'ye kadar dosya indirilmiş ama veri 2024-12'de bitiyor.
+    donemler = [f"{y}-{m:02d}" for y in range(2017, 2027) for m in range(1, 13)
+                if (y, m) >= (2017, 8) and (y, m) <= (2026, 7)]
+    erken_gun = (pd.Timestamp("2024-12-31", tz="UTC")
+                 - pd.Timestamp("2017-08-01", tz="UTC")).days + 1
+    erken_biten = cerceve("2017-08-01", erken_gun)  # 2024-12-31'de biter
+    k = saglik.kapsam_kapisi(erken_biten, "1d", donemler, ["aylik"] * len(donemler))
+    d.yanlis("S10 imzası YAKALANDI", k["gecti"],
+             "veri 2024-12'de bitiyor ama 2026-07'ye kadar dosya var — kapı kalmalı")
+    d.dogru("kapı sebebi yazıldı", k.get("sebep"),
+            "neden kaldığı açıkça belirtilmeli")
+    d.dogru("bitiş sapması büyük", k["bitis_sapmasi_gun"] > 500,
+            "yaklaşık 1.5 yıllık eksik kapsam ölçülmeli")
+
+    # YANLIŞ ALARM kontrolü: veri son döneme kadar gidiyorsa kapı GEÇMELİ
+    gun_sayisi = (pd.Timestamp("2026-08-17", tz="UTC")
+                  - pd.Timestamp("2017-08-01", tz="UTC")).days + 1
+    tam = cerceve("2017-08-01", gun_sayisi)        # 2026-08-17'ye kadar
+    donem2 = donemler + ["2026-08-17"]
+    k2 = saglik.kapsam_kapisi(tam, "1d", donem2, ["aylik"] * len(donem2))
+    d.dogru("tam kapsamda kapı GEÇİYOR", k2["gecti"],
+            "yanlış alarm olmamalı: veri indirilen son döneme kadar gidiyor")
+    d.dogru("kapsama oranı ~1", 0.95 <= k2["kapsama_orani"] <= 1.05,
+            "günlük veride beklenen mum sayısı gerçekleşene yakın olmalı")
+
+    # ---- ÖLÇEK KAPISI: hacim sıçraması ----
+    a = cerceve("2020-01-01", 60, hacim=10000.0)
+    b = cerceve("2020-03-01", 60, hacim=10.0)      # 1000 kat düşüş
+    k3 = saglik.olcek_kapisi(pd.concat([a, b], ignore_index=True))
+    d.yanlis("hacim ölçek sıçraması YAKALANDI", k3["gecti"],
+             "1000 kat hacim düşüşü piyasa hareketi olamaz")
+    d.dogru("sıçrama hacim sütununda", any(s["sutun"] == "hacim"
+                                           for s in k3["sicramalar"]),
+            "hangi sütunun sıçradığı belirtilmeli")
+
+    # YANLIŞ ALARM: normal piyasa hareketi (2 kat) işaretlenmemeli
+    c = cerceve("2020-01-01", 60, fiyat=100.0, hacim=100.0)
+    e = cerceve("2020-03-01", 60, fiyat=200.0, hacim=200.0)   # 2 kat
+    k4 = saglik.olcek_kapisi(pd.concat([c, e], ignore_index=True))
+    d.dogru("normal piyasa hareketi işaretlenmiyor", k4["gecti"],
+            "2 kat fiyat/hacim artışı gerçek piyasada olur; yanlış alarm olmamalı")
+
+    # ---- ONDALIK HASSASİYET sıçraması (Gate.io 2017-10 imzası) ----
+    f = cerceve("2017-08-01", 60, fiyat=300.0, ondalik=1)
+    g2 = cerceve("2017-10-01", 60, fiyat=300.0, ondalik=6)
+    k5 = saglik.olcek_kapisi(pd.concat([f, g2], ignore_index=True))
+    d.yanlis("ondalık hassasiyet sıçraması YAKALANDI", k5["gecti"],
+             "1 haneden 6 haneye geçiş piyasa hareketi değil, kaynak değişikliği")
+    d.dogru("hassasiyet sıçraması kaydedildi",
+            len(k5.get("hassasiyet_sicramalari", [])) > 0,
+            "ayrı bir liste olarak raporlanmalı")
+
+    # YANLIŞ ALARM: sabit hassasiyet işaretlenmemeli
+    h = cerceve("2020-01-01", 60, fiyat=100.0, ondalik=2)
+    i2 = cerceve("2020-03-01", 60, fiyat=110.0, ondalik=2)
+    k6 = saglik.olcek_kapisi(pd.concat([h, i2], ignore_index=True))
+    d.dogru("sabit hassasiyette yanlış alarm yok", k6["gecti"],
+            "ondalık hane değişmiyorsa işaretlenmemeli")
+
+    return d
+
+
 def main() -> int:
     cfg = konfig.yukle()
     log = logging_setup.kur(cfg, SCRIPT_ADI)
@@ -730,6 +840,7 @@ def main() -> int:
         ("kayit", lambda: test_kayit(log, cfg)),
         ("manifest_journal", lambda: test_manifest_journal(log, cfg)),
         ("okuyucu", lambda: test_okuyucu(log, cfg)),
+        ("saglik", lambda: test_saglik(log, cfg)),
     ]:
         log.info("")
         log.info("--- %s ---", ad)
