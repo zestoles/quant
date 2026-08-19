@@ -1,17 +1,16 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-19T12:04:00Z",
+  "uretildi_utc": "2026-08-19T15:17:11Z",
   "script": "11_parquet_donustur",
   "aciklama": "Parquet dönüşüm özeti",
-  "komut_satiri": "scripts/11_parquet_donustur.py --zaman-dilimi 1h 1d --kaynak binance gateio --yeniden",
+  "komut_satiri": "scripts/11_parquet_donustur.py --zaman-dilimi 1h 1d --kaynak kucoin --yeniden",
   "parametreler": {
     "zaman_dilimi": [
       "1h",
       "1d"
     ],
     "kaynak": [
-      "binance",
-      "gateio"
+      "kucoin"
     ],
     "tam_config": {
       "proje": {
@@ -117,7 +116,22 @@
               "usdt_vadeli": {
                 "yol": "data/futures/daily/klines",
                 "fiili_baslangic": "2023-01-01",
-                "sembol_soneki": "M"
+                "sembol_soneki": "M",
+                "bicim": {
+                  "zaman_birimi": "milisaniye",
+                  "sutunlar": [
+                    "zaman_s",
+                    "acilis",
+                    "yuksek",
+                    "dusuk",
+                    "kapanis",
+                    "hacim"
+                  ],
+                  "baslik_satiri": true,
+                  "ters_kronolojik": true,
+                  "hacim_birimi": "kontrat",
+                  "hacim_notu": "Vadeli hacim KONTRAT cinsindendir, taban varlık değil. Spot hacmiyle doğrudan karşılaştırılamaz."
+                }
               }
             },
             "semboller": [
@@ -455,17 +469,49 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "08d5cf4a37dd0fa52355f1172384f7d53c7a3b1a",
+    "commit": "25f4601e8d86543f1ad09c68e69ee3bcf6f36a23",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
       {
         "durum": " M",
-        "yol": "docs/sessiz_hata_kurallari.md"
+        "yol": "config/config.yaml"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_durum.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_olaylar.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_olaylar.jsonl.meta.json"
       },
       {
         "durum": " M",
         "yol": "measurements/03_dayaniklilik_sondalar.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_sondalar.jsonl.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/09_indirme_ozeti.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/09_indirme_ozeti.json.meta.json"
       },
       {
         "durum": " M",
@@ -480,8 +526,28 @@
         "yol": "scripts/11_parquet_donustur.py"
       },
       {
-        "durum": "??",
+        "durum": " M",
+        "yol": "src/quant/okuyucu.py"
+      },
+      {
+        "durum": " M",
         "yol": "src/quant/saglik.py"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/12_capraz_dogrulama.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/12_capraz_dogrulama.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/12_capraz_dogrulama.py"
+      },
+      {
+        "durum": "??",
+        "yol": "src/quant/guven.py"
       }
     ]
   },
@@ -502,7 +568,7 @@
   },
   "cikti": {
     "yol": "11_parquet_donusum_ozeti.json",
-    "sha256": "560156fce7e17e1e0c811c23813960dacd68a5635605f676bef440da7acf542d",
-    "boyut_bayt": 77400
+    "sha256": "c27499b4b51e7c7547c047acda798fe46c041507c9639dc1c1704f5da9c936d6",
+    "boyut_bayt": 28337
   }
 }

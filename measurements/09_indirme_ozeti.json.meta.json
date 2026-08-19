@@ -1,13 +1,12 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-19T11:29:20Z",
+  "uretildi_utc": "2026-08-19T12:39:37Z",
   "script": "09_veri_indir",
   "aciklama": "Toplu arşiv indirme özeti",
-  "komut_satiri": "scripts/09_veri_indir.py --kaynak binance gateio --zaman-dilimi 1h 1d",
+  "komut_satiri": "scripts/09_veri_indir.py --kaynak kucoin --zaman-dilimi 1h 1d",
   "parametreler": {
     "kaynak": [
-      "binance",
-      "gateio"
+      "kucoin"
     ],
     "zaman_dilimi": [
       "1h",
@@ -457,29 +456,49 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "c7c00ce9c687d65d6ec2df00d887f3f765bb41d6",
+    "commit": "25f4601e8d86543f1ad09c68e69ee3bcf6f36a23",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
-      {
-        "durum": " M",
-        "yol": "config/config.yaml"
-      },
       {
         "durum": " M",
         "yol": "measurements/03_dayaniklilik_sondalar.jsonl"
       },
       {
         "durum": " M",
-        "yol": "src/quant/is_listesi.py"
-      },
-      {
-        "durum": "??",
         "yol": "measurements/09_indirme_ozeti.json"
       },
       {
+        "durum": " M",
+        "yol": "measurements/11_parquet_donusum_ozeti.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/11_parquet_donusum_ozeti.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "scripts/11_parquet_donustur.py"
+      },
+      {
+        "durum": " M",
+        "yol": "src/quant/saglik.py"
+      },
+      {
         "durum": "??",
-        "yol": "measurements/09_indirme_ozeti.json.meta.json"
+        "yol": "measurements/12_capraz_dogrulama.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/12_capraz_dogrulama.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/12_capraz_dogrulama.py"
+      },
+      {
+        "durum": "??",
+        "yol": "src/quant/guven.py"
       }
     ]
   },
@@ -500,7 +519,7 @@
   },
   "cikti": {
     "yol": "09_indirme_ozeti.json",
-    "sha256": "fa65ee1bd62be26046fe2284e1a8451d0eafe4528f42973e05d379b39768430b",
-    "boyut_bayt": 481
+    "sha256": "db28e0572e5d14b82c948e1ca24eb0bbfb759e46add67be57fc300482970c8dd",
+    "boyut_bayt": 492
   }
 }

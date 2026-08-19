@@ -67,7 +67,8 @@ def _ms_to_utc(ms: int) -> str:
 
 
 def kapsam_kapisi(df: pd.DataFrame, zd: str, donemler: list[str],
-                  birimler: list[str]) -> dict[str, Any]:
+                  birimler: list[str], okunamayan: int = 0,
+                  toplam_dosya: int | None = None) -> dict[str, Any]:
     """İndirilen dönemler ile verinin fiili kapsamını karşılaştırır.
 
     `donemler`  : indirilen dosyaların dönem etiketleri ('2026-07', '2026-08-17')
@@ -116,14 +117,47 @@ def kapsam_kapisi(df: pd.DataFrame, zd: str, donemler: list[str],
     son_tolerans_gun = 3.0
     son_ok = son_sapma_gun <= son_tolerans_gun
 
+    # BAŞLANGIÇ tarafı da kapıdır. Yalnızca bitişe bakmak, serinin BAŞININ
+    # kırpıldığı durumu kaçırıyordu: KuCoin vadeli 1d'de 782/1325 dosya
+    # okunamamış, veri 2 yıl geç başlamıştı ve kapı GEÇMİŞTİ.
+    bas_tolerans_gun = 35.0     # ilk dosya ayın ortasında başlayabilir
+    bas_ok = bas_sapma_gun <= bas_tolerans_gun
+
+    # Okunamayan dosya oranı ayrı bir kapıdır.
+    toplam = toplam_dosya if toplam_dosya is not None else (len(donemler) + okunamayan)
+    okunamayan_orani = okunamayan / max(1, toplam)
+    okuma_ok = okunamayan_orani <= 0.01
+
     # --- beklenen mum sayısı ---
     kapsanan_ms = fiili_son_ms - fiili_ilk_ms
     beklenen_mum = int(kapsanan_ms // aralik) + 1
     fiili_mum = int(len(df))
     kapsama_orani = fiili_mum / beklenen_mum if beklenen_mum else 0.0
 
+    sebepler = []
+    if not son_ok:
+        sebepler.append(
+            f"Veri {_ms_to_utc(fiili_son_ms)} tarihinde bitiyor ama en geç "
+            f"indirilen dönem {en_gec}; fark {son_sapma_gun:.1f} gün "
+            "(bkz. S10).")
+    if not bas_ok:
+        sebepler.append(
+            f"Veri {_ms_to_utc(fiili_ilk_ms)} tarihinde BAŞLIYOR ama en erken "
+            f"indirilen dönem {en_erken}; fark {bas_sapma_gun:.1f} gün. "
+            "Serinin başı kırpılmış olabilir.")
+    if not okuma_ok:
+        sebepler.append(
+            f"Dosyaların %{okunamayan_orani * 100:.1f}'i okunamadı "
+            f"({okunamayan}/{toplam}). Biçim değişikliği şüphesi (K7).")
+
     return {
-        "gecti": bool(son_ok),
+        "gecti": bool(son_ok and bas_ok and okuma_ok),
+        "baslangic_kapisi_gecti": bool(bas_ok),
+        "bitis_kapisi_gecti": bool(son_ok),
+        "okuma_kapisi_gecti": bool(okuma_ok),
+        "okunamayan_dosya": int(okunamayan),
+        "okunamayan_orani": round(okunamayan_orani, 6),
+        "baslangic_tolerans_gun": bas_tolerans_gun,
         "beklenen_ilk_utc": bek_ilk.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "beklenen_son_utc": bek_son.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "fiili_ilk_utc": _ms_to_utc(fiili_ilk_ms),
@@ -136,11 +170,7 @@ def kapsam_kapisi(df: pd.DataFrame, zd: str, donemler: list[str],
         "beklenen_mum_araliktan": beklenen_mum,
         "fiili_mum": fiili_mum,
         "kapsama_orani": round(kapsama_orani, 6),
-        "sebep": None if son_ok else (
-            f"Veri {_ms_to_utc(fiili_son_ms)} tarihinde bitiyor ama en geç "
-            f"indirilen dönem {en_gec}. Aradaki fark {son_sapma_gun:.1f} gün. "
-            "Bu, dosyaların bir kısmının okunamadığına ya da biçim "
-            "değişikliğine işaret eder (bkz. S10)."),
+        "sebep": " | ".join(sebepler) if sebepler else None,
     }
 
 
@@ -235,4 +265,135 @@ def olcek_kapisi(df: pd.DataFrame, sutunlar: tuple[str, ...] =
             s: dict(list(v.items())[:3] + list(v.items())[-3:])
             for s, v in aylik_medyanlar.items()
         },
+    }
+
+
+# ---------------------------------------------------------------------------
+#  Geri doldurma (backfill) tespiti
+# ---------------------------------------------------------------------------
+
+# Erken dönemde aranan süreksizlik imzası. Borsaların ilk aylarında veri
+# genellikle başka bir kaynaktan geri doldurulur ve aynı üretim hattından
+# gelmez. Bu, veriyi geçersiz kılmaz ama AYRI ELE ALINMASINI gerektirir.
+GERI_DOLDURMA_ARAMA_ORANI = 0.30    # serinin ilk %30'unda aranır
+GERI_DOLDURMA_MIN_BOSLUK_KAT = 5    # normal aralığın kaç katı boşluk şüpheli
+GERI_DOLDURMA_MIN_SATIR = 20        # bundan az satırı kapsayan sınır gürültüdür
+GERI_DOLDURMA_PENCERE = 60          # sınırın iki yanında karşılaştırılan satır
+
+
+def geri_doldurma_tespit(df: pd.DataFrame, zd: str) -> dict[str, Any]:
+    """Serinin erken döneminde 'farklı kaynak' sınırı arar.
+
+    Üç bağımsız işaret birlikte değerlendirilir:
+
+      1. **Zaman boşluğu** — normal mum aralığının katbekat üstünde bir atlama.
+      2. **Ondalık hassasiyet değişimi** — fiyatın ondalık hane sayısı sıçrar.
+      3. **Hacim ölçeği değişimi** — hacim medyanı katbekat değişir.
+
+    Tek başına boşluk, borsanın kapalı olduğu anlamına da gelebilir. Boşluk
+    ile birlikte hassasiyet veya ölçek değişimi varsa, bu **üretim hattı
+    değişikliğidir**: sınırın öncesi başka bir yerden gelmiştir.
+
+    Sınır bulunursa, öncesindeki satırlar "geri doldurulmuş" sayılır.
+    """
+    bos = {"tespit_edildi": False, "sinir_ms": None, "sinir_utc": None,
+           "geri_doldurulmus_satir": 0, "isaretler": []}
+    if df.empty or len(df) < 30:
+        return bos
+
+    aralik = ARALIK_MS.get(zd)
+    if not aralik:
+        return bos
+
+    ms = df["acilis_zamani_ms"].to_numpy()
+    arama_sonu = max(10, int(len(df) * GERI_DOLDURMA_ARAMA_ORANI))
+    farklar = np.diff(ms[:arama_sonu])
+    if len(farklar) == 0:
+        return bos
+
+    # TÜM aday boşluklar değerlendirilir, yalnızca en büyüğü değil.
+    # Kaynak sınırı her zaman en büyük boşluk olmak zorunda değil; belirleyici
+    # olan boşluğa BİÇİM DEĞİŞİKLİĞİNİN eşlik etmesidir.
+    adaylar = [i for i, f in enumerate(farklar)
+               if f >= aralik * GERI_DOLDURMA_MIN_BOSLUK_KAT]
+    if not adaylar:
+        return bos
+
+    def hane(seri: pd.Series) -> float:
+        return float(seri.astype(str).str.split(".").str[1].str.len()
+                     .fillna(0).mean())
+
+    def degerlendir(bosluk_i: int) -> dict[str, Any]:
+        sinir_idx = bosluk_i + 1
+        isaretler = [{
+            "isaret": "zaman_boslugu",
+            "bosluk_ms": int(farklar[bosluk_i]),
+            "bosluk_gun": round(float(farklar[bosluk_i]) / 86_400_000, 2),
+            "normal_aralik_ms": aralik,
+            "kat": round(float(farklar[bosluk_i]) / aralik, 1),
+        }]
+        # Süreksizlik YEREL bir olaydır: sınırın hemen iki yanına bakılır.
+        # Geniş pencere, ondalık ortalamasını seyreltip sinyali gizliyordu
+        # (ETH 1d'de 268 satırlık pencere sıçramayı kaybediyordu).
+        pencere = GERI_DOLDURMA_PENCERE
+        once = df.iloc[max(0, sinir_idx - pencere):sinir_idx]
+        sonra = df.iloc[sinir_idx:sinir_idx + pencere]
+        if once.empty or sonra.empty:
+            return {"sinir_idx": sinir_idx, "isaretler": isaretler, "bicim": False}
+
+        for s_ in ("acilis", "kapanis"):
+            if s_ not in df.columns:
+                continue
+            h1, h2 = hane(once[s_]), hane(sonra[s_])
+            if abs(h2 - h1) >= HASSASIYET_SICRAMA_HANE:
+                isaretler.append({"isaret": "ondalik_hassasiyet", "sutun": s_,
+                                  "once_ortalama_hane": round(h1, 2),
+                                  "sonra_ortalama_hane": round(h2, 2)})
+
+        if "hacim" in df.columns:
+            o1 = once[once["hacim"] > 0]["hacim"]
+            o2 = sonra[sonra["hacim"] > 0]["hacim"]
+            if len(o1) and len(o2):
+                h1, h2 = float(o1.median()), float(o2.median())
+                if h1 > 0 and h2 > 0:
+                    oran = h2 / h1
+                    if oran >= OLCEK_SICRAMA_KATI or oran <= 1 / OLCEK_SICRAMA_KATI:
+                        isaretler.append({"isaret": "hacim_olcegi",
+                                          "once_medyan": h1, "sonra_medyan": h2,
+                                          "oran": round(oran, 6)})
+
+        bicim = any(i["isaret"] != "zaman_boslugu" for i in isaretler)
+        return {"sinir_idx": sinir_idx, "isaretler": isaretler, "bicim": bicim}
+
+    degerlendirmeler = [degerlendir(i) for i in adaylar]
+    # Biçim işareti taşıyan ve YETERLİ satır kapsayan adaylar
+    gecerli = [d_ for d_ in degerlendirmeler
+               if d_["bicim"] and d_["sinir_idx"] >= GERI_DOLDURMA_MIN_SATIR]
+
+    if not gecerli:
+        en_buyuk = max(degerlendirmeler, key=lambda d_: d_["sinir_idx"])
+        return {**bos, "isaretler": en_buyuk["isaretler"],
+                "aday_bosluk_sayisi": len(adaylar),
+                "not": ("Erken dönemde boşluk var ama ona eşlik eden biçim "
+                        "değişikliği yok (ya da çok az satırı kapsıyor); "
+                        "geri doldurma sayılmadı — borsa kapalı olabilir.")}
+
+    # Birden fazla geçerli aday varsa EN GEÇ olanı seçilir: geri doldurulmuş
+    # bölge, son kaynak değişikliğine kadar uzanır.
+    secilen = max(gecerli, key=lambda d_: d_["sinir_idx"])
+    sinir_idx = secilen["sinir_idx"]
+    sinir_ms = int(ms[sinir_idx])
+    return {
+        "tespit_edildi": True,
+        "sinir_ms": sinir_ms,
+        "sinir_utc": _ms_to_utc(sinir_ms),
+        "geri_doldurulmus_satir": int(sinir_idx),
+        "geri_doldurulmus_oran": round(sinir_idx / len(df), 6),
+        "aday_bosluk_sayisi": len(adaylar),
+        "gecerli_aday_sayisi": len(gecerli),
+        "isaretler": secilen["isaretler"],
+        "yorum": ("Sınırdan önceki satırlar farklı bir kaynaktan/üretim "
+                  "hattından geri doldurulmuş görünüyor. Veri silinmedi; "
+                  "`geri_doldurulmus` sütunuyla işaretlendi ve araştırmada "
+                  "ayrı ele alınmalıdır."),
     }

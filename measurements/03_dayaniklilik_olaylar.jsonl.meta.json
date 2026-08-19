@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-19T10:25:55Z",
+  "uretildi_utc": "2026-08-19T15:13:18Z",
   "script": "03_dayaniklilik_sondasi",
   "aciklama": "72 saatlik dayanıklılık ölçümü — olaylar (kesinti, hız sınırı, zaman atlaması)",
   "komut_satiri": "C:\\quant\\scripts\\03_dayaniklilik_sondasi.py",
@@ -154,12 +154,30 @@
             "piyasalar": {
               "spot": {
                 "yol": "spot",
-                "fiili_baslangic": "2017-01"
+                "fiili_baslangic": "2017-01",
+                "zaman_dilimi_baslangici": {
+                  "1m": "2017-10",
+                  "5m": "2017-10",
+                  "1h": "2017-10",
+                  "1d": "2017-01"
+                }
               },
               "usdt_vadeli": {
                 "yol": "futures_usdt",
-                "fiili_baslangic": "2019-11"
+                "fiili_baslangic": "2019-11",
+                "zaman_dilimi_baslangici": {
+                  "1m": "2019-11",
+                  "5m": "2019-11",
+                  "1h": "2019-11",
+                  "1d": "2019-11"
+                }
               }
+            },
+            "bilinen_eksik_aylar": {
+              "usdt_vadeli": [
+                "201912"
+              ],
+              "spot": []
             },
             "semboller": [
               "BTC_USDT",
@@ -432,7 +450,7 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "e31a2640c77284673cf479650e8fb0cf60c158b6",
+    "commit": "25f4601e8d86543f1ad09c68e69ee3bcf6f36a23",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
@@ -454,27 +472,43 @@
       },
       {
         "durum": " M",
-        "yol": "scripts/05_veri_kaynagi_arastirmasi.py"
+        "yol": "measurements/09_indirme_ozeti.json"
       },
       {
         "durum": " M",
-        "yol": "scripts/06_boyut_tahmini.py"
+        "yol": "measurements/09_indirme_ozeti.json.meta.json"
       },
       {
         "durum": " M",
-        "yol": "src/quant/windows_olaylari.py"
+        "yol": "measurements/11_parquet_donusum_ozeti.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/11_parquet_donusum_ozeti.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "scripts/11_parquet_donustur.py"
+      },
+      {
+        "durum": " M",
+        "yol": "src/quant/saglik.py"
       },
       {
         "durum": "??",
-        "yol": "measurements/07_kesinti_adli_analiz.json"
+        "yol": "measurements/12_capraz_dogrulama.json"
       },
       {
         "durum": "??",
-        "yol": "measurements/07_kesinti_adli_analiz.json.meta.json"
+        "yol": "measurements/12_capraz_dogrulama.json.meta.json"
       },
       {
         "durum": "??",
-        "yol": "scripts/07_kesinti_adli_analiz.py"
+        "yol": "scripts/12_capraz_dogrulama.py"
+      },
+      {
+        "durum": "??",
+        "yol": "src/quant/guven.py"
       }
     ]
   },

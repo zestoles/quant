@@ -323,6 +323,36 @@ Bu yüzden biçim varsayımları artık:
 vadelide 96 dosyanın 72'si başlıklı. Bu değişiklikler artık her parquet
 dosyasının künyesinde `bicim_degisiklikleri` altında kayıtlı.
 
+### S12 — Aynı borsa, farklı piyasada farklı biçim; ve başlık yalan söylüyor
+
+**Ne oldu.** İki ayrı sorun aynı kaynakta çıktı:
+
+1. **KuCoin spot ile vadeli farklı biçim kullanıyor.** Spot `saniye` +
+   `time,open,close,high,low,volume,turnover` (7 sütun); vadeli `milisaniye` +
+   `time,open,high,low,close,volume` (6 sütun). Üstelik spot hacmi taban varlık
+   (BTC), vadeli hacmi **kontrat** cinsinden — aynı birimde değiller.
+2. **Vadeli 1d dosyalarının başlığı 6 sütun ilan ediyor ama 2025-02-21 öncesi
+   veri satırlarında yalnızca 5 alan var** — hacim sütunu yok. Başlık, dosyada
+   olmayan bir sütunu vaat ediyor.
+
+**Neden zordu.** Kaynak düzeyinde tek bir biçim tanımı, aynı borsanın yarısını
+sessizce okunamaz hale getirdi: 782/1325 dosya atlandı ve seri **iki yıl geç**
+başladı. Kapsam kapısı bunu **kaçırdı**, çünkü yalnızca BİTİŞ tarihini
+denetliyordu — bitiş doğruydu.
+
+**Nasıl yakalandı.** Dönüşüm çıktısındaki tarih aralığı elle okundu: 1h serisi
+2023-01'den başlarken 1d serisi 2025-02'den başlıyordu. Aynı sembolün iki zaman
+diliminin farklı tarihte başlaması mantıksızdı.
+
+**Kural.** K7. İki düzeltme yapıldı:
+- Biçim artık **piyasa bazında** geçersiz kılınabiliyor (`piyasalar.<ad>.bicim`).
+- Kapsam kapısına **başlangıç sapması** ve **okunamayan dosya oranı** (%1 eşik)
+  kapıları eklendi. Yalnızca bitişe bakmak yetmiyor.
+
+Eksik SON sütunlar artık `NaN` ile doldurulup **kaydediliyor**; zorunlu OHLC
+sütunlarından biri eksikse hâlâ hata fırlatılıyor.
+
+
 ## ÖRÜNTÜ
 
 Dokuz olayın ortak yanı: **hepsi makul görünen bir sonuç üretti.**
@@ -336,6 +366,7 @@ Dokuz olayın ortak yanı: **hepsi makul görünen bir sonuç üretti.**
 | S8 | "Kapanmadan önce hiçbir hata kaydı yok" |
 | S10 | "2025–2026 verisi indi ve işlendi" (gerçekte 56.000 yılına tarihlendi) |
 | S11 | "Dosya okundu, bir satır eksik" (gerçekte başlık satırı veriye karıştı) |
+| S12 | "KuCoin vadeli 1d verisi 2025'te başlıyor" (gerçekte 2023'ten var, 782 dosya okunamadı) |
 
 Hiçbiri istisna fırlatmadı. Hiçbiri log'a uyarı yazmadı. Beşi de rapora
 girseydi, sonraki kararlar yanlış temele oturacaktı.

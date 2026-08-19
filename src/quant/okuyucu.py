@@ -181,9 +181,20 @@ def oku(yol: Path, kaynak_cfg: dict[str, Any], etiketler: dict[str, str],
         raise BicimHatasi(
             f"{yol.name}: satırların sütun sayısı tutarsız: {sorted(genislik)}")
     n = genislik.pop()
+    eksik_sutunlar: list[str] = []
     if n < len(sutunlar):
-        raise BicimHatasi(
-            f"{yol.name}: {n} sütun var, yapılandırma {len(sutunlar)} bekliyor")
+        # Eksik olanlar SONDAKİ sütunlarsa veri okunabilir; eksik sütun NaN
+        # olur ve durum KAYDA GEÇER. Bu, KuCoin vadeli 1d dosyalarında
+        # gerçekleşti: başlık 6 sütun ilan ediyor ama 2025-02-21 öncesi veri
+        # satırlarında hacim yok (5 alan). Başlık YALAN SÖYLÜYOR.
+        eksik_sutunlar = sutunlar[n:]
+        zorunlu = {"acilis", "yuksek", "dusuk", "kapanis"}
+        if zorunlu & set(eksik_sutunlar):
+            raise BicimHatasi(
+                f"{yol.name}: {n} sütun var, ZORUNLU sütunlar eksik: "
+                f"{sorted(zorunlu & set(eksik_sutunlar))}")
+        ayrilmis = [x + [None] * (len(sutunlar) - n) for x in ayrilmis]
+        n = len(sutunlar)
 
     df = pd.DataFrame(ayrilmis, columns=sutunlar + [f"_ek{i}" for i in
                                                     range(n - len(sutunlar))])
@@ -193,6 +204,7 @@ def oku(yol: Path, kaynak_cfg: dict[str, Any], etiketler: dict[str, str],
     ms, birim_bilgi = _zaman_ms(df[zaman_sutunu], kaynak_cfg["zaman_birimi"], yol)
 
     if rapor is not None:
+        rapor["eksik_sutunlar"] = eksik_sutunlar
         rapor["baslik_var"] = baslik_var
         rapor["baslik_yapilandirmayla_uyusuyor"] = baslik_uyusuyor
         rapor.update(birim_bilgi)
@@ -226,3 +238,18 @@ def oku(yol: Path, kaynak_cfg: dict[str, Any], etiketler: dict[str, str],
         cikti[s] = cikti[s].astype("string")
 
     return cikti[KANONIK_SUTUNLAR]
+
+def piyasa_bicimi(kaynak_cfg: dict[str, Any], piyasa: str) -> dict[str, Any]:
+    """Kaynak düzeyindeki biçimi, piyasa düzeyindeki geçersiz kılmalarla birleştirir.
+
+    K7: aynı borsa farklı piyasalarda farklı biçim kullanabilir. KuCoin spot
+    saniye + O-C-H-L sırası kullanırken, vadeli milisaniye + O-H-L-C kullanıyor
+    ve hacmi KONTRAT cinsinden veriyor. Tek bir kaynak biçimi varsaymak, aynı
+    borsanın yarısını okunamaz hale getiriyordu.
+    """
+    birlesik = dict(kaynak_cfg)
+    p = (kaynak_cfg.get("piyasalar") or {}).get(piyasa) or {}
+    ozel = p.get("bicim") or {}
+    birlesik.update(ozel)
+    birlesik["_piyasa_ozel_bicim"] = bool(ozel)
+    return birlesik

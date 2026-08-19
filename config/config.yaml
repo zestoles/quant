@@ -85,9 +85,25 @@ veri:
       veri_turu: "hazir_mum"
       toplu_birim: "gunluk"          # aylık toplu dosya YOK
       piyasalar:
-        spot:        { yol: "data/spot/daily/klines",    fiili_baslangic: "2022-12-31" }
-        usdt_vadeli: { yol: "data/futures/daily/klines", fiili_baslangic: "2023-01-01",
-                       sembol_soneki: "M" }   # BTCUSDT -> BTCUSDTM
+        spot:
+          yol: "data/spot/daily/klines"
+          fiili_baslangic: "2022-12-31"
+        usdt_vadeli:
+          yol: "data/futures/daily/klines"
+          fiili_baslangic: "2023-01-01"
+          sembol_soneki: "M"        # BTCUSDT -> BTCUSDTM
+          # DİKKAT: KuCoin VADELİ, SPOT'tan FARKLI biçim kullanıyor. Aynı
+          # borsa, aynı arşiv kökü, farklı sütun sırası ve zaman birimi.
+          # Kaynak düzeyindeki biçim buradaki değerlerle geçersiz kılınır (K7).
+          bicim:
+            zaman_birimi: "milisaniye"        # spot: saniye
+            sutunlar: ["zaman_s", "acilis", "yuksek", "dusuk", "kapanis", "hacim"]
+            baslik_satiri: true
+            ters_kronolojik: true
+            hacim_birimi: "kontrat"           # spot: taban varlık (BTC/ETH)
+            hacim_notu: >-
+              Vadeli hacim KONTRAT cinsindendir, taban varlık değil.
+              Spot hacmiyle doğrudan karşılaştırılamaz.
       semboller: ["BTCUSDT", "ETHUSDT"]
       zaman_dilimleri: ["1m", "5m", "1h", "1d"]
       checksum: { var: true, algoritma: "md5", uzanti: ".CHECKSUM", dogrulandi: true }

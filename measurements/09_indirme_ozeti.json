@@ -1,20 +1,20 @@
 {
-  "calistirildi_utc": "2026-08-19T11:29:20Z",
-  "is_sayisi": 1646,
+  "calistirildi_utc": "2026-08-19T12:39:37Z",
+  "is_sayisi": 10604,
   "mutabakat": {
     "duzeltilen": [],
     "silinen_part": [],
     "journalden_kurtarilan": 0
   },
   "sayac": {
-    "indirilen": 0,
-    "atlanan": 1646,
+    "indirilen": 10604,
+    "atlanan": 0,
     "basarisiz": 0,
     "yeniden_denenen": 0,
-    "bayt": 0
+    "bayt": 6481996
   },
-  "manifest_tamam": 1646,
-  "checksum_dogrulanan": 884,
+  "manifest_tamam": 12250,
+  "checksum_dogrulanan": 11488,
   "checksum_dogrulanmayan": 762,
   "basarisiz_anahtarlar": [],
   "basarisiz_sayisi": 0,

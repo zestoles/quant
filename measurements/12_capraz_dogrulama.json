@@ -1,0 +1,727 @@
+{
+  "calistirildi_utc": "2026-08-19T15:17:44Z",
+  "zaman_dilimleri": [
+    "1h",
+    "1d"
+  ],
+  "esikler": {
+    "buyuk_sapma_bps": 50.0,
+    "kumelenme_kat": 3.0,
+    "sistematik_medyan_bps": 5.0,
+    "sistematik_isaret_orani": 0.9
+  },
+  "cift_sayisi": 16,
+  "sistematik_supheli": [],
+  "karsilastirmalar": {
+    "spot|BTCUSDT|1h|binance-vs-gateio": {
+      "kesisen_mum": 76952,
+      "kesisen_ilk_utc": "2017-10-12 08:00:00+00:00",
+      "kesisen_son_utc": "2026-07-31 23:00:00+00:00",
+      "mutlak_sapma_bps_dagilimi": {
+        "p50": 1.063561,
+        "p75": 3.059236,
+        "p90": 9.859718,
+        "p95": 20.196159,
+        "p99": 73.62456,
+        "p99.9": 207.356025
+      },
+      "ortalama_mutlak_bps": 4.9876,
+      "kategori_a_kucuk_rastgele": {
+        "mum": 75583,
+        "oran": 0.98221,
+        "medyan_bps": 1.0304,
+        "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
+      },
+      "kategori_b_kumelenme": {
+        "buyuk_sapma_esigi_bps": 50.0,
+        "buyuk_sapma_mum": 1369,
+        "buyuk_sapma_orani": 0.01779,
+        "kume_sayisi": 1,
+        "kumeler": [
+          {
+            "gun": "2017-12-22",
+            "buyuk_sapma_adedi": 22,
+            "o_gunku_mum": 24,
+            "oran": 0.9167,
+            "medyan_sapma_bps": -159.43,
+            "maks_mutlak_bps": 401.52
+          }
+        ],
+        "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
+      },
+      "kategori_c_sistematik": {
+        "supheli": false,
+        "ayni_yon_orani": 0.5106,
+        "medyan_yonlu_bps": 0.0329,
+        "medyan_mutlak_bps": 1.0636,
+        "oran_medyani": 1.00000329,
+        "oran_degisim_katsayisi": 0.001751,
+        "sabit_kayma_supheli": false,
+        "sabit_carpan_supheli": false,
+        "yorum": null
+      },
+      "geri_doldurulmus_donem": null
+    },
+    "spot|BTCUSDT|1h|binance-vs-kucoin": {
+      "kesisen_mum": 31823,
+      "kesisen_ilk_utc": "2022-12-31 00:00:00+00:00",
+      "kesisen_son_utc": "2026-08-17 23:00:00+00:00",
+      "mutlak_sapma_bps_dagilimi": {
+        "p50": 0.508361,
+        "p75": 0.914966,
+        "p90": 1.387184,
+        "p95": 1.746485,
+        "p99": 2.73004,
+        "p99.9": 5.147887
+      },
+      "ortalama_mutlak_bps": 0.6685,
+      "kategori_a_kucuk_rastgele": {
+        "mum": 31821,
+        "oran": 0.999937,
+        "medyan_bps": 0.5084,
+        "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
+      },
+      "kategori_b_kumelenme": {
+        "buyuk_sapma_esigi_bps": 50.0,
+        "buyuk_sapma_mum": 2,
+        "buyuk_sapma_orani": 6.3e-05,
+        "kume_sayisi": 0,
+        "kumeler": [],
+        "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
+      },
+      "kategori_c_sistematik": {
+        "supheli": false,
+        "ayni_yon_orani": 0.5631,
+        "medyan_yonlu_bps": 0.1015,
+        "medyan_mutlak_bps": 0.5084,
+        "oran_medyani": 1.00001015,
+        "oran_degisim_katsayisi": 0.000156,
+        "sabit_kayma_supheli": false,
+        "sabit_carpan_supheli": false,
+        "yorum": null
+      },
+      "geri_doldurulmus_donem": null
+    },
+    "spot|BTCUSDT|1h|gateio-vs-kucoin": {
+      "kesisen_mum": 31416,
+      "kesisen_ilk_utc": "2022-12-31 00:00:00+00:00",
+      "kesisen_son_utc": "2026-07-31 23:00:00+00:00",
+      "mutlak_sapma_bps_dagilimi": {
+        "p50": 0.571696,
+        "p75": 1.040033,
+        "p90": 1.597373,
+        "p95": 2.036043,
+        "p99": 3.154654,
+        "p99.9": 6.089844
+      },
+      "ortalama_mutlak_bps": 0.7767,
+      "kategori_a_kucuk_rastgele": {
+        "mum": 31414,
+        "oran": 0.999936,
+        "medyan_bps": 0.5716,
+        "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
+      },
+      "kategori_b_kumelenme": {
+        "buyuk_sapma_esigi_bps": 50.0,
+        "buyuk_sapma_mum": 2,
+        "buyuk_sapma_orani": 6.4e-05,
+        "kume_sayisi": 0,
+        "kumeler": [],
+        "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
+      },
+      "kategori_c_sistematik": {
+        "supheli": false,
+        "ayni_yon_orani": 0.5424,
+        "medyan_yonlu_bps": 0.0935,
+        "medyan_mutlak_bps": 0.5717,
+        "oran_medyani": 1.00000935,
+        "oran_degisim_katsayisi": 0.000362,
+        "sabit_kayma_supheli": false,
+        "sabit_carpan_supheli": false,
+        "yorum": null
+      },
+      "geri_doldurulmus_donem": null
+    },
+    "spot|BTCUSDT|1d|binance-vs-gateio": {
+      "kesisen_mum": 3256,
+      "kesisen_ilk_utc": "2017-08-17 00:00:00+00:00",
+      "kesisen_son_utc": "2026-07-31 00:00:00+00:00",
+      "mutlak_sapma_bps_dagilimi": {
+        "p50": 1.136242,
+        "p75": 3.490328,
+        "p90": 11.898618,
+        "p95": 24.916499,
+        "p99": 104.56369,
+        "p99.9": 263.565524
+      },
+      "ortalama_mutlak_bps": 6.4505,
+      "kategori_a_kucuk_rastgele": {
+        "mum": 3171,
+        "oran": 0.973894,
+        "medyan_bps": 1.0815,
+        "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
+      },
+      "kategori_b_kumelenme": {
+        "buyuk_sapma_esigi_bps": 50.0,
+        "buyuk_sapma_mum": 85,
+        "buyuk_sapma_orani": 0.026106,
+        "kume_sayisi": 0,
+        "kumeler": [],
+        "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
+      },
+      "kategori_c_sistematik": {
+        "supheli": false,
+        "ayni_yon_orani": 0.5126,
+        "medyan_yonlu_bps": -0.0331,
+        "medyan_mutlak_bps": 1.1362,
+        "oran_medyani": 0.99999669,
+        "oran_degisim_katsayisi": 0.002414,
+        "sabit_kayma_supheli": false,
+        "sabit_carpan_supheli": false,
+        "yorum": null
+      },
+      "geri_doldurulmus_donem": {
+        "mum": 42,
+        "medyan_mutlak_bps": 44.495,
+        "normal_donem_medyan_bps": 1.113,
+        "not": "Geri doldurulmuş dönem AYRI ölçüldü; ortalamaya karıştırılmadı."
+      }
+    },
+    "spot|BTCUSDT|1d|binance-vs-kucoin": {
+      "kesisen_mum": 1326,
+      "kesisen_ilk_utc": "2022-12-31 00:00:00+00:00",
+      "kesisen_son_utc": "2026-08-17 00:00:00+00:00",
+      "mutlak_sapma_bps_dagilimi": {
+        "p50": 56.27507,
+        "p75": 118.733053,
+        "p90": 223.058961,
+        "p95": 302.340531,
+        "p99": 526.636844,
+        "p99.9": 733.458926
+      },
+      "ortalama_mutlak_bps": 91.9922,
+      "kategori_a_kucuk_rastgele": {
+        "mum": 610,
+        "oran": 0.46003,
+        "medyan_bps": 20.4938,
+        "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
+      },
+      "kategori_b_kumelenme": {
+        "buyuk_sapma_esigi_bps": 50.0,
+        "buyuk_sapma_mum": 716,
+        "buyuk_sapma_orani": 0.53997,
+        "kume_sayisi": 0,
+        "kumeler": [],
+        "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
+      },
+      "kategori_c_sistematik": {
+        "supheli": false,
+        "ayni_yon_orani": 0.5347,
+        "medyan_yonlu_bps": 6.1517,
+        "medyan_mutlak_bps": 56.2751,
+        "oran_medyani": 1.00061536,
+        "oran_degisim_katsayisi": 0.014092,
+        "sabit_kayma_supheli": false,
+        "sabit_carpan_supheli": false,
+        "yorum": null
+      },
+      "geri_doldurulmus_donem": null
+    },
+    "spot|BTCUSDT|1d|gateio-vs-kucoin": {
+      "kesisen_mum": 1309,
+      "kesisen_ilk_utc": "2022-12-31 00:00:00+00:00",
+      "kesisen_son_utc": "2026-07-31 00:00:00+00:00",
+      "mutlak_sapma_bps_dagilimi": {
+        "p50": 56.470355,
+        "p75": 119.91145,
+        "p90": 224.071144,
+        "p95": 305.578532,
+        "p99": 528.786528,
+        "p99.9": 733.727126
+      },
+      "ortalama_mutlak_bps": 92.7644,
+      "kategori_a_kucuk_rastgele": {
+        "mum": 599,
+        "oran": 0.457601,
+        "medyan_bps": 20.5732,
+        "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
+      },
+      "kategori_b_kumelenme": {
+        "buyuk_sapma_esigi_bps": 50.0,
+        "buyuk_sapma_mum": 710,
+        "buyuk_sapma_orani": 0.542399,
+        "kume_sayisi": 0,
+        "kumeler": [],
+        "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
+      },
+      "kategori_c_sistematik": {
+        "supheli": false,
+        "ayni_yon_orani": 0.5386,
+        "medyan_yonlu_bps": 7.2678,
+        "medyan_mutlak_bps": 56.4704,
+        "oran_medyani": 1.00072705,
+        "oran_degisim_katsayisi": 0.014167,
+        "sabit_kayma_supheli": false,
+        "sabit_carpan_supheli": false,
+        "yorum": null
+      },
+      "geri_doldurulmus_donem": null
+    },
+    "spot|ETHUSDT|1h|binance-vs-gateio": {
+      "kesisen_mum": 76940,
+      "kesisen_ilk_utc": "2017-10-12 08:00:00+00:00",
+      "kesisen_son_utc": "2026-07-31 23:00:00+00:00",
+      "mutlak_sapma_bps_dagilimi": {
+        "p50": 1.279158,
+        "p75": 3.775525,
+        "p90": 11.193239,
+        "p95": 22.531547,
+        "p99": 75.043341,
+        "p99.9": 211.553019
+      },
+      "ortalama_mutlak_bps": 5.5134,
+      "kategori_a_kucuk_rastgele": {
+        "mum": 75441,
+        "oran": 0.980517,
+        "medyan_bps": 1.2392,
+        "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
+      },
+      "kategori_b_kumelenme": {
+        "buyuk_sapma_esigi_bps": 50.0,
+        "buyuk_sapma_mum": 1499,
+        "buyuk_sapma_orani": 0.019483,
+        "kume_sayisi": 4,
+        "kumeler": [
+          {
+            "gun": "2017-12-07",
+            "buyuk_sapma_adedi": 23,
+            "o_gunku_mum": 24,
+            "oran": 0.9583,
+            "medyan_sapma_bps": -180.16,
+            "maks_mutlak_bps": 396.16
+          },
+          {
+            "gun": "2017-12-22",
+            "buyuk_sapma_adedi": 22,
+            "o_gunku_mum": 24,
+            "oran": 0.9167,
+            "medyan_sapma_bps": -206.14,
+            "maks_mutlak_bps": 507.79
+          },
+          {
+            "gun": "2018-01-11",
+            "buyuk_sapma_adedi": 20,
+            "o_gunku_mum": 24,
+            "oran": 0.8333,
+            "medyan_sapma_bps": -102.0,
+            "maks_mutlak_bps": 347.39
+          },
+          {
+            "gun": "2017-11-11",
+            "buyuk_sapma_adedi": 19,
+            "o_gunku_mum": 24,
+            "oran": 0.7917,
+            "medyan_sapma_bps": -75.19,
+            "maks_mutlak_bps": 154.47
+          }
+        ],
+        "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
+      },
+      "kategori_c_sistematik": {
+        "supheli": false,
+        "ayni_yon_orani": 0.5001,
+        "medyan_yonlu_bps": 0.0,
+        "medyan_mutlak_bps": 1.2792,
+        "oran_medyani": 1.0,
+        "oran_degisim_katsayisi": 0.001789,
+        "sabit_kayma_supheli": false,
+        "sabit_carpan_supheli": false,
+        "yorum": null
+      },
+      "geri_doldurulmus_donem": null
+    },
+    "spot|ETHUSDT|1h|binance-vs-kucoin": {
+      "kesisen_mum": 31823,
+      "kesisen_ilk_utc": "2022-12-31 00:00:00+00:00",
+      "kesisen_son_utc": "2026-08-17 23:00:00+00:00",
+      "mutlak_sapma_bps_dagilimi": {
+        "p50": 0.592142,
+        "p75": 1.058398,
+        "p90": 1.608256,
+        "p95": 2.007542,
+        "p99": 3.118202,
+        "p99.9": 6.269009
+      },
+      "ortalama_mutlak_bps": 0.7789,
+      "kategori_a_kucuk_rastgele": {
+        "mum": 31819,
+        "oran": 0.999874,
+        "medyan_bps": 0.5921,
+        "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
+      },
+      "kategori_b_kumelenme": {
+        "buyuk_sapma_esigi_bps": 50.0,
+        "buyuk_sapma_mum": 4,
+        "buyuk_sapma_orani": 0.000126,
+        "kume_sayisi": 0,
+        "kumeler": [],
+        "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
+      },
+      "kategori_c_sistematik": {
+        "supheli": false,
+        "ayni_yon_orani": 0.5154,
+        "medyan_yonlu_bps": 0.0521,
+        "medyan_mutlak_bps": 0.5921,
+        "oran_medyani": 1.00000521,
+        "oran_degisim_katsayisi": 0.000204,
+        "sabit_kayma_supheli": false,
+        "sabit_carpan_supheli": false,
+        "yorum": null
+      },
+      "geri_doldurulmus_donem": null
+    },
+    "spot|ETHUSDT|1h|gateio-vs-kucoin": {
+      "kesisen_mum": 31416,
+      "kesisen_ilk_utc": "2022-12-31 00:00:00+00:00",
+      "kesisen_son_utc": "2026-07-31 23:00:00+00:00",
+      "mutlak_sapma_bps_dagilimi": {
+        "p50": 0.651567,
+        "p75": 1.17433,
+        "p90": 1.812236,
+        "p95": 2.307505,
+        "p99": 3.650925,
+        "p99.9": 6.615683
+      },
+      "ortalama_mutlak_bps": 0.8643,
+      "kategori_a_kucuk_rastgele": {
+        "mum": 31413,
+        "oran": 0.999905,
+        "medyan_bps": 0.6515,
+        "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
+      },
+      "kategori_b_kumelenme": {
+        "buyuk_sapma_esigi_bps": 50.0,
+        "buyuk_sapma_mum": 3,
+        "buyuk_sapma_orani": 9.5e-05,
+        "kume_sayisi": 0,
+        "kumeler": [],
+        "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
+      },
+      "kategori_c_sistematik": {
+        "supheli": false,
+        "ayni_yon_orani": 0.5297,
+        "medyan_yonlu_bps": 0.0887,
+        "medyan_mutlak_bps": 0.6516,
+        "oran_medyani": 1.00000887,
+        "oran_degisim_katsayisi": 0.000157,
+        "sabit_kayma_supheli": false,
+        "sabit_carpan_supheli": false,
+        "yorum": null
+      },
+      "geri_doldurulmus_donem": null
+    },
+    "spot|ETHUSDT|1d|binance-vs-gateio": {
+      "kesisen_mum": 3257,
+      "kesisen_ilk_utc": "2017-08-17 00:00:00+00:00",
+      "kesisen_son_utc": "2026-07-31 00:00:00+00:00",
+      "mutlak_sapma_bps_dagilimi": {
+        "p50": 1.323115,
+        "p75": 4.212596,
+        "p90": 13.766696,
+        "p95": 29.554055,
+        "p99": 90.080583,
+        "p99.9": 293.756047
+      },
+      "ortalama_mutlak_bps": 6.6822,
+      "kategori_a_kucuk_rastgele": {
+        "mum": 3175,
+        "oran": 0.974823,
+        "medyan_bps": 1.2668,
+        "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
+      },
+      "kategori_b_kumelenme": {
+        "buyuk_sapma_esigi_bps": 50.0,
+        "buyuk_sapma_mum": 82,
+        "buyuk_sapma_orani": 0.025177,
+        "kume_sayisi": 0,
+        "kumeler": [],
+        "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
+      },
+      "kategori_c_sistematik": {
+        "supheli": false,
+        "ayni_yon_orani": 0.5275,
+        "medyan_yonlu_bps": -0.0601,
+        "medyan_mutlak_bps": 1.3231,
+        "oran_medyani": 0.99999399,
+        "oran_degisim_katsayisi": 0.002272,
+        "sabit_kayma_supheli": false,
+        "sabit_carpan_supheli": false,
+        "yorum": null
+      },
+      "geri_doldurulmus_donem": {
+        "mum": 43,
+        "medyan_mutlak_bps": 53.05,
+        "normal_donem_medyan_bps": 1.295,
+        "not": "Geri doldurulmuş dönem AYRI ölçüldü; ortalamaya karıştırılmadı."
+      }
+    },
+    "spot|ETHUSDT|1d|binance-vs-kucoin": {
+      "kesisen_mum": 1326,
+      "kesisen_ilk_utc": "2022-12-31 00:00:00+00:00",
+      "kesisen_son_utc": "2026-08-17 00:00:00+00:00",
+      "mutlak_sapma_bps_dagilimi": {
+        "p50": 72.268835,
+        "p75": 157.900953,
+        "p90": 276.55405,
+        "p95": 367.308922,
+        "p99": 664.065939,
+        "p99.9": 1051.986064
+      },
+      "ortalama_mutlak_bps": 118.9287,
+      "kategori_a_kucuk_rastgele": {
+        "mum": 500,
+        "oran": 0.377074,
+        "medyan_bps": 23.9748,
+        "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
+      },
+      "kategori_b_kumelenme": {
+        "buyuk_sapma_esigi_bps": 50.0,
+        "buyuk_sapma_mum": 826,
+        "buyuk_sapma_orani": 0.622926,
+        "kume_sayisi": 0,
+        "kumeler": [],
+        "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
+      },
+      "kategori_c_sistematik": {
+        "supheli": false,
+        "ayni_yon_orani": 0.543,
+        "medyan_yonlu_bps": 10.3118,
+        "medyan_mutlak_bps": 72.2688,
+        "oran_medyani": 1.00103171,
+        "oran_degisim_katsayisi": 0.018305,
+        "sabit_kayma_supheli": false,
+        "sabit_carpan_supheli": false,
+        "yorum": null
+      },
+      "geri_doldurulmus_donem": null
+    },
+    "spot|ETHUSDT|1d|gateio-vs-kucoin": {
+      "kesisen_mum": 1309,
+      "kesisen_ilk_utc": "2022-12-31 00:00:00+00:00",
+      "kesisen_son_utc": "2026-07-31 00:00:00+00:00",
+      "mutlak_sapma_bps_dagilimi": {
+        "p50": 72.440121,
+        "p75": 161.077905,
+        "p90": 278.389221,
+        "p95": 367.546681,
+        "p99": 665.149658,
+        "p99.9": 1051.458683
+      },
+      "ortalama_mutlak_bps": 119.6114,
+      "kategori_a_kucuk_rastgele": {
+        "mum": 495,
+        "oran": 0.378151,
+        "medyan_bps": 24.467,
+        "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
+      },
+      "kategori_b_kumelenme": {
+        "buyuk_sapma_esigi_bps": 50.0,
+        "buyuk_sapma_mum": 814,
+        "buyuk_sapma_orani": 0.621849,
+        "kume_sayisi": 0,
+        "kumeler": [],
+        "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
+      },
+      "kategori_c_sistematik": {
+        "supheli": false,
+        "ayni_yon_orani": 0.5455,
+        "medyan_yonlu_bps": 11.17,
+        "medyan_mutlak_bps": 72.4401,
+        "oran_medyani": 1.00111763,
+        "oran_degisim_katsayisi": 0.018388,
+        "sabit_kayma_supheli": false,
+        "sabit_carpan_supheli": false,
+        "yorum": null
+      },
+      "geri_doldurulmus_donem": null
+    },
+    "usdt_vadeli|BTCUSDT|1h|binance-vs-gateio": {
+      "kesisen_mum": 57696,
+      "kesisen_ilk_utc": "2020-01-01 00:00:00+00:00",
+      "kesisen_son_utc": "2026-07-31 23:00:00+00:00",
+      "mutlak_sapma_bps_dagilimi": {
+        "p50": 1.328875,
+        "p75": 2.920719,
+        "p90": 6.231787,
+        "p95": 9.349846,
+        "p99": 17.722573,
+        "p99.9": 38.148004
+      },
+      "ortalama_mutlak_bps": 2.568,
+      "kategori_a_kucuk_rastgele": {
+        "mum": 57670,
+        "oran": 0.999549,
+        "medyan_bps": 1.328,
+        "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
+      },
+      "kategori_b_kumelenme": {
+        "buyuk_sapma_esigi_bps": 50.0,
+        "buyuk_sapma_mum": 26,
+        "buyuk_sapma_orani": 0.000451,
+        "kume_sayisi": 1,
+        "kumeler": [
+          {
+            "gun": "2021-01-04",
+            "buyuk_sapma_adedi": 8,
+            "o_gunku_mum": 24,
+            "oran": 0.3333,
+            "medyan_sapma_bps": -74.57,
+            "maks_mutlak_bps": 89.09
+          }
+        ],
+        "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
+      },
+      "kategori_c_sistematik": {
+        "supheli": false,
+        "ayni_yon_orani": 0.5622,
+        "medyan_yonlu_bps": 0.285,
+        "medyan_mutlak_bps": 1.3289,
+        "oran_medyani": 1.0000285,
+        "oran_degisim_katsayisi": 0.000468,
+        "sabit_kayma_supheli": false,
+        "sabit_carpan_supheli": false,
+        "yorum": null
+      },
+      "geri_doldurulmus_donem": null
+    },
+    "usdt_vadeli|BTCUSDT|1d|binance-vs-gateio": {
+      "kesisen_mum": 2404,
+      "kesisen_ilk_utc": "2020-01-01 00:00:00+00:00",
+      "kesisen_son_utc": "2026-07-31 00:00:00+00:00",
+      "mutlak_sapma_bps_dagilimi": {
+        "p50": 1.306485,
+        "p75": 3.016344,
+        "p90": 6.494345,
+        "p95": 9.530788,
+        "p99": 17.732572,
+        "p99.9": 30.160583
+      },
+      "ortalama_mutlak_bps": 2.5989,
+      "kategori_a_kucuk_rastgele": {
+        "mum": 2404,
+        "oran": 1.0,
+        "medyan_bps": 1.3065,
+        "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
+      },
+      "kategori_b_kumelenme": {
+        "buyuk_sapma_esigi_bps": 50.0,
+        "buyuk_sapma_mum": 0,
+        "buyuk_sapma_orani": 0.0,
+        "kume_sayisi": 0,
+        "kumeler": [],
+        "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
+      },
+      "kategori_c_sistematik": {
+        "supheli": false,
+        "ayni_yon_orani": 0.5587,
+        "medyan_yonlu_bps": 0.2393,
+        "medyan_mutlak_bps": 1.3065,
+        "oran_medyani": 1.00002393,
+        "oran_degisim_katsayisi": 0.000452,
+        "sabit_kayma_supheli": false,
+        "sabit_carpan_supheli": false,
+        "yorum": null
+      },
+      "geri_doldurulmus_donem": null
+    },
+    "usdt_vadeli|ETHUSDT|1h|binance-vs-gateio": {
+      "kesisen_mum": 57696,
+      "kesisen_ilk_utc": "2020-01-01 00:00:00+00:00",
+      "kesisen_son_utc": "2026-07-31 23:00:00+00:00",
+      "mutlak_sapma_bps_dagilimi": {
+        "p50": 1.558344,
+        "p75": 3.563702,
+        "p90": 7.905118,
+        "p95": 11.482773,
+        "p99": 21.095582,
+        "p99.9": 46.629684
+      },
+      "ortalama_mutlak_bps": 3.1299,
+      "kategori_a_kucuk_rastgele": {
+        "mum": 57648,
+        "oran": 0.999168,
+        "medyan_bps": 1.5561,
+        "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
+      },
+      "kategori_b_kumelenme": {
+        "buyuk_sapma_esigi_bps": 50.0,
+        "buyuk_sapma_mum": 48,
+        "buyuk_sapma_orani": 0.000832,
+        "kume_sayisi": 1,
+        "kumeler": [
+          {
+            "gun": "2021-01-04",
+            "buyuk_sapma_adedi": 15,
+            "o_gunku_mum": 24,
+            "oran": 0.625,
+            "medyan_sapma_bps": -70.78,
+            "maks_mutlak_bps": 122.36
+          }
+        ],
+        "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
+      },
+      "kategori_c_sistematik": {
+        "supheli": false,
+        "ayni_yon_orani": 0.5507,
+        "medyan_yonlu_bps": 0.297,
+        "medyan_mutlak_bps": 1.5583,
+        "oran_medyani": 1.00002971,
+        "oran_degisim_katsayisi": 0.000571,
+        "sabit_kayma_supheli": false,
+        "sabit_carpan_supheli": false,
+        "yorum": null
+      },
+      "geri_doldurulmus_donem": null
+    },
+    "usdt_vadeli|ETHUSDT|1d|binance-vs-gateio": {
+      "kesisen_mum": 2404,
+      "kesisen_ilk_utc": "2020-01-01 00:00:00+00:00",
+      "kesisen_son_utc": "2026-07-31 00:00:00+00:00",
+      "mutlak_sapma_bps_dagilimi": {
+        "p50": 1.502019,
+        "p75": 3.634309,
+        "p90": 7.520803,
+        "p95": 11.338451,
+        "p99": 20.875404,
+        "p99.9": 37.87429
+      },
+      "ortalama_mutlak_bps": 3.0688,
+      "kategori_a_kucuk_rastgele": {
+        "mum": 2403,
+        "oran": 0.999584,
+        "medyan_bps": 1.5015,
+        "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
+      },
+      "kategori_b_kumelenme": {
+        "buyuk_sapma_esigi_bps": 50.0,
+        "buyuk_sapma_mum": 1,
+        "buyuk_sapma_orani": 0.000416,
+        "kume_sayisi": 0,
+        "kumeler": [],
+        "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
+      },
+      "kategori_c_sistematik": {
+        "supheli": false,
+        "ayni_yon_orani": 0.5491,
+        "medyan_yonlu_bps": 0.2555,
+        "medyan_mutlak_bps": 1.502,
+        "oran_medyani": 1.00002555,
+        "oran_degisim_katsayisi": 0.000542,
+        "sabit_kayma_supheli": false,
+        "sabit_carpan_supheli": false,
+        "yorum": null
+      },
+      "geri_doldurulmus_donem": null
+    }
+  }
+}

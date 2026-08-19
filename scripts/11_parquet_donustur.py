@@ -100,7 +100,7 @@ def _sira_dogrula(df: pd.DataFrame, zd: str, log) -> dict[str, Any]:
 def donustur(grup_anahtari: tuple, kayitlar: list[dict], cfg, kaynaklar: dict,
              hedef_kok: Path, log) -> dict[str, Any]:
     kaynak, piyasa, sembol, zd = grup_anahtari
-    k_cfg = kaynaklar[kaynak]
+    k_cfg = okuyucu.piyasa_bicimi(kaynaklar[kaynak], piyasa)
 
     parcalar: list[pd.DataFrame] = []
     okunamayan: list[dict] = []
@@ -155,8 +155,11 @@ def donustur(grup_anahtari: tuple, kayitlar: list[dict], cfg, kaynaklar: dict,
     donemler = [k["etiketler"]["donem"] for k in kayitlar
                 if k["dosya"] not in {o["dosya"] for o in okunamayan}]
     birimler_liste = [k["etiketler"].get("birim", "aylik") for k in kayitlar]
-    kapsam = saglik.kapsam_kapisi(df, zd, donemler, birimler_liste)
+    kapsam = saglik.kapsam_kapisi(df, zd, donemler, birimler_liste,
+                                  okunamayan=len(okunamayan),
+                                  toplam_dosya=len(kayitlar))
     olcek = saglik.olcek_kapisi(df)
+    geri = saglik.geri_doldurma_tespit(df, zd)
     if not kapsam["gecti"]:
         log.error("  %s|%s|%s|%s KAPSAM KAPISI KALDI: %s",
                   kaynak, piyasa, sembol, zd, kapsam["sebep"])
@@ -197,6 +200,17 @@ def donustur(grup_anahtari: tuple, kayitlar: list[dict], cfg, kaynaklar: dict,
     tumu_dogrulandi = checksum_dogrulanan == len(parcalar)
     df["kaynak_checksum_dogrulandi"] = tumu_dogrulandi
 
+    # --- GERİ DOLDURMA bayrağı VERİYE taşınır ---
+    # Veri SİLİNMEZ; sınırdan önceki satırlar işaretlenir ki araştırmada ayrı
+    # ele alınabilsin. Bu dönem farklı bir üretim hattından gelmiştir.
+    df["geri_doldurulmus"] = False
+    if geri["tespit_edildi"]:
+        df.loc[df.index[:geri["geri_doldurulmus_satir"]], "geri_doldurulmus"] = True
+        log.warning("  %s|%s|%s|%s GERİ DOLDURMA: %s öncesi %d satır "
+                    "işaretlendi (%s)", kaynak, piyasa, sembol, zd,
+                    geri["sinir_utc"][:10], geri["geri_doldurulmus_satir"],
+                    [i["isaret"] for i in geri["isaretler"]])
+
     hedef = hedef_kok / kaynak / piyasa / sembol / f"{zd}.parquet"
     hedef.parent.mkdir(parents=True, exist_ok=True)
 
@@ -218,7 +232,8 @@ def donustur(grup_anahtari: tuple, kayitlar: list[dict], cfg, kaynaklar: dict,
         },
         ek={"sira_dogrulamasi": sira, "okunamayan": okunamayan[:50],
             "bicim_degisiklikleri": bicim_ozeti,
-            "kapsam_kapisi": kapsam, "olcek_kapisi": olcek},
+            "kapsam_kapisi": kapsam, "olcek_kapisi": olcek,
+            "geri_doldurma": geri},
     )
 
     tablo = pa.Table.from_pandas(df, preserve_index=False)
@@ -227,6 +242,8 @@ def donustur(grup_anahtari: tuple, kayitlar: list[dict], cfg, kaynaklar: dict,
     # Checksum durumu şema metadatasında da AYRICA dursun: künye kaybolsa bile
     # verinin doğrulanmamış bir kaynaktan geldiği okunabilsin.
     meta[b"quant_checksum_dogrulandi"] = str(tumu_dogrulandi).encode("utf-8")
+    meta[b"quant_geri_doldurma_siniri_utc"] = str(
+        geri.get("sinir_utc") or "").encode("utf-8")
     meta[b"quant_kaynak"] = kaynak.encode("utf-8")
     tablo = tablo.replace_schema_metadata(meta)
 
@@ -242,7 +259,8 @@ def donustur(grup_anahtari: tuple, kayitlar: list[dict], cfg, kaynaklar: dict,
         ek={"sira_dogrulamasi": sira, "okunamayan": okunamayan[:50],
             "kaynak_checksum_dogrulandi": tumu_dogrulandi,
             "bicim_degisiklikleri": bicim_ozeti,
-            "kapsam_kapisi": kapsam, "olcek_kapisi": olcek}))
+            "kapsam_kapisi": kapsam, "olcek_kapisi": olcek,
+            "geri_doldurma": geri}))
 
     log.info("  %-8s %-12s %-8s %-3s : %7d satır  %s..%s  "
              "checksum=%s  boşluk=%s",
@@ -264,6 +282,7 @@ def donustur(grup_anahtari: tuple, kayitlar: list[dict], cfg, kaynaklar: dict,
         "bicim_degisiklikleri": bicim_ozeti,
         "kapsam_kapisi": kapsam,
         "olcek_kapisi": olcek,
+        "geri_doldurma": geri,
         "boyut_bayt": hedef.stat().st_size,
     }
 
@@ -335,6 +354,9 @@ def main() -> int:
         "kapsam_kapisi_kalanlar": kapsam_kalan,
         "olcek_kapisi_kalanlar": olcek_kalan,
         "checksum_dogrulanmayan_kombinasyonlar": dogrulanmayan,
+        "geri_doldurulmus_kombinasyonlar": {
+            a: v["geri_doldurma"] for a, v in sonuclar.items()
+            if v.get("durum") == "tamam" and v["geri_doldurma"]["tespit_edildi"]},
         "hatali": hatali,
         "kombinasyonlar": sonuclar,
     }
