@@ -87,9 +87,10 @@ def main() -> int:
         sayac = indirici.calistir(isler)
     except KeyboardInterrupt:
         log.warning("Kullanıcı durdurdu; manifest kaydedildi, kaldığı yerden devam eder.")
-        manifest.kaydet(zorla=True)
+        manifest.kapat()
         return 130
     finally:
+        manifest.kapat()
         oturum.close()
 
     tamam = sum(1 for k in manifest.kayitlar.values() if k.get("durum") == "tamam")

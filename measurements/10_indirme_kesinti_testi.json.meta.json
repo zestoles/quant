@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-19T11:05:39Z",
+  "uretildi_utc": "2026-08-19T11:11:34Z",
   "script": "10_indirme_kesinti_testi",
   "aciklama": "İndirme kesinti dayanıklılığı kabul testi",
   "komut_satiri": "scripts/10_indirme_kesinti_testi.py",
@@ -431,45 +431,45 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "5dbe1ab4710b76192dedc13295765d2d30841d15",
+    "commit": "4723f7e209e8da26935a66b4ccd52e5d7f7ee264",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
       {
         "durum": " M",
-        "yol": "measurements/03_dayaniklilik_olaylar.jsonl"
-      },
-      {
-        "durum": " M",
         "yol": "measurements/03_dayaniklilik_sondalar.jsonl"
       },
       {
-        "durum": "??",
-        "yol": "docs/tasarim_kisitlari.md"
-      },
-      {
-        "durum": "??",
+        "durum": " M",
         "yol": "measurements/10_indirme_kesinti_testi.json"
       },
       {
-        "durum": "??",
-        "yol": "measurements/indirme_kesinti_testi/"
+        "durum": " M",
+        "yol": "measurements/indirme_kesinti_testi/kesintili/manifest.json"
       },
       {
-        "durum": "??",
+        "durum": " M",
+        "yol": "measurements/indirme_kesinti_testi/kontrol/manifest.json"
+      },
+      {
+        "durum": " M",
         "yol": "scripts/09_veri_indir.py"
       },
       {
-        "durum": "??",
+        "durum": " M",
         "yol": "scripts/10_indirme_kesinti_testi.py"
       },
       {
-        "durum": "??",
+        "durum": " M",
         "yol": "src/quant/indirici.py"
       },
       {
         "durum": "??",
-        "yol": "src/quant/is_listesi.py"
+        "yol": "measurements/indirme_kesinti_testi/kesintili/manifest.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/indirme_kesinti_testi/kontrol/manifest.jsonl"
       }
     ]
   },
@@ -490,7 +490,7 @@
   },
   "cikti": {
     "yol": "10_indirme_kesinti_testi.json",
-    "sha256": "12c59a1fb5db3e250ae0f8401fc71977f156387db9121857d4ac1f9cd4110e5f",
-    "boyut_bayt": 4945
+    "sha256": "78c826b49a4f99b8ad2d1a913992c6c4e0fd87e399816ae5e6f6748a517ea707",
+    "boyut_bayt": 4845
   }
 }

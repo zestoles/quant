@@ -17,6 +17,7 @@ Test edilenler ve bilinen cevapları:
   8. S3 sayfalaması           — iki kovada da ilerlemeli; ilerlemezse hata (S4/S9)
   9. Kesinti tespiti          — bilinen başarı/başarısızlık dizisi, bilinen kesinti sayısı
  10. JSONL kaydı              — yazılan satır sayısı ve oturum ayrımı
+ 11. Manifest journal         — anlık görüntü yazılmadan ölmede kayıt kaybı yok (TK-1)
 
 Çıktı:
     measurements/08_modul_oz_testleri.json
@@ -32,6 +33,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import shutil
 import socket
 import subprocess
 import sys
@@ -387,6 +389,98 @@ def test_kayit(log, cfg) -> Dogrulayici:
 
 # --------------------------------------------------------------------------
 
+
+# --------------------------------------------------------------------------
+# 11. Manifest journal kurtarma (TK-1)
+# --------------------------------------------------------------------------
+
+def test_manifest_journal(log, cfg) -> Dogrulayici:
+    """Journal, anlık görüntü ile kesme arasında ölmeye dayanıklı mı?
+
+    Bilinen cevap: N kayıt journal'a yazıldıysa, yeni bir Manifest nesnesi aynı
+    yolda açıldığında TAM N kaydı görmelidir — anlık görüntü hiç yazılmamış olsa
+    bile.
+    """
+    from quant import indirici as ind
+
+    d = Dogrulayici("manifest_journal", log)
+    calisma = cfg.yol("olcumler") / "08_journal_testi"
+    if calisma.exists():
+        shutil.rmtree(calisma)
+    calisma.mkdir(parents=True)
+    yol = calisma / "manifest.json"
+
+    # --- 1. Anlık görüntü YAZILMADAN journal'a yaz, sonra yeniden aç ---
+    m1 = ind.Manifest(yol)
+    for i in range(9):
+        m1.yaz_kayit(f"anahtar-{i}", {"durum": "tamam", "boyut_bayt": i * 10})
+    # kaydet() ÇAĞRILMIYOR — süreç burada ölmüş gibi davranıyoruz.
+    d.yanlis("anlık görüntü henüz yazılmadı", yol.is_file(),
+             "kaydet() çağrılmadan manifest.json oluşmamalı")
+    d.dogru("journal dosyası var", m1.journal_yolu.is_file(),
+            "kayıtlar journal'a yazılmış olmalı")
+
+    m2 = ind.Manifest(yol)
+    d.esit("journal'dan kurtarılan kayıt", m2.journalden_kurtarilan, 9,
+           "9 kayıt yazıldı, 9'u kurtarılmalı")
+    d.esit("kurtarılan kayıt sayısı", len(m2.kayitlar), 9,
+           "anlık görüntü olmasa da tüm kayıtlar okunmalı")
+    d.dogru("kayıt içeriği doğru", m2.durum("anahtar-5") ==
+            {"durum": "tamam", "boyut_bayt": 50},
+            "bilinen cevap: anahtar-5 -> boyut 50")
+    d.dogru("tamam_mi doğru çalışıyor", m2.tamam_mi("anahtar-3"),
+            "journal'dan gelen kayıt da 'tamam' sayılmalı")
+
+    # --- 2. Checkpoint sonrası journal kesiliyor, kayıtlar duruyor ---
+    m2.kaydet(zorla=True)
+    d.dogru("anlık görüntü yazıldı", yol.is_file(), "kaydet() dosyayı oluşturmalı")
+    d.esit("journal kesildi", m2.journal_yolu.stat().st_size, 0,
+           "checkpoint sonrası journal boşalmalı")
+    m2.kapat()
+
+    m3 = ind.Manifest(yol)
+    d.esit("checkpoint sonrası kayıtlar korunuyor", len(m3.kayitlar), 9,
+           "anlık görüntüden okunmalı")
+    d.esit("checkpoint sonrası journal kurtarma sıfır",
+           m3.journalden_kurtarilan, 0,
+           "journal boş olduğu için kurtarılacak kayıt olmamalı")
+
+    # --- 3. Checkpoint SONRASI yazılanlar da kurtarılmalı ---
+    m3.yaz_kayit("anahtar-yeni", {"durum": "tamam", "boyut_bayt": 999})
+    m4 = ind.Manifest(yol)
+    d.esit("checkpoint sonrası yeni kayıt kurtarıldı",
+           m4.journalden_kurtarilan, 1,
+           "anlık görüntüden sonra yazılan tek kayıt journal'dan gelmeli")
+    d.esit("toplam kayıt", len(m4.kayitlar), 10,
+           "9 anlık görüntüden + 1 journal'dan")
+    m3.kapat()
+    m4.kapat()
+
+    # --- 4. Yarım kalmış journal satırı: GEÇERLİ olan kurtarılır, bozuk atlanır ---
+    # Gerçek senaryo: süreç bir satırı yazdıktan sonra, bir sonrakini yazarken
+    # ölüyor. Beklenen: geçerli satır kurtarılır, yarım satır kayda dönüşmez.
+    m6 = ind.Manifest(yol)
+    m6.yaz_kayit("anahtar-saglam", {"durum": "tamam", "boyut_bayt": 111})
+    with open(m6.journal_yolu, "ab") as f:
+        f.write(b'{"anahtar":"yarim","kay')      # süreç yazarken öldü
+        f.flush()
+    m6._journal.close()      # süreç öldü: tutamaç kapandı, checkpoint YAPILMADI
+
+    m5 = ind.Manifest(yol)
+    d.esit("geçerli satır kurtarıldı", m5.journalden_kurtarilan, 1,
+           "bir geçerli + bir yarım satır var; yalnızca geçerli sayılmalı")
+    d.dogru("geçerli kayıt erişilebilir", m5.tamam_mi("anahtar-saglam"),
+            "bilinen cevap: anahtar-saglam 'tamam' olmalı")
+    d.esit("toplam kayıt", len(m5.kayitlar), 11,
+           "10 anlık görüntüden + 1 journal'dan; yarım satır kayıt üretmemeli")
+    d.yanlis("yarım kayıt 'tamam' değil", m5.tamam_mi("yarim"),
+             "yarım yazılmış kayıt tamamlanmış sayılmamalı")
+    m5.kapat()
+
+    shutil.rmtree(calisma, ignore_errors=True)
+    return d
+
+
 def main() -> int:
     cfg = konfig.yukle()
     log = logging_setup.kur(cfg, SCRIPT_ADI)
@@ -406,6 +500,7 @@ def main() -> int:
         ("s3_sayfalama", lambda: test_s3_sayfalama(log, kok)),
         ("kesinti", lambda: test_kesinti(log, kok)),
         ("kayit", lambda: test_kayit(log, cfg)),
+        ("manifest_journal", lambda: test_manifest_journal(log, cfg)),
     ]:
         log.info("")
         log.info("--- %s ---", ad)

@@ -111,6 +111,7 @@ def main() -> int:
     sayac_c = ind.Indirici(m_c, cfg["indirme"], o, log).calistir(
         isler_c, ilerleme_her=1000)
     o.close()
+    m_c.kapat()
     d.esit("kontrol koşusu tüm dosyaları indirdi",
            sayac_c["indirilen"], len(isler_c),
            "kesintisiz koşuda her dosya bir kez indirilmeli")
@@ -214,6 +215,7 @@ def main() -> int:
     sayac2 = ind.Indirici(m2, cfg["indirme"], o2, log).calistir(
         isler_k, ilerleme_her=1000)
     o2.close()
+    m2.kapat()
     d.esit("yeniden çalıştırmada hiç indirme yok", sayac2["indirilen"], 0,
            "tamamlanmış dosyalar bir daha indirilmemeli — MÜKERRER İŞ YOK")
     d.esit("hepsi atlandı", sayac2["atlanan"], len(isler_k),
@@ -241,6 +243,7 @@ def main() -> int:
     sayac3 = ind.Indirici(m3, cfg["indirme"], o3, log).calistir(
         isler_k, ilerleme_her=1000)
     o3.close()
+    m3.kapat()
     d.esit("bozuk dosya yeniden indirildi", sayac3["indirilen"], 1,
            "mutabakatta işaretlenen tek dosya yeniden indirilmeli")
     d.esit("düzeltilen dosya kontrolle aynı",

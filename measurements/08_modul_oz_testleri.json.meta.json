@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-19T10:31:25Z",
+  "uretildi_utc": "2026-08-19T11:15:55Z",
   "script": "08_modul_oz_testleri",
   "aciklama": "Ölçüm modüllerinin bilinen cevaplı öz-testleri",
   "komut_satiri": "scripts/08_modul_oz_testleri.py",
@@ -429,77 +429,65 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "e31a2640c77284673cf479650e8fb0cf60c158b6",
+    "commit": "4723f7e209e8da26935a66b4ccd52e5d7f7ee264",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
-      {
-        "durum": " M",
-        "yol": "measurements/03_dayaniklilik_durum.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/03_dayaniklilik_olaylar.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/03_dayaniklilik_olaylar.jsonl.meta.json"
-      },
       {
         "durum": " M",
         "yol": "measurements/03_dayaniklilik_sondalar.jsonl"
       },
       {
         "durum": " M",
-        "yol": "measurements/03_dayaniklilik_sondalar.jsonl.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/05_veri_kaynagi_arastirmasi.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/06_boyut_tahmini.py"
-      },
-      {
-        "durum": " M",
-        "yol": "src/quant/windows_olaylari.py"
-      },
-      {
-        "durum": "??",
-        "yol": "docs/"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/07_kesinti_adli_analiz.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/07_kesinti_adli_analiz.json.meta.json"
-      },
-      {
-        "durum": "??",
         "yol": "measurements/08_modul_oz_testleri.json"
       },
       {
-        "durum": "??",
-        "yol": "scripts/07_kesinti_adli_analiz.py"
+        "durum": " M",
+        "yol": "measurements/08_modul_oz_testleri.json.meta.json"
       },
       {
-        "durum": "??",
+        "durum": " M",
+        "yol": "measurements/10_indirme_kesinti_testi.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/10_indirme_kesinti_testi.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/indirme_kesinti_testi/kesintili/manifest.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/indirme_kesinti_testi/kontrol/manifest.json"
+      },
+      {
+        "durum": " M",
         "yol": "scripts/08_modul_oz_testleri.py"
       },
       {
+        "durum": " M",
+        "yol": "scripts/09_veri_indir.py"
+      },
+      {
+        "durum": " M",
+        "yol": "scripts/10_indirme_kesinti_testi.py"
+      },
+      {
+        "durum": " M",
+        "yol": "src/quant/indirici.py"
+      },
+      {
         "durum": "??",
-        "yol": "src/quant/dogrulama.py"
+        "yol": "measurements/08_journal_testi/"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/indirme_kesinti_testi/kesintili/manifest.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/indirme_kesinti_testi/kontrol/manifest.jsonl"
       }
     ]
   },
@@ -520,7 +508,7 @@
   },
   "cikti": {
     "yol": "08_modul_oz_testleri.json",
-    "sha256": "9b440a2963604099fd0388c46be3d2af8674dcea456283cab147d6a883944ffd",
-    "boyut_bayt": 16651
+    "sha256": "216cb7bfbca2939d88a887cbea4f06150f54975cf1a6a6e932e68352cb17bf42",
+    "boyut_bayt": 20930
   }
 }

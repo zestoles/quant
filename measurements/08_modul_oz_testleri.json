@@ -1,8 +1,8 @@
 {
-  "calistirildi_utc": "2026-08-19T10:31:25Z",
+  "calistirildi_utc": "2026-08-19T11:15:55Z",
   "kural": "K6 — docs/sessiz_hata_kurallari.md",
-  "toplam_test": 58,
-  "gecen": 58,
+  "toplam_test": 74,
+  "gecen": 74,
   "kalan": 0,
   "tum_moduller_guvenilir": true,
   "moduller": [
@@ -546,6 +546,143 @@
           "beklenen": 1,
           "alinan": 1,
           "gerekce": "K1: bozuk satır sessizce yok sayılmamalı"
+        }
+      ]
+    },
+    {
+      "modul": "manifest_journal",
+      "toplam": 16,
+      "gecen": 16,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "manifest_journal",
+          "test": "anlık görüntü henüz yazılmadı",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "kaydet() çağrılmadan manifest.json oluşmamalı"
+        },
+        {
+          "modul": "manifest_journal",
+          "test": "journal dosyası var",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "kayıtlar journal'a yazılmış olmalı"
+        },
+        {
+          "modul": "manifest_journal",
+          "test": "journal'dan kurtarılan kayıt",
+          "gecti": true,
+          "beklenen": 9,
+          "alinan": 9,
+          "gerekce": "9 kayıt yazıldı, 9'u kurtarılmalı"
+        },
+        {
+          "modul": "manifest_journal",
+          "test": "kurtarılan kayıt sayısı",
+          "gecti": true,
+          "beklenen": 9,
+          "alinan": 9,
+          "gerekce": "anlık görüntü olmasa da tüm kayıtlar okunmalı"
+        },
+        {
+          "modul": "manifest_journal",
+          "test": "kayıt içeriği doğru",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "bilinen cevap: anahtar-5 -> boyut 50"
+        },
+        {
+          "modul": "manifest_journal",
+          "test": "tamam_mi doğru çalışıyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "journal'dan gelen kayıt da 'tamam' sayılmalı"
+        },
+        {
+          "modul": "manifest_journal",
+          "test": "anlık görüntü yazıldı",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "kaydet() dosyayı oluşturmalı"
+        },
+        {
+          "modul": "manifest_journal",
+          "test": "journal kesildi",
+          "gecti": true,
+          "beklenen": 0,
+          "alinan": 0,
+          "gerekce": "checkpoint sonrası journal boşalmalı"
+        },
+        {
+          "modul": "manifest_journal",
+          "test": "checkpoint sonrası kayıtlar korunuyor",
+          "gecti": true,
+          "beklenen": 9,
+          "alinan": 9,
+          "gerekce": "anlık görüntüden okunmalı"
+        },
+        {
+          "modul": "manifest_journal",
+          "test": "checkpoint sonrası journal kurtarma sıfır",
+          "gecti": true,
+          "beklenen": 0,
+          "alinan": 0,
+          "gerekce": "journal boş olduğu için kurtarılacak kayıt olmamalı"
+        },
+        {
+          "modul": "manifest_journal",
+          "test": "checkpoint sonrası yeni kayıt kurtarıldı",
+          "gecti": true,
+          "beklenen": 1,
+          "alinan": 1,
+          "gerekce": "anlık görüntüden sonra yazılan tek kayıt journal'dan gelmeli"
+        },
+        {
+          "modul": "manifest_journal",
+          "test": "toplam kayıt",
+          "gecti": true,
+          "beklenen": 10,
+          "alinan": 10,
+          "gerekce": "9 anlık görüntüden + 1 journal'dan"
+        },
+        {
+          "modul": "manifest_journal",
+          "test": "geçerli satır kurtarıldı",
+          "gecti": true,
+          "beklenen": 1,
+          "alinan": 1,
+          "gerekce": "bir geçerli + bir yarım satır var; yalnızca geçerli sayılmalı"
+        },
+        {
+          "modul": "manifest_journal",
+          "test": "geçerli kayıt erişilebilir",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "bilinen cevap: anahtar-saglam 'tamam' olmalı"
+        },
+        {
+          "modul": "manifest_journal",
+          "test": "toplam kayıt",
+          "gecti": true,
+          "beklenen": 11,
+          "alinan": 11,
+          "gerekce": "10 anlık görüntüden + 1 journal'dan; yarım satır kayıt üretmemeli"
+        },
+        {
+          "modul": "manifest_journal",
+          "test": "yarım kayıt 'tamam' değil",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "yarım yazılmış kayıt tamamlanmış sayılmamalı"
         }
       ]
     }

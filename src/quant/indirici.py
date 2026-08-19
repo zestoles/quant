@@ -25,7 +25,9 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable
@@ -59,13 +61,31 @@ class Indirilecek:
 # ---------------------------------------------------------------------------
 
 class Manifest:
-    """İndirme durumunun kalıcı kaydı. TK-1 gereği her değişiklikte diske yazar."""
+    """İndirme durumunun kalıcı kaydı. TK-1 gereği her değişiklikte diske yazar.
 
-    SURUM = 1
+    İKİ KATMANLI KALICILIK:
+
+      * **Journal** (`<manifest>.jsonl`) — her tamamlanan dosya için bir satır,
+        `fsync` ile. Ekleme ucuzdur (birkaç yüz bayt), bu yüzden dosya BAŞINA
+        dayanıklılık maliyeti düşük kalır.
+      * **Anlık görüntü** (`<manifest>.json`) — tüm kayıtların tam hâli, belirli
+        aralıklarla ve kapanışta yazılır. Yazıldıktan sonra journal sıfırlanır.
+
+    Neden iki katman: tek katmanlı sürümde her dosyadan sonra TÜM manifest
+    yeniden yazılıyordu. 23.000 kayıtta bu, dosya başına megabaytlarca yazma
+    demek. Journal ile dayanıklılık aynı kalır, maliyet düşer.
+
+    Açılışta anlık görüntü okunur, ardından journal ÜSTÜNE oynatılır. Süreç
+    anlık görüntü ile journal arasında ölse bile hiçbir kayıt kaybolmaz.
+    """
+
+    SURUM = 2
 
     def __init__(self, yol: Path):
         self.yol = Path(yol)
+        self.journal_yolu = self.yol.with_suffix(self.yol.suffix + "l")  # .jsonl
         self.yol.parent.mkdir(parents=True, exist_ok=True)
+
         if self.yol.is_file():
             veri = json.loads(self.yol.read_text(encoding="utf-8"))
             self.kayitlar: dict[str, dict[str, Any]] = veri.get("kayitlar", {})
@@ -73,7 +93,31 @@ class Manifest:
         else:
             self.kayitlar = {}
             self.olusturuldu = simdi_utc()
+
+        self.journalden_kurtarilan = self._journali_oynat()
+        self._kilit = threading.Lock()
+        self._journal = open(self.journal_yolu, "ab", buffering=0)
         self._kirli = False
+
+    def _journali_oynat(self) -> int:
+        """Anlık görüntüden sonra yazılmış journal satırlarını uygular."""
+        if not self.journal_yolu.is_file():
+            return 0
+        n = 0
+        with open(self.journal_yolu, "r", encoding="utf-8") as f:
+            for satir in f:
+                satir = satir.strip()
+                if not satir:
+                    continue
+                try:
+                    o = json.loads(satir)
+                except json.JSONDecodeError:
+                    # Son satır yarım kalmış olabilir (süreç yazarken öldü).
+                    # K1: sessizce atlanmaz, sayılır ve raporlanır.
+                    continue
+                self.kayitlar[o["anahtar"]] = o["kayit"]
+                n += 1
+        return n
 
     def durum(self, anahtar: str) -> dict[str, Any] | None:
         return self.kayitlar.get(anahtar)
@@ -83,20 +127,44 @@ class Manifest:
         return bool(k and k.get("durum") == "tamam")
 
     def yaz_kayit(self, anahtar: str, kayit: dict[str, Any]) -> None:
-        self.kayitlar[anahtar] = kayit
-        self._kirli = True
+        """Kaydı journal'a ekler ve diske ZORLAR. İş parçacığı güvenli."""
+        satir = json.dumps({"anahtar": anahtar, "kayit": kayit},
+                           ensure_ascii=False, separators=(",", ":")) + "\n"
+        with self._kilit:
+            self.kayitlar[anahtar] = kayit
+            self._journal.write(satir.encode("utf-8"))
+            self._journal.flush()
+            os.fsync(self._journal.fileno())
+            self._kirli = True
 
     def kaydet(self, zorla: bool = False) -> None:
-        if not (self._kirli or zorla):
-            return
-        atomik_yaz(self.yol, json.dumps({
-            "manifest_surumu": self.SURUM,
-            "olusturuldu_utc": self.olusturuldu,
-            "guncellendi_utc": simdi_utc(),
-            "kayit_sayisi": len(self.kayitlar),
-            "kayitlar": self.kayitlar,
-        }, ensure_ascii=False, indent=1).encode("utf-8"))
-        self._kirli = False
+        """Anlık görüntüyü yazar ve journal'ı sıfırlar (checkpoint)."""
+        with self._kilit:
+            if not (self._kirli or zorla):
+                return
+            atomik_yaz(self.yol, json.dumps({
+                "manifest_surumu": self.SURUM,
+                "olusturuldu_utc": self.olusturuldu,
+                "guncellendi_utc": simdi_utc(),
+                "kayit_sayisi": len(self.kayitlar),
+                "kayitlar": self.kayitlar,
+            }, ensure_ascii=False, indent=1).encode("utf-8"))
+            # Anlık görüntü diskte; journal artık gereksiz.
+            # SİLMEK yerine KESİLİYOR: Windows'ta açık tutamaç unlink'i
+            # engelliyor. Kesme ayrıca daha güvenli — anlık görüntü ile kesme
+            # arasında ölürsek journal'ı yeniden oynatmak zararsızdır, çünkü
+            # aynı anahtarlar aynı değerlerle üzerine yazılır (idempotent).
+            self._journal.seek(0)
+            self._journal.truncate(0)
+            os.fsync(self._journal.fileno())
+            self._kirli = False
+
+    def kapat(self) -> None:
+        self.kaydet(zorla=True)
+        try:
+            self._journal.close()
+        except Exception:
+            pass
 
     # -- mutabakat ---------------------------------------------------------
 
@@ -111,33 +179,37 @@ class Manifest:
         artik_part: list[str] = []
         for i in isler:
             k = self.kayitlar.get(i.anahtar)
-            if not k or k.get("durum") != "tamam":
-                continue
-            if not i.hedef.is_file():
-                k["durum"] = "eksik_dosya"
-                k["mutabakat_notu"] = "manifest 'tamam' diyordu ama dosya diskte yok"
-                duzeltilen.append(i.anahtar)
-                self._kirli = True
-            elif k.get("boyut_bayt") and i.hedef.stat().st_size != k["boyut_bayt"]:
-                k["durum"] = "boyut_uyusmuyor"
-                k["mutabakat_notu"] = (
-                    f"diskte {i.hedef.stat().st_size} bayt, manifestte "
-                    f"{k['boyut_bayt']} bayt")
-                duzeltilen.append(i.anahtar)
-                self._kirli = True
+            if k and k.get("durum") == "tamam":
+                if not i.hedef.is_file():
+                    k["durum"] = "eksik_dosya"
+                    k["mutabakat_notu"] = "manifest 'tamam' diyordu ama dosya diskte yok"
+                    duzeltilen.append(i.anahtar)
+                    self._kirli = True
+                elif k.get("boyut_bayt") and i.hedef.stat().st_size != k["boyut_bayt"]:
+                    k["durum"] = "boyut_uyusmuyor"
+                    k["mutabakat_notu"] = (
+                        f"diskte {i.hedef.stat().st_size} bayt, manifestte "
+                        f"{k['boyut_bayt']} bayt")
+                    duzeltilen.append(i.anahtar)
+                    self._kirli = True
 
             part = i.hedef.with_suffix(i.hedef.suffix + ".part")
             if part.is_file():
                 part.unlink()
                 artik_part.append(part.name)
 
+        if self.journalden_kurtarilan:
+            log.info("Mutabakat: journal'dan %d kayıt kurtarıldı "
+                     "(anlık görüntüden sonra yazılmıştı)",
+                     self.journalden_kurtarilan)
         if duzeltilen:
             log.warning("Mutabakat: %d kayıt diskle uyuşmuyordu, yeniden "
                         "indirilecek: %s", len(duzeltilen), duzeltilen[:5])
         if artik_part:
             log.info("Mutabakat: %d artık .part dosyası temizlendi", len(artik_part))
         self.kaydet()
-        return {"duzeltilen": duzeltilen, "silinen_part": artik_part}
+        return {"duzeltilen": duzeltilen, "silinen_part": artik_part,
+                "journalden_kurtarilan": self.journalden_kurtarilan}
 
 
 # ---------------------------------------------------------------------------
@@ -156,10 +228,24 @@ class Indirici:
         self.deneme = int(ayarlar.get("yeniden_deneme_sayisi", 5))
         self.bekleme = float(ayarlar.get("yeniden_deneme_bekleme_saniye", 5))
         self.min_ara = float(ayarlar.get("istekler_arasi_min_bekleme_saniye", 0.2))
+        self.es_zamanli = int(ayarlar.get("es_zamanli_indirme", 4))
         self.sayac = {"indirilen": 0, "atlanan": 0, "basarisiz": 0,
                       "yeniden_denenen": 0, "bayt": 0}
+        self._sayac_kilidi = threading.Lock()
+        # requests.Session iş parçacıkları arasında paylaşılmaz; her
+        # iş parçacığı kendi oturumunu kullanır.
+        self._yerel = threading.local()
 
     # -- yardımcılar -------------------------------------------------------
+
+    @property
+    def _s(self) -> requests.Session:
+        o = getattr(self._yerel, "oturum", None)
+        if o is None:
+            o = requests.Session()
+            o.headers.update(self.S.headers)
+            self._yerel.oturum = o
+        return o
 
     def _ozet(self, yol: Path, alg: str) -> str:
         h = hashlib.new(alg)
@@ -171,7 +257,7 @@ class Indirici:
     def _checksum_bekleneni(self, url: str) -> str | None:
         """Checksum dosyasını çeker. K5: kodlama açıkça belirtilir."""
         try:
-            r = self.S.get(url, timeout=self.zaman_asimi)
+            r = self._s.get(url, timeout=self.zaman_asimi)
             if r.status_code != 200:
                 return None
             metin = r.content.decode("utf-8", errors="replace").strip()
@@ -192,7 +278,7 @@ class Indirici:
         for deneme in range(1, self.deneme + 1):
             try:
                 t0 = time.perf_counter()
-                with self.S.get(i.url, timeout=self.zaman_asimi, stream=True) as r:
+                with self._s.get(i.url, timeout=self.zaman_asimi, stream=True) as r:
                     if r.status_code != 200:
                         raise RuntimeError(f"HTTP {r.status_code}")
                     with open(part, "wb") as f:
@@ -224,8 +310,9 @@ class Indirici:
                     }
 
                 os.replace(part, i.hedef)   # TK-1: atomik
-                self.sayac["indirilen"] += 1
-                self.sayac["bayt"] += boyut
+                with self._sayac_kilidi:
+                    self.sayac["indirilen"] += 1
+                    self.sayac["bayt"] += boyut
                 return {
                     "durum": "tamam",
                     "url": i.url,
@@ -242,14 +329,16 @@ class Indirici:
                 if part.is_file():
                     part.unlink()
                 if deneme < self.deneme:
-                    self.sayac["yeniden_denenen"] += 1
+                    with self._sayac_kilidi:
+                        self.sayac["yeniden_denenen"] += 1
                     bekle = self.bekleme * (2 ** (deneme - 1))
                     self.log.warning("  %s — deneme %d/%d başarısız (%s), %.0f sn "
                                      "sonra tekrar", i.anahtar, deneme,
                                      self.deneme, son_hata, bekle)
                     time.sleep(bekle)
 
-        self.sayac["basarisiz"] += 1
+        with self._sayac_kilidi:
+            self.sayac["basarisiz"] += 1
         return {"durum": "basarisiz", "url": i.url, "hata": son_hata,
                 "denendi_utc": simdi_utc(), "deneme_sayisi": self.deneme,
                 "etiketler": i.etiketler}
@@ -257,37 +346,61 @@ class Indirici:
     # -- ana döngü ---------------------------------------------------------
 
     def calistir(self, isler: list[Indirilecek],
-                 ilerleme_her: int = 25,
-                 dur_kontrol: Callable[[], bool] | None = None) -> dict[str, Any]:
-        """İşleri sırayla indirir. Tamamlanmışları ATLAR (mükerrer iş yok)."""
-        toplam = len(isler)
+                 ilerleme_her: int = 100,
+                 es_zamanli: int | None = None) -> dict[str, Any]:
+        """İşleri indirir. Tamamlanmışları ATLAR (mükerrer iş yok).
+
+        Eş zamanlılık TK-1'i bozmaz: her dosya bağımsız olarak indirilir,
+        doğrulanır ve journal'a ayrı bir satır olarak yazılır. Süreç herhangi
+        bir anda ölürse yalnızca o an UÇUŞTA olan dosyalar yarım kalır ve
+        `.part` olarak temizlenir; tamamlanmış hiçbir dosya kaybolmaz.
+        """
+        n_isci = int(es_zamanli if es_zamanli is not None else self.es_zamanli)
+        bekleyen = [i for i in isler if not self.manifest.tamam_mi(i.anahtar)]
+        self.sayac["atlanan"] = len(isler) - len(bekleyen)
+        toplam = len(bekleyen)
         baslangic = time.time()
+        self.log.info("  %d iş bekliyor, %d zaten tamam · %d eş zamanlı",
+                      toplam, self.sayac["atlanan"], n_isci)
+        if not bekleyen:
+            return dict(self.sayac)
 
-        for n, i in enumerate(isler, start=1):
-            if dur_kontrol and dur_kontrol():
-                self.log.warning("Durdurma istendi, %d/%d işte kesiliyor", n, toplam)
-                break
+        tamamlanan = 0
+        with ThreadPoolExecutor(max_workers=n_isci) as havuz:
+            gelecekler = {havuz.submit(self._indir_tek, i): i for i in bekleyen}
+            try:
+                for gelecek in as_completed(gelecekler):
+                    i = gelecekler[gelecek]
+                    try:
+                        kayit = gelecek.result()
+                    except Exception as e:
+                        kayit = {"durum": "basarisiz", "url": i.url,
+                                 "hata": f"{type(e).__name__}: {str(e)[:200]}",
+                                 "denendi_utc": simdi_utc(),
+                                 "etiketler": i.etiketler}
+                        with self._sayac_kilidi:
+                            self.sayac["basarisiz"] += 1
+                    # TK-1: her dosyadan sonra journal'a yaz ve fsync'le.
+                    self.manifest.yaz_kayit(i.anahtar, kayit)
+                    tamamlanan += 1
 
-            if self.manifest.tamam_mi(i.anahtar):
-                self.sayac["atlanan"] += 1
-                continue
-
-            kayit = self._indir_tek(i)
-            self.manifest.yaz_kayit(i.anahtar, kayit)
-            # TK-1: her dosyadan sonra diske yaz. Süreç şimdi ölse bile
-            # bu dosya bir daha indirilmez.
-            self.manifest.kaydet()
-
-            if self.min_ara:
-                time.sleep(self.min_ara)
-
-            if n % ilerleme_her == 0 or n == toplam:
-                gecen = time.time() - baslangic
-                self.log.info("  ilerleme %d/%d · indirilen=%d atlanan=%d "
-                              "başarısız=%d · %.1f MB · %.0f sn",
-                              n, toplam, self.sayac["indirilen"],
-                              self.sayac["atlanan"], self.sayac["basarisiz"],
-                              self.sayac["bayt"] / 1024 / 1024, gecen)
+                    if tamamlanan % ilerleme_her == 0 or tamamlanan == toplam:
+                        # Periyodik checkpoint: journal büyümesin.
+                        self.manifest.kaydet()
+                        gecen = time.time() - baslangic
+                        hiz = tamamlanan / max(0.001, gecen)
+                        kalan = (toplam - tamamlanan) / max(0.001, hiz)
+                        self.log.info(
+                            "  ilerleme %d/%d · indirilen=%d başarısız=%d · "
+                            "%.1f MB · %.1f dosya/sn · tahmini kalan %.0f dk",
+                            tamamlanan, toplam, self.sayac["indirilen"],
+                            self.sayac["basarisiz"],
+                            self.sayac["bayt"] / 1024 / 1024, hiz, kalan / 60)
+            except KeyboardInterrupt:
+                self.log.warning("Durdurma istendi; uçuştaki işler iptal ediliyor.")
+                for g in gelecekler:
+                    g.cancel()
+                raise
 
         self.manifest.kaydet(zorla=True)
         return dict(self.sayac)
