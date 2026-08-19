@@ -1,0 +1,654 @@
+{
+  "uretildi_utc": "2026-08-19T15:28:38Z",
+  "guvenilir_alan": {
+    "var": true,
+    "kaynak": "binance",
+    "etiketler": [
+      "orta"
+    ],
+    "piyasa_araliklari": {
+      "spot": {
+        "ilk": "2017-08-17",
+        "son": "2026-08-17"
+      },
+      "usdt_vadeli": {
+        "ilk": "2020-01-01",
+        "son": "2026-08-17"
+      }
+    },
+    "yalnizca_yuksek_alt_kume": {
+      "kombinasyon_sayisi": 4,
+      "en_gec_baslangic": "2023-01-01",
+      "en_erken_bitis": "2026-08-17",
+      "kombinasyonlar": [
+        "kucoin|spot|BTCUSDT|1h",
+        "kucoin|spot|ETHUSDT|1h",
+        "kucoin|usdt_vadeli|BTCUSDTM|1h",
+        "kucoin|usdt_vadeli|ETHUSDTM|1h"
+      ]
+    },
+    "kombinasyon_sayisi": 8,
+    "en_gec_baslangic": "2020-01-01",
+    "en_erken_bitis": "2026-08-17",
+    "zaman_dilimleri": [
+      "1d",
+      "1h"
+    ],
+    "semboller": [
+      "BTCUSDT",
+      "ETHUSDT"
+    ],
+    "piyasalar": [
+      "spot",
+      "usdt_vadeli"
+    ],
+    "kombinasyonlar": [
+      "binance|spot|BTCUSDT|1d",
+      "binance|spot|BTCUSDT|1h",
+      "binance|spot|ETHUSDT|1d",
+      "binance|spot|ETHUSDT|1h",
+      "binance|usdt_vadeli|BTCUSDT|1d",
+      "binance|usdt_vadeli|BTCUSDT|1h",
+      "binance|usdt_vadeli|ETHUSDT|1d",
+      "binance|usdt_vadeli|ETHUSDT|1h"
+    ]
+  },
+  "kombinasyonlar": {
+    "binance|spot|BTCUSDT|1d": {
+      "etiket": "orta",
+      "gerekceler": [
+        "Kaynak içinde biçim değişmiş (tespit edilen birimler: {'milisaniye': 89, 'mikrosaniye': 36}, yapılandırmayla uyuşmayan dosya: 36). Tespit edilip düzeltildi, ama kaynak biçimini duyurmadan değiştiriyor."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": true,
+        "bicim_birimleri": {
+          "milisaniye": 89,
+          "mikrosaniye": 36
+        },
+        "bicim_uyusmayan_dosya": 36,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 0,
+        "bosluk_orani": 0.0,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2017-08-17 00:00:00+00:00",
+      "son_utc": "2026-08-17 00:00:00+00:00",
+      "satir": 3288
+    },
+    "binance|spot|BTCUSDT|1h": {
+      "etiket": "orta",
+      "gerekceler": [
+        "Kaynak içinde biçim değişmiş (tespit edilen birimler: {'milisaniye': 89, 'mikrosaniye': 36}, yapılandırmayla uyuşmayan dosya: 36). Tespit edilip düzeltildi, ama kaynak biçimini duyurmadan değiştiriyor."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": true,
+        "bicim_birimleri": {
+          "milisaniye": 89,
+          "mikrosaniye": 36
+        },
+        "bicim_uyusmayan_dosya": 36,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 127,
+        "bosluk_orani": 0.001609,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2017-08-17 04:00:00+00:00",
+      "son_utc": "2026-08-17 23:00:00+00:00",
+      "satir": 78781
+    },
+    "binance|spot|ETHUSDT|1d": {
+      "etiket": "orta",
+      "gerekceler": [
+        "Kaynak içinde biçim değişmiş (tespit edilen birimler: {'milisaniye': 89, 'mikrosaniye': 36}, yapılandırmayla uyuşmayan dosya: 36). Tespit edilip düzeltildi, ama kaynak biçimini duyurmadan değiştiriyor."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": true,
+        "bicim_birimleri": {
+          "milisaniye": 89,
+          "mikrosaniye": 36
+        },
+        "bicim_uyusmayan_dosya": 36,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 0,
+        "bosluk_orani": 0.0,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2017-08-17 00:00:00+00:00",
+      "son_utc": "2026-08-17 00:00:00+00:00",
+      "satir": 3288
+    },
+    "binance|spot|ETHUSDT|1h": {
+      "etiket": "orta",
+      "gerekceler": [
+        "Kaynak içinde biçim değişmiş (tespit edilen birimler: {'milisaniye': 89, 'mikrosaniye': 36}, yapılandırmayla uyuşmayan dosya: 36). Tespit edilip düzeltildi, ama kaynak biçimini duyurmadan değiştiriyor."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": true,
+        "bicim_birimleri": {
+          "milisaniye": 89,
+          "mikrosaniye": 36
+        },
+        "bicim_uyusmayan_dosya": 36,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 127,
+        "bosluk_orani": 0.001609,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2017-08-17 04:00:00+00:00",
+      "son_utc": "2026-08-17 23:00:00+00:00",
+      "satir": 78781
+    },
+    "binance|usdt_vadeli|BTCUSDT|1d": {
+      "etiket": "orta",
+      "gerekceler": [
+        "Kaynak içinde biçim değişmiş (tespit edilen birimler: {'milisaniye': 96}, yapılandırmayla uyuşmayan dosya: 72). Tespit edilip düzeltildi, ama kaynak biçimini duyurmadan değiştiriyor."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": true,
+        "bicim_birimleri": {
+          "milisaniye": 96
+        },
+        "bicim_uyusmayan_dosya": 72,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 0,
+        "bosluk_orani": 0.0,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2020-01-01 00:00:00+00:00",
+      "son_utc": "2026-08-17 00:00:00+00:00",
+      "satir": 2421
+    },
+    "binance|usdt_vadeli|BTCUSDT|1h": {
+      "etiket": "orta",
+      "gerekceler": [
+        "Kaynak içinde biçim değişmiş (tespit edilen birimler: {'milisaniye': 96}, yapılandırmayla uyuşmayan dosya: 72). Tespit edilip düzeltildi, ama kaynak biçimini duyurmadan değiştiriyor."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": true,
+        "bicim_birimleri": {
+          "milisaniye": 96
+        },
+        "bicim_uyusmayan_dosya": 72,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 0,
+        "bosluk_orani": 0.0,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2020-01-01 00:00:00+00:00",
+      "son_utc": "2026-08-17 23:00:00+00:00",
+      "satir": 58104
+    },
+    "binance|usdt_vadeli|ETHUSDT|1d": {
+      "etiket": "orta",
+      "gerekceler": [
+        "Kaynak içinde biçim değişmiş (tespit edilen birimler: {'milisaniye': 96}, yapılandırmayla uyuşmayan dosya: 72). Tespit edilip düzeltildi, ama kaynak biçimini duyurmadan değiştiriyor."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": true,
+        "bicim_birimleri": {
+          "milisaniye": 96
+        },
+        "bicim_uyusmayan_dosya": 72,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 0,
+        "bosluk_orani": 0.0,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2020-01-01 00:00:00+00:00",
+      "son_utc": "2026-08-17 00:00:00+00:00",
+      "satir": 2421
+    },
+    "binance|usdt_vadeli|ETHUSDT|1h": {
+      "etiket": "orta",
+      "gerekceler": [
+        "Kaynak içinde biçim değişmiş (tespit edilen birimler: {'milisaniye': 96}, yapılandırmayla uyuşmayan dosya: 72). Tespit edilip düzeltildi, ama kaynak biçimini duyurmadan değiştiriyor."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": true,
+        "bicim_birimleri": {
+          "milisaniye": 96
+        },
+        "bicim_uyusmayan_dosya": 72,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 0,
+        "bosluk_orani": 0.0,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2020-01-01 00:00:00+00:00",
+      "son_utc": "2026-08-17 23:00:00+00:00",
+      "satir": 58104
+    },
+    "gateio|spot|BTC_USDT|1d": {
+      "etiket": "dusuk",
+      "gerekceler": [
+        "Kaynak checksum sunmuyor veya tüm dosyalar doğrulanamadı — bütünlük yalnızca çapraz karşılaştırmayla denetlenebilir.",
+        "2017-10-12 öncesi 268 satır geri doldurulmuş (farklı üretim hattı). `geri_doldurulmus` sütunuyla işaretli.",
+        "Ölçek süreksizliği: 0 büyüklük sıçraması, 2 ondalık hassasiyet sıçraması."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": false,
+        "bicim_birimleri": {
+          "saniye": 115
+        },
+        "bicim_uyusmayan_dosya": 0,
+        "geri_doldurma_siniri": "2017-10-12T00:00:00Z",
+        "geri_doldurulmus_satir": 268,
+        "eksik_mum": 17,
+        "bosluk_orani": 0.004859,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2017-01-01 00:00:00+00:00",
+      "son_utc": "2026-07-31 00:00:00+00:00",
+      "satir": 3482
+    },
+    "gateio|spot|BTC_USDT|1h": {
+      "etiket": "orta",
+      "gerekceler": [
+        "Kaynak checksum sunmuyor veya tüm dosyalar doğrulanamadı — bütünlük yalnızca çapraz karşılaştırmayla denetlenebilir."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": false,
+        "bicim_birimleri": {
+          "saniye": 106
+        },
+        "bicim_uyusmayan_dosya": 0,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 37,
+        "bosluk_orani": 0.00048,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2017-10-12 08:00:00+00:00",
+      "son_utc": "2026-07-31 23:00:00+00:00",
+      "satir": 77115
+    },
+    "gateio|spot|ETH_USDT|1d": {
+      "etiket": "dusuk",
+      "gerekceler": [
+        "Kaynak checksum sunmuyor veya tüm dosyalar doğrulanamadı — bütünlük yalnızca çapraz karşılaştırmayla denetlenebilir.",
+        "2017-10-12 öncesi 269 satır geri doldurulmuş (farklı üretim hattı). `geri_doldurulmus` sütunuyla işaretli.",
+        "Ölçek süreksizliği: 1 büyüklük sıçraması, 2 ondalık hassasiyet sıçraması."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": false,
+        "bicim_birimleri": {
+          "saniye": 115
+        },
+        "bicim_uyusmayan_dosya": 0,
+        "geri_doldurma_siniri": "2017-10-12T00:00:00Z",
+        "geri_doldurulmus_satir": 269,
+        "eksik_mum": 16,
+        "bosluk_orani": 0.004573,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2017-01-01 00:00:00+00:00",
+      "son_utc": "2026-07-31 00:00:00+00:00",
+      "satir": 3483
+    },
+    "gateio|spot|ETH_USDT|1h": {
+      "etiket": "orta",
+      "gerekceler": [
+        "Kaynak checksum sunmuyor veya tüm dosyalar doğrulanamadı — bütünlük yalnızca çapraz karşılaştırmayla denetlenebilir."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": false,
+        "bicim_birimleri": {
+          "saniye": 106
+        },
+        "bicim_uyusmayan_dosya": 0,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 49,
+        "bosluk_orani": 0.000635,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2017-10-12 08:00:00+00:00",
+      "son_utc": "2026-07-31 23:00:00+00:00",
+      "satir": 77103
+    },
+    "gateio|usdt_vadeli|BTC_USDT|1d": {
+      "etiket": "dusuk",
+      "gerekceler": [
+        "Kaynak checksum sunmuyor veya tüm dosyalar doğrulanamadı — bütünlük yalnızca çapraz karşılaştırmayla denetlenebilir.",
+        "Boşluk oranı orta: %1.27 (31 eksik mum).",
+        "Mantıksız/eksik FİYAT değeri: 3 satır."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": false,
+        "bicim_birimleri": {
+          "saniye": 80
+        },
+        "bicim_uyusmayan_dosya": 0,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 31,
+        "bosluk_orani": 0.012663,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 3
+      },
+      "ilk_utc": "2019-11-18 00:00:00+00:00",
+      "son_utc": "2026-07-31 00:00:00+00:00",
+      "satir": 2417
+    },
+    "gateio|usdt_vadeli|BTC_USDT|1h": {
+      "etiket": "orta",
+      "gerekceler": [
+        "Kaynak checksum sunmuyor veya tüm dosyalar doğrulanamadı — bütünlük yalnızca çapraz karşılaştırmayla denetlenebilir.",
+        "Boşluk oranı orta: %1.27 (746 eksik mum)."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": false,
+        "bicim_birimleri": {
+          "saniye": 80
+        },
+        "bicim_uyusmayan_dosya": 0,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 746,
+        "bosluk_orani": 0.012698,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2019-11-18 04:00:00+00:00",
+      "son_utc": "2026-07-31 23:00:00+00:00",
+      "satir": 58002
+    },
+    "gateio|usdt_vadeli|ETH_USDT|1d": {
+      "etiket": "orta",
+      "gerekceler": [
+        "Kaynak checksum sunmuyor veya tüm dosyalar doğrulanamadı — bütünlük yalnızca çapraz karşılaştırmayla denetlenebilir.",
+        "Boşluk oranı orta: %1.27 (31 eksik mum)."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": false,
+        "bicim_birimleri": {
+          "saniye": 80
+        },
+        "bicim_uyusmayan_dosya": 0,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 31,
+        "bosluk_orani": 0.012674,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2019-11-20 00:00:00+00:00",
+      "son_utc": "2026-07-31 00:00:00+00:00",
+      "satir": 2415
+    },
+    "gateio|usdt_vadeli|ETH_USDT|1h": {
+      "etiket": "orta",
+      "gerekceler": [
+        "Kaynak checksum sunmuyor veya tüm dosyalar doğrulanamadı — bütünlük yalnızca çapraz karşılaştırmayla denetlenebilir.",
+        "Boşluk oranı orta: %1.27 (744 eksik mum)."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": false,
+        "bicim_birimleri": {
+          "saniye": 80
+        },
+        "bicim_uyusmayan_dosya": 0,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 744,
+        "bosluk_orani": 0.012675,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2019-11-20 06:00:00+00:00",
+      "son_utc": "2026-07-31 23:00:00+00:00",
+      "satir": 57954
+    },
+    "kucoin|spot|BTCUSDT|1d": {
+      "etiket": "dusuk",
+      "gerekceler": [
+        "Checksum doğrulandı, biçim tutarlı, süreksizlik yok, boşluk eşiğin altında, mantıksız/eksik değer yok.",
+        "TÜRETİLEBİLİRLİK KALDI: 1d kapanışı, kendi 1h verisinden türetilenle yalnızca %0.1 oranında eşleşiyor (medyan sapma 56.0 bps). Günlük seri, saatlik seriyle tutarsız."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": true,
+        "bicim_birimleri": {
+          "saniye": 1326
+        },
+        "bicim_uyusmayan_dosya": 0,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 0,
+        "bosluk_orani": 0.0,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2022-12-31 00:00:00+00:00",
+      "son_utc": "2026-08-17 00:00:00+00:00",
+      "satir": 1326
+    },
+    "kucoin|spot|BTCUSDT|1h": {
+      "etiket": "yuksek",
+      "gerekceler": [
+        "Checksum doğrulandı, biçim tutarlı, süreksizlik yok, boşluk eşiğin altında, mantıksız/eksik değer yok."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": true,
+        "bicim_birimleri": {
+          "saniye": 1326
+        },
+        "bicim_uyusmayan_dosya": 0,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 0,
+        "bosluk_orani": 0.0,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2022-12-31 00:00:00+00:00",
+      "son_utc": "2026-08-17 23:00:00+00:00",
+      "satir": 31824
+    },
+    "kucoin|spot|ETHUSDT|1d": {
+      "etiket": "dusuk",
+      "gerekceler": [
+        "Checksum doğrulandı, biçim tutarlı, süreksizlik yok, boşluk eşiğin altında, mantıksız/eksik değer yok.",
+        "TÜRETİLEBİLİRLİK KALDI: 1d kapanışı, kendi 1h verisinden türetilenle yalnızca %0.1 oranında eşleşiyor (medyan sapma 72.2 bps). Günlük seri, saatlik seriyle tutarsız."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": true,
+        "bicim_birimleri": {
+          "saniye": 1326
+        },
+        "bicim_uyusmayan_dosya": 0,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 0,
+        "bosluk_orani": 0.0,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2022-12-31 00:00:00+00:00",
+      "son_utc": "2026-08-17 00:00:00+00:00",
+      "satir": 1326
+    },
+    "kucoin|spot|ETHUSDT|1h": {
+      "etiket": "yuksek",
+      "gerekceler": [
+        "Checksum doğrulandı, biçim tutarlı, süreksizlik yok, boşluk eşiğin altında, mantıksız/eksik değer yok."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": true,
+        "bicim_birimleri": {
+          "saniye": 1326
+        },
+        "bicim_uyusmayan_dosya": 0,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 0,
+        "bosluk_orani": 0.0,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2022-12-31 00:00:00+00:00",
+      "son_utc": "2026-08-17 23:00:00+00:00",
+      "satir": 31824
+    },
+    "kucoin|usdt_vadeli|BTCUSDTM|1d": {
+      "etiket": "dusuk",
+      "gerekceler": [
+        "782 satırda hacim EKSİK (%59.0) — kaynak o dönemde hacim sütunu yayınlamamış."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": true,
+        "bicim_birimleri": {
+          "milisaniye": 1325
+        },
+        "bicim_uyusmayan_dosya": 0,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 0,
+        "bosluk_orani": 0.0,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 782,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2023-01-01 00:00:00+00:00",
+      "son_utc": "2026-08-17 00:00:00+00:00",
+      "satir": 1325
+    },
+    "kucoin|usdt_vadeli|BTCUSDTM|1h": {
+      "etiket": "yuksek",
+      "gerekceler": [
+        "Checksum doğrulandı, biçim tutarlı, süreksizlik yok, boşluk eşiğin altında, mantıksız/eksik değer yok."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": true,
+        "bicim_birimleri": {
+          "milisaniye": 1325
+        },
+        "bicim_uyusmayan_dosya": 0,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 3,
+        "bosluk_orani": 9.4e-05,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2023-01-01 00:00:00+00:00",
+      "son_utc": "2026-08-17 23:00:00+00:00",
+      "satir": 31797
+    },
+    "kucoin|usdt_vadeli|ETHUSDTM|1d": {
+      "etiket": "dusuk",
+      "gerekceler": [
+        "782 satırda hacim EKSİK (%59.0) — kaynak o dönemde hacim sütunu yayınlamamış."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": true,
+        "bicim_birimleri": {
+          "milisaniye": 1325
+        },
+        "bicim_uyusmayan_dosya": 0,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 0,
+        "bosluk_orani": 0.0,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 782,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2023-01-01 00:00:00+00:00",
+      "son_utc": "2026-08-17 00:00:00+00:00",
+      "satir": 1325
+    },
+    "kucoin|usdt_vadeli|ETHUSDTM|1h": {
+      "etiket": "yuksek",
+      "gerekceler": [
+        "Checksum doğrulandı, biçim tutarlı, süreksizlik yok, boşluk eşiğin altında, mantıksız/eksik değer yok."
+      ],
+      "ayrinti": {
+        "checksum_dogrulandi": true,
+        "bicim_birimleri": {
+          "milisaniye": 1325
+        },
+        "bicim_uyusmayan_dosya": 0,
+        "geri_doldurma_siniri": null,
+        "geri_doldurulmus_satir": 0,
+        "eksik_mum": 3,
+        "bosluk_orani": 9.4e-05,
+        "tekrar_eden_satir": 0,
+        "hacim_nan": 0,
+        "fiyat_nan": 0,
+        "mantiksiz_deger": 0
+      },
+      "ilk_utc": "2023-01-01 00:00:00+00:00",
+      "son_utc": "2026-08-17 23:00:00+00:00",
+      "satir": 31797
+    }
+  },
+  "etiket_sayimi": {
+    "orta": 13,
+    "dusuk": 7,
+    "yuksek": 4
+  }
+}

@@ -1,0 +1,958 @@
+{
+  "calistirildi_utc": "2026-08-19T15:23:29Z",
+  "erisim_tarihi": "2026-08-19",
+  "komisyonlar": [
+    {
+      "borsa": "Binance",
+      "piyasa": "spot",
+      "kademe": "VIP 0 (taban)",
+      "maker_yuzde": 0.1,
+      "taker_yuzde": 0.1,
+      "not": "BNB ile ödemede %25 indirim uygulanabilir; taban oran budur.",
+      "kaynak": "https://www.binance.com/en/fee/schedule"
+    },
+    {
+      "borsa": "Binance",
+      "piyasa": "usdt_vadeli",
+      "kademe": "VIP 0 (taban)",
+      "maker_yuzde": 0.02,
+      "taker_yuzde": 0.05,
+      "not": "USDT-M süresiz vadeli.",
+      "kaynak": "https://www.binance.com/en/fee/futureFee"
+    },
+    {
+      "borsa": "KuCoin",
+      "piyasa": "spot",
+      "kademe": "LV0 (taban)",
+      "maker_yuzde": 0.1,
+      "taker_yuzde": 0.1,
+      "not": "KCS ile ödemede indirim uygulanabilir.",
+      "kaynak": "https://www.kucoin.com/vip/level"
+    },
+    {
+      "borsa": "KuCoin",
+      "piyasa": "usdt_vadeli",
+      "kademe": "LV0 (taban)",
+      "maker_yuzde": 0.02,
+      "taker_yuzde": 0.06,
+      "not": "USDT-M süresiz vadeli.",
+      "kaynak": "https://www.kucoin.com/vip/level"
+    },
+    {
+      "borsa": "Gate.io",
+      "piyasa": "spot",
+      "kademe": "VIP 0 (taban)",
+      "maker_yuzde": 0.2,
+      "taker_yuzde": 0.2,
+      "not": "GT ile ödemede indirim uygulanabilir.",
+      "kaynak": "https://www.gate.io/fee"
+    },
+    {
+      "borsa": "Gate.io",
+      "piyasa": "usdt_vadeli",
+      "kademe": "VIP 0 (taban)",
+      "maker_yuzde": 0.02,
+      "taker_yuzde": 0.05,
+      "not": "USDT süresiz vadeli.",
+      "kaynak": "https://www.gate.io/fee"
+    }
+  ],
+  "min_emir_kisitlari": [
+    {
+      "borsa": "Binance",
+      "piyasa": "spot",
+      "sembol": "BTCUSDT",
+      "min_tutar_usdt": 5.0,
+      "min_miktar": 1e-05,
+      "miktar_adimi": 1e-05,
+      "kaynak": "https://api.binance.com/api/v3/exchangeInfo"
+    },
+    {
+      "borsa": "Binance",
+      "piyasa": "spot",
+      "sembol": "ETHUSDT",
+      "min_tutar_usdt": 5.0,
+      "min_miktar": 0.0001,
+      "miktar_adimi": 0.0001,
+      "kaynak": "https://api.binance.com/api/v3/exchangeInfo"
+    },
+    {
+      "borsa": "Binance",
+      "piyasa": "usdt_vadeli",
+      "sembol": "BTCUSDT",
+      "min_tutar_usdt": 50.0,
+      "min_miktar": 0.001,
+      "miktar_adimi": 0.001,
+      "kaynak": "https://fapi.binance.com/fapi/v1/exchangeInfo"
+    },
+    {
+      "borsa": "Binance",
+      "piyasa": "usdt_vadeli",
+      "sembol": "ETHUSDT",
+      "min_tutar_usdt": 20.0,
+      "min_miktar": 0.001,
+      "miktar_adimi": 0.001,
+      "kaynak": "https://fapi.binance.com/fapi/v1/exchangeInfo"
+    },
+    {
+      "borsa": "KuCoin",
+      "piyasa": "spot",
+      "sembol": "ETH-USDT",
+      "min_tutar_usdt": 0.1,
+      "min_miktar": 0.0001,
+      "miktar_adimi": 1e-07,
+      "kaynak": "https://api.kucoin.com/api/v1/symbols"
+    },
+    {
+      "borsa": "KuCoin",
+      "piyasa": "spot",
+      "sembol": "BTC-USDT",
+      "min_tutar_usdt": 0.1,
+      "min_miktar": 1e-05,
+      "miktar_adimi": 1e-08,
+      "kaynak": "https://api.kucoin.com/api/v1/symbols"
+    },
+    {
+      "borsa": "KuCoin",
+      "piyasa": "usdt_vadeli",
+      "sembol": "XBTUSDTM",
+      "min_tutar_usdt": null,
+      "min_miktar": 1.0,
+      "kontrat_carpani": 0.001,
+      "not": "Vadeli KONTRAT cinsinden; min tutar = lot × çarpan × fiyat",
+      "kaynak": "https://api-futures.kucoin.com/api/v1/contracts/active"
+    },
+    {
+      "borsa": "KuCoin",
+      "piyasa": "usdt_vadeli",
+      "sembol": "ETHUSDTM",
+      "min_tutar_usdt": null,
+      "min_miktar": 1.0,
+      "kontrat_carpani": 0.01,
+      "not": "Vadeli KONTRAT cinsinden; min tutar = lot × çarpan × fiyat",
+      "kaynak": "https://api-futures.kucoin.com/api/v1/contracts/active"
+    },
+    {
+      "borsa": "Gate.io",
+      "piyasa": "spot",
+      "sembol": "ETH_USDT",
+      "min_tutar_usdt": 3.0,
+      "min_miktar": 0.001,
+      "kaynak": "https://api.gateio.ws/api/v4/spot/currency_pairs"
+    },
+    {
+      "borsa": "Gate.io",
+      "piyasa": "spot",
+      "sembol": "BTC_USDT",
+      "min_tutar_usdt": 3.0,
+      "min_miktar": 1e-06,
+      "kaynak": "https://api.gateio.ws/api/v4/spot/currency_pairs"
+    },
+    {
+      "borsa": "Gate.io",
+      "piyasa": "usdt_vadeli",
+      "sembol": "BTC_USDT",
+      "min_tutar_usdt": null,
+      "min_miktar": 1.0,
+      "kontrat_carpani": 0.0001,
+      "not": "Vadeli KONTRAT cinsinden; min tutar = lot × çarpan × fiyat",
+      "kaynak": "https://api.gateio.ws/api/v4/futures/usdt/contracts"
+    },
+    {
+      "borsa": "Gate.io",
+      "piyasa": "usdt_vadeli",
+      "sembol": "ETH_USDT",
+      "min_tutar_usdt": null,
+      "min_miktar": null,
+      "kontrat_carpani": 0.01,
+      "not": "Vadeli KONTRAT cinsinden; min tutar = lot × çarpan × fiyat",
+      "kaynak": "https://api.gateio.ws/api/v4/futures/usdt/contracts"
+    }
+  ],
+  "kucuk_sermaye_baglayicilik": [
+    {
+      "borsa": "Binance",
+      "piyasa": "spot",
+      "sembol": "BTCUSDT",
+      "min_tutar_usdt": 5.0,
+      "sermayeye_orani_yuzde": 1.667,
+      "kac_parcaya_bolunebilir": 60
+    },
+    {
+      "borsa": "Binance",
+      "piyasa": "spot",
+      "sembol": "ETHUSDT",
+      "min_tutar_usdt": 5.0,
+      "sermayeye_orani_yuzde": 1.667,
+      "kac_parcaya_bolunebilir": 60
+    },
+    {
+      "borsa": "Binance",
+      "piyasa": "usdt_vadeli",
+      "sembol": "BTCUSDT",
+      "min_tutar_usdt": 50.0,
+      "sermayeye_orani_yuzde": 16.667,
+      "kac_parcaya_bolunebilir": 6
+    },
+    {
+      "borsa": "Binance",
+      "piyasa": "usdt_vadeli",
+      "sembol": "ETHUSDT",
+      "min_tutar_usdt": 20.0,
+      "sermayeye_orani_yuzde": 6.667,
+      "kac_parcaya_bolunebilir": 15
+    },
+    {
+      "borsa": "KuCoin",
+      "piyasa": "spot",
+      "sembol": "ETH-USDT",
+      "min_tutar_usdt": 0.1,
+      "sermayeye_orani_yuzde": 0.033,
+      "kac_parcaya_bolunebilir": 2999
+    },
+    {
+      "borsa": "KuCoin",
+      "piyasa": "spot",
+      "sembol": "BTC-USDT",
+      "min_tutar_usdt": 0.1,
+      "sermayeye_orani_yuzde": 0.033,
+      "kac_parcaya_bolunebilir": 2999
+    },
+    {
+      "borsa": "Gate.io",
+      "piyasa": "spot",
+      "sembol": "ETH_USDT",
+      "min_tutar_usdt": 3.0,
+      "sermayeye_orani_yuzde": 1.0,
+      "kac_parcaya_bolunebilir": 100
+    },
+    {
+      "borsa": "Gate.io",
+      "piyasa": "spot",
+      "sembol": "BTC_USDT",
+      "min_tutar_usdt": 3.0,
+      "sermayeye_orani_yuzde": 1.0,
+      "kac_parcaya_bolunebilir": 100
+    }
+  ],
+  "maliyet_duvari": {
+    "varsayimlar": {
+      "tur_tanimi": "1 tur = 1 alım + 1 satım = 2 ayrı işlem",
+      "tur_basina_islem": 2,
+      "sermaye_kullanimi": "sermayenin tamamı her işlemde kullanılıyor",
+      "komisyon_turu": "taker (piyasa emri) — en kötü hâl",
+      "slipaj": "komisyona KARIŞTIRILMADI, ayrı sütun",
+      "bilesik": "maliyetler her işlemde sermayeden düşülür (bileşik)",
+      "varsayilan_sermaye_usd": 300.0
+    },
+    "senaryolar": [
+      1,
+      5,
+      20,
+      100
+    ],
+    "slipaj_senaryolari_bps": [
+      0.0,
+      5.0,
+      20.0
+    ],
+    "tablolar": {
+      "Binance|spot": {
+        "maker_yuzde": 0.1,
+        "taker_yuzde": 0.1,
+        "kademe": "VIP 0 (taban)",
+        "kaynak": "https://www.binance.com/en/fee/schedule",
+        "satirlar": [
+          {
+            "aylik_tur": 1,
+            "yillik_islem": 24,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.1,
+            "yillik_kayip_yuzde": 2.3726,
+            "kalan_sermaye_usd": 292.88,
+            "kayip_usd": 7.12
+          },
+          {
+            "aylik_tur": 1,
+            "yillik_islem": 24,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.15,
+            "yillik_kayip_yuzde": 3.5386,
+            "kalan_sermaye_usd": 289.38,
+            "kayip_usd": 10.62
+          },
+          {
+            "aylik_tur": 1,
+            "yillik_islem": 24,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.3,
+            "yillik_kayip_yuzde": 6.957,
+            "kalan_sermaye_usd": 279.13,
+            "kayip_usd": 20.87
+          },
+          {
+            "aylik_tur": 5,
+            "yillik_islem": 120,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.1,
+            "yillik_kayip_yuzde": 11.3133,
+            "kalan_sermaye_usd": 266.06,
+            "kayip_usd": 33.94
+          },
+          {
+            "aylik_tur": 5,
+            "yillik_islem": 120,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.15,
+            "yillik_kayip_yuzde": 16.4843,
+            "kalan_sermaye_usd": 250.55,
+            "kayip_usd": 49.45
+          },
+          {
+            "aylik_tur": 5,
+            "yillik_islem": 120,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.3,
+            "yillik_kayip_yuzde": 30.2701,
+            "kalan_sermaye_usd": 209.19,
+            "kayip_usd": 90.81
+          },
+          {
+            "aylik_tur": 20,
+            "yillik_islem": 480,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.1,
+            "yillik_kayip_yuzde": 38.1365,
+            "kalan_sermaye_usd": 185.59,
+            "kayip_usd": 114.41
+          },
+          {
+            "aylik_tur": 20,
+            "yillik_islem": 480,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.15,
+            "yillik_kayip_yuzde": 51.3511,
+            "kalan_sermaye_usd": 145.95,
+            "kayip_usd": 154.05
+          },
+          {
+            "aylik_tur": 20,
+            "yillik_islem": 480,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.3,
+            "yillik_kayip_yuzde": 76.3584,
+            "kalan_sermaye_usd": 70.92,
+            "kayip_usd": 229.08
+          },
+          {
+            "aylik_tur": 100,
+            "yillik_islem": 2400,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.1,
+            "yillik_kayip_yuzde": 90.9391,
+            "kalan_sermaye_usd": 27.18,
+            "kayip_usd": 272.82
+          },
+          {
+            "aylik_tur": 100,
+            "yillik_islem": 2400,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.15,
+            "yillik_kayip_yuzde": 97.275,
+            "kalan_sermaye_usd": 8.17,
+            "kayip_usd": 291.83
+          },
+          {
+            "aylik_tur": 100,
+            "yillik_islem": 2400,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.3,
+            "yillik_kayip_yuzde": 99.9261,
+            "kalan_sermaye_usd": 0.22,
+            "kayip_usd": 299.78
+          }
+        ]
+      },
+      "Binance|usdt_vadeli": {
+        "maker_yuzde": 0.02,
+        "taker_yuzde": 0.05,
+        "kademe": "VIP 0 (taban)",
+        "kaynak": "https://www.binance.com/en/fee/futureFee",
+        "satirlar": [
+          {
+            "aylik_tur": 1,
+            "yillik_islem": 24,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.05,
+            "yillik_kayip_yuzde": 1.1931,
+            "kalan_sermaye_usd": 296.42,
+            "kayip_usd": 3.58
+          },
+          {
+            "aylik_tur": 1,
+            "yillik_islem": 24,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.1,
+            "yillik_kayip_yuzde": 2.3726,
+            "kalan_sermaye_usd": 292.88,
+            "kayip_usd": 7.12
+          },
+          {
+            "aylik_tur": 1,
+            "yillik_islem": 24,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.25,
+            "yillik_kayip_yuzde": 5.8306,
+            "kalan_sermaye_usd": 282.51,
+            "kayip_usd": 17.49
+          },
+          {
+            "aylik_tur": 5,
+            "yillik_islem": 120,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.05,
+            "yillik_kayip_yuzde": 5.825,
+            "kalan_sermaye_usd": 282.53,
+            "kayip_usd": 17.47
+          },
+          {
+            "aylik_tur": 5,
+            "yillik_islem": 120,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.1,
+            "yillik_kayip_yuzde": 11.3133,
+            "kalan_sermaye_usd": 266.06,
+            "kayip_usd": 33.94
+          },
+          {
+            "aylik_tur": 5,
+            "yillik_islem": 120,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.25,
+            "yillik_kayip_yuzde": 25.946,
+            "kalan_sermaye_usd": 222.16,
+            "kayip_usd": 77.84
+          },
+          {
+            "aylik_tur": 20,
+            "yillik_islem": 480,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.05,
+            "yillik_kayip_yuzde": 21.3419,
+            "kalan_sermaye_usd": 235.97,
+            "kayip_usd": 64.03
+          },
+          {
+            "aylik_tur": 20,
+            "yillik_islem": 480,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.1,
+            "yillik_kayip_yuzde": 38.1365,
+            "kalan_sermaye_usd": 185.59,
+            "kayip_usd": 114.41
+          },
+          {
+            "aylik_tur": 20,
+            "yillik_islem": 480,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.25,
+            "yillik_kayip_yuzde": 69.9258,
+            "kalan_sermaye_usd": 90.22,
+            "kayip_usd": 209.78
+          },
+          {
+            "aylik_tur": 100,
+            "yillik_islem": 2400,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.05,
+            "yillik_kayip_yuzde": 69.8896,
+            "kalan_sermaye_usd": 90.33,
+            "kayip_usd": 209.67
+          },
+          {
+            "aylik_tur": 100,
+            "yillik_islem": 2400,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.1,
+            "yillik_kayip_yuzde": 90.9391,
+            "kalan_sermaye_usd": 27.18,
+            "kayip_usd": 272.82
+          },
+          {
+            "aylik_tur": 100,
+            "yillik_islem": 2400,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.25,
+            "yillik_kayip_yuzde": 99.754,
+            "kalan_sermaye_usd": 0.74,
+            "kayip_usd": 299.26
+          }
+        ]
+      },
+      "KuCoin|spot": {
+        "maker_yuzde": 0.1,
+        "taker_yuzde": 0.1,
+        "kademe": "LV0 (taban)",
+        "kaynak": "https://www.kucoin.com/vip/level",
+        "satirlar": [
+          {
+            "aylik_tur": 1,
+            "yillik_islem": 24,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.1,
+            "yillik_kayip_yuzde": 2.3726,
+            "kalan_sermaye_usd": 292.88,
+            "kayip_usd": 7.12
+          },
+          {
+            "aylik_tur": 1,
+            "yillik_islem": 24,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.15,
+            "yillik_kayip_yuzde": 3.5386,
+            "kalan_sermaye_usd": 289.38,
+            "kayip_usd": 10.62
+          },
+          {
+            "aylik_tur": 1,
+            "yillik_islem": 24,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.3,
+            "yillik_kayip_yuzde": 6.957,
+            "kalan_sermaye_usd": 279.13,
+            "kayip_usd": 20.87
+          },
+          {
+            "aylik_tur": 5,
+            "yillik_islem": 120,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.1,
+            "yillik_kayip_yuzde": 11.3133,
+            "kalan_sermaye_usd": 266.06,
+            "kayip_usd": 33.94
+          },
+          {
+            "aylik_tur": 5,
+            "yillik_islem": 120,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.15,
+            "yillik_kayip_yuzde": 16.4843,
+            "kalan_sermaye_usd": 250.55,
+            "kayip_usd": 49.45
+          },
+          {
+            "aylik_tur": 5,
+            "yillik_islem": 120,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.3,
+            "yillik_kayip_yuzde": 30.2701,
+            "kalan_sermaye_usd": 209.19,
+            "kayip_usd": 90.81
+          },
+          {
+            "aylik_tur": 20,
+            "yillik_islem": 480,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.1,
+            "yillik_kayip_yuzde": 38.1365,
+            "kalan_sermaye_usd": 185.59,
+            "kayip_usd": 114.41
+          },
+          {
+            "aylik_tur": 20,
+            "yillik_islem": 480,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.15,
+            "yillik_kayip_yuzde": 51.3511,
+            "kalan_sermaye_usd": 145.95,
+            "kayip_usd": 154.05
+          },
+          {
+            "aylik_tur": 20,
+            "yillik_islem": 480,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.3,
+            "yillik_kayip_yuzde": 76.3584,
+            "kalan_sermaye_usd": 70.92,
+            "kayip_usd": 229.08
+          },
+          {
+            "aylik_tur": 100,
+            "yillik_islem": 2400,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.1,
+            "yillik_kayip_yuzde": 90.9391,
+            "kalan_sermaye_usd": 27.18,
+            "kayip_usd": 272.82
+          },
+          {
+            "aylik_tur": 100,
+            "yillik_islem": 2400,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.15,
+            "yillik_kayip_yuzde": 97.275,
+            "kalan_sermaye_usd": 8.17,
+            "kayip_usd": 291.83
+          },
+          {
+            "aylik_tur": 100,
+            "yillik_islem": 2400,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.3,
+            "yillik_kayip_yuzde": 99.9261,
+            "kalan_sermaye_usd": 0.22,
+            "kayip_usd": 299.78
+          }
+        ]
+      },
+      "KuCoin|usdt_vadeli": {
+        "maker_yuzde": 0.02,
+        "taker_yuzde": 0.06,
+        "kademe": "LV0 (taban)",
+        "kaynak": "https://www.kucoin.com/vip/level",
+        "satirlar": [
+          {
+            "aylik_tur": 1,
+            "yillik_islem": 24,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.06,
+            "yillik_kayip_yuzde": 1.4301,
+            "kalan_sermaye_usd": 295.71,
+            "kayip_usd": 4.29
+          },
+          {
+            "aylik_tur": 1,
+            "yillik_islem": 24,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.11,
+            "yillik_kayip_yuzde": 2.6069,
+            "kalan_sermaye_usd": 292.18,
+            "kayip_usd": 7.82
+          },
+          {
+            "aylik_tur": 1,
+            "yillik_islem": 24,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.26,
+            "yillik_kayip_yuzde": 6.0569,
+            "kalan_sermaye_usd": 281.83,
+            "kayip_usd": 18.17
+          },
+          {
+            "aylik_tur": 5,
+            "yillik_islem": 120,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.06,
+            "yillik_kayip_yuzde": 6.9489,
+            "kalan_sermaye_usd": 279.15,
+            "kayip_usd": 20.85
+          },
+          {
+            "aylik_tur": 5,
+            "yillik_islem": 120,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.11,
+            "yillik_kayip_yuzde": 12.3723,
+            "kalan_sermaye_usd": 262.88,
+            "kayip_usd": 37.12
+          },
+          {
+            "aylik_tur": 5,
+            "yillik_islem": 120,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.26,
+            "yillik_kayip_yuzde": 26.8316,
+            "kalan_sermaye_usd": 219.51,
+            "kayip_usd": 80.49
+          },
+          {
+            "aylik_tur": 20,
+            "yillik_islem": 480,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.06,
+            "yillik_kayip_yuzde": 25.0303,
+            "kalan_sermaye_usd": 224.91,
+            "kayip_usd": 75.09
+          },
+          {
+            "aylik_tur": 20,
+            "yillik_islem": 480,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.11,
+            "yillik_kayip_yuzde": 41.0388,
+            "kalan_sermaye_usd": 176.88,
+            "kayip_usd": 123.12
+          },
+          {
+            "aylik_tur": 20,
+            "yillik_islem": 480,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.26,
+            "yillik_kayip_yuzde": 71.3388,
+            "kalan_sermaye_usd": 85.98,
+            "kayip_usd": 214.02
+          },
+          {
+            "aylik_tur": 100,
+            "yillik_islem": 2400,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.06,
+            "yillik_kayip_yuzde": 76.3175,
+            "kalan_sermaye_usd": 71.05,
+            "kayip_usd": 228.95
+          },
+          {
+            "aylik_tur": 100,
+            "yillik_islem": 2400,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.11,
+            "yillik_kayip_yuzde": 92.8742,
+            "kalan_sermaye_usd": 21.38,
+            "kayip_usd": 278.62
+          },
+          {
+            "aylik_tur": 100,
+            "yillik_islem": 2400,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.26,
+            "yillik_kayip_yuzde": 99.8066,
+            "kalan_sermaye_usd": 0.58,
+            "kayip_usd": 299.42
+          }
+        ]
+      },
+      "Gate.io|spot": {
+        "maker_yuzde": 0.2,
+        "taker_yuzde": 0.2,
+        "kademe": "VIP 0 (taban)",
+        "kaynak": "https://www.gate.io/fee",
+        "satirlar": [
+          {
+            "aylik_tur": 1,
+            "yillik_islem": 24,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.2,
+            "yillik_kayip_yuzde": 4.6912,
+            "kalan_sermaye_usd": 285.93,
+            "kayip_usd": 14.07
+          },
+          {
+            "aylik_tur": 1,
+            "yillik_islem": 24,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.25,
+            "yillik_kayip_yuzde": 5.8306,
+            "kalan_sermaye_usd": 282.51,
+            "kayip_usd": 17.49
+          },
+          {
+            "aylik_tur": 1,
+            "yillik_islem": 24,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.4,
+            "yillik_kayip_yuzde": 9.1711,
+            "kalan_sermaye_usd": 272.49,
+            "kayip_usd": 27.51
+          },
+          {
+            "aylik_tur": 5,
+            "yillik_islem": 120,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.2,
+            "yillik_kayip_yuzde": 21.3561,
+            "kalan_sermaye_usd": 235.93,
+            "kayip_usd": 64.07
+          },
+          {
+            "aylik_tur": 5,
+            "yillik_islem": 120,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.25,
+            "yillik_kayip_yuzde": 25.946,
+            "kalan_sermaye_usd": 222.16,
+            "kayip_usd": 77.84
+          },
+          {
+            "aylik_tur": 5,
+            "yillik_islem": 120,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.4,
+            "yillik_kayip_yuzde": 38.1812,
+            "kalan_sermaye_usd": 185.46,
+            "kayip_usd": 114.54
+          },
+          {
+            "aylik_tur": 20,
+            "yillik_islem": 480,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.2,
+            "yillik_kayip_yuzde": 61.7475,
+            "kalan_sermaye_usd": 114.76,
+            "kayip_usd": 185.24
+          },
+          {
+            "aylik_tur": 20,
+            "yillik_islem": 480,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.25,
+            "yillik_kayip_yuzde": 69.9258,
+            "kalan_sermaye_usd": 90.22,
+            "kayip_usd": 209.78
+          },
+          {
+            "aylik_tur": 20,
+            "yillik_islem": 480,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.4,
+            "yillik_kayip_yuzde": 85.3956,
+            "kalan_sermaye_usd": 43.81,
+            "kayip_usd": 256.19
+          },
+          {
+            "aylik_tur": 100,
+            "yillik_islem": 2400,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.2,
+            "yillik_kayip_yuzde": 99.181,
+            "kalan_sermaye_usd": 2.46,
+            "kayip_usd": 297.54
+          },
+          {
+            "aylik_tur": 100,
+            "yillik_islem": 2400,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.25,
+            "yillik_kayip_yuzde": 99.754,
+            "kalan_sermaye_usd": 0.74,
+            "kayip_usd": 299.26
+          },
+          {
+            "aylik_tur": 100,
+            "yillik_islem": 2400,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.4,
+            "yillik_kayip_yuzde": 99.9934,
+            "kalan_sermaye_usd": 0.02,
+            "kayip_usd": 299.98
+          }
+        ]
+      },
+      "Gate.io|usdt_vadeli": {
+        "maker_yuzde": 0.02,
+        "taker_yuzde": 0.05,
+        "kademe": "VIP 0 (taban)",
+        "kaynak": "https://www.gate.io/fee",
+        "satirlar": [
+          {
+            "aylik_tur": 1,
+            "yillik_islem": 24,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.05,
+            "yillik_kayip_yuzde": 1.1931,
+            "kalan_sermaye_usd": 296.42,
+            "kayip_usd": 3.58
+          },
+          {
+            "aylik_tur": 1,
+            "yillik_islem": 24,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.1,
+            "yillik_kayip_yuzde": 2.3726,
+            "kalan_sermaye_usd": 292.88,
+            "kayip_usd": 7.12
+          },
+          {
+            "aylik_tur": 1,
+            "yillik_islem": 24,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.25,
+            "yillik_kayip_yuzde": 5.8306,
+            "kalan_sermaye_usd": 282.51,
+            "kayip_usd": 17.49
+          },
+          {
+            "aylik_tur": 5,
+            "yillik_islem": 120,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.05,
+            "yillik_kayip_yuzde": 5.825,
+            "kalan_sermaye_usd": 282.53,
+            "kayip_usd": 17.47
+          },
+          {
+            "aylik_tur": 5,
+            "yillik_islem": 120,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.1,
+            "yillik_kayip_yuzde": 11.3133,
+            "kalan_sermaye_usd": 266.06,
+            "kayip_usd": 33.94
+          },
+          {
+            "aylik_tur": 5,
+            "yillik_islem": 120,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.25,
+            "yillik_kayip_yuzde": 25.946,
+            "kalan_sermaye_usd": 222.16,
+            "kayip_usd": 77.84
+          },
+          {
+            "aylik_tur": 20,
+            "yillik_islem": 480,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.05,
+            "yillik_kayip_yuzde": 21.3419,
+            "kalan_sermaye_usd": 235.97,
+            "kayip_usd": 64.03
+          },
+          {
+            "aylik_tur": 20,
+            "yillik_islem": 480,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.1,
+            "yillik_kayip_yuzde": 38.1365,
+            "kalan_sermaye_usd": 185.59,
+            "kayip_usd": 114.41
+          },
+          {
+            "aylik_tur": 20,
+            "yillik_islem": 480,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.25,
+            "yillik_kayip_yuzde": 69.9258,
+            "kalan_sermaye_usd": 90.22,
+            "kayip_usd": 209.78
+          },
+          {
+            "aylik_tur": 100,
+            "yillik_islem": 2400,
+            "slipaj_bps": 0.0,
+            "islem_basina_maliyet_yuzde": 0.05,
+            "yillik_kayip_yuzde": 69.8896,
+            "kalan_sermaye_usd": 90.33,
+            "kayip_usd": 209.67
+          },
+          {
+            "aylik_tur": 100,
+            "yillik_islem": 2400,
+            "slipaj_bps": 5.0,
+            "islem_basina_maliyet_yuzde": 0.1,
+            "yillik_kayip_yuzde": 90.9391,
+            "kalan_sermaye_usd": 27.18,
+            "kayip_usd": 272.82
+          },
+          {
+            "aylik_tur": 100,
+            "yillik_islem": 2400,
+            "slipaj_bps": 20.0,
+            "islem_basina_maliyet_yuzde": 0.25,
+            "yillik_kayip_yuzde": 99.754,
+            "kalan_sermaye_usd": 0.74,
+            "kayip_usd": 299.26
+          }
+        ]
+      }
+    }
+  }
+}

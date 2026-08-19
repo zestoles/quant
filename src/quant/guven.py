@@ -36,7 +36,8 @@ def _kotu_olan(a: str, b: str) -> str:
     return a if ETIKET_SIRASI[a] >= ETIKET_SIRASI[b] else b
 
 
-def kombinasyon_guveni(donusum: dict[str, Any]) -> dict[str, Any]:
+def kombinasyon_guveni(donusum: dict[str, Any],
+                       kalite: dict[str, Any] | None = None) -> dict[str, Any]:
     """Tek bir kombinasyonun dönüşüm çıktısından güven etiketi üretir.
 
     `donusum`, `11_parquet_donustur.py`'nin kombinasyon sonucudur.
@@ -128,9 +129,35 @@ def kombinasyon_guveni(donusum: dict[str, Any]) -> dict[str, Any]:
         etiket = _kotu_olan(etiket, "dusuk")
         gerekceler.append("Kronolojik sıra bozuk.")
 
+    # --- kalite denetimi bulguları ---
+    if kalite:
+        ms = kalite.get("mantiksiz_deger_sayimi") or {}
+        nan_hacim = int(ms.get("hacim_nan") or 0)
+        nan_fiyat = int(ms.get("fiyat_nan") or 0)
+        bozuk = sum(int(v) for k, v in ms.items()
+                    if k not in ("hacim_nan", "fiyat_nan"))
+        ayrinti["hacim_nan"] = nan_hacim
+        ayrinti["fiyat_nan"] = nan_fiyat
+        ayrinti["mantiksiz_deger"] = bozuk
+        satir = max(1, int(kalite.get("satir") or 1))
+        if nan_fiyat or bozuk:
+            etiket = _kotu_olan(etiket, "dusuk")
+            gerekceler.append(
+                f"Mantıksız/eksik FİYAT değeri: {nan_fiyat + bozuk} satır.")
+        if nan_hacim:
+            oran = nan_hacim / satir
+            etiket = _kotu_olan(etiket, "dusuk" if oran > 0.05 else "orta")
+            gerekceler.append(
+                f"{nan_hacim} satırda hacim EKSİK (%{oran * 100:.1f}) — "
+                "kaynak o dönemde hacim sütunu yayınlamamış.")
+        donmus = int(kalite.get("donmus_fiyat_blok") or 0)
+        if donmus:
+            etiket = _kotu_olan(etiket, "orta")
+            gerekceler.append(f"{donmus} donmuş fiyat bloğu.")
+
     if not gerekceler:
         gerekceler.append("Checksum doğrulandı, biçim tutarlı, süreksizlik yok, "
-                          "boşluk eşiğin altında.")
+                          "boşluk eşiğin altında, mantıksız/eksik değer yok.")
 
     return {
         "etiket": etiket,
@@ -142,10 +169,13 @@ def kombinasyon_guveni(donusum: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def harita(donusum_ozeti: dict[str, Any]) -> dict[str, Any]:
+def harita(donusum_ozeti: dict[str, Any],
+           kalite_ozeti: dict[str, Any] | None = None) -> dict[str, Any]:
     """Tüm kombinasyonlar için güven haritası."""
     kombinasyonlar = donusum_ozeti.get("kombinasyonlar", {})
-    sonuc = {ad: kombinasyon_guveni(v) for ad, v in kombinasyonlar.items()
+    kalite_k = (kalite_ozeti or {}).get("kombinasyonlar", {})
+    sonuc = {ad: kombinasyon_guveni(v, kalite_k.get(ad))
+             for ad, v in kombinasyonlar.items()
              if v.get("durum") in ("tamam", "hata", "veri_yok")}
     sayim: dict[str, int] = {}
     for v in sonuc.values():
