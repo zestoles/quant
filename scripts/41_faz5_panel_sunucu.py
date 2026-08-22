@@ -1,22 +1,20 @@
 """Faz 5 CANLI izleme sunucusu — localhost paneli.
 
-Statik panelin (`reports/faz5_panel.html`) canlı karşılığı: ölçüm dosyalarını
-DOĞRUDAN okur, sayfa 30 saniyede bir kendini yeniler; yenile düğmesi de var.
-Harici paket YOKTUR — yalnızca standart kütüphane + mevcut quant modülleri.
+Ölçüm dosyalarını DOĞRUDAN okur; harici paket yoktur (yalnızca standart
+kütüphane + mevcut quant modülleri). Sunucu YALNIZCA OKUR.
 
 Uçlar:
   GET /                  → panel (HTML+CSS+JS gömülü)
   GET /api/ozet          → portföy durumu, makine/sonda durumu, tazelik
-  GET /api/egri?ad=...   → tur equity serisi (yeniden oynatma, önbellekli)
+  GET /api/egri?ad=...   → tur equity serisi (baştan oynatma + tutarlılık denetimi)
   GET /api/olaylar       → son emirler + oturum özetleri
   GET /api/sim           → tam geçmiş simülasyonu (varsa)
   GET /api/funding       → §3.9 ölçümü (varsa)
 
 Çalıştırma:
     .venv\\Scripts\\python.exe scripts\\41_faz5_panel_sunucu.py
-    (--port ile config dışına çıkılabilir; tarayıcı kendiliğinden açılır)
-
-Durdurma: Ctrl+C. Sunucu yalnızca OKUR — hiçbir dosyayı yazmaz/değiştirmez.
+    veya masaüstündeki "Faz 5 Panel" kısayolu (panel_baslat.vbs).
+Durdurma: Ctrl+C (pythonw ile çalışıyorsa süreçten düşürmek yeterli).
 """
 
 from __future__ import annotations
@@ -51,9 +49,9 @@ def _utc_iso(ms: int | None) -> str | None:
 
 
 def _onbellekten(anahtar: str):
-    kayit = CACHE.get(anahtar)
-    if kayit and time.time() - kayit[0] < CACHE_TTL:
-        return kayit[1]
+    kayit_ = CACHE.get(anahtar)
+    if kayit_ and time.time() - kayit_[0] < CACHE_TTL:
+        return kayit_[1]
     return None
 
 
@@ -147,6 +145,7 @@ def ozet_topla() -> dict:
         if s["tip"] != "al_tut":
             taban = altut.get(s["sembol"] + "|" + s["zaman_dilimi"])
             s["vs_altut_pp"] = round(s["getiri_yuzde"] - taban, 2) if taban is not None else None
+            s["altut_ad"] = f"altut_{s['sembol'].lower()}_{s['zaman_dilimi']}"
 
     # --- makine/sonda sağlığı ---
     olcum = cfg.yol("olcumler")
@@ -190,10 +189,12 @@ def ozet_topla() -> dict:
                 and makine["son_kayit_dk"] < MAKS_KAYIT_YASI_DK)
     makine["sonda_saglikli"] = bool(saglikli)
 
+    toplam = sum(s["equity"] for s in portfoyler)
     return {
         "sunucu_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
         "tur_baslangici": f5["tur_baslangici_utc"],
         "sermaye": sermaye,
+        "toplam_equity": round(toplam, 2),
         "veri_eski_saat": max((s["bar_yasi_saat"] for s in portfoyler), default=None),
         "portfoyler": portfoyler,
         "makine": makine,
@@ -293,160 +294,292 @@ HTML = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faz 5 · Canlı İzleme</title>
 <style>
- :root{--bg:#0b1020;--kart:#141a30;--cizgi:#232b4d;--metin:#e8ecff;
-       --soluk:#8a93bd;--yesil:#22c55e;--kirmizi:#ef4444;--vurgu:#6366f1}
+ :root{--bg:#0a0e1a;--kart:#121933;--kart2:#182042;--cizgi:#25305c;
+       --metin:#eaeefb;--soluk:#93a0cc;--yesil:#34d399;--kirmizi:#f87171;
+       --sari:#fbbf24;--vurgu:#818cf8}
  *{box-sizing:border-box}
- body{margin:0;background:var(--bg);color:var(--metin);
-      font-family:'Segoe UI',system-ui,sans-serif;padding:18px}
- .baslik{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
- h1{font-size:1.25rem;margin:0} .rozet{background:#1e293b;border:1px solid #334155;
-      padding:3px 10px;border-radius:99px;font-size:.75rem;color:#94a3b8}
- .rozet.kirmizi{border-color:#7f1d1d;color:#fca5a5}
- button{background:var(--vurgu);color:#fff;border:none;border-radius:8px;
-        padding:8px 16px;font-weight:600;cursor:pointer;margin-left:auto}
- button:hover{filter:brightness(1.15)}
- .izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-         gap:12px;margin:16px 0}
- .kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;
-       padding:14px 16px}
- .kart h3{margin:0 0 6px;font-size:.85rem;color:var(--soluk);font-weight:500}
- .buyuk{font-size:1.55rem;font-weight:700}
+ body{margin:0;background:
+      radial-gradient(1200px 500px at 70% -10%, #1b2452 0%, var(--bg) 55%);
+      color:var(--metin);font-family:'Segoe UI',system-ui,sans-serif;
+      padding:20px clamp(14px,4vw,44px)}
+ header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+ h1{font-size:1.35rem;margin:0;font-weight:700;letter-spacing:.02em}
+ h1 span{color:var(--vurgu)}
+ .rozet{background:#1a2347;border:1px solid var(--cizgi);padding:4px 12px;
+        border-radius:99px;font-size:.74rem;color:var(--soluk)}
+ .rozet.k{border-color:#7f1d1d;color:#fca5a5}
+ .yenile{margin-left:auto;background:linear-gradient(135deg,#6366f1,#8b5cf6);
+         color:#fff;border:none;border-radius:10px;padding:9px 18px;
+         font-weight:600;cursor:pointer;box-shadow:0 4px 18px rgba(99,102,241,.35)}
+ .yenile:hover{transform:translateY(-1px)}
+ .altbaslik{color:var(--soluk);font-size:.86rem;margin:6px 0 0}
+ /* --- KPI şeridi --- */
+ .serit{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+        gap:12px;margin:18px 0 6px}
+ .kpi{background:linear-gradient(160deg,var(--kart),var(--kart2));
+      border:1px solid var(--cizgi);border-radius:14px;padding:14px 16px}
+ .kpi h3{margin:0 0 4px;font-size:.72rem;color:var(--soluk);font-weight:600;
+         text-transform:uppercase;letter-spacing:.06em}
+ .kpi .deger{font-size:1.45rem;font-weight:700}
+ .kpi .ek{font-size:.76rem;color:var(--soluk);margin-top:2px}
+ .cubuk{height:8px;background:#1e274f;border-radius:99px;overflow:hidden;margin-top:8px}
+ .cubuk i{display:block;height:100%;background:linear-gradient(90deg,#6366f1,#34d399);
+          border-radius:99px}
+ /* --- kartlar --- */
+ .izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+         gap:12px;margin:14px 0}
+ .kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;
+       padding:14px 16px;transition:.15s}
+ .kart:hover{transform:translateY(-2px);border-color:#37477e}
+ .kart.secili{border-color:var(--vurgu);cursor:pointer}
+ .kart h3{margin:0;font-size:.95rem;font-weight:650}
+ .alt{font-size:.72rem;color:var(--soluk);margin-top:2px}
+ .buyuk{font-size:1.7rem;font-weight:750;margin-top:8px}
  .pozitif{color:var(--yesil)} .negatif{color:var(--kirmizi)}
- .rozet-poz{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.72rem;
-       font-weight:700;background:#052e16;color:#4ade80;border:1px solid #14532d}
- .rozet-duz{background:#1e1b4b;color:#a5b4fc;border-color:#3730a3}
- section{margin-top:26px}
- h2{font-size:1rem;color:#cbd5f5;border-bottom:1px solid var(--cizgi);
-    padding-bottom:6px;font-weight:600}
+ .rozet-poz,.rozet-duz{display:inline-block;padding:3px 11px;border-radius:99px;
+   font-size:.7rem;font-weight:700;letter-spacing:.03em}
+ .rozet-poz{background:rgba(52,211,153,.12);color:var(--yesil);
+            border:1px solid rgba(52,211,153,.35)}
+ .rozet-duz{background:rgba(129,140,248,.12);color:#a5b4fc;
+            border:1px solid rgba(129,140,248,.35)}
+ .chip{display:inline-block;padding:2px 9px;border-radius:8px;font-size:.75rem;
+       font-weight:600;background:#1e274f}
+ .satir{display:flex;justify-content:space-between;font-size:.82rem;color:var(--soluk);
+        margin-top:5px}
+ section{margin-top:30px}
+ h2{font-size:1.02rem;color:#dbe2ff;border-bottom:1px solid var(--cizgi);
+    padding-bottom:8px;font-weight:650;display:flex;gap:10px;align-items:center}
+ h2 .not{font-weight:400;font-size:.78rem}
  table{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--kart);
-       border-radius:10px;overflow:hidden}
- th{color:var(--soluk);text-align:right;font-weight:500;font-size:.78rem;
-    text-transform:uppercase;letter-spacing:.04em}
- td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--cizgi)}
+       border-radius:12px;overflow:hidden;border:1px solid var(--cizgi)}
+ th{color:var(--soluk);text-align:right;font-weight:600;font-size:.74rem;
+    text-transform:uppercase;letter-spacing:.05em;padding:9px 12px;background:var(--kart2)}
+ td{text-align:right;padding:8px 12px;border-bottom:1px solid var(--cizgi)}
+ tbody tr:last-child td{border-bottom:none}
  th:first-child,td:first-child{text-align:left}
- tr:last-child td{border-bottom:none}
- svg polyline{fill:none;stroke-width:2}
- .not{color:var(--soluk);font-size:.8rem;line-height:1.5}
- .sekme{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
- .sekme label{background:var(--kart);border:1px solid var(--cizgi);padding:5px 12px;
-       border-radius:8px;cursor:pointer;font-size:.82rem}
- .sekme input{display:none}
- .sekme input:checked+span{color:#fff;font-weight:600}
- .uyari{color:#fbbf24;font-size:.8rem;display:none}
+ .grafik-kutu{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:16px}
+ .sekme{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+ .sekme button{background:var(--kart);border:1px solid var(--cizgi);color:var(--soluk);
+        padding:6px 13px;border-radius:9px;cursor:pointer;font-size:.82rem;font-weight:600}
+ .sekme button.on{background:rgba(129,140,248,.15);color:#fff;border-color:var(--vurgu)}
+ .legend{display:flex;gap:18px;font-size:.78rem;color:var(--soluk);margin-top:8px}
+ .legend i{display:inline-block;width:18px;height:3px;border-radius:2px;
+           vertical-align:middle;margin-right:6px}
+ details{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;
+         padding:12px 16px;margin-top:10px;font-size:.86rem}
+ summary{cursor:pointer;font-weight:600;color:#cbd5f5}
+ details p{color:var(--soluk);line-height:1.65;margin:10px 0 2px}
+ b.y{color:var(--yesil)} b.k{color:var(--kirmizi)}
 </style></head><body>
 
-<div class="baslik">
- <h1>FAZ 5 · Canlı İzleme</h1>
+<header>
+ <h1>FAZ<span>5</span> · Canlı İzleme</h1>
  <span class="rozet">SANAL PARA — gerçek değil</span>
  <span class="rozet" id="saat">—</span>
- <button onclick="hepsiniYenile()">⟳ Yenile</button>
-</div>
-<p class="not" id="ust"></p>
+ <button class="yenile" onclick="hepsiniYenile()">⟳ Yenile</button>
+</header>
+<p class="altbaslik">Bu sistem sanal parayla al-sat yaparak stratejileri gerçek
+piyasada gözlemler. Hiçbir şey buradan gerçek hesaba bağlanmaz.</p>
 
-<section><h2>Portföyler</h2><div class="izgara" id="kartlar">yükleniyor…</div></section>
+<div class="serit" id="kpiSerit"></div>
 
-<section><h2>Tur eğrileri <span class="not">(tur başlangıcından beri)</span></h2>
+<section><h2>Portföyler
+ <span class="not">— her biri bağımsız 10.000 USDT sanal hesap</span></h2>
+ <div class="izgara" id="kartlar">yükleniyor…</div></section>
+
+<section><h2>Eğri <span class="not">— seçili portföyün sanal değeri, gün barıyla</span></h2>
  <div class="sekme" id="sekmeler"></div>
- <div class="kart"><div id="grafik"></div>
-   <div class="not" id="grNot"></div></div></section>
+ <div class="grafik-kutu"><div id="grafik"></div><div class="legend" id="legend"></div></div></section>
 
-<section><h2>Tam geçmiş simülasyonu <span class="not">(2017→bugün · sabit noktalar · slipaj yok)</span></h2>
- <table id="simTablo"><thead><tr><th>portföy</th><th>getiri</th><th>yıllık</th>
-   <th>maksDD</th><th>işlem</th><th>vs al-tut</th></tr></thead><tbody></tbody></table>
- <p class="not">Geçmiş sonuçlar Faz 3 eşiklerinden bağımsızdır — tek-blok
- yoğunluğu ölçülmeden yorumlanmaz.</p></section>
+<section><h2>Tam geçmiş simülasyonu
+ <span class="not">— aynı kurallarla 2017'den bugüne</span></h2>
+ <table><thead><tr><th>portföy</th><th>getiri</th><th>yıllık</th><th>maks. düşüş</th>
+   <th>işlem</th><th>vs al-tut</th></tr></thead><tbody id="simGovde"></tbody></table>
+ <details><summary>Bu tabloyu nasıl okumalıyım?</summary>
+  <p>"vs al-tut" kolonu en önemlisidir: strateji, <em>hiçbir şey yapmayıp
+  tutmaya</em> karşı ne kadar fazla kazandırdığını gösterir. Ama dikkat — bu
+  projenin kuralı gereği bir strateji ancak <b>yeterince çok bağımsız işlemle</b>
+  ve <b>kazancın tek bir ralliye sıkışmadan</b> kanıtlanır; şu anki sabit
+  noktaların hiçbiri bu iki kapıyı geçemedi. Bu yüzden tablo ilginç görünse de
+  karar değişmedi.</p></details></section>
 
-<section><h2>§3.9 Funding harvesting — AİLE KAPANDI</h2>
- <table id="funTablo"><thead><tr><th>sembol</th><th>yıllık net</th><th>E1 ≥%8</th>
-   <th>E2 ≥%0</th><th>E3 ≤4/ay</th></tr></thead><tbody></tbody></table>
- <p class="not">E2 (rejim dayanıklılığı) her iki sembolde kaldı → önceden
- sabitlenen kurala göre aile kapandı. Eşiğe yakınlık gevşetme gerekçesi değildir.</p></section>
+<section><h2>Funding harvesting kararı <span class="not">— §3.9 · AİLE KAPANDI</span></h2>
+ <table><thead><tr><th>sembol</th><th>yıllık net</th><th>E1 ≥%8</th>
+   <th>E2 (en kötü 90g) ≥%0</th><th>E3 ≤4 değişim/ay</th></tr></thead>
+   <tbody id="funGovde"></tbody></table>
+ <details><summary>Funding harvesting nediydi, neden kapandı?</summary>
+  <p>Fikir şuydu: BTC al, aynı büyüklükte vadeli sat — piyasa yönü etkisi
+  sıfırlanır, arada <em>funding geliri</em> kalır. Ölçüm: yıllık getiri eşikleri
+  (<b class="y">E1 ✓</b>) ve işlem sıklığı (<b class="y">E3 ✓</b>) geçti ama
+  <b class="k">en kötü 90 günlük pencerede zarar</b> (−%0,69 / −%1,20) eşiği
+  geçemedi. "Neredeyse geçiyordu" geçmiş sayılmaz (K9): aile kapandı.</p></details></section>
 
-<section><h2>Son emirler</h2>
- <table id="emirTablo"><thead><tr><th>zaman</th><th>portföy</th><th>yön</th>
-   <th>fiyat</th><th>miktar</th><th>ücret</th></tr></thead><tbody></tbody></table></section>
+<section><h2>Son emirler <span class="not">— sanal hesaplarda gerçekleşenler</span></h2>
+ <table><thead><tr><th>zaman (UTC)</th><th>portföy</th><th>yön</th>
+   <th>fiyat</th><th>miktar</th><th>ücret</th></tr></thead><tbody id="emirGovde"></tbody></table></section>
 
-<section><h2>Makine & ölçüm</h2><div class="izgara" id="makineKartlar"></div>
- <p class="not">Karar kayıtları: PROJE_KURALLARI §3.8 (kâğıt ticaret turu),
- §3.9 (funding) · repo kilidi §6.1 geçerli · eşikler sonuçtan önce sabitlenmiştir (K9).</p></section>
+<section><h2>Makine & ölçüm sağlığı</h2><div class="izgara" id="makineSerit"></div>
+ <details open><summary>Sistem nasıl çalışıyor?</summary>
+  <p>Her <b>6 saatte</b> otomatik bakım koşuyor: yeni fiyat verisi indirilir →
+  doğrulanıp parquet'e çevrilir → botlar yeni mumları işler → bu panel
+  güncellenir. Saatlik bekçi, ölçüm sürecini düşürse yeniden başlatır.
+  Bilgisayar kapansa bile hiçbir şey kaybolmaz; açılınca kaldığı yerden sürer.
+  Karar kayıtları: PROJE_KURALLARI §3.8–§3.9 · repo kilidi §6.1 ·
+  eşikler sonuçtan önce sabitlenir (K9).</p></details></section>
 
 <script>
 const $=id=>document.getElementById(id);
-function fmt(x){return x==null?'—':Number(x).toLocaleString('tr-TR',{maximumFractionDigits:2})}
-function sinif(v){return v>=0?'pozitif':'negatif'}
-function saat(){ $('saat').textContent=new Date().toLocaleTimeString('tr-TR'); }
-setInterval(saat,1000); saat();
+function fmt(x,hane=2){return x==null||isNaN(x)?'—':Number(x).toLocaleString('tr-TR',{maximumFractionDigits:hane})}
+function snf(v){return v>=0?'pozitif':'negatif'}
+function isaret(v){return v>=0?'+':''}
+setInterval(()=>{$('saat').textContent=new Date().toLocaleTimeString('tr-TR')},1000);
 
 async function jget(u){const r=await fetch(u);if(!r.ok)throw new Error(await r.text());return r.json()}
 
 let secili=null;
 
+function kpi(etiket,deger,ek,cubukYuzde){
+ return `<div class="kpi"><h3>${etiket}</h3><div class="deger">${deger}</div>
+   ${ek?`<div class="ek">${ek}</div>`:''}
+   ${cubukYuzde!=null?`<div class="cubuk"><i style="width:${Math.max(2,Math.min(cubukYuzde,100))}%"></i></div>`:''}</div>`;
+}
+
 async function ozetCek(){
  const o=await jget('/api/ozet');
- $('ust').innerHTML=`Tur başlangıcı <b>${o.tur_baslangici}</b> · sermaye ${fmt(o.sermaye)} USDT/portföy · sunucu ${o.sunucu_utc} UTC`+
-   (o.veri_eski_saat>48?` · <span style="color:#fbbf24">⚠ veri eski (${o.veri_eski_saat.toFixed(0)} sa)</span>`:'');
+ const bas=new Date(o.tur_baslangici+'T00:00:00Z');
+ const gun=Math.floor((Date.now()-bas.getTime())/86400000)+1;
+ const turPct=Math.min(gun/90*100,100);
+ const strat=o.portfoyler.filter(p=>p.tip!=='al_tut');
+ const enIyi=[...o.portfoyler].sort((a,b)=>b.getiri_yuzde-a.getiri_yuzde)[0];
+ const pozSayi=o.portfoyler.filter(p=>p.pozisyon===1).length;
+
+ $('kpiSerit').innerHTML=
+  kpi('Toplam sanal varlık', fmt(o.toplam_equity)+' USDT',
+      `başlangıç ${fmt(o.portfoyler.length*o.sermaye)} · ${isaret(o.toplam_equity-o.portfoyler.length*o.sermaye)}${fmt(o.toplam_equity-o.portfoyler.length*o.sermaye)}`
+      ,null)+
+  kpi('Tur günü', `${gun}. gün`, 'değerlendirme hedefi: 90. gün', turPct)+
+  kpi('Pozisyonda', `${pozSayi}/${o.portfoyler.length}`,
+      strat.length?`en iyi: ${enIyi.ad} (${isaret(enIyi.getiri_yuzde)}${fmt(enIyi.getiri_yuzde)}%)`:'' ,null)+
+  kpi('Veri yaşı',
+      `${fmt(o.veri_eski_saat,0)} saat`,
+      o.veri_eski_saat>48?'⚠ tazeleme bekliyor (bakım zinciri koşmalı)':'güncel ✓',
+      null);
+
+ $('ust') && ($('ust').textContent='');
  $('kartlar').innerHTML=o.portfoyler.map(p=>{
-   const fark=p.vs_altut_pp==null?'':`<div class="not">vs al-tut:
-     <span class="${sinif(p.vs_altut_pp)}">${p.vs_altut_pp>=0?'+':''}${fmt(p.vs_altut_pp)} pp</span></div>`;
-   const rozet=p.pozisyon===1?'<span class="rozet-poz">POZİSYONDA</span>'
-                             :'<span class="rozet-poz rozet-duz">DÜZ</span>';
-   return `<div class="kart"><h3>${p.ad}</h3>${rozet}
-     <div class="buyuk ${sinif(p.getiri_yuzde)}">${p.getiri_yuzde>=0?'+':''}${fmt(p.getiri_yuzde)}%</div>
-     <div class="not">equity ${fmt(p.equity)} USDT</div>
-     <div class="not">${p.islem_sayisi} işlem · ücret ${fmt(p.toplam_ucret)}</div>${fark}</div>`;
+   const tut=p.pozisyon===1;
+   const fark=p.vs_altut_pp==null?''
+     :`<div class="satir"><span>al-tut'a göre</span>
+        <span class="${snf(p.vs_altut_pp)} chip">${isaret(p.vs_altut_pp)}${fmt(p.vs_altut_pp)} pp</span></div>`;
+   return `<div class="kart" style="cursor:default">
+     <div style="display:flex;justify-content:space-between;align-items:flex-start">
+       <div><h3>${p.sembol} · ${p.zaman_dilimi}</h3>
+         <div class="alt">${p.tip==='al_tut'?'K8 tabanı (al-tut)':'gölge strateji'}</div></div>
+       ${tut?'<span class="rozet-poz">TUTUYOR</span>':'<span class="rozet-duz">NAKİT</span>'}
+     </div>
+     <div class="buyuk ${snf(p.getiri_yuzde)}">${isaret(p.getiri_yuzde)}${fmt(p.getiri_yuzde)}%</div>
+     <div class="satir"><span>değer</span><span>${fmt(p.equity)} USDT</span></div>
+     <div class="satir"><span>işlem / ücret</span><span>${p.islem_sayisi} · ${fmt(p.toplam_ucret)}</span></div>
+     ${fark}</div>`;
  }).join('');
 
- // sekmeler
- if(!secili && o.portfoyler.length) secili=o.portfoyler[0].ad;
  $('sekmeler').innerHTML=o.portfoyler.map(p=>
-  `<label><input type="radio" name="sk" value="${p.ad}" ${p.ad===secili?'checked':''}
-    onchange="secili='${p.ad}';egriCek()"><span>${p.ad}</span></label>`).join('');
+  `<button class="${p.ad===secili?'on':''}" onclick="sec('${p.ad}')">${p.ad}</button>`).join('');
 
- // makine kartları
  const m=o.makine;
- $('makineKartlar').innerHTML=[
-  ['Sonda süreci', m.pid_goruntu==='python.exe'?`çalışıyor (PID ${m.pid})`:(m.pid?`BİLİNMEYEN (${m.pid_goruntu})`:'kapalı')],
-  ['Son ölçüm kaydı', m.son_kayit_dk==null?'—':`${fmt(m.son_kayit_dk)} dk önce`],
+ $('makineSerit').innerHTML=[
+  ['Ölçüm süreci (sonda)', m.pid_goruntu==='python.exe'?`✓ çalışıyor (PID ${m.pid})`:(m.pid?`⚠ PID ${m.pid} — görüntü: ${m.pid_goruntu}`:'kapalı')],
+  ['Son ölçüm kaydı', m.son_kayit_dk==null?'—':`${fmt(m.son_kayit_dk,0)} dk önce`],
   ['Ölçüm penceresi', m.pencere_bitti?'DOLDU':`bitiş: ${m.pencere_bitis_utc}`],
-  ['Veri yaşı', `${fmt(o.veri_eski_saat)} saat`],
- ].map(([a,b])=>`<div class="kart"><h3>${a}</h3><div>${b}</div></div>`).join('');
+  ['Fiyat verisinin yaşı', `${fmt(o.veri_eski_saat,0)} saat`],
+ ].map(([a,b])=>`<div class="kpi"><h3>${a}</h3><div class="deger" style="font-size:1rem">${b}</div></div>`).join('');
+}
+
+async function sec(ad){
+ secili=ad;
+ document.querySelectorAll('#sekmeler button').forEach(b=>{
+   b.classList.toggle('on', b.textContent===ad)});
+ egriCek();
 }
 
 async function egriCek(){
  if(!secili)return;
  const e=await jget('/api/egri?ad='+encodeURIComponent(secili));
  const q=e.equity||[]; if(q.length<2){$('grafik').textContent='veri yok';return}
- const w=820,h=180,min=Math.min(...q),max=Math.max(...q),rg=(max-min)||1;
- const pts=q.map((v,i)=>`${(i/(q.length-1)*w).toFixed(1)},${(h-8-(v-min)/rg*(h-20)).toFixed(1)}`).join(' ');
- const son=q[q.length-1], ilk=q[0];
- const renk=son>=ilk?'#22c55e':'#ef4444';
- $('grafik').innerHTML=`<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">
-   <line x1="0" x2="${w}" y1="${h-8-((ilk-min)/rg*(h-20))}" y2="${h-8-((ilk-min)/rg*(h-20))}"
-     stroke="#334155" stroke-dasharray="4 4"/>
-   <polyline points="${pts}" stroke="${renk}"/></svg>`;
- $('grNot').textContent=`başlangıç ${fmt(ilk)} → şimdi ${fmt(son)} USDT · ${q.length} gün/bar`;
+ const o=await jget('/api/ozet');
+ const benim=o.portfoyler.find(p=>p.ad===secili)||{};
+ let ref=null;
+ if(benim.tip!=='al_tut'&&benim.altut_ad){
+   try{ref=(await jget('/api/egri?ad='+encodeURIComponent(benim.altut_ad))).equity}catch(_){}
+ }
+ const w=900,h=230,taban=q[0];
+ const hepsi=ref?[...q,...ref]:q;
+ const mn=Math.min(...hepsi),mx=Math.max(...hepsi),rg=(mx-mn)||1;
+ const X=i=>(i/(q.length-1)*w).toFixed(1);
+ const Y=v=>(h-26-(v-mn)/rg*(h-46)).toFixed(1);
+ const cizgiler=[];
+ cizgiler.push(`<line x1="0" x2="${w}" y1="${Y(taban)}" y2="${Y(taban)}"
+   stroke="#3b4780" stroke-dasharray="5 5"/>
+   <text x="6" y="${+Y(taban)-6}" fill="#93a0cc" font-size="11">başlangıç ${fmt(taban)}</text>`);
+ // referans eğri (al-tut) — gri kesikli
+ if(ref){
+   const rp=ref.map((v,i)=>`${(i/(ref.length-1)*w).toFixed(1)},${Y(v)}`).join(' ');
+   cizgiler.push(`<polyline points="${rp}" fill="none" stroke="#64748b"
+     stroke-width="1.6" stroke-dasharray="6 5"/>`);
+ }
+ // ana eğri
+ const pts=q.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
+ const renk=q[q.length-1]>=taban?'#34d399':'#f87171';
+ cizgiler.push(`<polyline points="${pts}" fill="none" stroke="${renk}" stroke-width="2.4"/>`);
+ // uç nokta + değer etiketi
+ cizgiler.push(`<circle cx="${w}" cy="${Y(q[q.length-1])}" r="4.5" fill="${renk}"/>
+   <text x="${w-4}" y="${+Y(q[q.length-1])-10}" text-anchor="end" fill="${renk}"
+     font-size="13" font-weight="700">${fmt(q[q.length-1])}</text>`);
+ // ara nokta ipuçları
+ const adim=Math.max(1,Math.floor(q.length/12));
+ for(let i=0;i<q.length;i+=adim){
+   cizgiler.push(`<circle cx="${X(i)}" cy="${Y(q[i])}" r="3" fill="#0a0e1a" stroke="#4b5894">
+     <title>${e.zaman[i]} · ${fmt(q[i])} USDT</title></circle>`);
+ }
+ $('grafik').innerHTML=`<svg viewBox="0 0 ${w} ${h}" width="100%">
+   ${cizgiler.join('')}
+   <text x="0" y="${h-4}" fill="#93a0cc" font-size="11">${e.zaman[0]}</text>
+   <text x="${w}" y="${h-4}" text-anchor="end" fill="#93a0cc" font-size="11">${e.zaman[e.zaman.length-1]}</text>
+ </svg>`;
+ $('legend').innerHTML=
+  `<span><i style="background:${renk}"></i>${secili}</span>`+
+  (ref?'<span><i style="background:#64748b"></i>al-tut tabanı (kesikli)</span>':'')+
+  `<span style="margin-left:auto" class="${e.tutarli?'pozitif':'negatif'}">
+     ${e.tutarli?'✓ kayıtla tutarlı':'⚠ kayıtla UYUŞMUYOR'}</span>`;
 }
 
-function tabloDoldur(id,satirlar){
- $(id).querySelector('tbody').innerHTML=satirlar.join('')||'<tr><td colspan="6">—</td></tr>';
+function tablo(id,satirlar,bos='—'){
+ $(id).querySelector('tbody').innerHTML=satirlar.join('')||`<tr><td colspan="6">${bos}</td></tr>`;
 }
 
 async function digerleriniCek(){
  const sim=(await jget('/api/sim')).sonuclar||[];
- tabloDoldur('simTablo',sim.map(r=>`<tr><td>${r.etiket}</td><td class="${sinif(r.getiri_yuzde)}">${r.getiri_yuzde}%</td>
-   <td>${r.yillik_getiri_yuzde}%</td><td>${r.maks_dusus_yuzde}%</td><td>${r.islem_sayisi}</td>
-   <td>${r.vs_altut_puan!=null?(r.vs_altut_puan>=0?'+':'')+r.vs_altut_puan+' pp':'taban'}</td></tr>`));
+ tablo('simGovde',sim.map(r=>`<tr><td>${r.etiket}</td>
+   <td class="${snf(r.getiri_yuzde)}">${isaret(r.getiri_yuzde)}${r.getiri_yuzde}%</td>
+   <td class="${snf(r.yillik_getiri_yuzde)}">${r.yillik_getiri_yuzde}%</td>
+   <td class="negatif">${r.maks_dusus_yuzde}%</td><td>${r.islem_sayisi}</td>
+   <td>${r.vs_altut_puan!=null?`<span class="chip ${snf(r.vs_altut_puan)}">${isaret(r.vs_altut_puan)}${r.vs_altut_puan} pp</span>`:'taban'}</td></tr>`));
+
  const fn=(await jget('/api/funding')).sonuclar||[];
- tabloDoldur('funTablo',fn.map(r=>{
-   const i=(ok)=>ok?'✓':'✗'; const c=(ok)=>ok?'pozitif':'negatif';
-   return `<tr><td>${r.sembol}</td><td class="${sinif(r.yillik_net_yuzde)}">${r.yillik_net_yuzde}%</td>
-     <td class="${c(r.esik_gecer.E1_ge8)}">${i(r.esik_gecer.E1_ge8)} (${r.E1_medyan_365g_yuzde}%)</td>
-     <td class="${c(r.esik_gecer.E2_ge0)}">${i(r.esik_gecer.E2_ge0)} (${r.E2_enkotu_90g_yuzde}%)</td>
-     <td class="${c(r.esik_gecer.E3_le4)}">${i(r.esik_gecer.E3_le4)} (${r.E3_degisim_per_ay}/ay)</td></tr>`}));
+ tablo('funGovde',fn.map(r=>{
+   const i=ok=>ok?'✓ geçti':'✗ KALDI'; const c=ok=>ok?'pozitif':'negatif';
+   return `<tr><td>${r.sembol}</td>
+     <td class="${snf(r.yillik_net_yuzde)}">${isaret(r.yillik_net_yuzde)}${r.yillik_net_yuzde}%</td>
+     <td class="${c(r.esik_gecer.E1_ge8)}">${i(r.esik_gecer.E1_ge8)}</td>
+     <td class="${c(r.esik_gecer.E2_ge0)}">${i(r.esik_gecer.E2_ge0)}</td>
+     <td class="${c(r.esik_gecer.E3_le4)}">${i(r.esik_gecer.E3_le4)}</td></tr>`}));
+
  const ev=await jget('/api/olaylar');
- tabloDoldur('emirTablo',(ev.emirler||[]).map(o=>`<tr><td>${o.zaman??'-'}</td><td>${o.portfoy}</td>
-   <td class="${o.yon==='AL'?'pozitif':'negatif'}">${o.yon}</td><td>${fmt(o.fiyat)}</td>
-   <td>${fmt(o.miktar)}</td><td>${fmt(o.ucret)}</td></tr>`));
+ tablo('emirGovde',(ev.emirler||[]).map(o=>`<tr><td>${o.zaman??'-'}</td>
+   <td>${o.portfoy}</td>
+   <td class="${o.yon==='AL'?'pozitif':'negatif'}">${o.yon}</td>
+   <td>${fmt(o.fiyat)}</td><td>${fmt(o.miktar,6)}</td><td>${fmt(o.ucret)}</td></tr>`),
+   'henüz emir yok');
 }
 
 function hepsiniYenile(){Promise.allSettled([ozetCek(),egriCek(),digerleriniCek()])}
