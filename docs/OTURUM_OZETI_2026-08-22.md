@@ -12,7 +12,7 @@ Ayrıntının bağlayıcı kayıtları: `PROJE_KURALLARI.md` §3.8-§3.9 · `DUR
 | Kâğıt ticaret turu | 5 sanal portföy (10k USDT her biri): al-tut ×2, ma_kesisim(10/50) ×2, donchian(20/10). Gerçek para YOK | `measurements/faz5/` |
 | Bakım zinciri | Tek komut: veri indir→dönüştür→döngü→rapor→panel | `scripts\36_gunluk_bakim.py` |
 | Zamanlanmış görevler | `Quant-Sonda-Bekcisi` (saatlik onarımcı) · `Quant-Faz5-Bakim` (6 saatlik zincir). Yalnızca kullanıcı oturumda iken koşar | Windows Task Scheduler |
-| İzleme paneli | Tarayıcıda açılan tek sayfa (eğriler, kıyaslar, kararlar) | `reports\faz5_panel.html` |
+| İzleme paneli | Canlı: `scripts\41_faz5_panel_sunucu.py` → http://127.0.0.1:8765 (30 sn'de bir kendini yeniler; eğriler baştan oynatılır ve kayıtlı durumla tutarlılığı denetlenir). Statik kopya: `reports\faz5_panel.html` | tarayıcı |
 | Durum raporu | Tek komutluk metin özeti | `scripts\35_faz5_durumu.py` |
 
 ## 2. Bu oturumda bulunanlar ve kararlaşılanlar

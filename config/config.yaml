@@ -565,6 +565,7 @@ faz5:
   sanal_sermaye_usdt: 10000.0        # her portföy kendi bağımsız sanal hesabıdır
   taker_ucret_orani: 0.001           # Binance spot %0,1 taker — AL ve SAT yönlü
   dongu_araligi_saniye: 3600         # yalnızca --dongue modunda kullanılır (önerilmez, TK-1)
+  panel_port: 8765                   # canlı izleme sunucusu (scripts/41_faz5_panel_sunucu.py)
   portfoyler:
     # --- K8 karşılaştırma tabanları -------------------------------------
     - ad: "altut_btcusdt_1d"
