@@ -165,11 +165,15 @@ def ozet_topla() -> dict:
         except ValueError:
             pid = 0
         makine["pid"] = pid or None
-        r = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV"],
-                           capture_output=True, text=True, timeout=30)
-        satirlar = [s for s in (r.stdout or "").splitlines() if s.strip()]
-        makine["pid_goruntu"] = satirlar[-1].split('","')[0].strip('"') \
-            if len(satirlar) > 1 else None
+        # PENCERESİZ süreç-adı sorgusu: tasklist alt-prosesi KONSOL PENCERESİ
+        # açıyordu — panelin her 30 sn'lik yenilemesinde ekranda siyah kutu
+        # belirmesinin nedeni buydu. psutil (kurulu) tamamen sessiz.
+        try:
+            import psutil
+            makine["pid_goruntu"] = psutil.Process(pid).name() \
+                if pid else None
+        except Exception:
+            makine["pid_goruntu"] = None
     sonda_yolu = olcum / "03_dayaniklilik_sondalar.jsonl"
     if sonda_yolu.is_file():
         son_satir = ""
@@ -440,40 +444,33 @@ piyasada gözlemler. Hiçbir şey buradan gerçek hesaba bağlanmaz.</p>
   değer girişten −%40 düşerse her şey kapatılır ve sistem durur.</p></details>
 </section>
 
-<section><h2>Portföyler
+<section><h2>Sanal tur portföyleri
  <span class="not">— her biri bağımsız 10.000 USDT sanal hesap</span></h2>
- <div class="izgara" id="kartlar">yükleniyor…</div></section>
+ <div class="izgara" id="kartlar">yükleniyor…</div>
+ <details style="margin-top:12px"><summary>Eğri grafiği</summary>
+  <div class="sekme" id="sekmeler"></div>
+  <div class="grafik-kutu"><div id="grafik"></div><div class="legend" id="legend"></div></div>
+ </details></section>
 
-<section><h2>Eğri <span class="not">— seçili portföyün sanal değeri, gün barıyla</span></h2>
- <div class="sekme" id="sekmeler"></div>
- <div class="grafik-kutu"><div id="grafik"></div><div class="legend" id="legend"></div></div></section>
-
-<section><h2>Tam geçmiş simülasyonu
- <span class="not">— aynı kurallarla 2017'den bugüne</span></h2>
+<details class="kapanir"><summary>📈 Tam geçmiş simülasyonu (2017→bugün · geçmiş analiz)</summary>
  <table><thead><tr><th>portföy</th><th>getiri</th><th>yıllık</th><th>maks. düşüş</th>
    <th>işlem</th><th>vs al-tut</th></tr></thead><tbody id="simGovde"></tbody></table>
- <details><summary>Bu tabloyu nasıl okumalıyım?</summary>
-  <p>"vs al-tut" kolonu en önemlisidir: strateji, <em>hiçbir şey yapmayıp
-  tutmaya</em> karşı ne kadar fazla kazandırdığını gösterir. Ama dikkat — bu
-  projenin kuralı gereği bir strateji ancak <b>yeterince çok bağımsız işlemle</b>
-  ve <b>kazancın tek bir ralliye sıkışmadan</b> kanıtlanır; şu anki sabit
-  noktaların hiçbiri bu iki kapıyı geçemedi. Bu yüzden tablo ilginç görünse de
-  karar değişmedi.</p></details></section>
+ <p class="not">Geçmiş sonuçlar Faz 3 eşiklerinden bağımsızdır — tek-blok
+ yoğunluğu ölçülmeden yorumlanmaz.</p>
+</details>
 
-<section><h2>Funding harvesting kararı <span class="not">— §3.9 · AİLE KAPANDI</span></h2>
+<details class="kapanir"><summary>💰 Funding harvesting kararı (§3.9 · AİLE KAPANDI)</summary>
  <table><thead><tr><th>sembol</th><th>yıllık net</th><th>E1 ≥%8</th>
    <th>E2 (en kötü 90g) ≥%0</th><th>E3 ≤4 değişim/ay</th></tr></thead>
    <tbody id="funGovde"></tbody></table>
- <details><summary>Funding harvesting nediydi, neden kapandı?</summary>
-  <p>Fikir şuydu: BTC al, aynı büyüklükte vadeli sat — piyasa yönü etkisi
-  sıfırlanır, arada <em>funding geliri</em> kalır. Ölçüm: yıllık getiri eşikleri
-  (<b class="y">E1 ✓</b>) ve işlem sıklığı (<b class="y">E3 ✓</b>) geçti ama
-  <b class="k">en kötü 90 günlük pencerede zarar</b> (−%0,69 / −%1,20) eşiği
-  geçemedi. "Neredeyse geçiyordu" geçmiş sayılmaz (K9): aile kapandı.</p></details></section>
+ <p class="not">E2 başarısızsa aile KAPANIR — eşikten küçük farklar gevşetme
+ gerekçesi değildir (K9).</p>
+</details>
 
-<section><h2>Son emirler <span class="not">— sanal hesaplarda gerçekleşenler</span></h2>
+<details class="kapanir"><summary>🧾 Sanal tur son emirleri</summary>
  <table><thead><tr><th>zaman (UTC)</th><th>portföy</th><th>yön</th>
-   <th>fiyat</th><th>miktar</th><th>ücret</th></tr></thead><tbody id="emirGovde"></tbody></table></section>
+   <th>fiyat</th><th>miktar</th><th>ücret</th></tr></thead><tbody id="emirGovde"></tbody></table>
+</details>
 
 <section><h2>Makine & ölçüm sağlığı</h2><div class="izgara" id="makineSerit"></div>
  <details open><summary>Sistem nasıl çalışıyor?</summary>

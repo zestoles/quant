@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-17T18:57:34Z",
+  "uretildi_utc": "2026-08-22T20:30:38Z",
   "script": "00_temel_dogrula",
   "aciklama": "Adım 1 temel doğrulama sonuçları",
   "komut_satiri": "C:\\quant\\scripts\\00_temel_dogrula.py",
@@ -16,7 +16,8 @@
         "islenmis_veri": "data/processed",
         "olcumler": "measurements",
         "raporlar": "reports",
-        "loglar": "logs"
+        "loglar": "logs",
+        "nautilus_katalog": "data/nautilus_katalog"
       },
       "loglama": {
         "seviye": "INFO",
@@ -40,7 +41,316 @@
           "spot",
           "usdt_vadeli"
         ],
-        "kaynaklar": [],
+        "kaynaklar": [
+          {
+            "id": "binance",
+            "rol": "birincil",
+            "ad": "Binance Vision",
+            "taban_url": "https://data.binance.vision/",
+            "listeleme_url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision",
+            "veri_turu": "hazir_mum",
+            "toplu_birim": "aylik",
+            "gunluk_tamamlayici": true,
+            "piyasalar": {
+              "spot": {
+                "yol": "data/spot/monthly/klines",
+                "fiili_baslangic": "2017-08"
+              },
+              "usdt_vadeli": {
+                "yol": "data/futures/um/monthly/klines",
+                "fiili_baslangic": "2020-01",
+                "semboller": [
+                  "BTCUSDT",
+                  "ETHUSDT"
+                ]
+              }
+            },
+            "fiili_baslangic_sembol": {
+              "XRPUSDT": "2018-05",
+              "SOLUSDT": "2020-08",
+              "BNBUSDT": "2017-11",
+              "DOGEUSDT": "2019-07",
+              "ADAUSDT": "2018-04",
+              "LINKUSDT": "2019-01",
+              "TRXUSDT": "2018-06",
+              "AVAXUSDT": "2020-09",
+              "BCHUSDT": "2019-11",
+              "XLMUSDT": "2018-05",
+              "NEARUSDT": "2020-10",
+              "UNIUSDT": "2020-09",
+              "LTCUSDT": "2017-12",
+              "AAVEUSDT": "2020-10",
+              "FILUSDT": "2020-10",
+              "ARBUSDT": "2023-03",
+              "ETCUSDT": "2018-06",
+              "ATOMUSDT": "2019-04",
+              "ALGOUSDT": "2019-06",
+              "VETUSDT": "2018-07",
+              "SANDUSDT": "2020-08",
+              "MANAUSDT": "2020-08",
+              "AXSUSDT": "2020-11",
+              "THETAUSDT": "2019-04",
+              "XTZUSDT": "2019-09",
+              "CHZUSDT": "2019-09",
+              "ENJUSDT": "2019-04",
+              "ZECUSDT": "2019-03",
+              "DASHUSDT": "2019-03",
+              "IOTAUSDT": "2018-05",
+              "NEOUSDT": "2017-11",
+              "QTUMUSDT": "2018-03",
+              "ONTUSDT": "2018-06",
+              "FTMUSDT": "2019-06",
+              "EOSUSDT": "2018-05",
+              "XMRUSDT": "2019-03",
+              "BUSDUSDT": "2019-09",
+              "FTTUSDT": "2019-12",
+              "LUNAUSDT": "2020-08",
+              "SRMUSDT": "2020-08",
+              "USTUSDT": "2021-12"
+            },
+            "fiili_bitis_sembol": {
+              "FTMUSDT": "2025-01",
+              "EOSUSDT": "2025-05",
+              "XMRUSDT": "2024-02",
+              "BUSDUSDT": "2023-12",
+              "SRMUSDT": "2022-11",
+              "USTUSDT": "2022-05"
+            },
+            "bilinen_eksik_aylar_sembol_basina": {
+              "spot": {
+                "FTTUSDT": [
+                  "2022-12",
+                  "2023-01",
+                  "2023-02",
+                  "2023-03",
+                  "2023-04",
+                  "2023-05",
+                  "2023-06",
+                  "2023-07",
+                  "2023-08"
+                ]
+              }
+            },
+            "semboller": [
+              "BTCUSDT",
+              "ETHUSDT",
+              "XRPUSDT",
+              "SOLUSDT",
+              "BNBUSDT",
+              "DOGEUSDT",
+              "ADAUSDT",
+              "LINKUSDT",
+              "TRXUSDT",
+              "AVAXUSDT",
+              "BCHUSDT",
+              "XLMUSDT",
+              "NEARUSDT",
+              "UNIUSDT",
+              "LTCUSDT",
+              "AAVEUSDT",
+              "FILUSDT",
+              "ARBUSDT",
+              "ETCUSDT",
+              "ATOMUSDT",
+              "ALGOUSDT",
+              "VETUSDT",
+              "SANDUSDT",
+              "MANAUSDT",
+              "AXSUSDT",
+              "THETAUSDT",
+              "XTZUSDT",
+              "CHZUSDT",
+              "ENJUSDT",
+              "ZECUSDT",
+              "DASHUSDT",
+              "IOTAUSDT",
+              "NEOUSDT",
+              "QTUMUSDT",
+              "ONTUSDT",
+              "FTMUSDT",
+              "EOSUSDT",
+              "XMRUSDT",
+              "BUSDUSDT",
+              "FTTUSDT",
+              "LUNAUSDT",
+              "SRMUSDT",
+              "USTUSDT"
+            ],
+            "zaman_dilimleri": [
+              "1m",
+              "5m",
+              "1h",
+              "1d"
+            ],
+            "checksum": {
+              "var": true,
+              "algoritma": "sha256",
+              "uzanti": ".CHECKSUM",
+              "dogrulandi": true
+            },
+            "zaman_birimi": "milisaniye",
+            "baslik_satiri": false,
+            "sutunlar": [
+              "acilis_ms",
+              "acilis",
+              "yuksek",
+              "dusuk",
+              "kapanis",
+              "hacim",
+              "kapanis_ms",
+              "kote_hacim",
+              "islem_sayisi",
+              "alici_taban",
+              "alici_kote",
+              "yoksay"
+            ],
+            "ters_kronolojik": false
+          },
+          {
+            "id": "kucoin",
+            "rol": "denetci",
+            "ad": "KuCoin",
+            "taban_url": "https://historical-data.kucoin.com/",
+            "veri_turu": "hazir_mum",
+            "toplu_birim": "gunluk",
+            "piyasalar": {
+              "spot": {
+                "yol": "data/spot/daily/klines",
+                "fiili_baslangic": "2022-12-31"
+              },
+              "usdt_vadeli": {
+                "yol": "data/futures/daily/klines",
+                "fiili_baslangic": "2023-01-01",
+                "sembol_soneki": "M",
+                "bicim": {
+                  "zaman_birimi": "milisaniye",
+                  "sutunlar": [
+                    "zaman_s",
+                    "acilis",
+                    "yuksek",
+                    "dusuk",
+                    "kapanis",
+                    "hacim"
+                  ],
+                  "baslik_satiri": true,
+                  "ters_kronolojik": true,
+                  "hacim_birimi": "kontrat",
+                  "hacim_notu": "Vadeli hacim KONTRAT cinsindendir, taban varlık değil. Spot hacmiyle doğrudan karşılaştırılamaz."
+                }
+              }
+            },
+            "semboller": [
+              "BTCUSDT",
+              "ETHUSDT"
+            ],
+            "zaman_dilimleri": [
+              "1m",
+              "5m",
+              "1h",
+              "1d"
+            ],
+            "checksum": {
+              "var": true,
+              "algoritma": "md5",
+              "uzanti": ".CHECKSUM",
+              "dogrulandi": true
+            },
+            "zaman_birimi": "saniye",
+            "baslik_satiri": true,
+            "sutunlar": [
+              "zaman_s",
+              "acilis",
+              "kapanis",
+              "yuksek",
+              "dusuk",
+              "hacim",
+              "ciro"
+            ],
+            "ters_kronolojik": true
+          },
+          {
+            "id": "gateio",
+            "rol": "denetci",
+            "ad": "Gate.io (gatedata)",
+            "taban_url": "https://download.gatedata.org/",
+            "veri_turu": "hazir_mum",
+            "toplu_birim": "aylik",
+            "piyasalar": {
+              "spot": {
+                "yol": "spot",
+                "fiili_baslangic": "2017-01",
+                "zaman_dilimi_baslangici": {
+                  "1m": "2017-10",
+                  "5m": "2017-10",
+                  "1h": "2017-10",
+                  "1d": "2017-01"
+                }
+              },
+              "usdt_vadeli": {
+                "yol": "futures_usdt",
+                "fiili_baslangic": "2019-11",
+                "zaman_dilimi_baslangici": {
+                  "1m": "2019-11",
+                  "5m": "2019-11",
+                  "1h": "2019-11",
+                  "1d": "2019-11"
+                }
+              }
+            },
+            "bilinen_eksik_aylar": {
+              "usdt_vadeli": [
+                "201912"
+              ],
+              "spot": []
+            },
+            "semboller": [
+              "BTC_USDT",
+              "ETH_USDT"
+            ],
+            "zaman_dilimleri": [
+              "1h",
+              "1d"
+            ],
+            "checksum": {
+              "var": false,
+              "telafi": "Checksum sunulmuyor. Bütünlük, diğer iki kaynakla çapraz karşılaştırma yoluyla denetlenir."
+            },
+            "zaman_birimi": "saniye",
+            "baslik_satiri": false,
+            "sutunlar": [
+              "zaman_s",
+              "taban_hacim",
+              "kapanis",
+              "yuksek",
+              "dusuk",
+              "acilis"
+            ],
+            "ters_kronolojik": false
+          }
+        ],
+        "ertelenen_kaynaklar": [
+          {
+            "id": "bybit",
+            "ad": "Bybit",
+            "taban_url": "https://public.bybit.com/",
+            "veri_turu": "ham_islem_tick",
+            "not": "Faz 4 dolum/kayma modellemesi için tick kaynağı",
+            "kapsam": "perp BTC 2020-03-25'ten, ETH 2020-10-21'den; spot 2022-11'den"
+          },
+          {
+            "id": "okx",
+            "ad": "OKX",
+            "taban_url": "https://static.okx.com/cdn/okex/traderecords/",
+            "veri_turu": "ham_islem_tick",
+            "not": "Faz 4 dolum/kayma modellemesi için tick kaynağı",
+            "kapsam": "spot trades 2021-09-01'den"
+          }
+        ],
+        "yeniden_dagitim": {
+          "izin": false,
+          "kural": "İndirilen veri yalnızca bu makinede yerel araştırma için kullanılır. Proje paylaşılırsa YALNIZCA kod paylaşılır, veri paylaşılmaz."
+        },
+        "ham_arsivleri_sakla": true,
         "dogrulama": {
           "checksum_zorunlu": true,
           "checksum_yoksa_uyar": true
@@ -75,50 +385,113 @@
         ]
       },
       "dayaniklilik": {
-        "toplam_sure_saat": 72,
-        "sonda_araligi_saniye": 15,
-        "dns_hedefleri": [
-          "example.com",
-          "cloudflare.com"
-        ],
-        "tcp_hedefleri": [
-          {
-            "ad": "cloudflare-dns",
-            "host": "1.1.1.1",
-            "port": 443
+        "toplam_sure_saat": 48,
+        "olcum_kosulu": "Ölçüm boyunca bilgisayar normal şekilde kullanılmaya devam edilmiştir. Ölçüm için hiçbir davranış değişikliği yapılmamıştır: uyku ayarları değiştirilmemiş, uygulamalar kapatılmamış, ağ kullanımı kısıtlanmamıştır. Görülen gecikme, jitter, kesinti ve uyku olayları bu gerçek kullanım koşulunun sonucudur.",
+        "katmanlar": {
+          "dns": {
+            "aralik_saniye": 30,
+            "hedefler": [
+              "example.com",
+              "cloudflare.com"
+            ]
           },
-          {
-            "ad": "google-dns",
-            "host": "8.8.8.8",
-            "port": 443
+          "tcp_baglanti": {
+            "aralik_saniye": 30,
+            "hedefler": [
+              {
+                "ad": "cloudflare-dns",
+                "host": "1.1.1.1",
+                "port": 443,
+                "bolge": "anycast"
+              },
+              {
+                "ad": "google-dns",
+                "host": "8.8.8.8",
+                "port": 443,
+                "bolge": "anycast"
+              }
+            ]
+          },
+          "tcp_avrupa_dc": {
+            "aralik_saniye": 60,
+            "hedefler": [
+              {
+                "ad": "hetzner-fsn-de",
+                "host": "fsn1-speed.hetzner.com",
+                "port": 443,
+                "bolge": "DE/Falkenstein"
+              },
+              {
+                "ad": "hetzner-nbg-de",
+                "host": "nbg1-speed.hetzner.com",
+                "port": 443,
+                "bolge": "DE/Nürnberg"
+              },
+              {
+                "ad": "hetzner-hel-fi",
+                "host": "hel1-speed.hetzner.com",
+                "port": 443,
+                "bolge": "FI/Helsinki"
+              },
+              {
+                "ad": "ovh-gra-fr",
+                "host": "proof.ovh.net",
+                "port": 443,
+                "bolge": "FR/Gravelines"
+              }
+            ]
+          },
+          "http_tam_yigin": {
+            "aralik_saniye": 300,
+            "hedefler": [
+              {
+                "ad": "ovh-gra-fr",
+                "url": "https://proof.ovh.net/files/1Mb.dat",
+                "bolge": "FR/Gravelines"
+              },
+              {
+                "ad": "cloudflare-anycast",
+                "url": "https://1.1.1.1/",
+                "bolge": "anycast"
+              }
+            ]
           }
-        ],
-        "http_hedefleri": [
+        },
+        "elenen_hedefler": [
           {
-            "ad": "cloudflare-anycast",
-            "url": "https://1.1.1.1/",
-            "bolge": "anycast"
+            "ad": "hetzner-nbg-icmp",
+            "uc": "nbg.icmp.hetzner.com",
+            "sebep": "TLS sertifikası bu ana bilgisayar adı için geçerli değil"
           },
           {
-            "ad": "hetzner-nbg-de",
-            "url": "https://nbg.icmp.hetzner.com/100MB.bin",
-            "bolge": "DE/Nürnberg",
-            "sadece_head": true
+            "ad": "hetzner-hel-icmp",
+            "uc": "hel.icmp.hetzner.com",
+            "sebep": "TLS sertifikası bu ana bilgisayar adı için geçerli değil"
           },
           {
-            "ad": "hetzner-hel-fi",
-            "url": "https://hel.icmp.hetzner.com/100MB.bin",
-            "bolge": "FI/Helsinki",
-            "sadece_head": true
+            "ad": "scaleway-par-fr",
+            "uc": "ping.online.net",
+            "sebep": "TCP 443 bağlantı zaman aşımı"
           },
           {
-            "ad": "ovh-gra-fr",
-            "url": "https://proof.ovh.net/files/1Mb.dat",
-            "bolge": "FR/Gravelines",
-            "sadece_head": true
+            "ad": "tele2-se",
+            "uc": "speedtest.tele2.net",
+            "sebep": "TCP 443 bağlantı reddedildi"
+          },
+          {
+            "ad": "leaseweb-ams-nl",
+            "uc": "mirror.nl.leaseweb.net",
+            "sebep": "HTTP 404"
           }
         ],
         "kesinti_esigi_ardisik_hata": 2,
+        "hedef_saglik_esigi_ardisik_hata": 5,
+        "tcp_adres_ailesi_sirasi": [
+          "v4",
+          "v6"
+        ],
+        "zaman_atlamasi_carpani": 3.0,
+        "olay_gunlugu_tarama_araligi_saniye": 900,
         "windows_olaylari": [
           {
             "log": "System",
@@ -166,9 +539,15 @@
       },
       "solana_arsiv": {
         "toplam_sure_saat": 6,
-        "sonda_araligi_saniye": 5,
+        "sonda_araligi_saniye": 10,
         "hedef_uc": "https://api.mainnet-beta.solana.com",
         "referans_uc": "https://solana-rpc.publicnode.com",
+        "elenen_uclar": [
+          {
+            "uc": "https://rpc.ankr.com/solana",
+            "sebep": "HTTP 403 — API anahtarı gerektiriyor"
+          }
+        ],
         "zaman_asimi_saniye": 10,
         "yuzdelikler": [
           50,
@@ -176,16 +555,137 @@
           99
         ]
       },
+      "hiz_siniri": {
+        "geri_cekilme_saniye": 60,
+        "geri_cekilme_carpani": 2.0,
+        "maks_geri_cekilme_saniye": 900,
+        "hiz_siniri_kodlari": [
+          429,
+          403,
+          503
+        ]
+      },
       "rapor": {
         "cikti_dosyasi": "reports/00_final_report.md",
         "grafik_dpi": 130,
         "yorum_ekle": false
+      },
+      "nautilus": {
+        "venue": "BINANCE",
+        "yuklenecek_kombinasyonlar": [
+          {
+            "piyasa": "spot",
+            "sembol": "BTCUSDT",
+            "zaman_dilimi": "1h"
+          },
+          {
+            "piyasa": "spot",
+            "sembol": "BTCUSDT",
+            "zaman_dilimi": "1d"
+          },
+          {
+            "piyasa": "spot",
+            "sembol": "ETHUSDT",
+            "zaman_dilimi": "1h"
+          },
+          {
+            "piyasa": "spot",
+            "sembol": "ETHUSDT",
+            "zaman_dilimi": "1d"
+          }
+        ],
+        "cache": {
+          "backend": "redis",
+          "saglayici": "memurai",
+          "host": "127.0.0.1",
+          "port": 6379
+        }
+      },
+      "faz5": {
+        "kaynak": "binance",
+        "piyasa": "spot",
+        "tur_baslangici_utc": "2026-08-01",
+        "sanal_sermaye_usdt": 10000.0,
+        "taker_ucret_orani": 0.001,
+        "dongu_araligi_saniye": 3600,
+        "panel_port": 8765,
+        "portfoyler": [
+          {
+            "ad": "altut_btcusdt_1d",
+            "tip": "al_tut",
+            "sembol": "BTCUSDT",
+            "zaman_dilimi": "1d"
+          },
+          {
+            "ad": "altut_ethusdt_1d",
+            "tip": "al_tut",
+            "sembol": "ETHUSDT",
+            "zaman_dilimi": "1d"
+          },
+          {
+            "ad": "makesisim_10_50_btcusdt_1d",
+            "tip": "strateji",
+            "aile": "trend_takibi",
+            "varyant": "ma_kesisim",
+            "parametreler": {
+              "kisa": 10,
+              "uzun": 50
+            },
+            "sembol": "BTCUSDT",
+            "zaman_dilimi": "1d"
+          },
+          {
+            "ad": "makesisim_10_50_ethusdt_1d",
+            "tip": "strateji",
+            "aile": "trend_takibi",
+            "varyant": "ma_kesisim",
+            "parametreler": {
+              "kisa": 10,
+              "uzun": 50
+            },
+            "sembol": "ETHUSDT",
+            "zaman_dilimi": "1d"
+          },
+          {
+            "ad": "donchian_20_10_btcusdt_1d",
+            "tip": "strateji",
+            "aile": "trend_takibi",
+            "varyant": "donchian_kirilim",
+            "parametreler": {
+              "giris": 20,
+              "cikis": 10
+            },
+            "sembol": "BTCUSDT",
+            "zaman_dilimi": "1d"
+          }
+        ]
+      },
+      "faz6": {
+        "borsa": "binance",
+        "piyasa_tipi": "spot",
+        "sembol": "BTC/USDT",
+        "veri_sembol": "BTCUSDT",
+        "zaman_dilimi": "1d",
+        "strateji": {
+          "aile": "trend_takibi",
+          "varyant": "ma_kesisim",
+          "parametreler": {
+            "kisa": 10,
+            "uzun": 50
+          }
+        },
+        "canli_sermaye_cap_tl": 3000,
+        "calisma_sermaye_usdt": 75,
+        "kill_switch_dusus_yuzde": 40,
+        "maks_islem_per_ay": 4,
+        "min_emir_usdt": 11,
+        "testnet": true
       }
     }
   },
   "git": {
     "mevcut": true,
-    "commit": "6eae9d49785b13db2f407f3e87b64696f5b23151",
+    "commit": "932926a7d28dcac908f40f3862325f45115e9895",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
@@ -203,11 +703,7 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/00_temel_dogrula_sonuc.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "src/quant/provenance.py"
+        "yol": "measurements/03_dayaniklilik_sondalar.jsonl"
       }
     ]
   },
@@ -228,7 +724,7 @@
   },
   "cikti": {
     "yol": "00_temel_dogrula_sonuc.json",
-    "sha256": "93eb53d73ccee47549bcb4630855b0c19759bf1bef1922763a8013c6ee8f045b",
-    "boyut_bayt": 1540
+    "sha256": "408cda5806d67b60b226142902317f0dda192f4209b9448ccb06de369bf06d5c",
+    "boyut_bayt": 1592
   }
 }

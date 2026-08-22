@@ -1,6 +1,6 @@
 {
  "calisma_baslangic_usdt": 75.0,
- "calisma_usdt": 0.7631903999999992,
+ "calisma_usdt": 0.8040863999999885,
  "calisma_taban": 0.00096,
  "pozisyon": 1,
  "bekleyen_hedef": null,
@@ -10,6 +10,6 @@
  },
  "durdu": false,
  "islem_sayisi": 1,
- "cuzdan_toplam_usdt": 87330.0,
+ "cuzdan_toplam_usdt": 87287.32,
  "calisma_deger_usdt": 75.0
 }

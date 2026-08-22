@@ -31,16 +31,12 @@ MAKS_KAYIT_YASI_DAKIKA = 90
 
 
 def _pid_sureci(pid: int) -> str | None:
-    """PID'in görüntü adını döndürür; süreç yoksa None."""
+    """PID'in görüntü adı — PENCERESİZ (tasklist konsol açıyordu)."""
     try:
-        r = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV"],
-                           capture_output=True, text=True, timeout=30)
+        import psutil
+        return psutil.Process(pid).name()
     except Exception:
         return None
-    satirlar = [s for s in (r.stdout or "").splitlines() if s.strip()]
-    if len(satirlar) < 2:
-        return None
-    return satirlar[-1].split('","')[0].strip('"')
 
 
 def _son_kayit_yasi_dakika(yol: Path) -> float | None:

@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-22T18:54:16Z",
+  "uretildi_utc": "2026-08-22T20:30:53Z",
   "script": "20_strateji_sozlesme_testi",
   "aciklama": "Faz 2 strateji katmanı sözleşme testleri",
   "komut_satiri": "C:\\quant\\scripts\\20_strateji_sozlesme_testi.py",
@@ -608,6 +608,7 @@
         "sanal_sermaye_usdt": 10000.0,
         "taker_ucret_orani": 0.001,
         "dongu_araligi_saniye": 3600,
+        "panel_port": 8765,
         "portfoyler": [
           {
             "ad": "altut_btcusdt_1d",
@@ -658,46 +659,55 @@
             "zaman_dilimi": "1d"
           }
         ]
+      },
+      "faz6": {
+        "borsa": "binance",
+        "piyasa_tipi": "spot",
+        "sembol": "BTC/USDT",
+        "veri_sembol": "BTCUSDT",
+        "zaman_dilimi": "1d",
+        "strateji": {
+          "aile": "trend_takibi",
+          "varyant": "ma_kesisim",
+          "parametreler": {
+            "kisa": 10,
+            "uzun": 50
+          }
+        },
+        "canli_sermaye_cap_tl": 3000,
+        "calisma_sermaye_usdt": 75,
+        "kill_switch_dusus_yuzde": 40,
+        "maks_islem_per_ay": 4,
+        "min_emir_usdt": 11,
+        "testnet": true
       }
     }
   },
   "git": {
     "mevcut": true,
-    "commit": "9e11a55414d7987cd297b5bec068066c43031c8c",
+    "commit": "932926a7d28dcac908f40f3862325f45115e9895",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
       {
         "durum": " M",
-        "yol": "docs/DURUM.md"
+        "yol": "measurements/00_temel_dogrula_kill_testi.jsonl"
       },
       {
         "durum": " M",
-        "yol": "docs/PROJE_KURALLARI.md"
+        "yol": "measurements/00_temel_dogrula_ornek.txt.meta.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/03_dayaniklilik_durum.json"
+        "yol": "measurements/00_temel_dogrula_sonuc.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/03_dayaniklilik_olaylar.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/03_dayaniklilik_olaylar.jsonl.meta.json"
+        "yol": "measurements/00_temel_dogrula_sonuc.json.meta.json"
       },
       {
         "durum": " M",
         "yol": "measurements/03_dayaniklilik_sondalar.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/03_dayaniklilik_sondalar.jsonl.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl.meta.json"
       },
       {
         "durum": " M",
@@ -709,99 +719,7 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/17_nautilus_katalog_yukle.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/17_nautilus_katalog_yukle.json.meta.json"
-      },
-      {
-        "durum": " M",
         "yol": "measurements/20_strateji_sozlesme_testi.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/20_strateji_sozlesme_testi.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz5/olaylar.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/17_nautilus_katalog_yukle.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/32_funding_veri_edinim.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/36_gunluk_bakim.py"
-      },
-      {
-        "durum": " M",
-        "yol": "src/quant/faz5/motor.py"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/03_dayaniklilik_olaylar.onceki_1787423051.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/03_dayaniklilik_sondalar.onceki_1787423051.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/03_dayaniklilik_windows_olaylari.onceki_1787423051.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/32_funding_edinim.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/32_funding_edinim.json.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/32_funding_edinim_journal.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/faz5/funding_tasima_olcumu.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/faz5/funding_tasima_olcumu.json.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/faz5/tam_gecmis_simulasyonu.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/faz5/tam_gecmis_simulasyonu.json.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/faz5_panel.html"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/37_faz5_tam_gecmis_simulasyonu.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/38_faz5_panel.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/39_sonda_bakici.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/40_funding_tasima_olcumu.py"
       }
     ]
   },
@@ -822,7 +740,7 @@
   },
   "cikti": {
     "yol": "20_strateji_sozlesme_testi.json",
-    "sha256": "974edaac943487dc39e0a98fbe74005c3bea79f061897681c4214c8cd6cac18b",
+    "sha256": "59ce4786f828cfab7c23efac2639fee0204b1d97a34165b59ae172aae1448840",
     "boyut_bayt": 78127
   }
 }

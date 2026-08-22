@@ -1,5 +1,5 @@
 {
-  "calistirildi_utc": "2026-08-17T18:57:34Z",
+  "calistirildi_utc": "2026-08-22T20:30:38Z",
   "toplam_kontrol": 5,
   "gecen": 5,
   "kalan": 0,
@@ -7,7 +7,7 @@
     {
       "kontrol": "yapilandirma_ve_yollar",
       "gecti": true,
-      "detay": "5 yol çözüldü ve oluşturuldu: ham_veri=C:\\quant\\data\\raw, islenmis_veri=C:\\quant\\data\\processed, olcumler=C:\\quant\\measurements, raporlar=C:\\quant\\reports, loglar=C:\\quant\\logs"
+      "detay": "6 yol çözüldü ve oluşturuldu: ham_veri=C:\\quant\\data\\raw, islenmis_veri=C:\\quant\\data\\processed, olcumler=C:\\quant\\measurements, raporlar=C:\\quant\\reports, loglar=C:\\quant\\logs, nautilus_katalog=C:\\quant\\data\\nautilus_katalog"
     },
     {
       "kontrol": "loglama_dosyaya_ve_utc",
@@ -27,13 +27,13 @@
     {
       "kontrol": "surec_oldurme_dayanikliligi",
       "gecti": true,
-      "detay": "tur1={'tur': 1, 'oldurme_sonrasi_satir': 95, 'bozuk_satir': 0, 'oturum_sayisi': 1}, tur2={'tur': 2, 'oldurme_sonrasi_satir': 190, 'bozuk_satir': 0, 'oturum_sayisi': 2} · beklenen: satırlar korunur, üstüne eklenir, bozuk satır yok, 2 oturum"
+      "detay": "tur1={'tur': 1, 'oldurme_sonrasi_satir': 94, 'bozuk_satir': 0, 'oturum_sayisi': 1}, tur2={'tur': 2, 'oldurme_sonrasi_satir': 190, 'bozuk_satir': 0, 'oturum_sayisi': 2} · beklenen: satırlar korunur, üstüne eklenir, bozuk satır yok, 2 oturum"
     }
   ],
   "kill_testi_ayrinti": [
     {
       "tur": 1,
-      "oldurme_sonrasi_satir": 95,
+      "oldurme_sonrasi_satir": 94,
       "bozuk_satir": 0,
       "oturum_sayisi": 1
     },
