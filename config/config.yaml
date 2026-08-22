@@ -21,6 +21,7 @@ yollar:
   olcumler: "measurements"
   raporlar: "reports"
   loglar: "logs"
+  nautilus_katalog: "data/nautilus_katalog"
 
 loglama:
   seviye: "INFO"           # DEBUG | INFO | WARNING | ERROR
@@ -36,6 +37,11 @@ loglama:
 #  Aşağıdaki liste ARAŞTIRMA ADAYI'dır, henüz doğrulanmış değildir.
 # -----------------------------------------------------------------------------
 veri:
+  # NOT: bu liste tanımlayıcı/açıklayıcı amaçlıdır, koddan OKUNMUYOR (grep
+  # ile doğrulandı) — gerçek sembol kaynağı her `kaynaklar[].semboller`
+  # girdisidir. 2026-08-20 geniş evren genişletmesinde bilerek bu üstteki
+  # liste GENİŞLETİLMEDİ (yanıltıcı olmasın diye) — 43 sembollük tam liste
+  # yalnızca `kaynaklar: binance: semboller` altında.
   semboller:
     - "BTC/USDT"
     - "ETH/USDT"
@@ -66,8 +72,111 @@ veri:
       gunluk_tamamlayici: true       # aylık arşivin bittiği aydan sonrası günlük
       piyasalar:
         spot:        { yol: "data/spot/monthly/klines",        fiili_baslangic: "2017-08" }
-        usdt_vadeli: { yol: "data/futures/um/monthly/klines",  fiili_baslangic: "2020-01" }
-      semboller: ["BTCUSDT", "ETHUSDT"]
+        # `semboller` BİLEREK burada AYRICA tanımlı — piyasa düzeyinde
+        # verilirse aşağıdaki `semboller` (kaynak düzeyi, 43 sembol) yerine
+        # BUNU kullanır (bkz. `is_listesi.binance_isleri`). Gerekçe
+        # (2026-08-21 bulundu): geniş sembol evreni genişletmesi (§3.7)
+        # yalnızca SPOT veri istiyordu, ama sembol listesi kaynak düzeyinde
+        # PAYLAŞILDIĞI için 41 yeni sembol usdt_vadeli için de iş
+        # üretiyordu — hiç istenmeyen/kullanılmayacak veri, üstelik çoğu
+        # sembolün vadeli sözleşmesi ya yok ya da spot'tan çok sonra
+        # listelendi (`fiili_baslangic_sembol`in SPOT tarihleri vadeliye
+        # yanlış uygulandı — aynı kök nedenin piyasa boyutundaki hâli).
+        # Vadeli yalnızca aile #1 kısa taraf iş paketinin (§3.6) ihtiyaç
+        # duyduğu BTCUSDT/ETHUSDT ile sınırlı kalır.
+        usdt_vadeli: { yol: "data/futures/um/monthly/klines",  fiili_baslangic: "2020-01",
+                       semboller: ["BTCUSDT", "ETHUSDT"] }
+      # SEMBOL BAŞINA gerçek listelenme ayı — 2026-08-20, geniş evren
+      # genişletmesi sırasında S3 listelemesiyle CANLI ölçüldü (varsayılmadı,
+      # K1). Gerekçe: `is_listesi.binance_isleri()` sembol başına piyasa
+      # düzeyi `fiili_baslangic`ten (2017-08) başlıyordu; SOLUSDT gibi 2020'de
+      # listelenmiş bir sembol için bu, HTTP 404 alacağı kesin ~35 ayı
+      # (üstelik her biri 5 denemeli, üstel geri çekilmeli ~155 sn'lik boşa
+      # bekleme) baştan denemeye zorluyordu — küçük evrende (2 sembol, ikisi
+      # de 2017'den beri listeli) hiç görülmemiş, geniş evrende ilk kez
+      # ortaya çıkan bir performans/verimlilik sorunu (yeni sessiz hata SINIFI
+      # değil — hata sessiz değildi, WARNING olarak görünüyordu — ama
+      # dikkatsiz bırakılırsa saatlerce/günlerce boşa retry'a yol açardı).
+      # Burada listelenmeyen semboller (BTCUSDT, ETHUSDT) piyasa düzeyi
+      # `fiili_baslangic`i kullanmaya devam eder.
+      fiili_baslangic_sembol:
+        XRPUSDT: "2018-05"
+        SOLUSDT: "2020-08"
+        BNBUSDT: "2017-11"
+        DOGEUSDT: "2019-07"
+        ADAUSDT: "2018-04"
+        LINKUSDT: "2019-01"
+        TRXUSDT: "2018-06"
+        AVAXUSDT: "2020-09"
+        BCHUSDT: "2019-11"
+        XLMUSDT: "2018-05"
+        NEARUSDT: "2020-10"
+        UNIUSDT: "2020-09"
+        LTCUSDT: "2017-12"
+        AAVEUSDT: "2020-10"
+        FILUSDT: "2020-10"
+        ARBUSDT: "2023-03"
+        ETCUSDT: "2018-06"
+        ATOMUSDT: "2019-04"
+        ALGOUSDT: "2019-06"
+        VETUSDT: "2018-07"
+        SANDUSDT: "2020-08"
+        MANAUSDT: "2020-08"
+        AXSUSDT: "2020-11"
+        THETAUSDT: "2019-04"
+        XTZUSDT: "2019-09"
+        CHZUSDT: "2019-09"
+        ENJUSDT: "2019-04"
+        ZECUSDT: "2019-03"
+        DASHUSDT: "2019-03"
+        IOTAUSDT: "2018-05"
+        NEOUSDT: "2017-11"
+        QTUMUSDT: "2018-03"
+        ONTUSDT: "2018-06"
+        FTMUSDT: "2019-06"
+        EOSUSDT: "2018-05"
+        XMRUSDT: "2019-03"
+        BUSDUSDT: "2019-09"
+        FTTUSDT: "2019-12"
+        LUNAUSDT: "2020-08"
+        SRMUSDT: "2020-08"
+        USTUSDT: "2021-12"
+      # SEMBOL BAŞINA gerçek SON ay — S3 listelemesiyle CANLI ölçüldü
+      # (2026-08-20/21). Aynı sınıf performans sorunu (bkz. `fiili_baslangic_sembol`
+      # notu üstte) ama bu kez ÜST sınırda: delist edilmiş semboller
+      # (FTM/EOS/XMR/BUSD/SRM/UST) arşivde `son_ay`e (indirme anında
+      # 2026-07) kadar YOK — indirici bunu ilk denemede öğrenip bir daha
+      # denememek yerine, yine 5 kez üstel geri çekilmeli tekrar deniyordu.
+      # Burada YOK olan semboller (FTTUSDT, LUNAUSDT) hâlâ `son_ay`e kadar
+      # arşivleniyor — S3 listelemesiyle doğrulandı, override GEREKMEDİ.
+      fiili_bitis_sembol:
+        FTMUSDT: "2025-01"
+        EOSUSDT: "2025-05"
+        XMRUSDT: "2024-02"
+        BUSDUSDT: "2023-12"
+        SRMUSDT: "2022-11"
+        USTUSDT: "2022-05"
+      # GENİŞ SEMBOL EVRENİ — 2026-08-20, `docs/PROJE_KURALLARI.md` §3.7
+      # (kısıtlı kapı açılması). BTCUSDT/ETHUSDT'nin ALTINDAKİ tüm satırlar
+      # bu turda eklendi. Seçim yöntemi (dürüstlük kaydı, `reports/13_genis_evren_veri.md`'de
+      # ayrıntılı): (a) bugünün en yüksek hacimli ~35 Binance USDT spot çifti
+      # (istikrarlı paralar/tokenize hisse/kaldıraçlı token HARİÇ), artı
+      # (b) archive'de hâlâ verisi bulunan, ama artık Binance'te İŞLEM
+      # GÖRMEYEN 8 tarihsel önemli sembol (FTM, EOS, XMR, BUSD, FTT, LUNA,
+      # SRM, UST) — hayatta kalma yanlılığını AZALTMAK için, tam ORTADAN
+      # KALDIRMAK için değil (gerçek point-in-time piyasa değeri sıralaması
+      # ücretsiz bir kaynaktan pratik sürede elde edilemedi — bkz. rapor).
+      semboller: [
+        "BTCUSDT", "ETHUSDT",
+        "XRPUSDT", "SOLUSDT", "BNBUSDT", "DOGEUSDT", "ADAUSDT", "LINKUSDT",
+        "TRXUSDT", "AVAXUSDT", "BCHUSDT", "XLMUSDT", "NEARUSDT", "UNIUSDT",
+        "LTCUSDT", "AAVEUSDT", "FILUSDT", "ARBUSDT", "ETCUSDT", "ATOMUSDT",
+        "ALGOUSDT", "VETUSDT", "SANDUSDT", "MANAUSDT", "AXSUSDT", "THETAUSDT",
+        "XTZUSDT", "CHZUSDT", "ENJUSDT", "ZECUSDT", "DASHUSDT", "IOTAUSDT",
+        "NEOUSDT", "QTUMUSDT", "ONTUSDT",
+        "FTMUSDT", "EOSUSDT", "XMRUSDT", "BUSDUSDT", "FTTUSDT", "LUNAUSDT",
+        "SRMUSDT", "USTUSDT",
+      ]
       zaman_dilimleri: ["1m", "5m", "1h", "1d"]
       checksum: { var: true, algoritma: "sha256", uzanti: ".CHECKSUM", dogrulandi: true }
       zaman_birimi: "milisaniye"
@@ -233,7 +342,13 @@ maliyet_duvari:
 #  7/24 DAYANIKLILIK ÖLÇÜMÜ (Adım 6)
 # -----------------------------------------------------------------------------
 dayaniklilik:
-  toplam_sure_saat: 72
+  # 2026-08-20: bağlantı 30->900 Mbps yükseltildi (fiber geçişi gibi
+  # görünüyor). Bu, TK-2'nin (ağ kesintileri) yeniden ölçüldüğü turdur —
+  # önceki 72 saatlik pencere (2026-08-17->2026-08-20, arşivlendi:
+  # measurements/03_dayaniklilik_*.onceki_*) ile karşılaştırılabilir olması
+  # için SONDA METODOLOJİSİ (hedefler, sıklık) DEĞİŞTİRİLMEDİ — yalnızca
+  # süre 48 saate ayarlandı (iş paketi talebi).
+  toplam_sure_saat: 48
 
   # ---------------------------------------------------------------------------
   #  ÖLÇÜM KOŞULU — rapora aynen yazılır.
@@ -387,3 +502,87 @@ rapor:
   grafik_dpi: 130
   # Rapor yalnızca ölçüm sonucu gösterir; yorum ve tavsiye içermez.
   yorum_ekle: false
+
+# -----------------------------------------------------------------------------
+#  NAUTILUSTRADER ENTEGRASYONU (Faz 1)
+#  Framework kararı ve gerekçesi: reports/04_framework_karsilastirma.md §8.
+#  Wrangler dönüşümü: src/quant/nautilus_koprusu.py (K6 testleri:
+#  scripts/08_modul_oz_testleri.py::test_nautilus_koprusu, S14/S15).
+# -----------------------------------------------------------------------------
+nautilus:
+  venue: "BINANCE"
+
+  # DURUM.md §2 çalışma alanı cümlesiyle SINIRLI: yalnızca spot, yalnızca
+  # doğrulanmış BTCUSDT/ETHUSDT 1h/1d. usdt_vadeli BİLEREK dışarıda
+  # bırakıldı — CryptoPerpetual enstrüman tanımı (margin/funding alanları)
+  # bu iş paketinin kapsamında değil, K6 testi de yalnızca spot içeriyor.
+  yuklenecek_kombinasyonlar:
+    - { piyasa: "spot", sembol: "BTCUSDT", zaman_dilimi: "1h" }
+    - { piyasa: "spot", sembol: "BTCUSDT", zaman_dilimi: "1d" }
+    - { piyasa: "spot", sembol: "ETHUSDT", zaman_dilimi: "1h" }
+    - { piyasa: "spot", sembol: "ETHUSDT", zaman_dilimi: "1d" }
+
+  # TK-1 gereği: NautilusTrader'ın Cache kalıcılığı yalnızca Redis'i
+  # destekliyor (S16 — araştırma raporundaki "Postgres de var" bilgisi bu
+  # sürüm için yanlıştı). Redis yerine Memurai seçildi (Windows native
+  # servis, tek katman) — gerekçe ve lisans notu: docs/tasarim_kisitlari.md
+  # TK-5.
+  cache:
+    backend: "redis"
+    saglayici: "memurai"
+    host: "127.0.0.1"
+    port: 6379
+
+# -----------------------------------------------------------------------------
+#  FAZ 5 — KÂĞIT TİCARETİ İZLEME DÖNGÜSÜ (2026-08-22)
+#
+#  Karar kaydı: docs/PROJE_KURALLARI.md §3.8. Repo kilidi (§6.1) AŞILMAZ:
+#    * Burada parametre ARAMASI yoktur. Her portföy, MEVCUT tanımlı
+#      ızgaralardan önceden sabitlenmiş TEK bir noktadır; izleme sırasında
+#      değiştirilemez (K9 — eşik/parametre gevşetme yasak).
+#    * Karşılaştırma tabanı K8'dir: aynı sembol/zaman diliminin al-tut'u.
+#    * GERÇEK PARA YOKTUR ve bu yapılandırmayla MÜMKÜN DEĞİLDİR — motor
+#      yalnızca sanal hesap tutar (src/quant/faz5/motor.py).
+# -----------------------------------------------------------------------------
+faz5:
+  kaynak: "binance"
+  piyasa: "spot"
+  # Tur başlangıcı: mevcut kanonik verinin son haftası. Bu bir geri dolum
+  # başlangıcıdır; ileriye dönük barlar veri tazelendikçe (scripts/09 + 11)
+  # bu tarihten itibaren işlenir. Öncesindeki hiçbir bar işlenmez.
+  tur_baslangici_utc: "2026-08-01"
+  sanal_sermaye_usdt: 10000.0        # her portföy kendi bağımsız sanal hesabıdır
+  taker_ucret_orani: 0.001           # Binance spot %0,1 taker — AL ve SAT yönlü
+  dongu_araligi_saniye: 3600         # yalnızca --dongue modunda kullanılır (önerilmez, TK-1)
+  portfoyler:
+    # --- K8 karşılaştırma tabanları -------------------------------------
+    - ad: "altut_btcusdt_1d"
+      tip: "al_tut"
+      sembol: "BTCUSDT"
+      zaman_dilimi: "1d"
+    - ad: "altut_ethusdt_1d"
+      tip: "al_tut"
+      sembol: "ETHUSDT"
+      zaman_dilimi: "1d"
+    # --- Gölge portföyler — sabit noktalar, YENİ ARAMA YOK ---------------
+    - ad: "makesisim_10_50_btcusdt_1d"
+      tip: "strateji"
+      aile: "trend_takibi"
+      varyant: "ma_kesisim"
+      parametreler: { kisa: 10, uzun: 50 }
+      sembol: "BTCUSDT"
+      zaman_dilimi: "1d"
+    - ad: "makesisim_10_50_ethusdt_1d"
+      tip: "strateji"
+      aile: "trend_takibi"
+      varyant: "ma_kesisim"
+      parametreler: { kisa: 10, uzun: 50 }
+      sembol: "ETHUSDT"
+      zaman_dilimi: "1d"
+    - ad: "donchian_20_10_btcusdt_1d"
+      tip: "strateji"
+      aile: "trend_takibi"
+      varyant: "donchian_kirilim"
+      parametreler: { giris: 20, cikis: 10 }
+      sembol: "BTCUSDT"
+      zaman_dilimi: "1d"
