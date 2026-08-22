@@ -60,10 +60,17 @@ def main() -> int:
         sonuclar.append(("parquet_donustur", _adim(
             "2/4 PARQUET DÖNÜŞTÜR",
             ["scripts/11_parquet_donustur.py", "--zaman-dilimi", "1h", "1d"])))
+        # Katalog türetilmiş veridir; kanonik parquet tazelendiği için her
+        # bakımda yeniden kurulur (17 artık idempotent — bar klasörünü sıfırlar).
+        sonuclar.append(("nautilus_katalog", _adim(
+            "2b/4 NAUTILUS KATALOĞU YENİLE",
+            ["scripts/17_nautilus_katalog_yukle.py"])))
     sonuclar.append(("faz5_dongusu", _adim(
         "3/4 FAZ 5 DÖNGÜSÜ", ["scripts/33_faz5_dongusu.py"])))
     sonuclar.append(("durum_raporu", _adim(
         "4/4 DURUM RAPORU", ["scripts/35_faz5_durumu.py"])))
+    sonuclar.append(("panel", _adim(
+        "5/4 HTML PANEL", ["scripts/38_faz5_panel.py"])))
 
     dusenler = [a for a, k in sonuclar if k != 0]
     print("\n" + "=" * 70)

@@ -583,6 +583,35 @@ durumlar `measurements/faz5/portfoy/*.json`.
 
 ---
 
+## 3.9 Funding harvesting ailesi — ARAŞTIRMA TURU · 2026-08-22
+
+**Karar (kullanıcı):** §7h'deki "funding harvesting" açık kapısı resmen
+açılır. Bu, §6.1'i değiştirmez; repo kilidi uyarınca YENİ bir karar olarak
+kaydedilir.
+
+**Strateji biçimi — SABİT, keşif yok:** cash-and-carry = uzun spot +
+eşit bedel kısa USDT-M vadeli (BTCUSDT, ETHUSDT). Tek kural: son 30 günün
+ortalama funding oranı > 0 iken pozisyon tutulur, ≤ 0 iken kapatılır.
+Karar günlük alınır. Parametre araması YAPILMAZ (K9).
+
+**Veri:** Binance fapi public `fundingRate` uç noktası (`scripts/32_funding_veri_edinim.py`
+— ham değişmez + journal + künye). Checksum SUNULMUYOR ve tek kaynak → güven
+etiketi en fazla ORTA; sonuç buna göre çekincelenir.
+
+**ÖLÇÜTLER VE EŞİKLER — SONUÇ GÖRÜLMEDEN ÖNCE sabitlendi (K9):**
+
+| # | Ölçüt | Eşik |
+|---|---|---|
+| E1 | Medyan net yıllık taşıma getirisi (funding geliri − 4 bacak taker komisyonu − basis hareketi) | **≥ %8** |
+| E2 | En kötü 90 günlük pencerede kümülatif net getiri | **≥ %0** |
+| E3 | Pozisyon değiştirme sıklığı | **aylık ≤ 4** |
+
+ÜÇÜ DE GEÇMEDİKÇE aile Faz 6'ya taşınmaz. Herhangi biri kalıcı olarak
+başarısızsa aile KAPANIR (Faz 2 disiplini). Ölçüm tarihsel taşıma
+ekonomisidir; canlı likidite/kısa-vade sapma riski ayrıca Faz 6 konusudur.
+
+---
+
 ## 5. Çalışma şekli
 
 - **Kullanıcı aracı rolündedir, kod yazmaz.** Kod, refactor, test ve analiz

@@ -1,0 +1,2241 @@
+{
+ "script": "32_funding_veri_edinim.py",
+ "amac": "funding verisi edinimi — ham, degistirilmemis",
+ "calisma_suresi_saniye": 242.2,
+ "semboller": [
+  "BTCUSDT",
+  "ETHUSDT"
+ ],
+ "kaynak_sondasi": {
+  "sondalar": [
+   {
+    "sonda": "fapi_time",
+    "aciklama": "sunucu saati — zaman damgasi birimi icin bagimsiz capa",
+    "url": "https://fapi.binance.com/fapi/v1/time",
+    "istek_parametreleri": null,
+    "http": 200,
+    "yanit_turu": "dict",
+    "eleman_sayisi": 1,
+    "govde_sha256": "7e83c67edcf807aeac9f7c219f260051a6aa9c91a4a8cf57f746ff22fad63ced",
+    "govde_bayt": 28,
+    "sunucu_tarihi_basligi": "Sat, 22 Aug 2026 18:36:53 GMT",
+    "edinim_utc": "2026-08-22T18:36:54Z"
+   },
+   {
+    "sonda": "fundingInfo",
+    "aciklama": "sembol basina funding araligi ve cap/floor — GUNCEL yapilandirma",
+    "url": "https://fapi.binance.com/fapi/v1/fundingInfo",
+    "istek_parametreleri": null,
+    "http": 200,
+    "yanit_turu": "list",
+    "eleman_sayisi": 760,
+    "govde_sha256": "9a624edc6d4ccf79fabc5a141c49486a6400be70dead2b7d1061cd0a9eb557bf",
+    "govde_bayt": 129901,
+    "sunucu_tarihi_basligi": "Sat, 22 Aug 2026 18:36:54 GMT",
+    "edinim_utc": "2026-08-22T18:36:54Z"
+   },
+   {
+    "sonda": "startTime_0",
+    "aciklama": "startTime=0 gercekten en eskiden mi basliyor?",
+    "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=0&limit=3",
+    "istek_parametreleri": {
+     "symbol": "BTCUSDT",
+     "startTime": 0,
+     "limit": 3
+    },
+    "http": 200,
+    "yanit_turu": "list",
+    "eleman_sayisi": 3,
+    "govde_sha256": "18b84caa1b0b6c4494bd95a5ebec72fe75468916b5f918a0d945db36850c0df9",
+    "govde_bayt": 379,
+    "sunucu_tarihi_basligi": "Sat, 22 Aug 2026 18:36:54 GMT",
+    "edinim_utc": "2026-08-22T18:36:54Z"
+   },
+   {
+    "sonda": "startTime_1",
+    "aciklama": "startTime=1 ile karsilastirma",
+    "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1&limit=3",
+    "istek_parametreleri": {
+     "symbol": "BTCUSDT",
+     "startTime": 1,
+     "limit": 3
+    },
+    "http": 200,
+    "yanit_turu": "list",
+    "eleman_sayisi": 3,
+    "govde_sha256": "460b91f9fd4d011759dbce7267142253c780bea43cf5a065c2a2dee67bfc2888",
+    "govde_bayt": 337,
+    "sunucu_tarihi_basligi": "Sat, 22 Aug 2026 18:36:54 GMT",
+    "edinim_utc": "2026-08-22T18:36:54Z"
+   },
+   {
+    "sonda": "parametresiz",
+    "aciklama": "hic startTime verilmezse ne donuyor?",
+    "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&limit=3",
+    "istek_parametreleri": {
+     "symbol": "BTCUSDT",
+     "limit": 3
+    },
+    "http": 200,
+    "yanit_turu": "list",
+    "eleman_sayisi": 3,
+    "govde_sha256": "18b84caa1b0b6c4494bd95a5ebec72fe75468916b5f918a0d945db36850c0df9",
+    "govde_bayt": 379,
+    "sunucu_tarihi_basligi": "Sat, 22 Aug 2026 18:36:54 GMT",
+    "edinim_utc": "2026-08-22T18:36:55Z"
+   }
+  ],
+  "sunucu_zamani_ham": {
+   "serverTime": 1787423813720
+  },
+  "fundingInfo_ozet": {
+   "ETHUSDT": {
+    "fundingIntervalHours": 8,
+    "adjustedFundingRateCap": "0.00300",
+    "adjustedFundingRateFloor": "-0.00300",
+    "disclaimer": true,
+    "updateTime": null
+   },
+   "BTCUSDT": {
+    "fundingIntervalHours": 8,
+    "adjustedFundingRateCap": "0.00300",
+    "adjustedFundingRateFloor": "-0.00300",
+    "disclaimer": true,
+    "updateTime": null
+   }
+  },
+  "fundingInfo_interval_dagilimi": {
+   "8": 314,
+   "4": 444,
+   "1": 2
+  },
+  "fundingInfo_sembol_sayisi": 760,
+  "startTime_tuzagi": {
+   "startTime_0_ilk": 1787356800000,
+   "startTime_1_ilk": 1568102400000,
+   "parametresiz_ilk": 1787356800000,
+   "sifir_ile_parametresiz_ayni_mi": true,
+   "yorum": "startTime=0 parametresiz cagriyla AYNI sonucu veriyorsa, 0 sessizce 'verilmedi' sayiliyor demektir ve en YENI kayitlar donuyor — 0'dan ileri sayfalayan bir indirici sessizce yalnizca son sayfayi indirir."
+  },
+  "hata_zarfi_tuzagi": {
+   "istek": "limit=1001",
+   "http": 200,
+   "yanit_turu": "dict",
+   "govde": "{'status': 'ERROR', 'type': 'GENERAL', 'code': '99099990', 'errorData': 'illegal params.', 'data': None, 'subData': None, 'params': None}",
+   "len_yaniltici_mi": true,
+   "len_degeri": 7,
+   "yorum": "HTTP 200 donduğu icin raise_for_status() bunu GECIRIR; sozluk uzerinde len() 'satir sayisi' gibi gorunur."
+  },
+  "arsiv_kapsami": {
+   "BTCUSDT": {
+    "s3_kesik_mi": "false",
+    "zip_sayisi": 79,
+    "checksum_sayisi": 79,
+    "ilk_ay": "2020-01",
+    "son_ay": "2026-07",
+    "aylar": [
+     "2020-01",
+     "2020-02",
+     "2020-03",
+     "2020-04",
+     "2020-05",
+     "2020-06",
+     "2020-07",
+     "2020-08",
+     "2020-09",
+     "2020-10",
+     "2020-11",
+     "2020-12",
+     "2021-01",
+     "2021-02",
+     "2021-03",
+     "2021-04",
+     "2021-05",
+     "2021-06",
+     "2021-07",
+     "2021-08",
+     "2021-09",
+     "2021-10",
+     "2021-11",
+     "2021-12",
+     "2022-01",
+     "2022-02",
+     "2022-03",
+     "2022-04",
+     "2022-05",
+     "2022-06",
+     "2022-07",
+     "2022-08",
+     "2022-09",
+     "2022-10",
+     "2022-11",
+     "2022-12",
+     "2023-01",
+     "2023-02",
+     "2023-03",
+     "2023-04",
+     "2023-05",
+     "2023-06",
+     "2023-07",
+     "2023-08",
+     "2023-09",
+     "2023-10",
+     "2023-11",
+     "2023-12",
+     "2024-01",
+     "2024-02",
+     "2024-03",
+     "2024-04",
+     "2024-05",
+     "2024-06",
+     "2024-07",
+     "2024-08",
+     "2024-09",
+     "2024-10",
+     "2024-11",
+     "2024-12",
+     "2025-01",
+     "2025-02",
+     "2025-03",
+     "2025-04",
+     "2025-05",
+     "2025-06",
+     "2025-07",
+     "2025-08",
+     "2025-09",
+     "2025-10",
+     "2025-11",
+     "2025-12",
+     "2026-01",
+     "2026-02",
+     "2026-03",
+     "2026-04",
+     "2026-05",
+     "2026-06",
+     "2026-07"
+    ]
+   },
+   "ETHUSDT": {
+    "s3_kesik_mi": "false",
+    "zip_sayisi": 79,
+    "checksum_sayisi": 79,
+    "ilk_ay": "2020-01",
+    "son_ay": "2026-07",
+    "aylar": [
+     "2020-01",
+     "2020-02",
+     "2020-03",
+     "2020-04",
+     "2020-05",
+     "2020-06",
+     "2020-07",
+     "2020-08",
+     "2020-09",
+     "2020-10",
+     "2020-11",
+     "2020-12",
+     "2021-01",
+     "2021-02",
+     "2021-03",
+     "2021-04",
+     "2021-05",
+     "2021-06",
+     "2021-07",
+     "2021-08",
+     "2021-09",
+     "2021-10",
+     "2021-11",
+     "2021-12",
+     "2022-01",
+     "2022-02",
+     "2022-03",
+     "2022-04",
+     "2022-05",
+     "2022-06",
+     "2022-07",
+     "2022-08",
+     "2022-09",
+     "2022-10",
+     "2022-11",
+     "2022-12",
+     "2023-01",
+     "2023-02",
+     "2023-03",
+     "2023-04",
+     "2023-05",
+     "2023-06",
+     "2023-07",
+     "2023-08",
+     "2023-09",
+     "2023-10",
+     "2023-11",
+     "2023-12",
+     "2024-01",
+     "2024-02",
+     "2024-03",
+     "2024-04",
+     "2024-05",
+     "2024-06",
+     "2024-07",
+     "2024-08",
+     "2024-09",
+     "2024-10",
+     "2024-11",
+     "2024-12",
+     "2025-01",
+     "2025-02",
+     "2025-03",
+     "2025-04",
+     "2025-05",
+     "2025-06",
+     "2025-07",
+     "2025-08",
+     "2025-09",
+     "2025-10",
+     "2025-11",
+     "2025-12",
+     "2026-01",
+     "2026-02",
+     "2026-03",
+     "2026-04",
+     "2026-05",
+     "2026-06",
+     "2026-07"
+    ]
+   }
+  },
+  "gunluk_um_onekler": [
+   "data/futures/um/daily/",
+   "data/futures/um/daily/aggTrades/",
+   "data/futures/um/daily/bookDepth/",
+   "data/futures/um/daily/bookTicker/",
+   "data/futures/um/daily/indexPriceKlines/",
+   "data/futures/um/daily/klines/",
+   "data/futures/um/daily/markPriceKlines/",
+   "data/futures/um/daily/metrics/",
+   "data/futures/um/daily/premiumIndexKlines/",
+   "data/futures/um/daily/trades/"
+  ],
+  "gunluk_funding_arsivi_var_mi": false,
+  "arsiv_2019_sondasi": {
+   "2019-09": {
+    "http": 404,
+    "boyut": null
+   },
+   "2019-10": {
+    "http": 404,
+    "boyut": null
+   },
+   "2019-11": {
+    "http": 404,
+    "boyut": null
+   },
+   "2019-12": {
+    "http": 404,
+    "boyut": null
+   },
+   "2020-01": {
+    "http": 200,
+    "boyut": "825"
+   }
+  }
+ },
+ "api_edinim": {
+  "BTCUSDT": {
+   "sembol": "BTCUSDT",
+   "sayfa_sayisi": 9,
+   "toplam_satir": 7616,
+   "sayfalar": [
+    {
+     "asama": "api_edinim",
+     "sembol": "BTCUSDT",
+     "sayfa": 1,
+     "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1&limit=1000",
+     "istek_parametreleri": {
+      "symbol": "BTCUSDT",
+      "startTime": 1,
+      "limit": 1000
+     },
+     "http": 200,
+     "yanit_basliklari": {
+      "Date": "Sat, 22 Aug 2026 18:37:02 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "x-mbx-used-weight-1m": null
+     },
+     "dosya": "data\\raw\\binance\\funding_api\\BTCUSDT\\sayfa_0001.json",
+     "sha256": "9614a223d9b82f8a63cda51aa7daab0c1bccb2b0efb9126408f6bc38f7ed39d1",
+     "bayt": 112173,
+     "satir_sayisi": 1000,
+     "min_zaman_damgasi": 1568102400000,
+     "max_zaman_damgasi": 1596873600000,
+     "edinim_utc": "2026-08-22T18:37:02Z",
+     "oturum_id": "c89f27ef515b"
+    },
+    {
+     "asama": "api_edinim",
+     "sembol": "BTCUSDT",
+     "sayfa": 2,
+     "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1596873600001&limit=1000",
+     "istek_parametreleri": {
+      "symbol": "BTCUSDT",
+      "startTime": 1596873600001,
+      "limit": 1000
+     },
+     "http": 200,
+     "yanit_basliklari": {
+      "Date": "Sat, 22 Aug 2026 18:37:02 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "x-mbx-used-weight-1m": null
+     },
+     "dosya": "data\\raw\\binance\\funding_api\\BTCUSDT\\sayfa_0002.json",
+     "sha256": "f1bacf6688fa743ee3fb9fa273c392ba3ede10edceb8d075c4ceab58ee69c064",
+     "bayt": 112088,
+     "satir_sayisi": 1000,
+     "min_zaman_damgasi": 1596902400000,
+     "max_zaman_damgasi": 1625673600008,
+     "edinim_utc": "2026-08-22T18:37:02Z",
+     "oturum_id": "c89f27ef515b"
+    },
+    {
+     "asama": "api_edinim",
+     "sembol": "BTCUSDT",
+     "sayfa": 3,
+     "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1625673600009&limit=1000",
+     "istek_parametreleri": {
+      "symbol": "BTCUSDT",
+      "startTime": 1625673600009,
+      "limit": 1000
+     },
+     "http": 200,
+     "yanit_basliklari": {
+      "Date": "Sat, 22 Aug 2026 18:37:03 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "x-mbx-used-weight-1m": null
+     },
+     "dosya": "data\\raw\\binance\\funding_api\\BTCUSDT\\sayfa_0003.json",
+     "sha256": "2d15f9245377dcf3ede23df4603cf941bce69c96869abb09f6adc1d2b9a3ef65",
+     "bayt": 112157,
+     "satir_sayisi": 1000,
+     "min_zaman_damgasi": 1625702400002,
+     "max_zaman_damgasi": 1654473600000,
+     "edinim_utc": "2026-08-22T18:37:03Z",
+     "oturum_id": "c89f27ef515b"
+    },
+    {
+     "asama": "api_edinim",
+     "sembol": "BTCUSDT",
+     "sayfa": 4,
+     "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1654473600001&limit=1000",
+     "istek_parametreleri": {
+      "symbol": "BTCUSDT",
+      "startTime": 1654473600001,
+      "limit": 1000
+     },
+     "http": 200,
+     "yanit_basliklari": {
+      "Date": "Sat, 22 Aug 2026 18:37:03 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "x-mbx-used-weight-1m": null
+     },
+     "dosya": "data\\raw\\binance\\funding_api\\BTCUSDT\\sayfa_0004.json",
+     "sha256": "38a33078583c79d1a3fff4fe6d323a27a9a9699cb035ebefc66259f4babf0cb9",
+     "bayt": 112158,
+     "satir_sayisi": 1000,
+     "min_zaman_damgasi": 1654502400017,
+     "max_zaman_damgasi": 1683273600000,
+     "edinim_utc": "2026-08-22T18:37:03Z",
+     "oturum_id": "c89f27ef515b"
+    },
+    {
+     "asama": "api_edinim",
+     "sembol": "BTCUSDT",
+     "sayfa": 5,
+     "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1683273600001&limit=1000",
+     "istek_parametreleri": {
+      "symbol": "BTCUSDT",
+      "startTime": 1683273600001,
+      "limit": 1000
+     },
+     "http": 200,
+     "yanit_basliklari": {
+      "Date": "Sat, 22 Aug 2026 18:37:04 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "x-mbx-used-weight-1m": null
+     },
+     "dosya": "data\\raw\\binance\\funding_api\\BTCUSDT\\sayfa_0005.json",
+     "sha256": "e761a9a69f1ecbb5dd340e748a5043f7d3c237daf1baedf1f522aed266bfe6a8",
+     "bayt": 118577,
+     "satir_sayisi": 1000,
+     "min_zaman_damgasi": 1683302400000,
+     "max_zaman_damgasi": 1712073600000,
+     "edinim_utc": "2026-08-22T18:37:04Z",
+     "oturum_id": "c89f27ef515b"
+    },
+    {
+     "asama": "api_edinim",
+     "sembol": "BTCUSDT",
+     "sayfa": 6,
+     "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1712073600001&limit=1000",
+     "istek_parametreleri": {
+      "symbol": "BTCUSDT",
+      "startTime": 1712073600001,
+      "limit": 1000
+     },
+     "http": 200,
+     "yanit_basliklari": {
+      "Date": "Sat, 22 Aug 2026 18:37:04 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "x-mbx-used-weight-1m": null
+     },
+     "dosya": "data\\raw\\binance\\funding_api\\BTCUSDT\\sayfa_0006.json",
+     "sha256": "e885113e5d11a9718c0a0c3e8c0ccdde1337b8fc6dbf73e569dcd7527f638c96",
+     "bayt": 126186,
+     "satir_sayisi": 1000,
+     "min_zaman_damgasi": 1712102400000,
+     "max_zaman_damgasi": 1740873600000,
+     "edinim_utc": "2026-08-22T18:37:05Z",
+     "oturum_id": "c89f27ef515b"
+    },
+    {
+     "asama": "api_edinim",
+     "sembol": "BTCUSDT",
+     "sayfa": 7,
+     "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1740873600001&limit=1000",
+     "istek_parametreleri": {
+      "symbol": "BTCUSDT",
+      "startTime": 1740873600001,
+      "limit": 1000
+     },
+     "http": 200,
+     "yanit_basliklari": {
+      "Date": "Sat, 22 Aug 2026 18:37:05 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "x-mbx-used-weight-1m": null
+     },
+     "dosya": "data\\raw\\binance\\funding_api\\BTCUSDT\\sayfa_0007.json",
+     "sha256": "6ea7daa165872961bacd58d58128834ff801437bc1075a34b0809ca2d4d8d05a",
+     "bayt": 126698,
+     "satir_sayisi": 1000,
+     "min_zaman_damgasi": 1740902400000,
+     "max_zaman_damgasi": 1769673600009,
+     "edinim_utc": "2026-08-22T18:37:05Z",
+     "oturum_id": "c89f27ef515b"
+    },
+    {
+     "asama": "api_edinim",
+     "sembol": "BTCUSDT",
+     "sayfa": 8,
+     "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1769673600010&limit=1000",
+     "istek_parametreleri": {
+      "symbol": "BTCUSDT",
+      "startTime": 1769673600010,
+      "limit": 1000
+     },
+     "http": 200,
+     "yanit_basliklari": {
+      "Date": "Sat, 22 Aug 2026 18:37:05 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "x-mbx-used-weight-1m": null
+     },
+     "dosya": "data\\raw\\binance\\funding_api\\BTCUSDT\\sayfa_0008.json",
+     "sha256": "01da54303499ba15f16bee01f92cde12cb983f7cc1eeb6bf558a3053d595e28e",
+     "bayt": 77821,
+     "satir_sayisi": 616,
+     "min_zaman_damgasi": 1769702400000,
+     "max_zaman_damgasi": 1787414400000,
+     "edinim_utc": "2026-08-22T18:37:06Z",
+     "oturum_id": "c89f27ef515b"
+    },
+    {
+     "asama": "api_edinim",
+     "sembol": "BTCUSDT",
+     "sayfa": 9,
+     "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1787414400001&limit=1000",
+     "istek_parametreleri": {
+      "symbol": "BTCUSDT",
+      "startTime": 1787414400001,
+      "limit": 1000
+     },
+     "http": 200,
+     "yanit_basliklari": {
+      "Date": "Sat, 22 Aug 2026 18:37:06 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "x-mbx-used-weight-1m": null
+     },
+     "dosya": "data\\raw\\binance\\funding_api\\BTCUSDT\\sayfa_0009.json",
+     "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "bayt": 2,
+     "satir_sayisi": 0,
+     "min_zaman_damgasi": null,
+     "max_zaman_damgasi": null,
+     "edinim_utc": "2026-08-22T18:37:06Z",
+     "oturum_id": "c89f27ef515b"
+    }
+   ],
+   "klasor": "data\\raw\\binance\\funding_api\\BTCUSDT"
+  },
+  "ETHUSDT": {
+   "sembol": "ETHUSDT",
+   "sayfa_sayisi": 9,
+   "toplam_satir": 7382,
+   "sayfalar": [
+    {
+     "asama": "api_edinim",
+     "sembol": "ETHUSDT",
+     "sayfa": 1,
+     "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1&limit=1000",
+     "istek_parametreleri": {
+      "symbol": "ETHUSDT",
+      "startTime": 1,
+      "limit": 1000
+     },
+     "http": 200,
+     "yanit_basliklari": {
+      "Date": "Sat, 22 Aug 2026 18:37:07 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "x-mbx-used-weight-1m": null
+     },
+     "dosya": "data\\raw\\binance\\funding_api\\ETHUSDT\\sayfa_0001.json",
+     "sha256": "b5d1f649919dcb90b2170a6dc308665be80af51b61eea885bf23a6b72a5a1e5c",
+     "bayt": 112035,
+     "satir_sayisi": 1000,
+     "min_zaman_damgasi": 1574841600000,
+     "max_zaman_damgasi": 1603612800014,
+     "edinim_utc": "2026-08-22T18:37:07Z",
+     "oturum_id": "c89f27ef515b"
+    },
+    {
+     "asama": "api_edinim",
+     "sembol": "ETHUSDT",
+     "sayfa": 2,
+     "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1603612800015&limit=1000",
+     "istek_parametreleri": {
+      "symbol": "ETHUSDT",
+      "startTime": 1603612800015,
+      "limit": 1000
+     },
+     "http": 200,
+     "yanit_basliklari": {
+      "Date": "Sat, 22 Aug 2026 18:37:07 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "x-mbx-used-weight-1m": null
+     },
+     "dosya": "data\\raw\\binance\\funding_api\\ETHUSDT\\sayfa_0002.json",
+     "sha256": "b3dd3998426713de59aaccb7a81f47e553fbedd063f6930059fc23bc89828192",
+     "bayt": 112035,
+     "satir_sayisi": 1000,
+     "min_zaman_damgasi": 1603641600000,
+     "max_zaman_damgasi": 1632412800007,
+     "edinim_utc": "2026-08-22T18:37:08Z",
+     "oturum_id": "c89f27ef515b"
+    },
+    {
+     "asama": "api_edinim",
+     "sembol": "ETHUSDT",
+     "sayfa": 3,
+     "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1632412800008&limit=1000",
+     "istek_parametreleri": {
+      "symbol": "ETHUSDT",
+      "startTime": 1632412800008,
+      "limit": 1000
+     },
+     "http": 200,
+     "yanit_basliklari": {
+      "Date": "Sat, 22 Aug 2026 18:37:08 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "x-mbx-used-weight-1m": null
+     },
+     "dosya": "data\\raw\\binance\\funding_api\\ETHUSDT\\sayfa_0003.json",
+     "sha256": "befb54ebb383e3b6827d849e9a47dfbf618dd6af7e8ac4894a10dbff104e314f",
+     "bayt": 112223,
+     "satir_sayisi": 1000,
+     "min_zaman_damgasi": 1632441600000,
+     "max_zaman_damgasi": 1661212800000,
+     "edinim_utc": "2026-08-22T18:37:08Z",
+     "oturum_id": "c89f27ef515b"
+    },
+    {
+     "asama": "api_edinim",
+     "sembol": "ETHUSDT",
+     "sayfa": 4,
+     "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1661212800001&limit=1000",
+     "istek_parametreleri": {
+      "symbol": "ETHUSDT",
+      "startTime": 1661212800001,
+      "limit": 1000
+     },
+     "http": 200,
+     "yanit_basliklari": {
+      "Date": "Sat, 22 Aug 2026 18:37:08 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "x-mbx-used-weight-1m": null
+     },
+     "dosya": "data\\raw\\binance\\funding_api\\ETHUSDT\\sayfa_0004.json",
+     "sha256": "bddf9f8bde3fe156c497434940522031c499ddfcbb149bb0923cfc8669a2c6e1",
+     "bayt": 112218,
+     "satir_sayisi": 1000,
+     "min_zaman_damgasi": 1661241600021,
+     "max_zaman_damgasi": 1690012800000,
+     "edinim_utc": "2026-08-22T18:37:09Z",
+     "oturum_id": "c89f27ef515b"
+    },
+    {
+     "asama": "api_edinim",
+     "sembol": "ETHUSDT",
+     "sayfa": 5,
+     "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1690012800001&limit=1000",
+     "istek_parametreleri": {
+      "symbol": "ETHUSDT",
+      "startTime": 1690012800001,
+      "limit": 1000
+     },
+     "http": 200,
+     "yanit_basliklari": {
+      "Date": "Sat, 22 Aug 2026 18:37:09 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "x-mbx-used-weight-1m": null
+     },
+     "dosya": "data\\raw\\binance\\funding_api\\ETHUSDT\\sayfa_0005.json",
+     "sha256": "76d7595ac27be2735c60db54cb6066a561aee789b6224fe51a81b665906ed4ef",
+     "bayt": 121124,
+     "satir_sayisi": 1000,
+     "min_zaman_damgasi": 1690041600000,
+     "max_zaman_damgasi": 1718812800000,
+     "edinim_utc": "2026-08-22T18:37:09Z",
+     "oturum_id": "c89f27ef515b"
+    },
+    {
+     "asama": "api_edinim",
+     "sembol": "ETHUSDT",
+     "sayfa": 6,
+     "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1718812800001&limit=1000",
+     "istek_parametreleri": {
+      "symbol": "ETHUSDT",
+      "startTime": 1718812800001,
+      "limit": 1000
+     },
+     "http": 200,
+     "yanit_basliklari": {
+      "Date": "Sat, 22 Aug 2026 18:37:09 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "x-mbx-used-weight-1m": null
+     },
+     "dosya": "data\\raw\\binance\\funding_api\\ETHUSDT\\sayfa_0006.json",
+     "sha256": "2492d285ea75dde11bc68000af507905b478d59e011b29754b32c38e986a0c2b",
+     "bayt": 125136,
+     "satir_sayisi": 1000,
+     "min_zaman_damgasi": 1718841600000,
+     "max_zaman_damgasi": 1747612800000,
+     "edinim_utc": "2026-08-22T18:37:10Z",
+     "oturum_id": "c89f27ef515b"
+    },
+    {
+     "asama": "api_edinim",
+     "sembol": "ETHUSDT",
+     "sayfa": 7,
+     "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1747612800001&limit=1000",
+     "istek_parametreleri": {
+      "symbol": "ETHUSDT",
+      "startTime": 1747612800001,
+      "limit": 1000
+     },
+     "http": 200,
+     "yanit_basliklari": {
+      "Date": "Sat, 22 Aug 2026 18:37:10 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "x-mbx-used-weight-1m": null
+     },
+     "dosya": "data\\raw\\binance\\funding_api\\ETHUSDT\\sayfa_0007.json",
+     "sha256": "aa549adb368c5df4153f91dd9b52b8a70d9804d2d6176bad0e78542646e69d79",
+     "bayt": 125223,
+     "satir_sayisi": 1000,
+     "min_zaman_damgasi": 1747641600006,
+     "max_zaman_damgasi": 1776412800011,
+     "edinim_utc": "2026-08-22T18:37:10Z",
+     "oturum_id": "c89f27ef515b"
+    },
+    {
+     "asama": "api_edinim",
+     "sembol": "ETHUSDT",
+     "sayfa": 8,
+     "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1776412800012&limit=1000",
+     "istek_parametreleri": {
+      "symbol": "ETHUSDT",
+      "startTime": 1776412800012,
+      "limit": 1000
+     },
+     "http": 200,
+     "yanit_basliklari": {
+      "Date": "Sat, 22 Aug 2026 18:37:10 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "x-mbx-used-weight-1m": null
+     },
+     "dosya": "data\\raw\\binance\\funding_api\\ETHUSDT\\sayfa_0008.json",
+     "sha256": "fe0ba6cfb24297c6b30b00c00ee016e92b52fdc7707cb6c5a14a6424fc8ec4fc",
+     "bayt": 47852,
+     "satir_sayisi": 382,
+     "min_zaman_damgasi": 1776441600001,
+     "max_zaman_damgasi": 1787414400000,
+     "edinim_utc": "2026-08-22T18:37:11Z",
+     "oturum_id": "c89f27ef515b"
+    },
+    {
+     "asama": "api_edinim",
+     "sembol": "ETHUSDT",
+     "sayfa": 9,
+     "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1787414400001&limit=1000",
+     "istek_parametreleri": {
+      "symbol": "ETHUSDT",
+      "startTime": 1787414400001,
+      "limit": 1000
+     },
+     "http": 200,
+     "yanit_basliklari": {
+      "Date": "Sat, 22 Aug 2026 18:37:11 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "x-mbx-used-weight-1m": null
+     },
+     "dosya": "data\\raw\\binance\\funding_api\\ETHUSDT\\sayfa_0009.json",
+     "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "bayt": 2,
+     "satir_sayisi": 0,
+     "min_zaman_damgasi": null,
+     "max_zaman_damgasi": null,
+     "edinim_utc": "2026-08-22T18:37:11Z",
+     "oturum_id": "c89f27ef515b"
+    }
+   ],
+   "klasor": "data\\raw\\binance\\funding_api\\ETHUSDT"
+  }
+ },
+ "arsiv_edinim": {
+  "BTCUSDT": {
+   "sembol": "BTCUSDT",
+   "ay_sayisi": 79,
+   "dosyalar": [
+    {
+     "ay": "2020-01",
+     "dosya": "BTCUSDT-fundingRate-2020-01.zip",
+     "durum": "indirildi",
+     "sha256": "7f81b2f3694d13779e7e896b69d60cd61e9444d7b9f9e90df761935e1c1b76e2",
+     "bayt": 825,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2020-02",
+     "dosya": "BTCUSDT-fundingRate-2020-02.zip",
+     "durum": "indirildi",
+     "sha256": "6599466d108d120c64a078824326c063ed2d4335b3292e52c5e572f79166533a",
+     "bayt": 885,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2020-03",
+     "dosya": "BTCUSDT-fundingRate-2020-03.zip",
+     "durum": "indirildi",
+     "sha256": "eee845fde6336e29d25889563cba3d2cff2d4d640e51fb1f82ae9b28cedaee77",
+     "bayt": 928,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2020-04",
+     "dosya": "BTCUSDT-fundingRate-2020-04.zip",
+     "durum": "indirildi",
+     "sha256": "d009ce034d08c3dcf3e7f874b0f8b0ec76ba507bc6bb4e007e541df537bafbce",
+     "bayt": 867,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2020-05",
+     "dosya": "BTCUSDT-fundingRate-2020-05.zip",
+     "durum": "indirildi",
+     "sha256": "3f2b56dd6b9a42457009bb367d0adadd3cf7e2216cd325172d0089e3883125a8",
+     "bayt": 839,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2020-06",
+     "dosya": "BTCUSDT-fundingRate-2020-06.zip",
+     "durum": "indirildi",
+     "sha256": "30b3470ff98576578973d75e3c157a5cbf1778b11e4c26b4b4ff70a3cbb348ec",
+     "bayt": 791,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2020-07",
+     "dosya": "BTCUSDT-fundingRate-2020-07.zip",
+     "durum": "indirildi",
+     "sha256": "18dae7b11075fc0fba79ad47df46683415cba5d027caa69c66bc2a5c9d9b459a",
+     "bayt": 712,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2020-08",
+     "dosya": "BTCUSDT-fundingRate-2020-08.zip",
+     "durum": "indirildi",
+     "sha256": "e6f6d1749f674c85d4766e0eb36af6ea40d91a0674234d30df80eb9876b094e3",
+     "bayt": 854,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2020-09",
+     "dosya": "BTCUSDT-fundingRate-2020-09.zip",
+     "durum": "indirildi",
+     "sha256": "7ae9a3b6afb2dc06e46080582908ec8c27063b707a14c7f1e679dc991ff48032",
+     "bayt": 838,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2020-10",
+     "dosya": "BTCUSDT-fundingRate-2020-10.zip",
+     "durum": "indirildi",
+     "sha256": "4c55b191c101f39c7fb193a6529665dd9e83302ca21876521e4c93b3902e9fb1",
+     "bayt": 828,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2020-11",
+     "dosya": "BTCUSDT-fundingRate-2020-11.zip",
+     "durum": "indirildi",
+     "sha256": "676356a2d075caa51b4f8ada026e9430dc320ffd23d2343b13b7aa25324ed6d1",
+     "bayt": 854,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2020-12",
+     "dosya": "BTCUSDT-fundingRate-2020-12.zip",
+     "durum": "indirildi",
+     "sha256": "d7390f90edf54cc4ad9bbe78e2f6b291ae06ad9539f591a2d0fce445873bbd63",
+     "bayt": 852,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2021-01",
+     "dosya": "BTCUSDT-fundingRate-2021-01.zip",
+     "durum": "indirildi",
+     "sha256": "cff916dc4b638ec3de97828e8911cd91cf7d7a3d0836ec0175869c374e66823d",
+     "bayt": 981,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2021-02",
+     "dosya": "BTCUSDT-fundingRate-2021-02.zip",
+     "durum": "indirildi",
+     "sha256": "819a7b107443686adb313fc5fc223302a29f3981e1d1bd9828ad0ade65a8a8af",
+     "bayt": 956,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2021-03",
+     "dosya": "BTCUSDT-fundingRate-2021-03.zip",
+     "durum": "indirildi",
+     "sha256": "2125fd300848938c7b992b8f7b7b5007d5b277a4ff1ebda7da083b40242729da",
+     "bayt": 918,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2021-04",
+     "dosya": "BTCUSDT-fundingRate-2021-04.zip",
+     "durum": "indirildi",
+     "sha256": "9cd888e3b0a1954813d0062c2e60426fdc8e34a7f258f6838371ec67f535b028",
+     "bayt": 914,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2021-05",
+     "dosya": "BTCUSDT-fundingRate-2021-05.zip",
+     "durum": "indirildi",
+     "sha256": "ed934afb9cf84df6ecae742e755147333a84244836a66b51523abc66dd5f63af",
+     "bayt": 960,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2021-06",
+     "dosya": "BTCUSDT-fundingRate-2021-06.zip",
+     "durum": "indirildi",
+     "sha256": "7b8d9bfb8816636b800764dafb2aa2307d19166c695bfa245adbf7d01d61f766",
+     "bayt": 883,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2021-07",
+     "dosya": "BTCUSDT-fundingRate-2021-07.zip",
+     "durum": "indirildi",
+     "sha256": "8ab3df641d3bcf40527491f8e26d046ad2b662d1950ead9555ad32975571b7fe",
+     "bayt": 973,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2021-08",
+     "dosya": "BTCUSDT-fundingRate-2021-08.zip",
+     "durum": "indirildi",
+     "sha256": "7eb681cc45b94176f4b9192a62c3a1925d79031ba001cea2d8dec6ff6e5b9c35",
+     "bayt": 781,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2021-09",
+     "dosya": "BTCUSDT-fundingRate-2021-09.zip",
+     "durum": "indirildi",
+     "sha256": "03f25a7c25eef18d5f5b5b7bb0b664cab7a210b409f37e95a54e141808a0752d",
+     "bayt": 828,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2021-10",
+     "dosya": "BTCUSDT-fundingRate-2021-10.zip",
+     "durum": "indirildi",
+     "sha256": "f25820d6add687addbca3ef43bee58f70853a6da53832a0c1bc22d00dc8ec64a",
+     "bayt": 951,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2021-11",
+     "dosya": "BTCUSDT-fundingRate-2021-11.zip",
+     "durum": "indirildi",
+     "sha256": "e2e6b2d7218607e7e4a38137d50f553c2cfb901275c19edf567024c1cc6de85f",
+     "bayt": 919,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2021-12",
+     "dosya": "BTCUSDT-fundingRate-2021-12.zip",
+     "durum": "indirildi",
+     "sha256": "bf3ce484faf41d7dccfd38c5cc3d8de34d8297df30ab10784e874cc10fd1b310",
+     "bayt": 815,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2022-01",
+     "dosya": "BTCUSDT-fundingRate-2022-01.zip",
+     "durum": "indirildi",
+     "sha256": "22ee19079b620f5c6d820e7d7f8bafa7fde866d89bd664863b8bd527749c12cb",
+     "bayt": 906,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2022-02",
+     "dosya": "BTCUSDT-fundingRate-2022-02.zip",
+     "durum": "indirildi",
+     "sha256": "fa95088258a905c79ab79e8984d2f6f66933ec2e814dbab4ef9da89b01ab484a",
+     "bayt": 890,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2022-03",
+     "dosya": "BTCUSDT-fundingRate-2022-03.zip",
+     "durum": "indirildi",
+     "sha256": "4cf0883bc07f4ed4cdd3b0d8c0d166b4d15d21e666ab752f9f44401af4d6172f",
+     "bayt": 904,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2022-04",
+     "dosya": "BTCUSDT-fundingRate-2022-04.zip",
+     "durum": "indirildi",
+     "sha256": "57e2776cc68b3169fc9f8632dad67278f470cd453407a8ebe6c87963c8a31357",
+     "bayt": 926,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2022-05",
+     "dosya": "BTCUSDT-fundingRate-2022-05.zip",
+     "durum": "indirildi",
+     "sha256": "bced8a5013d09742b96682e6fd01ad4456213515a03d7586ec2b1f2689af5255",
+     "bayt": 915,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2022-06",
+     "dosya": "BTCUSDT-fundingRate-2022-06.zip",
+     "durum": "indirildi",
+     "sha256": "0cd0708f8903829eb46f98cf60f4b2516c986e1ccddf6620a5912b48e16baf93",
+     "bayt": 966,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2022-07",
+     "dosya": "BTCUSDT-fundingRate-2022-07.zip",
+     "durum": "indirildi",
+     "sha256": "29d58cce0cd45f74c6a112039835c6d9ee5a7e60e7c38c2503beb7930453a4fe",
+     "bayt": 917,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2022-08",
+     "dosya": "BTCUSDT-fundingRate-2022-08.zip",
+     "durum": "indirildi",
+     "sha256": "6f4f0c6c84c05694b4b4a5c085776730fd4059723eecd98ee6ffeb3fde4da811",
+     "bayt": 997,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2022-09",
+     "dosya": "BTCUSDT-fundingRate-2022-09.zip",
+     "durum": "indirildi",
+     "sha256": "d62cd4e13009de37add446dc4f63ead4c56dcc4955a1e60f6726bcadc5a68fa9",
+     "bayt": 960,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2022-10",
+     "dosya": "BTCUSDT-fundingRate-2022-10.zip",
+     "durum": "indirildi",
+     "sha256": "ad9efed10d4ca1567b865d7a158790977cec1b925395634217069df6696c8bc9",
+     "bayt": 950,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2022-11",
+     "dosya": "BTCUSDT-fundingRate-2022-11.zip",
+     "durum": "indirildi",
+     "sha256": "8febe5bec1a029e993bbf27490761f8c47c32849bf7dd13441b2b2f6ec1ffb51",
+     "bayt": 1000,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2022-12",
+     "dosya": "BTCUSDT-fundingRate-2022-12.zip",
+     "durum": "indirildi",
+     "sha256": "4218c78331bcc4dbeb5768fa112242a880971c1f2cfd1d3f32aaa26ca34069af",
+     "bayt": 982,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2023-01",
+     "dosya": "BTCUSDT-fundingRate-2023-01.zip",
+     "durum": "indirildi",
+     "sha256": "05e3df32f28d0d50f4c5a280adee9368b4a66fc68c6ddca1b3277087ac0d19f5",
+     "bayt": 863,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2023-02",
+     "dosya": "BTCUSDT-fundingRate-2023-02.zip",
+     "durum": "indirildi",
+     "sha256": "5227accd9aaa59f71f5e682abffb58be5f99573ed208ab968b1704c81ac11345",
+     "bayt": 808,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2023-03",
+     "dosya": "BTCUSDT-fundingRate-2023-03.zip",
+     "durum": "indirildi",
+     "sha256": "ab022adff9b853d2f33cf80154e77c770f57c3392f0bbc36564b2e2cdbd0e872",
+     "bayt": 956,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:30 GMT"
+    },
+    {
+     "ay": "2023-04",
+     "dosya": "BTCUSDT-fundingRate-2023-04.zip",
+     "durum": "indirildi",
+     "sha256": "2931039d26818edc65d4faefba84945fd1ba52989dd58fb127dc3cd7a12c7fbf",
+     "bayt": 952,
+     "son_degistirilme": "Thu, 25 May 2023 10:12:32 GMT"
+    },
+    {
+     "ay": "2023-05",
+     "dosya": "BTCUSDT-fundingRate-2023-05.zip",
+     "durum": "indirildi",
+     "sha256": "5d026fece46df86293054c8c56c2c8de575d30161b82979b11831831217a246e",
+     "bayt": 983,
+     "son_degistirilme": "Sat, 17 Jun 2023 09:59:46 GMT"
+    },
+    {
+     "ay": "2023-06",
+     "dosya": "BTCUSDT-fundingRate-2023-06.zip",
+     "durum": "indirildi",
+     "sha256": "3ffdde6f1dc9c3c065d77ae43f3ba64d19d4cb76512d4bc1d541933d4fb2e6f7",
+     "bayt": 845,
+     "son_degistirilme": "Mon, 17 Jul 2023 10:34:42 GMT"
+    },
+    {
+     "ay": "2023-07",
+     "dosya": "BTCUSDT-fundingRate-2023-07.zip",
+     "durum": "indirildi",
+     "sha256": "0304baed9fd407293a8a8040b30a1b68bd344803b630d33530375b421733a930",
+     "bayt": 861,
+     "son_degistirilme": "Thu, 17 Aug 2023 10:39:33 GMT"
+    },
+    {
+     "ay": "2023-08",
+     "dosya": "BTCUSDT-fundingRate-2023-08.zip",
+     "durum": "indirildi",
+     "sha256": "516a8f50631c6ede6a9642f6d1590b6a22c33ba09935501d2ace8dc1396501fd",
+     "bayt": 846,
+     "son_degistirilme": "Sun, 17 Sep 2023 10:01:59 GMT"
+    },
+    {
+     "ay": "2023-09",
+     "dosya": "BTCUSDT-fundingRate-2023-09.zip",
+     "durum": "indirildi",
+     "sha256": "3fd9df6fd1eef33cf5fe625c27012359bc6d64a68c109305d7b44a0354f533c2",
+     "bayt": 914,
+     "son_degistirilme": "Tue, 17 Oct 2023 10:55:27 GMT"
+    },
+    {
+     "ay": "2023-10",
+     "dosya": "BTCUSDT-fundingRate-2023-10.zip",
+     "durum": "indirildi",
+     "sha256": "03105cc140150bffca834bcccbddc6cfee245e079d2df1759653243bd6e92448",
+     "bayt": 865,
+     "son_degistirilme": "Sat, 18 Nov 2023 13:17:48 GMT"
+    },
+    {
+     "ay": "2023-11",
+     "dosya": "BTCUSDT-fundingRate-2023-11.zip",
+     "durum": "indirildi",
+     "sha256": "8015d2997f8d5e757ff3707ee87800ca30a74da0129daa747b64117f07bcc186",
+     "bayt": 696,
+     "son_degistirilme": "Sat, 16 Dec 2023 12:51:18 GMT"
+    },
+    {
+     "ay": "2023-12",
+     "dosya": "BTCUSDT-fundingRate-2023-12.zip",
+     "durum": "indirildi",
+     "sha256": "8f02fdd2a2da261bbf13ab301c74bdb57fae005f19d5088e9ece5f8824c1a2a7",
+     "bayt": 810,
+     "son_degistirilme": "Fri, 19 Jan 2024 02:29:23 GMT"
+    },
+    {
+     "ay": "2024-01",
+     "dosya": "BTCUSDT-fundingRate-2024-01.zip",
+     "durum": "indirildi",
+     "sha256": "3e0d30870672aa8f0f937881056e3cfd55913ae5c780cd50b33f2763aa0ba58e",
+     "bayt": 696,
+     "son_degistirilme": "Sat, 17 Feb 2024 14:53:07 GMT"
+    },
+    {
+     "ay": "2024-02",
+     "dosya": "BTCUSDT-fundingRate-2024-02.zip",
+     "durum": "indirildi",
+     "sha256": "daf1e4901e3d6436d82ad60f90d007eb5300be8047cfef121007203a7212cde6",
+     "bayt": 776,
+     "son_degistirilme": "Mon, 18 Mar 2024 12:44:11 GMT"
+    },
+    {
+     "ay": "2024-03",
+     "dosya": "BTCUSDT-fundingRate-2024-03.zip",
+     "durum": "indirildi",
+     "sha256": "711dcaf2a341aedfd06447b4117b540f60adb0784c5e64a313c718e4cf092bc3",
+     "bayt": 939,
+     "son_degistirilme": "Wed, 17 Apr 2024 12:49:54 GMT"
+    },
+    {
+     "ay": "2024-04",
+     "dosya": "BTCUSDT-fundingRate-2024-04.zip",
+     "durum": "indirildi",
+     "sha256": "6d220b8e2815362a11d294d35dbca28568370d8295351937eceec10f2b359b85",
+     "bayt": 842,
+     "son_degistirilme": "Thu, 16 May 2024 14:36:04 GMT"
+    },
+    {
+     "ay": "2024-05",
+     "dosya": "BTCUSDT-fundingRate-2024-05.zip",
+     "durum": "indirildi",
+     "sha256": "aef8c5fdce1493fd570b5829a72f2f17c7e459483390f25544d16c2a30be592e",
+     "bayt": 830,
+     "son_degistirilme": "Sun, 16 Jun 2024 13:11:37 GMT"
+    },
+    {
+     "ay": "2024-06",
+     "dosya": "BTCUSDT-fundingRate-2024-06.zip",
+     "durum": "indirildi",
+     "sha256": "43fc4473820d1fb4fe340d1b1951a87555f6841aa352e684fa95d6adffce04c6",
+     "bayt": 721,
+     "son_degistirilme": "Tue, 16 Jul 2024 13:10:21 GMT"
+    },
+    {
+     "ay": "2024-07",
+     "dosya": "BTCUSDT-fundingRate-2024-07.zip",
+     "durum": "indirildi",
+     "sha256": "acab0593c1452660ce74a6c239fb215c1192b0a9c6e8c1689e6495de40a0174b",
+     "bayt": 847,
+     "son_degistirilme": "Fri, 16 Aug 2024 12:57:47 GMT"
+    },
+    {
+     "ay": "2024-08",
+     "dosya": "BTCUSDT-fundingRate-2024-08.zip",
+     "durum": "indirildi",
+     "sha256": "7003d29a43dd5f9357f838da8766834954939e22c1d80af682d9f33984f67b71",
+     "bayt": 904,
+     "son_degistirilme": "Mon, 16 Sep 2024 13:09:57 GMT"
+    },
+    {
+     "ay": "2024-09",
+     "dosya": "BTCUSDT-fundingRate-2024-09.zip",
+     "durum": "indirildi",
+     "sha256": "6ef23b02392b481ef9c3855434bf3644289fb6e228b4f7d9a0dfc6d3cdff1116",
+     "bayt": 924,
+     "son_degistirilme": "Wed, 16 Oct 2024 12:57:27 GMT"
+    },
+    {
+     "ay": "2024-10",
+     "dosya": "BTCUSDT-fundingRate-2024-10.zip",
+     "durum": "indirildi",
+     "sha256": "26db65ac8020d80ece35df79c254c5f7e24427529bcceeb2972748c4fe2d2707",
+     "bayt": 801,
+     "son_degistirilme": "Thu, 21 Nov 2024 20:50:52 GMT"
+    },
+    {
+     "ay": "2024-11",
+     "dosya": "BTCUSDT-fundingRate-2024-11.zip",
+     "durum": "indirildi",
+     "sha256": "e1b19cccfe2cdcba48b022790789b7b01edd86c075f39bc152e44c267d43bd51",
+     "bayt": 746,
+     "son_degistirilme": "Tue, 17 Dec 2024 12:45:32 GMT"
+    },
+    {
+     "ay": "2024-12",
+     "dosya": "BTCUSDT-fundingRate-2024-12.zip",
+     "durum": "indirildi",
+     "sha256": "069409f525ebf6370ee1c7defe475167de4b97284c5ac8e68768652968cd3dc9",
+     "bayt": 808,
+     "son_degistirilme": "Thu, 16 Jan 2025 12:43:24 GMT"
+    },
+    {
+     "ay": "2025-01",
+     "dosya": "BTCUSDT-fundingRate-2025-01.zip",
+     "durum": "indirildi",
+     "sha256": "df725010d55458866eb5a47e9ee708c6796c9d7e77b14c38342cea11f381815e",
+     "bayt": 825,
+     "son_degistirilme": "Sun, 16 Feb 2025 12:52:38 GMT"
+    },
+    {
+     "ay": "2025-02",
+     "dosya": "BTCUSDT-fundingRate-2025-02.zip",
+     "durum": "indirildi",
+     "sha256": "e918b90fb33df3a3317feea13807a892047f1ec86eeac100bdb7b3dd83285d46",
+     "bayt": 854,
+     "son_degistirilme": "Sun, 16 Mar 2025 13:03:19 GMT"
+    },
+    {
+     "ay": "2025-03",
+     "dosya": "BTCUSDT-fundingRate-2025-03.zip",
+     "durum": "indirildi",
+     "sha256": "a3b95cfb315641fbfddc61eb32adf2a2588afb7a3973a61f464aca007ad43e3f",
+     "bayt": 938,
+     "son_degistirilme": "Thu, 17 Apr 2025 12:53:37 GMT"
+    },
+    {
+     "ay": "2025-04",
+     "dosya": "BTCUSDT-fundingRate-2025-04.zip",
+     "durum": "indirildi",
+     "sha256": "01dbb7bd0135f98bd63bdde6b943cde1accc1770cabf92f68a1ec0653ced3888",
+     "bayt": 929,
+     "son_degistirilme": "Fri, 16 May 2025 12:59:26 GMT"
+    },
+    {
+     "ay": "2025-05",
+     "dosya": "BTCUSDT-fundingRate-2025-05.zip",
+     "durum": "indirildi",
+     "sha256": "e7355e2775b88009c984db1783bb8ed6b5f24ede2b52bb764151b5722d6a5e42",
+     "bayt": 943,
+     "son_degistirilme": "Mon, 16 Jun 2025 13:08:34 GMT"
+    },
+    {
+     "ay": "2025-06",
+     "dosya": "BTCUSDT-fundingRate-2025-06.zip",
+     "durum": "indirildi",
+     "sha256": "a1f4a40953740fa83ee9ad97776ff8325d1958654a67f1325614071a983819d4",
+     "bayt": 946,
+     "son_degistirilme": "Wed, 16 Jul 2025 13:17:25 GMT"
+    },
+    {
+     "ay": "2025-07",
+     "dosya": "BTCUSDT-fundingRate-2025-07.zip",
+     "durum": "indirildi",
+     "sha256": "b097dff828f6e43fece23db0d3cb98042a9d7bc19693b8cbfd051d88eb973b7b",
+     "bayt": 796,
+     "son_degistirilme": "Fri, 01 Aug 2025 07:47:26 GMT"
+    },
+    {
+     "ay": "2025-08",
+     "dosya": "BTCUSDT-fundingRate-2025-08.zip",
+     "durum": "indirildi",
+     "sha256": "1180129860b6e196e8d70bb9719e81573aa6b4acb423ba5ee7f82f10c836f7ab",
+     "bayt": 927,
+     "son_degistirilme": "Mon, 01 Sep 2025 07:48:10 GMT"
+    },
+    {
+     "ay": "2025-09",
+     "dosya": "BTCUSDT-fundingRate-2025-09.zip",
+     "durum": "indirildi",
+     "sha256": "21dc6570fc6bffad0e7b5f9e99211b82ad07c95ab4f18c3a2daa3b95ec98344c",
+     "bayt": 941,
+     "son_degistirilme": "Wed, 01 Oct 2025 07:43:22 GMT"
+    },
+    {
+     "ay": "2025-10",
+     "dosya": "BTCUSDT-fundingRate-2025-10.zip",
+     "durum": "indirildi",
+     "sha256": "9ecdedab6344fc4cdb154763266b8e09627a71c3cc5574cf868158b541c259c2",
+     "bayt": 944,
+     "son_degistirilme": "Sat, 01 Nov 2025 09:42:52 GMT"
+    },
+    {
+     "ay": "2025-11",
+     "dosya": "BTCUSDT-fundingRate-2025-11.zip",
+     "durum": "indirildi",
+     "sha256": "23735400405627d610123e3a43db3e98ae7addb93459cd670e65a7659a5f081b",
+     "bayt": 941,
+     "son_degistirilme": "Mon, 01 Dec 2025 08:20:49 GMT"
+    },
+    {
+     "ay": "2025-12",
+     "dosya": "BTCUSDT-fundingRate-2025-12.zip",
+     "durum": "indirildi",
+     "sha256": "35318b789f020b0e04c9043112480743855554e52e1d188437cbdaa67246d51d",
+     "bayt": 963,
+     "son_degistirilme": "Thu, 01 Jan 2026 08:04:00 GMT"
+    },
+    {
+     "ay": "2026-01",
+     "dosya": "BTCUSDT-fundingRate-2026-01.zip",
+     "durum": "indirildi",
+     "sha256": "fcdc796484f395830d418588a34a26baed8849dbef0ff2b56173247e493ff51f",
+     "bayt": 965,
+     "son_degistirilme": "Sun, 01 Feb 2026 07:59:29 GMT"
+    },
+    {
+     "ay": "2026-02",
+     "dosya": "BTCUSDT-fundingRate-2026-02.zip",
+     "durum": "indirildi",
+     "sha256": "80df1dd669dc1e3afc360c9da8b9a949a127fce088eedbf5bf708bd37b0a1f58",
+     "bayt": 937,
+     "son_degistirilme": "Sun, 01 Mar 2026 08:10:26 GMT"
+    },
+    {
+     "ay": "2026-03",
+     "dosya": "BTCUSDT-fundingRate-2026-03.zip",
+     "durum": "indirildi",
+     "sha256": "5c069d5e9597a44fd0e213395082e59ff223fb99c9eab3a2a5a2a5622ba7867c",
+     "bayt": 1008,
+     "son_degistirilme": "Wed, 01 Apr 2026 08:06:34 GMT"
+    },
+    {
+     "ay": "2026-04",
+     "dosya": "BTCUSDT-fundingRate-2026-04.zip",
+     "durum": "indirildi",
+     "sha256": "51cdeb4de7d5ef1d4eece80b6115e391bdf7a2d0803bf9ad8371ab23340b22d3",
+     "bayt": 960,
+     "son_degistirilme": "Fri, 01 May 2026 08:16:04 GMT"
+    },
+    {
+     "ay": "2026-05",
+     "dosya": "BTCUSDT-fundingRate-2026-05.zip",
+     "durum": "indirildi",
+     "sha256": "445b65fd6b17bfcfb5e4d035db29fad34f729fa078f0449024db42621be84e6e",
+     "bayt": 980,
+     "son_degistirilme": "Mon, 01 Jun 2026 08:47:56 GMT"
+    },
+    {
+     "ay": "2026-06",
+     "dosya": "BTCUSDT-fundingRate-2026-06.zip",
+     "durum": "indirildi",
+     "sha256": "cff97ce688329592bccbbf5873b5c7021649e093f5f5806e332c5b4fb7fd6a00",
+     "bayt": 964,
+     "son_degistirilme": "Wed, 01 Jul 2026 09:42:05 GMT"
+    },
+    {
+     "ay": "2026-07",
+     "dosya": "BTCUSDT-fundingRate-2026-07.zip",
+     "durum": "indirildi",
+     "sha256": "e36fcc66f493d7d9ec348c852fc22e9f318c79cf7adae17398a3994ae0adc41e",
+     "bayt": 914,
+     "son_degistirilme": "Sat, 01 Aug 2026 08:09:06 GMT"
+    }
+   ],
+   "klasor": "data\\raw\\binance\\funding_arsiv\\BTCUSDT"
+  },
+  "ETHUSDT": {
+   "sembol": "ETHUSDT",
+   "ay_sayisi": 79,
+   "dosyalar": [
+    {
+     "ay": "2020-01",
+     "dosya": "ETHUSDT-fundingRate-2020-01.zip",
+     "durum": "indirildi",
+     "sha256": "0ce8da3b2ee7eceb6616efa215a2a1b1aab7b5b04becebe73634a95ec0abfa90",
+     "bayt": 795,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2020-02",
+     "dosya": "ETHUSDT-fundingRate-2020-02.zip",
+     "durum": "indirildi",
+     "sha256": "5a1de843dc3f098e86ca3c0979b38591d57d18664a1079588e61def93224fa06",
+     "bayt": 911,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2020-03",
+     "dosya": "ETHUSDT-fundingRate-2020-03.zip",
+     "durum": "indirildi",
+     "sha256": "0b9edb31ec6aedad0248d54e89b7ea5ff3cc4ab719519751db3de334caf54303",
+     "bayt": 785,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2020-04",
+     "dosya": "ETHUSDT-fundingRate-2020-04.zip",
+     "durum": "indirildi",
+     "sha256": "ce2208113358208182eaae41971fb5762e1794a04b4a606368416d08eea2d41b",
+     "bayt": 698,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2020-05",
+     "dosya": "ETHUSDT-fundingRate-2020-05.zip",
+     "durum": "indirildi",
+     "sha256": "77f5790ae26f95caee52b58317ee65d13b0eeb61f73d83482fd5d3aa153ab300",
+     "bayt": 769,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2020-06",
+     "dosya": "ETHUSDT-fundingRate-2020-06.zip",
+     "durum": "indirildi",
+     "sha256": "2e6af078edbe3e0df30d12d0d381652949572ce514222a257efe1f4eb145dae0",
+     "bayt": 700,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2020-07",
+     "dosya": "ETHUSDT-fundingRate-2020-07.zip",
+     "durum": "indirildi",
+     "sha256": "1983ad90e1d1f98eefd2c23b9eb209d26e4e2efba2f4e8b5e662e8a7d563bc56",
+     "bayt": 774,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2020-08",
+     "dosya": "ETHUSDT-fundingRate-2020-08.zip",
+     "durum": "indirildi",
+     "sha256": "d4e766270a078741387ba564103d285ad9a2c05c7e6df9ad0b03619248bb041f",
+     "bayt": 918,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2020-09",
+     "dosya": "ETHUSDT-fundingRate-2020-09.zip",
+     "durum": "indirildi",
+     "sha256": "cdee5c299c22dda85a5d5449e19250f7bc66c0d52759f9de0a49cc233520510d",
+     "bayt": 807,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2020-10",
+     "dosya": "ETHUSDT-fundingRate-2020-10.zip",
+     "durum": "indirildi",
+     "sha256": "47749a38b41b185d786af96bf41c796edf8ea517cf76d6d61402974c629e0239",
+     "bayt": 852,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2020-11",
+     "dosya": "ETHUSDT-fundingRate-2020-11.zip",
+     "durum": "indirildi",
+     "sha256": "9b02376eaa04be4ec2e201b492ef2a3c34dc61542492c715b5cea5dec5f01d36",
+     "bayt": 889,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2020-12",
+     "dosya": "ETHUSDT-fundingRate-2020-12.zip",
+     "durum": "indirildi",
+     "sha256": "f99267a3fef35dd201e76c8338be877fb52883376b4cd0acb890a1387de0b0d4",
+     "bayt": 901,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2021-01",
+     "dosya": "ETHUSDT-fundingRate-2021-01.zip",
+     "durum": "indirildi",
+     "sha256": "4c18c1df8904dea9770aeba5326d26b3fa9a3ffac4891f5f7125d4be2da847c0",
+     "bayt": 1017,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2021-02",
+     "dosya": "ETHUSDT-fundingRate-2021-02.zip",
+     "durum": "indirildi",
+     "sha256": "15e9a939f253a11fc1af2858bb3844f3d39019ccf7efa66a9456f0f60afba3dd",
+     "bayt": 950,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2021-03",
+     "dosya": "ETHUSDT-fundingRate-2021-03.zip",
+     "durum": "indirildi",
+     "sha256": "2bcaadc8206cb8d76a26f0f3cbf97020b747545b0e75c3dd8a3b195b435478a5",
+     "bayt": 997,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2021-04",
+     "dosya": "ETHUSDT-fundingRate-2021-04.zip",
+     "durum": "indirildi",
+     "sha256": "2fee34e8b9b6e828d01bab0df1c67104f7a98f3c063668c8db627b802ffa5a95",
+     "bayt": 954,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2021-05",
+     "dosya": "ETHUSDT-fundingRate-2021-05.zip",
+     "durum": "indirildi",
+     "sha256": "21809ef6691a1441bd55ba4af4494a038d1a399ae0ae432e80cb41b47d71f3bd",
+     "bayt": 913,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2021-06",
+     "dosya": "ETHUSDT-fundingRate-2021-06.zip",
+     "durum": "indirildi",
+     "sha256": "8e58ccf8f52c69c55754492daafadab92d4ca8c8bd027f4532582d06e9f36063",
+     "bayt": 827,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2021-07",
+     "dosya": "ETHUSDT-fundingRate-2021-07.zip",
+     "durum": "indirildi",
+     "sha256": "f8f538bedf642052e428cd25f3134784de6e62a136e76f6a07ea6e79dfc9c39d",
+     "bayt": 892,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2021-08",
+     "dosya": "ETHUSDT-fundingRate-2021-08.zip",
+     "durum": "indirildi",
+     "sha256": "0120b284bde23d077e1e26e5e4b56fd3e2d1d82a3a7fe0e9de26825b9fc9c0db",
+     "bayt": 857,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2021-09",
+     "dosya": "ETHUSDT-fundingRate-2021-09.zip",
+     "durum": "indirildi",
+     "sha256": "4b4a94cdafbb8fea7762c266aa79b183700b7c9dcf7e981f7fdbe9372f2eec66",
+     "bayt": 826,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2021-10",
+     "dosya": "ETHUSDT-fundingRate-2021-10.zip",
+     "durum": "indirildi",
+     "sha256": "4dfb8698f6951b2c66229e1c687977eae0778bb703d6268232da2ceb3e9b5e6d",
+     "bayt": 935,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2021-11",
+     "dosya": "ETHUSDT-fundingRate-2021-11.zip",
+     "durum": "indirildi",
+     "sha256": "d9a7e22a237717f23d4b0505f14613359b7ea7831b23a78653a891cbbe3d521c",
+     "bayt": 838,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2021-12",
+     "dosya": "ETHUSDT-fundingRate-2021-12.zip",
+     "durum": "indirildi",
+     "sha256": "788d5c57e7cbc8e6b94ed4d7672618a85311edf1d7f0888083410d0d3389d811",
+     "bayt": 806,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2022-01",
+     "dosya": "ETHUSDT-fundingRate-2022-01.zip",
+     "durum": "indirildi",
+     "sha256": "9f5bd01450b05a8c5e48cdc99fa147e85c82ecf7ee7919fa543a4e6039a2b98d",
+     "bayt": 950,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2022-02",
+     "dosya": "ETHUSDT-fundingRate-2022-02.zip",
+     "durum": "indirildi",
+     "sha256": "9c35e30327ac8915cc1333415b7d5018425781c81918e349d26b734525fcdfe5",
+     "bayt": 898,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2022-03",
+     "dosya": "ETHUSDT-fundingRate-2022-03.zip",
+     "durum": "indirildi",
+     "sha256": "3de0714a2b2582029b32147815298b6e67e972e776ca3f68a4208823b4109404",
+     "bayt": 866,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2022-04",
+     "dosya": "ETHUSDT-fundingRate-2022-04.zip",
+     "durum": "indirildi",
+     "sha256": "7c306ac8b6275a857b064916080e0b6ec502b25a4501c84c3fd2c0b077425de3",
+     "bayt": 941,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2022-05",
+     "dosya": "ETHUSDT-fundingRate-2022-05.zip",
+     "durum": "indirildi",
+     "sha256": "c458330243c9d8e048ffc7168c9e3c077c01bb82b1644097a4893fee34069b78",
+     "bayt": 972,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2022-06",
+     "dosya": "ETHUSDT-fundingRate-2022-06.zip",
+     "durum": "indirildi",
+     "sha256": "f6f3a69b656b91500b41501a230e663ccc3c1a65f46273595b00682d8f6fabb1",
+     "bayt": 980,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2022-07",
+     "dosya": "ETHUSDT-fundingRate-2022-07.zip",
+     "durum": "indirildi",
+     "sha256": "17826e5591af8660a7fed74d60e24eee77c822cf0d901dd8af355a10a36699aa",
+     "bayt": 953,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2022-08",
+     "dosya": "ETHUSDT-fundingRate-2022-08.zip",
+     "durum": "indirildi",
+     "sha256": "a2680549de5e087566f4d323b3a812c2b9863528c6bc49b0e551cb42c381bb4d",
+     "bayt": 1000,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2022-09",
+     "dosya": "ETHUSDT-fundingRate-2022-09.zip",
+     "durum": "indirildi",
+     "sha256": "816e4de946d9f854cc457c86ca396b9cb49b46e80cf44941b59b9ad2124f2ef8",
+     "bayt": 1016,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2022-10",
+     "dosya": "ETHUSDT-fundingRate-2022-10.zip",
+     "durum": "indirildi",
+     "sha256": "e434c29eb544cc57ff574e38685535bb7d04703aee54bc5d52f53cea372810e6",
+     "bayt": 1004,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2022-11",
+     "dosya": "ETHUSDT-fundingRate-2022-11.zip",
+     "durum": "indirildi",
+     "sha256": "4f4e52f176f69e99353959d287874a4d4a135b5bb4ea85514dd5a3e65958b2d7",
+     "bayt": 987,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2022-12",
+     "dosya": "ETHUSDT-fundingRate-2022-12.zip",
+     "durum": "indirildi",
+     "sha256": "8cd0e885d63b85ee602d80eaae956f9ee3e0e25db264eb5c74026a9ae0d71f4e",
+     "bayt": 964,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2023-01",
+     "dosya": "ETHUSDT-fundingRate-2023-01.zip",
+     "durum": "indirildi",
+     "sha256": "5647d5978092d220eb14e11c7854d86815d0eb6204197e37b4808cc599e986f3",
+     "bayt": 819,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2023-02",
+     "dosya": "ETHUSDT-fundingRate-2023-02.zip",
+     "durum": "indirildi",
+     "sha256": "7da37820c15fb08600ae668551d0b724326b8f71d761582990721059280a221b",
+     "bayt": 821,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2023-03",
+     "dosya": "ETHUSDT-fundingRate-2023-03.zip",
+     "durum": "indirildi",
+     "sha256": "5110b60cbbc5f26048ce02575c26444ea2ed497baed9a5609e118359e1ca3b51",
+     "bayt": 963,
+     "son_degistirilme": "Tue, 09 May 2023 22:02:43 GMT"
+    },
+    {
+     "ay": "2023-04",
+     "dosya": "ETHUSDT-fundingRate-2023-04.zip",
+     "durum": "indirildi",
+     "sha256": "fa3a3cf7c3b8285687ae8c8014eed8bc58ad3ceb33ccb62ff4298048213c0e6c",
+     "bayt": 945,
+     "son_degistirilme": "Thu, 25 May 2023 10:12:32 GMT"
+    },
+    {
+     "ay": "2023-05",
+     "dosya": "ETHUSDT-fundingRate-2023-05.zip",
+     "durum": "indirildi",
+     "sha256": "bf890ea68d979942ed296b058390eb98b0b495547fee2117d3b76d5e7f629b24",
+     "bayt": 990,
+     "son_degistirilme": "Sat, 17 Jun 2023 09:59:47 GMT"
+    },
+    {
+     "ay": "2023-06",
+     "dosya": "ETHUSDT-fundingRate-2023-06.zip",
+     "durum": "indirildi",
+     "sha256": "b3ddac1309f9a684f4e811776a6c09fb2239bb8d1ae0ff4bd342a1c32a5e171f",
+     "bayt": 888,
+     "son_degistirilme": "Mon, 17 Jul 2023 10:34:43 GMT"
+    },
+    {
+     "ay": "2023-07",
+     "dosya": "ETHUSDT-fundingRate-2023-07.zip",
+     "durum": "indirildi",
+     "sha256": "82577976d8acd886fda84179ee38c9e7ef445732c3b6a062d6ffd2a9e3cc30bf",
+     "bayt": 861,
+     "son_degistirilme": "Thu, 17 Aug 2023 10:39:34 GMT"
+    },
+    {
+     "ay": "2023-08",
+     "dosya": "ETHUSDT-fundingRate-2023-08.zip",
+     "durum": "indirildi",
+     "sha256": "cf749429c366cef3302a804b3e702937e5f1a77aeddc5b628dca7da547a8935a",
+     "bayt": 897,
+     "son_degistirilme": "Sun, 17 Sep 2023 10:02:00 GMT"
+    },
+    {
+     "ay": "2023-09",
+     "dosya": "ETHUSDT-fundingRate-2023-09.zip",
+     "durum": "indirildi",
+     "sha256": "41ac7eb67a46d14d97daec4c37e8229df5ac6b165639ad4b2c54bc7374930341",
+     "bayt": 902,
+     "son_degistirilme": "Tue, 17 Oct 2023 10:55:27 GMT"
+    },
+    {
+     "ay": "2023-10",
+     "dosya": "ETHUSDT-fundingRate-2023-10.zip",
+     "durum": "indirildi",
+     "sha256": "ccaf4474f0dc94adedd4330c14995f338186caa2cc9fd0d2e2c55f74cf263a5c",
+     "bayt": 849,
+     "son_degistirilme": "Sat, 18 Nov 2023 13:17:49 GMT"
+    },
+    {
+     "ay": "2023-11",
+     "dosya": "ETHUSDT-fundingRate-2023-11.zip",
+     "durum": "indirildi",
+     "sha256": "153ec1450eb5d999ce253e2c7ca2e81b79a523ff52dd18b14faefab8212b999b",
+     "bayt": 699,
+     "son_degistirilme": "Sat, 16 Dec 2023 12:51:19 GMT"
+    },
+    {
+     "ay": "2023-12",
+     "dosya": "ETHUSDT-fundingRate-2023-12.zip",
+     "durum": "indirildi",
+     "sha256": "91bdf41566cebb86c6f0e3646b0037de9c22e14ee2f592c5722c7e4a19c91119",
+     "bayt": 801,
+     "son_degistirilme": "Fri, 19 Jan 2024 02:29:24 GMT"
+    },
+    {
+     "ay": "2024-01",
+     "dosya": "ETHUSDT-fundingRate-2024-01.zip",
+     "durum": "indirildi",
+     "sha256": "5a71469b0b363886df904e784dddefc484dd943334b1fb7454713ce4ed715a4b",
+     "bayt": 685,
+     "son_degistirilme": "Sat, 17 Feb 2024 14:53:07 GMT"
+    },
+    {
+     "ay": "2024-02",
+     "dosya": "ETHUSDT-fundingRate-2024-02.zip",
+     "durum": "indirildi",
+     "sha256": "915fad950c48935f3875d88992b8d78290bc8a6fada44408e3ed14aef9a56670",
+     "bayt": 770,
+     "son_degistirilme": "Mon, 18 Mar 2024 12:44:11 GMT"
+    },
+    {
+     "ay": "2024-03",
+     "dosya": "ETHUSDT-fundingRate-2024-03.zip",
+     "durum": "indirildi",
+     "sha256": "e9c1d0f3e7e3b493277c7f826afb223482d56bdc7611144d398ac10e47307907",
+     "bayt": 941,
+     "son_degistirilme": "Wed, 17 Apr 2024 12:49:55 GMT"
+    },
+    {
+     "ay": "2024-04",
+     "dosya": "ETHUSDT-fundingRate-2024-04.zip",
+     "durum": "indirildi",
+     "sha256": "b54c9f05af116ccd921b32b25960ae26954c4983992d44f2390bf1de08b2c724",
+     "bayt": 834,
+     "son_degistirilme": "Thu, 16 May 2024 14:36:05 GMT"
+    },
+    {
+     "ay": "2024-05",
+     "dosya": "ETHUSDT-fundingRate-2024-05.zip",
+     "durum": "indirildi",
+     "sha256": "8350ab4d61b12ec61539611e30809039f54814213bc4c937609360b1ff28b5e0",
+     "bayt": 836,
+     "son_degistirilme": "Sun, 16 Jun 2024 13:11:37 GMT"
+    },
+    {
+     "ay": "2024-06",
+     "dosya": "ETHUSDT-fundingRate-2024-06.zip",
+     "durum": "indirildi",
+     "sha256": "def13f4a478c28b0111fb24c57f95fcee80e71982ed74f12e465d20d328e2275",
+     "bayt": 758,
+     "son_degistirilme": "Tue, 16 Jul 2024 13:10:21 GMT"
+    },
+    {
+     "ay": "2024-07",
+     "dosya": "ETHUSDT-fundingRate-2024-07.zip",
+     "durum": "indirildi",
+     "sha256": "9d236281ab6430250ad2b472cbbf03812a40aed42e73c8339fc6be55a2417a82",
+     "bayt": 831,
+     "son_degistirilme": "Fri, 16 Aug 2024 12:57:47 GMT"
+    },
+    {
+     "ay": "2024-08",
+     "dosya": "ETHUSDT-fundingRate-2024-08.zip",
+     "durum": "indirildi",
+     "sha256": "e17684bc761924eb5e1912c52cfa997eddeb99da303e68e28f6f37369f672b9d",
+     "bayt": 944,
+     "son_degistirilme": "Mon, 16 Sep 2024 13:09:58 GMT"
+    },
+    {
+     "ay": "2024-09",
+     "dosya": "ETHUSDT-fundingRate-2024-09.zip",
+     "durum": "indirildi",
+     "sha256": "ffb6e7441053137cb7ca81cc83bcdd996612f7dbb15aa2e168a7ee521f8cbbca",
+     "bayt": 908,
+     "son_degistirilme": "Wed, 16 Oct 2024 12:57:28 GMT"
+    },
+    {
+     "ay": "2024-10",
+     "dosya": "ETHUSDT-fundingRate-2024-10.zip",
+     "durum": "indirildi",
+     "sha256": "2124978c335473a5d9c0f0e9f238193d56c21ac7e250e065a36e9d1201beb049",
+     "bayt": 748,
+     "son_degistirilme": "Thu, 21 Nov 2024 20:50:52 GMT"
+    },
+    {
+     "ay": "2024-11",
+     "dosya": "ETHUSDT-fundingRate-2024-11.zip",
+     "durum": "indirildi",
+     "sha256": "636a4c7c86445c2774b4eae8598c480fcbc57de7dde5d40f6937c7fac510797c",
+     "bayt": 809,
+     "son_degistirilme": "Tue, 17 Dec 2024 12:45:33 GMT"
+    },
+    {
+     "ay": "2024-12",
+     "dosya": "ETHUSDT-fundingRate-2024-12.zip",
+     "durum": "indirildi",
+     "sha256": "11a0847e8aacb32eeb725611fda4fe6a8419c03eb0c16e14dfc3b9287e78ecc9",
+     "bayt": 837,
+     "son_degistirilme": "Thu, 16 Jan 2025 12:43:25 GMT"
+    },
+    {
+     "ay": "2025-01",
+     "dosya": "ETHUSDT-fundingRate-2025-01.zip",
+     "durum": "indirildi",
+     "sha256": "88c95b99d2784a7baac529fe578563d7e05038a1b8a498b2f59bf81b216fee20",
+     "bayt": 768,
+     "son_degistirilme": "Sun, 16 Feb 2025 12:52:38 GMT"
+    },
+    {
+     "ay": "2025-02",
+     "dosya": "ETHUSDT-fundingRate-2025-02.zip",
+     "durum": "indirildi",
+     "sha256": "9e116dd6754484a19ecc41ced40b8dfa7f62c33d41cdc3317336b1e1f043767f",
+     "bayt": 868,
+     "son_degistirilme": "Sun, 16 Mar 2025 13:03:19 GMT"
+    },
+    {
+     "ay": "2025-03",
+     "dosya": "ETHUSDT-fundingRate-2025-03.zip",
+     "durum": "indirildi",
+     "sha256": "62464a8bfb7ba515628acb76d3e2172d33b88805faa2e701a22537c51a17d139",
+     "bayt": 934,
+     "son_degistirilme": "Thu, 17 Apr 2025 12:53:38 GMT"
+    },
+    {
+     "ay": "2025-04",
+     "dosya": "ETHUSDT-fundingRate-2025-04.zip",
+     "durum": "indirildi",
+     "sha256": "7db62cb5e9f32397dacabb3d571b96397024bda3810bde0799c90f61cb773679",
+     "bayt": 940,
+     "son_degistirilme": "Fri, 16 May 2025 12:59:27 GMT"
+    },
+    {
+     "ay": "2025-05",
+     "dosya": "ETHUSDT-fundingRate-2025-05.zip",
+     "durum": "indirildi",
+     "sha256": "996aff38f046b50510301532ac5cbdca115afca971c49cb548f50e5d70e18d99",
+     "bayt": 919,
+     "son_degistirilme": "Mon, 16 Jun 2025 13:08:35 GMT"
+    },
+    {
+     "ay": "2025-06",
+     "dosya": "ETHUSDT-fundingRate-2025-06.zip",
+     "durum": "indirildi",
+     "sha256": "ae7ca242249ca3df06d1222a0c264fe83b18c4b2c19fe656e864f7d081d5e198",
+     "bayt": 928,
+     "son_degistirilme": "Wed, 16 Jul 2025 13:17:26 GMT"
+    },
+    {
+     "ay": "2025-07",
+     "dosya": "ETHUSDT-fundingRate-2025-07.zip",
+     "durum": "indirildi",
+     "sha256": "5f2d840c5669ca946529c33f6df32433c5d0cd973eb4adfd40459270c460e7f8",
+     "bayt": 854,
+     "son_degistirilme": "Fri, 01 Aug 2025 07:47:27 GMT"
+    },
+    {
+     "ay": "2025-08",
+     "dosya": "ETHUSDT-fundingRate-2025-08.zip",
+     "durum": "indirildi",
+     "sha256": "c3fca21c71afb4962e89f8e3d84afe5832019ed8f570ee7c7c299f2436a28b62",
+     "bayt": 922,
+     "son_degistirilme": "Mon, 01 Sep 2025 07:48:11 GMT"
+    },
+    {
+     "ay": "2025-09",
+     "dosya": "ETHUSDT-fundingRate-2025-09.zip",
+     "durum": "indirildi",
+     "sha256": "2fa09df245aadc73cf43f837a72c3009fcd7d10c8c4e3db48b2d1021c331841a",
+     "bayt": 934,
+     "son_degistirilme": "Wed, 01 Oct 2025 07:43:23 GMT"
+    },
+    {
+     "ay": "2025-10",
+     "dosya": "ETHUSDT-fundingRate-2025-10.zip",
+     "durum": "indirildi",
+     "sha256": "1ae86c5fb1f15d8792906b746cc7598ebe7e6e7194b74501db79c874e37d7e14",
+     "bayt": 953,
+     "son_degistirilme": "Sat, 01 Nov 2025 09:42:53 GMT"
+    },
+    {
+     "ay": "2025-11",
+     "dosya": "ETHUSDT-fundingRate-2025-11.zip",
+     "durum": "indirildi",
+     "sha256": "a3a8abb219373ec1e02e8d1a47015665d180d6130cfe1df71d2fa8fc9de59e59",
+     "bayt": 956,
+     "son_degistirilme": "Mon, 01 Dec 2025 08:20:50 GMT"
+    },
+    {
+     "ay": "2025-12",
+     "dosya": "ETHUSDT-fundingRate-2025-12.zip",
+     "durum": "indirildi",
+     "sha256": "ef9e84f53a5fa07702958c8700077c8be0a90ec8b3e25110f5611109c3c0090c",
+     "bayt": 985,
+     "son_degistirilme": "Thu, 01 Jan 2026 08:04:01 GMT"
+    },
+    {
+     "ay": "2026-01",
+     "dosya": "ETHUSDT-fundingRate-2026-01.zip",
+     "durum": "indirildi",
+     "sha256": "830cf7797ea6ecdc554ac2d9047a141df1a6a544f4ea58e7028227930462b139",
+     "bayt": 979,
+     "son_degistirilme": "Sun, 01 Feb 2026 07:59:30 GMT"
+    },
+    {
+     "ay": "2026-02",
+     "dosya": "ETHUSDT-fundingRate-2026-02.zip",
+     "durum": "indirildi",
+     "sha256": "e445f00c81a7fa8361d99b3660f24b4f58e5d952fe301d70bbc72c319bc01a77",
+     "bayt": 939,
+     "son_degistirilme": "Sun, 01 Mar 2026 08:10:27 GMT"
+    },
+    {
+     "ay": "2026-03",
+     "dosya": "ETHUSDT-fundingRate-2026-03.zip",
+     "durum": "indirildi",
+     "sha256": "9f5625846c503a1e94fcdecd2deb37dc8852e341add353fa48c2b9a0cc70df6a",
+     "bayt": 1002,
+     "son_degistirilme": "Wed, 01 Apr 2026 08:06:35 GMT"
+    },
+    {
+     "ay": "2026-04",
+     "dosya": "ETHUSDT-fundingRate-2026-04.zip",
+     "durum": "indirildi",
+     "sha256": "86160f455478a8b262d96d1516f583355e6e0cec7beeb5784e69dda76f599e98",
+     "bayt": 963,
+     "son_degistirilme": "Fri, 01 May 2026 08:16:05 GMT"
+    },
+    {
+     "ay": "2026-05",
+     "dosya": "ETHUSDT-fundingRate-2026-05.zip",
+     "durum": "indirildi",
+     "sha256": "ff926ad3fc48493c26c85af16620b19c695cc1854faa1e7f0ea2ab9fdafc2084",
+     "bayt": 980,
+     "son_degistirilme": "Mon, 01 Jun 2026 08:47:57 GMT"
+    },
+    {
+     "ay": "2026-06",
+     "dosya": "ETHUSDT-fundingRate-2026-06.zip",
+     "durum": "indirildi",
+     "sha256": "cc6fb028a811bc423b711f6b89de067bf92a2eda61303e1ce0b219b5d3210e47",
+     "bayt": 967,
+     "son_degistirilme": "Wed, 01 Jul 2026 09:42:06 GMT"
+    },
+    {
+     "ay": "2026-07",
+     "dosya": "ETHUSDT-fundingRate-2026-07.zip",
+     "durum": "indirildi",
+     "sha256": "ece7f6c64d0e45fbd64929dec40bae525fe365381046e367de5ca0827bc623d3",
+     "bayt": 941,
+     "son_degistirilme": "Sat, 01 Aug 2026 08:09:07 GMT"
+    }
+   ],
+   "klasor": "data\\raw\\binance\\funding_arsiv\\ETHUSDT"
+  }
+ },
+ "ikincil": {
+  "kucoin": [
+   {
+    "asama": "ikincil_edinim",
+    "borsa": "kucoin",
+    "sembol": "XBTUSDTM",
+    "url": "https://api-futures.kucoin.com/api/v1/contract/funding-rates?symbol=XBTUSDTM&from=1783536048248&to=1787424048248",
+    "istek_parametreleri": {
+     "symbol": "XBTUSDTM",
+     "from": 1783536048248,
+     "to": 1787424048248
+    },
+    "http": 200,
+    "dosya": "data\\raw\\kucoin\\funding\\XBTUSDTM.json",
+    "bayt": 6956,
+    "sha256": "060ab6fba7ed828d459c940f85e4f4dc55576227b334700f7b8deae99952b74f",
+    "edinim_utc": "2026-08-22T18:40:49Z",
+    "oturum_id": "c89f27ef515b"
+   },
+   {
+    "asama": "ikincil_edinim",
+    "borsa": "kucoin",
+    "sembol": "ETHUSDTM",
+    "url": "https://api-futures.kucoin.com/api/v1/contract/funding-rates?symbol=ETHUSDTM&from=1783536048248&to=1787424048248",
+    "istek_parametreleri": {
+     "symbol": "ETHUSDTM",
+     "from": 1783536048248,
+     "to": 1787424048248
+    },
+    "http": 200,
+    "dosya": "data\\raw\\kucoin\\funding\\ETHUSDTM.json",
+    "bayt": 6932,
+    "sha256": "8404b045859ff506c5f7dac4dd5588bb9d6e926bf33f1114a01eb673dc9eff39",
+    "edinim_utc": "2026-08-22T18:40:49Z",
+    "oturum_id": "c89f27ef515b"
+   }
+  ],
+  "gateio": [
+   {
+    "asama": "ikincil_edinim",
+    "borsa": "gateio",
+    "sembol": "BTC_USDT",
+    "url": "https://api.gateio.ws/api/v4/futures/usdt/funding_rate?contract=BTC_USDT&limit=1000",
+    "istek_parametreleri": {
+     "contract": "BTC_USDT",
+     "limit": 1000
+    },
+    "http": 200,
+    "dosya": "data\\raw\\gateio\\funding\\BTC_USDT.json",
+    "bayt": 2867,
+    "sha256": "b07e37764f31b44f508d4bfc56ebea6e6dd0c9607ed8f7dc04b26069e52ea438",
+    "edinim_utc": "2026-08-22T18:40:51Z",
+    "oturum_id": "c89f27ef515b"
+   },
+   {
+    "asama": "ikincil_edinim",
+    "borsa": "gateio",
+    "sembol": "ETH_USDT",
+    "url": "https://api.gateio.ws/api/v4/futures/usdt/funding_rate?contract=ETH_USDT&limit=1000",
+    "istek_parametreleri": {
+     "contract": "ETH_USDT",
+     "limit": 1000
+    },
+    "http": 200,
+    "dosya": "data\\raw\\gateio\\funding\\ETH_USDT.json",
+    "bayt": 2885,
+    "sha256": "80f1d7d1539dbde55f5bf1cc24a9efd03310b1747dd536d4cc53144272f06113",
+    "edinim_utc": "2026-08-22T18:40:51Z",
+    "oturum_id": "c89f27ef515b"
+   }
+  ],
+  "bybit": [
+   {
+    "asama": "ikincil_edinim",
+    "borsa": "bybit",
+    "sembol": "BTCUSDT",
+    "url": "https://api.bybit.com/v5/market/funding/history?category=linear&symbol=BTCUSDT&limit=200",
+    "istek_parametreleri": {
+     "category": "linear",
+     "symbol": "BTCUSDT",
+     "limit": 200
+    },
+    "http": 200,
+    "dosya": "data\\raw\\bybit\\funding\\BTCUSDT.json",
+    "bayt": 17445,
+    "sha256": "c9e745014b2b52f29a18820bfee71823128a5a99011d7a0618b4ed094b17893c",
+    "edinim_utc": "2026-08-22T18:40:52Z",
+    "oturum_id": "c89f27ef515b"
+   },
+   {
+    "asama": "ikincil_edinim",
+    "borsa": "bybit",
+    "sembol": "ETHUSDT",
+    "url": "https://api.bybit.com/v5/market/funding/history?category=linear&symbol=ETHUSDT&limit=200",
+    "istek_parametreleri": {
+     "category": "linear",
+     "symbol": "ETHUSDT",
+     "limit": 200
+    },
+    "http": 200,
+    "dosya": "data\\raw\\bybit\\funding\\ETHUSDT.json",
+    "bayt": 17466,
+    "sha256": "6905d15d095f3575692a950bc4b1b87338af54394212cc9a55bba3f5d532295a",
+    "edinim_utc": "2026-08-22T18:40:53Z",
+    "oturum_id": "c89f27ef515b"
+   }
+  ],
+  "okx": [
+   {
+    "asama": "ikincil_edinim",
+    "borsa": "okx",
+    "sembol": "BTC-USDT-SWAP",
+    "url": "https://www.okx.com/api/v5/public/funding-rate-history?instId=BTC-USDT-SWAP&limit=100",
+    "istek_parametreleri": {
+     "instId": "BTC-USDT-SWAP",
+     "limit": 100
+    },
+    "http": 200,
+    "dosya": "data\\raw\\okx\\funding\\BTC-USDT-SWAP.json",
+    "bayt": 19414,
+    "sha256": "fadeac3f2f124b1851b788986647cdff4e8b3b0b7246731c0d22ef867576b9e0",
+    "edinim_utc": "2026-08-22T18:40:53Z",
+    "oturum_id": "c89f27ef515b"
+   },
+   {
+    "asama": "ikincil_edinim",
+    "borsa": "okx",
+    "sembol": "ETH-USDT-SWAP",
+    "url": "https://www.okx.com/api/v5/public/funding-rate-history?instId=ETH-USDT-SWAP&limit=100",
+    "istek_parametreleri": {
+     "instId": "ETH-USDT-SWAP",
+     "limit": 100
+    },
+    "http": 200,
+    "dosya": "data\\raw\\okx\\funding\\ETH-USDT-SWAP.json",
+    "bayt": 19486,
+    "sha256": "cd25c27f82a3e49308a55dfa0ced9c89d7f33a659a5c579dd4b34c6a8c31ea73",
+    "edinim_utc": "2026-08-22T18:40:54Z",
+    "oturum_id": "c89f27ef515b"
+   }
+  ],
+  "coinglass": {
+   "asama": "ucuncu_taraf",
+   "http": 200,
+   "govde": "{\"code\":\"401\",\"msg\":\"API key missing.\"}",
+   "kullanilabilir": false,
+   "oturum_id": "c89f27ef515b"
+  }
+ },
+ "journal": "measurements\\32_funding_edinim_journal.jsonl"
+}

@@ -20,6 +20,7 @@ edilir, varsayılmaz; K6 testleri `08_modul_oz_testleri.py::test_nautilus_koprus
 from __future__ import annotations
 
 import json
+import shutil
 
 from nautilus_trader.persistence.catalog import ParquetDataCatalog
 
@@ -44,6 +45,17 @@ def main() -> int:
         return 1
 
     katalog = ParquetDataCatalog(str(katalog_yolu))
+
+    # İDEMPOTENT YENİDEN YÜKLEME (2026-08-22): NautilusTrader çakışan zaman
+    # aralıklı yazımı reddeder — kanonik parquet güncellendikten sonra eski
+    # katalog kalırsa yeni chunk HİÇ yazılmaz ve iki veri yolu sessizce
+    # ayrışırdı (20_strateji_sozlesme_testi bunu yakaladı). Katalog TÜRETİLMİŞ
+    # veridir: bar klasörü her koşuda sıfırdan yazılır; enstrüman tanımları
+    # (currency_pair) sabittir, dokunulmaz.
+    bar_klasoru = katalog_yolu / "data" / "bar"
+    if bar_klasoru.is_dir():
+        shutil.rmtree(bar_klasoru)
+        log.info("Eski katalog bar klasörü temizlendi: %s", bar_klasoru)
 
     log.info("=" * 78)
     log.info("NAUTILUSTRADER KATALOG YÜKLEME — venue=%s, hedef=%s", venue, katalog_yolu)

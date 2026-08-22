@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-22T15:17:03Z",
+  "uretildi_utc": "2026-08-22T18:54:16Z",
   "script": "20_strateji_sozlesme_testi",
   "aciklama": "Faz 2 strateji katmanı sözleşme testleri",
   "komut_satiri": "C:\\quant\\scripts\\20_strateji_sozlesme_testi.py",
@@ -115,6 +115,21 @@
               "BUSDUSDT": "2023-12",
               "SRMUSDT": "2022-11",
               "USTUSDT": "2022-05"
+            },
+            "bilinen_eksik_aylar_sembol_basina": {
+              "spot": {
+                "FTTUSDT": [
+                  "2022-12",
+                  "2023-01",
+                  "2023-02",
+                  "2023-03",
+                  "2023-04",
+                  "2023-05",
+                  "2023-06",
+                  "2023-07",
+                  "2023-08"
+                ]
+              }
             },
             "semboller": [
               "BTCUSDT",
@@ -648,25 +663,17 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "91a1ffd3997359713b3ce6bb4f22390c3db83218",
+    "commit": "9e11a55414d7987cd297b5bec068066c43031c8c",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
-      {
-        "durum": " M",
-        "yol": "config/config.yaml"
-      },
       {
         "durum": " M",
         "yol": "docs/DURUM.md"
       },
       {
         "durum": " M",
-        "yol": "docs/sessiz_hata_kurallari.md"
-      },
-      {
-        "durum": " M",
-        "yol": "docs/tasarim_kisitlari.md"
+        "yol": "docs/PROJE_KURALLARI.md"
       },
       {
         "durum": " M",
@@ -690,19 +697,7 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl"
-      },
-      {
-        "durum": " M",
         "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/07_kesinti_adli_analiz.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/07_kesinti_adli_analiz.json.meta.json"
       },
       {
         "durum": " M",
@@ -714,683 +709,99 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/09_indirme_ozeti.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/09_indirme_ozeti.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/11_parquet_donusum_ozeti.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/11_parquet_donusum_ozeti.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/12_capraz_dogrulama.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/12_capraz_dogrulama.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/13_kalite_denetimi.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/13_kalite_denetimi.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "reports/03_kesinti_profili.md"
-      },
-      {
-        "durum": " M",
-        "yol": "reports/03_kesinti_profili.md.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/08_modul_oz_testleri.py"
-      },
-      {
-        "durum": " M",
-        "yol": "src/quant/__init__.py"
-      },
-      {
-        "durum": " M",
-        "yol": "src/quant/is_listesi.py"
-      },
-      {
-        "durum": "??",
-        "yol": "data/"
-      },
-      {
-        "durum": "??",
-        "yol": "docs/PROJE_KURALLARI.md"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/03_dayaniklilik_olaylar.onceki_1787255490.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/03_dayaniklilik_sondalar.onceki_1787255490.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/03_dayaniklilik_windows_olaylari.onceki_1787255490.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/07_kesinti_adli_analiz_ONCEKI_72s_2026-08-20.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/12_capraz_dogrulama_ONCEKI_BTC_ETH_2026-08-20.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/12_capraz_dogrulama_ONCEKI_BTC_ETH_2026-08-20.json.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/13_kalite_denetimi_ONCEKI_BTC_ETH_2026-08-20.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/13_kalite_denetimi_ONCEKI_BTC_ETH_2026-08-20.json.meta.json"
-      },
-      {
-        "durum": "??",
         "yol": "measurements/17_nautilus_katalog_yukle.json"
       },
       {
-        "durum": "??",
+        "durum": " M",
         "yol": "measurements/17_nautilus_katalog_yukle.json.meta.json"
       },
       {
-        "durum": "??",
-        "yol": "measurements/18_tk1_kurtarma_testi.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/18_tk1_kurtarma_testi.json.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/19_kesif_journal.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/19_kesif_journal.jsonl.S19_oncesi"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/19_kesif_journal.jsonl.oncesi_izgara_kaydi"
-      },
-      {
-        "durum": "??",
+        "durum": " M",
         "yol": "measurements/20_strateji_sozlesme_testi.json"
       },
       {
-        "durum": "??",
+        "durum": " M",
         "yol": "measurements/20_strateji_sozlesme_testi.json.meta.json"
       },
       {
-        "durum": "??",
-        "yol": "measurements/21_koint_journal.jsonl"
+        "durum": " M",
+        "yol": "measurements/faz5/olaylar.jsonl"
       },
       {
-        "durum": "??",
-        "yol": "measurements/21_koint_journal.jsonl.oncesi_aylik_islem"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/21_koint_journal.jsonl.oncesi_izgara_kaydi"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/22_aile3_on_kosul.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/22_aile3_on_kosul.json.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/23_momentum_journal.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/23_momentum_journal.jsonl.oncesi_izgara_kaydi"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/24_faz3_oz_testleri.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/24_faz3_oz_testleri.json.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/25_faz3_dogrulama.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/25_faz3_dogrulama.json.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/26_aile4_journal.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/26_aile4_journal.jsonl.S19_oncesi"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/28_faz3_dogrulama_aile1.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/28_faz3_dogrulama_aile1.json.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/29_aile1_kisa_journal.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/29_aile1_kisa_taraf.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/29_aile1_kisa_taraf.json.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/30_genis_evren_guven_haritasi.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/31_kesitsel_momentum_genis_journal.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/31_kesitsel_momentum_genis_kesif.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/faz5/"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_AAVEUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_ADAUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_ALGOUSDT_1h__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_ALGOUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_ARBUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_ATOMUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_AVAXUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_AXSUSDT_1d__tekrarlanan.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_AXSUSDT_1h__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_AXSUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_BCHUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_BNBUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_BUSDUSDT_1d__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_BUSDUSDT_1h__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_BUSDUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_CHZUSDT_1h__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_CHZUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_DASHUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_DOGEUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_ENJUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_EOSUSDT_1h__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_EOSUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_ETCUSDT_1h__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_ETCUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_ETCUSDT_1h__sifir_hacim.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_FILUSDT_1h__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_FILUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_FTMUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_FTTUSDT_1d__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_FTTUSDT_1h__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_FTTUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_FTTUSDT_1h__sifir_hacim.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_IOTAUSDT_1h__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_IOTAUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_LINKUSDT_1h__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_LINKUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_LTCUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_LUNAUSDT_1d__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_LUNAUSDT_1h__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_LUNAUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_MANAUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_NEARUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_NEOUSDT_1h__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_NEOUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_ONTUSDT_1h__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_ONTUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_ONTUSDT_1h__sifir_hacim.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_QTUMUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_SANDUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_SOLUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_SRMUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_THETAUSDT_1h__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_THETAUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_TRXUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_UNIUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_USTUSDT_1h__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_VETUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_XLMUSDT_1h__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_XLMUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_XMRUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_XRPUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_XTZUSDT_1h__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_XTZUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_ZECUSDT_1h__donmus_fiyat.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_spot_ZECUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_usdt_vadeli_SOLUSDT_1d__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_usdt_vadeli_SOLUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_usdt_vadeli_XRPUSDT_1d__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/kalite_dokumleri/binance_usdt_vadeli_XRPUSDT_1h__eksik_mumlar.csv"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/03_kesinti_profili_ONCEKI_72s_2026-08-20.md"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/03_kesinti_profili_ONCEKI_72s_2026-08-20.md.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/04_framework_karsilastirma.md"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/05_faz2_strateji_secimi.md"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/05_faz2_strateji_secimi.md.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/06_faz2_kointegrasyon.md"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/06_faz2_kointegrasyon.md.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/07_aile3_on_kosul.md"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/07_aile3_on_kosul.md.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/08_faz2_kesitsel_momentum.md"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/08_faz2_kesitsel_momentum.md.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/09_faz3_dogrulama.md"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/09_faz3_dogrulama.md.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/10_aile4_kesif.md"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/10_aile4_kesif.md.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/11_faz3_dogrulama_aile1.md"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/11_faz3_dogrulama_aile1.md.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/12_aile1_kisa_taraf.md"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/13_genis_evren_veri.md"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/13_genis_evren_veri.md.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/14_kesitsel_momentum_genis.md"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/14_kesitsel_momentum_genis.md.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/15_baglanti_yeniden_olcum.md"
-      },
-      {
-        "durum": "??",
+        "durum": " M",
         "yol": "scripts/17_nautilus_katalog_yukle.py"
       },
       {
-        "durum": "??",
-        "yol": "scripts/18_tk1_kurtarma_testi.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/19_strateji_kesif.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/20_strateji_sozlesme_testi.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/21_kointegrasyon_kesif.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/22_aile3_on_kosul.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/23_kesitsel_momentum_kesif.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/24_faz3_oz_testleri.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/25_faz3_dogrulama.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/26_aile4_kesif.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/27_aile1_yogun_siklastirma.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/28_faz3_dogrulama_aile1.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/29_aile1_kisa_taraf.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/30_genis_evren_veri.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/31_kesitsel_momentum_genis_kesif.py"
-      },
-      {
-        "durum": "??",
+        "durum": " M",
         "yol": "scripts/32_funding_veri_edinim.py"
       },
       {
-        "durum": "??",
-        "yol": "scripts/33_faz5_dongusu.py"
+        "durum": " M",
+        "yol": "scripts/36_gunluk_bakim.py"
+      },
+      {
+        "durum": " M",
+        "yol": "src/quant/faz5/motor.py"
       },
       {
         "durum": "??",
-        "yol": "scripts/34_faz5_oz_testleri.py"
+        "yol": "measurements/03_dayaniklilik_olaylar.onceki_1787423051.jsonl"
       },
       {
         "durum": "??",
-        "yol": "scripts/35_faz5_durumu.py"
+        "yol": "measurements/03_dayaniklilik_sondalar.onceki_1787423051.jsonl"
       },
       {
         "durum": "??",
-        "yol": "src/quant/arastirma/"
+        "yol": "measurements/03_dayaniklilik_windows_olaylari.onceki_1787423051.jsonl"
       },
       {
         "durum": "??",
-        "yol": "src/quant/faz3/"
+        "yol": "measurements/32_funding_edinim.json"
       },
       {
         "durum": "??",
-        "yol": "src/quant/faz5/"
+        "yol": "measurements/32_funding_edinim.json.meta.json"
       },
       {
         "durum": "??",
-        "yol": "src/quant/nautilus_koprusu.py"
+        "yol": "measurements/32_funding_edinim_journal.jsonl"
       },
       {
         "durum": "??",
-        "yol": "src/quant/strateji/"
+        "yol": "measurements/faz5/funding_tasima_olcumu.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/faz5/funding_tasima_olcumu.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/faz5/tam_gecmis_simulasyonu.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/faz5/tam_gecmis_simulasyonu.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/faz5_panel.html"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/37_faz5_tam_gecmis_simulasyonu.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/38_faz5_panel.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/39_sonda_bakici.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/40_funding_tasima_olcumu.py"
       }
     ]
   },
@@ -1411,7 +822,7 @@
   },
   "cikti": {
     "yol": "20_strateji_sozlesme_testi.json",
-    "sha256": "463e88839aff1cf51cc31af9c4e6c0fc247e8fa151a040438ed255b96ecb9f12",
+    "sha256": "974edaac943487dc39e0a98fbe74005c3bea79f061897681c4214c8cd6cac18b",
     "boyut_bayt": 78127
   }
 }

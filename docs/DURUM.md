@@ -550,6 +550,39 @@ veride doğrulandı). Veri tazeliği döngünün kendisi sağlamaz: `09_veri_ind
 + `11_parquet_donustur.py` elle veya zamanlanmış görevle çalıştırılmalıdır;
 `35_faz5_durumu.py` eskilik uyarısını verir.
 
+### 7k ek — 2026-08-22 oturumunun çıktıları (otonom çalışma)
+
+**Otomasyon (TK-1):** sonda zombi durumundaydı — pid dosyasındaki numara
+PID yeniden kullanımıyla **OpenCode.exe**'ye aitti; kör kill felaket olurdu
+(yeni ders adayı: PID dosyası görüntü-adı doğrulaması olmadan kullanılmaz,
+`39_sonda_bakici.py`'de koda dönüştü). Temiz yeni 48s penceresi açıldı
+(2026-08-22T18:24Z → 24 Ağustos 18:24Z). Zamanlanmış görevler kuruldu:
+`Quant-Sonda-Bekcisi` (saatlik) ve `Quant-Faz5-Bakim` (6 saatlik;
+indir→dönüştür→döngü→rapor→panel zinciri `36_gunluk_bakim.py`).
+Görevler yalnızca kullanıcı oturumda iken koşar (yetkisiz kayıt).
+
+**Veri hattı bulguları:** FTTUSDT spot aylık arşivinin 2022-12..2023-08
+dokuz ayı Binance Vision'dan KALDIRILMIŞ (kalıcı 404) → sembol-başına
+"belgelenmiş boşluk" mekanizması eklendi. `09` çıkış kodu artık yalnızca
+güncel iş listesindeki başarısızlıkları sayar (197 emekli kalıntı ayrılır).
+`11` koşulsuz atlama yerine artımlı tazelik denetimi yapar.
+
+**A — tam geçmiş simülasyonu (`37`, sabit noktalar):** motor bağımsız
+doğrulandı (`olcut.maliyet_uygula` ile aynı sonucu veriyor: 28,3x ≈ 28,5x).
+1h'de stratejiler al-tut'u komisyon yüzünden ezici biçimde kaybeder.
+**1d'de ma_kesisim(10/50) al-tut'u geçmişte yener** (BTC 29,7x vs 17x,
+Sharpe +0,217) — AMA Faz 3 kapıları bugün de geçilemiyor: ~40 blok (<100)
+ve kazancın %37–44'ü TEK ralliden. Karar DEĞİŞMEZ; kanıt kayda geçti.
+
+**B — §3.9 funding harvesting turu:** ölçüm (`40`) tamamlandı; E1 GEÇTİ
+(medyan 365g %8,68/%8,61), E3 GEÇTİ (≤0,16/ay), **E2 KALDI**
+(en kötü 90g −0,69% / −1,20%) → önceden sabitlenen kurala göre
+**AİLE KAPANIR.** Eşiğe yakınlık gevşetme gerekçesi değildir (K9).
+Altı ailenin altısı da artık kapanmıştır.
+
+**D — panel:** `38_faz5_panel.py` tek sayfalık HTML üretir
+(`reports/faz5_panel.html`); bakım zincirine eklendi.
+
 ---
 
 ## 8. Bir sonraki oturumun okuma sırası

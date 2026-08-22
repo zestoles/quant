@@ -446,7 +446,7 @@ def ikincil_edin(s: requests.Session, ham: Path, kayit: JsonlKaydedici,
 
 def main() -> int:
     cfg = konf.yukle()
-    log = log_kur("32_funding_edinim", cfg)
+    log = log_kur(cfg, "32_funding_edinim")
     ham = cfg.yol("ham_veri")
     olcum = cfg.yol("olcumler")
     journal = olcum / "32_funding_edinim_journal.jsonl"

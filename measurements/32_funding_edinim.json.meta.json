@@ -1,0 +1,119 @@
+{
+  "meta_surum": 1,
+  "uretildi_utc": "2026-08-22T18:40:55Z",
+  "script": "32_funding_veri_edinim.py",
+  "aciklama": "Funding verisi edinimi: Binance API + Vision arsivi + ikincil borsalar. Ham yanitlar data/raw altinda degistirilmeden saklandi.",
+  "komut_satiri": "C:\\quant\\scripts\\32_funding_veri_edinim.py",
+  "parametreler": {
+    "semboller": [
+      "BTCUSDT",
+      "ETHUSDT"
+    ],
+    "fapi": "https://fapi.binance.com",
+    "vision": "https://data.binance.vision",
+    "sayfa_limiti": 1000,
+    "en_fazla_sayfa": 200,
+    "startTime_baslangici": 1,
+    "not": "startTime ASLA 0 degil — 0 sessizce 'verilmedi' sayiliyor"
+  },
+  "git": {
+    "mevcut": true,
+    "commit": "9e11a55414d7987cd297b5bec068066c43031c8c",
+    "dal": "main",
+    "calisma_agaci_temiz": false,
+    "kirli_dosyalar": [
+      {
+        "durum": " M",
+        "yol": "docs/PROJE_KURALLARI.md"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_durum.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_olaylar.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_olaylar.jsonl.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_sondalar.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_sondalar.jsonl.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "scripts/32_funding_veri_edinim.py"
+      },
+      {
+        "durum": " M",
+        "yol": "src/quant/faz5/motor.py"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/03_dayaniklilik_olaylar.onceki_1787423051.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/03_dayaniklilik_sondalar.onceki_1787423051.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/03_dayaniklilik_windows_olaylari.onceki_1787423051.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/32_funding_edinim.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/32_funding_edinim_journal.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/faz5/tam_gecmis_simulasyonu.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/faz5/tam_gecmis_simulasyonu.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/37_faz5_tam_gecmis_simulasyonu.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/39_sonda_bakici.py"
+      }
+    ]
+  },
+  "ortam": {
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "makine": "AMD64",
+    "islemci_sayisi": 8
+  },
+  "paket_surumleri": {
+    "requests": "2.34.2",
+    "PyYAML": "6.0.3",
+    "pandas": "3.0.5",
+    "pyarrow": "25.0.1",
+    "ccxt": "4.5.74",
+    "matplotlib": "3.11.1",
+    "psutil": "7.2.2"
+  },
+  "cikti": {
+    "yol": "32_funding_edinim.json",
+    "sha256": "e740e5fa8e83681f50e566fec6c669957e793b825ae547f9e0561d24c6f8f1c6",
+    "boyut_bayt": 71348
+  }
+}

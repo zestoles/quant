@@ -112,11 +112,15 @@ def _satis(durum: dict[str, Any], fiyat: float, ucret_orani: float) -> dict[str,
 
 def islem(durum: dict[str, Any], zaman_ms: np.ndarray, acilis: np.ndarray,
           kapanis: np.ndarray, kararlar: np.ndarray,
-          ucret_orani: float) -> list[dict[str, Any]]:
+          ucret_orani: float,
+          *, equity_izi: list | None = None) -> list[dict[str, Any]]:
     """Yeni barları işler; ürettiği olayları döndürür. Durumu yerinde günceller.
 
     `kararlar[j]`: j barının kapanışında alınan karar (0.0 / 1.0). Bar j'nin
     açılışında, BİR ÖNCEKİ barın kapanışında verilen emir icra edilir.
+
+    `equity_izi`: verilirse her barın kapanış işareti buraya eklenir
+    (simülasyon raporlaması içindir; döngü çalıştırıcısı kullanmaz).
     """
     n = len(kararlar)
     if not (len(zaman_ms) == len(acilis) == len(kapanis) == n):
@@ -153,6 +157,8 @@ def islem(durum: dict[str, Any], zaman_ms: np.ndarray, acilis: np.ndarray,
         # 3. Su izi + kapanış işareti.
         durum["son_islenmis_zaman_ms"] = int(zaman_ms[j])
         durum["son_equity"] = durum["nakit"] + durum["miktar"] * float(kapanis[j])
+        if equity_izi is not None:
+            equity_izi.append(durum["son_equity"])
     return olaylar
 
 

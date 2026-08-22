@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-22T15:45:09Z",
+  "uretildi_utc": "2026-08-22T18:51:15Z",
   "script": "08_modul_oz_testleri",
   "aciklama": "Ölçüm modüllerinin bilinen cevaplı öz-testleri",
   "komut_satiri": "C:\\quant\\scripts\\08_modul_oz_testleri.py",
@@ -663,13 +663,41 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "8b05f551b206d292324090bb936d3e4426ea0939",
+    "commit": "9e11a55414d7987cd297b5bec068066c43031c8c",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
       {
         "durum": " M",
-        "yol": "config/config.yaml"
+        "yol": "docs/DURUM.md"
+      },
+      {
+        "durum": " M",
+        "yol": "docs/PROJE_KURALLARI.md"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_durum.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_olaylar.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_olaylar.jsonl.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_sondalar.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_sondalar.jsonl.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl.meta.json"
       },
       {
         "durum": " M",
@@ -677,35 +705,75 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/08_modul_oz_testleri.json.meta.json"
+        "yol": "scripts/32_funding_veri_edinim.py"
       },
       {
         "durum": " M",
-        "yol": "measurements/09_indirme_ozeti.json"
+        "yol": "scripts/36_gunluk_bakim.py"
       },
       {
         "durum": " M",
-        "yol": "measurements/09_indirme_ozeti.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/11_parquet_donusum_ozeti.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/11_parquet_donusum_ozeti.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz5/olaylar.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "src/quant/is_listesi.py"
+        "yol": "src/quant/faz5/motor.py"
       },
       {
         "durum": "??",
-        "yol": "scripts/36_gunluk_bakim.py"
+        "yol": "measurements/03_dayaniklilik_olaylar.onceki_1787423051.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/03_dayaniklilik_sondalar.onceki_1787423051.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/03_dayaniklilik_windows_olaylari.onceki_1787423051.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/32_funding_edinim.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/32_funding_edinim.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/32_funding_edinim_journal.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/faz5/funding_tasima_olcumu.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/faz5/funding_tasima_olcumu.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/faz5/tam_gecmis_simulasyonu.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/faz5/tam_gecmis_simulasyonu.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/faz5_panel.html"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/37_faz5_tam_gecmis_simulasyonu.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/38_faz5_panel.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/39_sonda_bakici.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/40_funding_tasima_olcumu.py"
       }
     ]
   },
@@ -726,7 +794,7 @@
   },
   "cikti": {
     "yol": "08_modul_oz_testleri.json",
-    "sha256": "6afb79c83d94ffb37532b1764f258336c410b8b84d0a5d5e118c47bbe92b6fa3",
+    "sha256": "d672a1d5874768499c7adc6be0b593e427c46fef57e1aba1477db6be29133f53",
     "boyut_bayt": 54807
   }
 }

@@ -1,0 +1,52 @@
+{
+ "not": "slipaj yok, notional sabit — iyimser üst sınır",
+ "esikler": {
+  "E1": "medyan 365g >= %8",
+  "E2": "enkotu 90g >= %0",
+  "E3": "<=4 degisim/ay"
+ },
+ "sonuclar": [
+  {
+   "sembol": "BTCUSDT",
+   "donem": [
+    "2020-01-01",
+    "2026-08-20"
+   ],
+   "gun": 2424,
+   "tutulan_gun": 2239,
+   "blok": 6,
+   "toplam_net_yuzde": 114.01,
+   "yillik_net_yuzde": 12.16,
+   "E1_medyan_365g_yuzde": 8.68,
+   "E2_enkotu_90g_yuzde": -0.69,
+   "E3_degisim_per_ay": 0.14,
+   "baglam_funding_yillik_yuzde": 12.86,
+   "esik_gecer": {
+    "E1_ge8": true,
+    "E2_ge0": false,
+    "E3_le4": true
+   }
+  },
+  {
+   "sembol": "ETHUSDT",
+   "donem": [
+    "2020-01-01",
+    "2026-08-20"
+   ],
+   "gun": 2424,
+   "tutulan_gun": 2221,
+   "blok": 7,
+   "toplam_net_yuzde": 145.37,
+   "yillik_net_yuzde": 14.5,
+   "E1_medyan_365g_yuzde": 8.61,
+   "E2_enkotu_90g_yuzde": -1.2,
+   "E3_degisim_per_ay": 0.16,
+   "baglam_funding_yillik_yuzde": 15.51,
+   "esik_gecer": {
+    "E1_ge8": true,
+    "E2_ge0": false,
+    "E3_le4": true
+   }
+  }
+ ]
+}

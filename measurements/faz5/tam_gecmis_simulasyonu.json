@@ -1,0 +1,229 @@
+{
+ "not": "slipaj yok; yalnızca taker ücreti (iyimser üst sınır)",
+ "sonuclar": [
+  {
+   "etiket": "al_tut_btcusdt_1h",
+   "strateji": "al_tut",
+   "parametreler": {},
+   "ilk_bar_utc": "2017-08-17 04:00:00+00:00",
+   "son_bar_utc": "2026-08-20 23:00:00+00:00",
+   "bar_sayisi": 78853,
+   "islem_sayisi": 1,
+   "toplam_ucret": 9.99,
+   "son_equity": 169308.6,
+   "getiri_yuzde": 1593.09,
+   "yillik_getiri_yuzde": 36.89,
+   "maks_dusus_yuzde": 83.91,
+   "sembol": "BTCUSDT",
+   "zaman_dilimi": "1h"
+  },
+  {
+   "etiket": "ma_kesisim_10_50_btcusdt_1h",
+   "strateji": "ma_kesisim",
+   "parametreler": {
+    "kisa": 10,
+    "uzun": 50
+   },
+   "ilk_bar_utc": "2017-08-17 04:00:00+00:00",
+   "son_bar_utc": "2026-08-20 23:00:00+00:00",
+   "bar_sayisi": 78853,
+   "islem_sayisi": 2175,
+   "toplam_ucret": 98453.96,
+   "son_equity": 34423.61,
+   "getiri_yuzde": 244.24,
+   "yillik_getiri_yuzde": 14.71,
+   "maks_dusus_yuzde": 79.91,
+   "sembol": "BTCUSDT",
+   "zaman_dilimi": "1h",
+   "vs_altut_puan": -1348.85
+  },
+  {
+   "etiket": "donchian_20_10_btcusdt_1h",
+   "strateji": "donchian_kirilim",
+   "parametreler": {
+    "giris": 20,
+    "cikis": 10
+   },
+   "ilk_bar_utc": "2017-08-17 04:00:00+00:00",
+   "son_bar_utc": "2026-08-20 23:00:00+00:00",
+   "bar_sayisi": 78853,
+   "islem_sayisi": 2111,
+   "toplam_ucret": 38654.35,
+   "son_equity": 11911.2,
+   "getiri_yuzde": 19.11,
+   "yillik_getiri_yuzde": 1.96,
+   "maks_dusus_yuzde": 71.43,
+   "sembol": "BTCUSDT",
+   "zaman_dilimi": "1h",
+   "vs_altut_puan": -1573.98
+  },
+  {
+   "etiket": "al_tut_btcusdt_1d",
+   "strateji": "al_tut",
+   "parametreler": {},
+   "ilk_bar_utc": "2017-08-17 00:00:00+00:00",
+   "son_bar_utc": "2026-08-20 00:00:00+00:00",
+   "bar_sayisi": 3291,
+   "islem_sayisi": 1,
+   "toplam_ucret": 9.99,
+   "son_equity": 170246.99,
+   "getiri_yuzde": 1602.47,
+   "yillik_getiri_yuzde": 36.98,
+   "maks_dusus_yuzde": 83.19,
+   "sembol": "BTCUSDT",
+   "zaman_dilimi": "1d"
+  },
+  {
+   "etiket": "ma_kesisim_10_50_btcusdt_1d",
+   "strateji": "ma_kesisim",
+   "parametreler": {
+    "kisa": 10,
+    "uzun": 50
+   },
+   "ilk_bar_utc": "2017-08-17 00:00:00+00:00",
+   "son_bar_utc": "2026-08-20 00:00:00+00:00",
+   "bar_sayisi": 3291,
+   "islem_sayisi": 81,
+   "toplam_ucret": 11609.79,
+   "son_equity": 282988.46,
+   "getiri_yuzde": 2729.88,
+   "yillik_getiri_yuzde": 44.93,
+   "maks_dusus_yuzde": 73.66,
+   "sembol": "BTCUSDT",
+   "zaman_dilimi": "1d",
+   "vs_altut_puan": 1127.41
+  },
+  {
+   "etiket": "donchian_20_10_btcusdt_1d",
+   "strateji": "donchian_kirilim",
+   "parametreler": {
+    "giris": 20,
+    "cikis": 10
+   },
+   "ilk_bar_utc": "2017-08-17 00:00:00+00:00",
+   "son_bar_utc": "2026-08-20 00:00:00+00:00",
+   "bar_sayisi": 3291,
+   "islem_sayisi": 85,
+   "toplam_ucret": 15909.24,
+   "son_equity": 324625.31,
+   "getiri_yuzde": 3146.25,
+   "yillik_getiri_yuzde": 47.16,
+   "maks_dusus_yuzde": 53.95,
+   "sembol": "BTCUSDT",
+   "zaman_dilimi": "1d",
+   "vs_altut_puan": 1543.78
+  },
+  {
+   "etiket": "al_tut_ethusdt_1h",
+   "strateji": "al_tut",
+   "parametreler": {},
+   "ilk_bar_utc": "2017-08-17 04:00:00+00:00",
+   "son_bar_utc": "2026-08-20 23:00:00+00:00",
+   "bar_sayisi": 78853,
+   "islem_sayisi": 1,
+   "toplam_ucret": 9.99,
+   "son_equity": 77069.58,
+   "getiri_yuzde": 670.7,
+   "yillik_getiri_yuzde": 25.44,
+   "maks_dusus_yuzde": 94.26,
+   "sembol": "ETHUSDT",
+   "zaman_dilimi": "1h"
+  },
+  {
+   "etiket": "ma_kesisim_10_50_ethusdt_1h",
+   "strateji": "ma_kesisim",
+   "parametreler": {
+    "kisa": 10,
+    "uzun": 50
+   },
+   "ilk_bar_utc": "2017-08-17 04:00:00+00:00",
+   "son_bar_utc": "2026-08-20 23:00:00+00:00",
+   "bar_sayisi": 78853,
+   "islem_sayisi": 2157,
+   "toplam_ucret": 134426.91,
+   "son_equity": 54411.04,
+   "getiri_yuzde": 444.11,
+   "yillik_getiri_yuzde": 20.69,
+   "maks_dusus_yuzde": 80.9,
+   "sembol": "ETHUSDT",
+   "zaman_dilimi": "1h",
+   "vs_altut_puan": -226.59
+  },
+  {
+   "etiket": "donchian_20_10_ethusdt_1h",
+   "strateji": "donchian_kirilim",
+   "parametreler": {
+    "giris": 20,
+    "cikis": 10
+   },
+   "ilk_bar_utc": "2017-08-17 04:00:00+00:00",
+   "son_bar_utc": "2026-08-20 23:00:00+00:00",
+   "bar_sayisi": 78853,
+   "islem_sayisi": 2163,
+   "toplam_ucret": 47607.01,
+   "son_equity": 21939.58,
+   "getiri_yuzde": 119.4,
+   "yillik_getiri_yuzde": 9.11,
+   "maks_dusus_yuzde": 74.47,
+   "sembol": "ETHUSDT",
+   "zaman_dilimi": "1h",
+   "vs_altut_puan": -551.3
+  },
+  {
+   "etiket": "al_tut_ethusdt_1d",
+   "strateji": "al_tut",
+   "parametreler": {},
+   "ilk_bar_utc": "2017-08-17 00:00:00+00:00",
+   "son_bar_utc": "2026-08-20 00:00:00+00:00",
+   "bar_sayisi": 3291,
+   "islem_sayisi": 1,
+   "toplam_ucret": 9.99,
+   "son_equity": 76970.05,
+   "getiri_yuzde": 669.7,
+   "yillik_getiri_yuzde": 25.43,
+   "maks_dusus_yuzde": 93.97,
+   "sembol": "ETHUSDT",
+   "zaman_dilimi": "1d"
+  },
+  {
+   "etiket": "ma_kesisim_10_50_ethusdt_1d",
+   "strateji": "ma_kesisim",
+   "parametreler": {
+    "kisa": 10,
+    "uzun": 50
+   },
+   "ilk_bar_utc": "2017-08-17 00:00:00+00:00",
+   "son_bar_utc": "2026-08-20 00:00:00+00:00",
+   "bar_sayisi": 3291,
+   "islem_sayisi": 77,
+   "toplam_ucret": 13347.83,
+   "son_equity": 436461.81,
+   "getiri_yuzde": 4264.62,
+   "yillik_getiri_yuzde": 52.08,
+   "maks_dusus_yuzde": 71.45,
+   "sembol": "ETHUSDT",
+   "zaman_dilimi": "1d",
+   "vs_altut_puan": 3594.92
+  },
+  {
+   "etiket": "donchian_20_10_ethusdt_1d",
+   "strateji": "donchian_kirilim",
+   "parametreler": {
+    "giris": 20,
+    "cikis": 10
+   },
+   "ilk_bar_utc": "2017-08-17 00:00:00+00:00",
+   "son_bar_utc": "2026-08-20 00:00:00+00:00",
+   "bar_sayisi": 3291,
+   "islem_sayisi": 93,
+   "toplam_ucret": 13330.92,
+   "son_equity": 139716.06,
+   "getiri_yuzde": 1297.16,
+   "yillik_getiri_yuzde": 34.01,
+   "maks_dusus_yuzde": 67.83,
+   "sembol": "ETHUSDT",
+   "zaman_dilimi": "1d",
+   "vs_altut_puan": 627.46
+  }
+ ]
+}
