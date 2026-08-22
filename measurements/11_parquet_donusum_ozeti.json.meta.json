@@ -1,16 +1,16 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-19T15:17:11Z",
+  "uretildi_utc": "2026-08-21T00:05:01Z",
   "script": "11_parquet_donustur",
   "aciklama": "Parquet dönüşüm özeti",
-  "komut_satiri": "scripts/11_parquet_donustur.py --zaman-dilimi 1h 1d --kaynak kucoin --yeniden",
+  "komut_satiri": "scripts/11_parquet_donustur.py --zaman-dilimi 1h 1d --kaynak binance",
   "parametreler": {
     "zaman_dilimi": [
       "1h",
       "1d"
     ],
     "kaynak": [
-      "kucoin"
+      "binance"
     ],
     "tam_config": {
       "proje": {
@@ -23,7 +23,8 @@
         "islenmis_veri": "data/processed",
         "olcumler": "measurements",
         "raporlar": "reports",
-        "loglar": "logs"
+        "loglar": "logs",
+        "nautilus_katalog": "data/nautilus_katalog"
       },
       "loglama": {
         "seviye": "INFO",
@@ -64,12 +65,108 @@
               },
               "usdt_vadeli": {
                 "yol": "data/futures/um/monthly/klines",
-                "fiili_baslangic": "2020-01"
+                "fiili_baslangic": "2020-01",
+                "semboller": [
+                  "BTCUSDT",
+                  "ETHUSDT"
+                ]
               }
+            },
+            "fiili_baslangic_sembol": {
+              "XRPUSDT": "2018-05",
+              "SOLUSDT": "2020-08",
+              "BNBUSDT": "2017-11",
+              "DOGEUSDT": "2019-07",
+              "ADAUSDT": "2018-04",
+              "LINKUSDT": "2019-01",
+              "TRXUSDT": "2018-06",
+              "AVAXUSDT": "2020-09",
+              "BCHUSDT": "2019-11",
+              "XLMUSDT": "2018-05",
+              "NEARUSDT": "2020-10",
+              "UNIUSDT": "2020-09",
+              "LTCUSDT": "2017-12",
+              "AAVEUSDT": "2020-10",
+              "FILUSDT": "2020-10",
+              "ARBUSDT": "2023-03",
+              "ETCUSDT": "2018-06",
+              "ATOMUSDT": "2019-04",
+              "ALGOUSDT": "2019-06",
+              "VETUSDT": "2018-07",
+              "SANDUSDT": "2020-08",
+              "MANAUSDT": "2020-08",
+              "AXSUSDT": "2020-11",
+              "THETAUSDT": "2019-04",
+              "XTZUSDT": "2019-09",
+              "CHZUSDT": "2019-09",
+              "ENJUSDT": "2019-04",
+              "ZECUSDT": "2019-03",
+              "DASHUSDT": "2019-03",
+              "IOTAUSDT": "2018-05",
+              "NEOUSDT": "2017-11",
+              "QTUMUSDT": "2018-03",
+              "ONTUSDT": "2018-06",
+              "FTMUSDT": "2019-06",
+              "EOSUSDT": "2018-05",
+              "XMRUSDT": "2019-03",
+              "BUSDUSDT": "2019-09",
+              "FTTUSDT": "2019-12",
+              "LUNAUSDT": "2020-08",
+              "SRMUSDT": "2020-08",
+              "USTUSDT": "2021-12"
+            },
+            "fiili_bitis_sembol": {
+              "FTMUSDT": "2025-01",
+              "EOSUSDT": "2025-05",
+              "XMRUSDT": "2024-02",
+              "BUSDUSDT": "2023-12",
+              "SRMUSDT": "2022-11",
+              "USTUSDT": "2022-05"
             },
             "semboller": [
               "BTCUSDT",
-              "ETHUSDT"
+              "ETHUSDT",
+              "XRPUSDT",
+              "SOLUSDT",
+              "BNBUSDT",
+              "DOGEUSDT",
+              "ADAUSDT",
+              "LINKUSDT",
+              "TRXUSDT",
+              "AVAXUSDT",
+              "BCHUSDT",
+              "XLMUSDT",
+              "NEARUSDT",
+              "UNIUSDT",
+              "LTCUSDT",
+              "AAVEUSDT",
+              "FILUSDT",
+              "ARBUSDT",
+              "ETCUSDT",
+              "ATOMUSDT",
+              "ALGOUSDT",
+              "VETUSDT",
+              "SANDUSDT",
+              "MANAUSDT",
+              "AXSUSDT",
+              "THETAUSDT",
+              "XTZUSDT",
+              "CHZUSDT",
+              "ENJUSDT",
+              "ZECUSDT",
+              "DASHUSDT",
+              "IOTAUSDT",
+              "NEOUSDT",
+              "QTUMUSDT",
+              "ONTUSDT",
+              "FTMUSDT",
+              "EOSUSDT",
+              "XMRUSDT",
+              "BUSDUSDT",
+              "FTTUSDT",
+              "LUNAUSDT",
+              "SRMUSDT",
+              "USTUSDT"
             ],
             "zaman_dilimleri": [
               "1m",
@@ -280,7 +377,7 @@
         ]
       },
       "dayaniklilik": {
-        "toplam_sure_saat": 72,
+        "toplam_sure_saat": 48,
         "olcum_kosulu": "Ölçüm boyunca bilgisayar normal şekilde kullanılmaya devam edilmiştir. Ölçüm için hiçbir davranış değişikliği yapılmamıştır: uyku ayarları değiştirilmemiş, uygulamalar kapatılmamış, ağ kullanımı kısıtlanmamıştır. Görülen gecikme, jitter, kesinti ve uyku olayları bu gerçek kullanım koşulunun sonucudur.",
         "katmanlar": {
           "dns": {
@@ -464,18 +561,61 @@
         "cikti_dosyasi": "reports/00_final_report.md",
         "grafik_dpi": 130,
         "yorum_ekle": false
+      },
+      "nautilus": {
+        "venue": "BINANCE",
+        "yuklenecek_kombinasyonlar": [
+          {
+            "piyasa": "spot",
+            "sembol": "BTCUSDT",
+            "zaman_dilimi": "1h"
+          },
+          {
+            "piyasa": "spot",
+            "sembol": "BTCUSDT",
+            "zaman_dilimi": "1d"
+          },
+          {
+            "piyasa": "spot",
+            "sembol": "ETHUSDT",
+            "zaman_dilimi": "1h"
+          },
+          {
+            "piyasa": "spot",
+            "sembol": "ETHUSDT",
+            "zaman_dilimi": "1d"
+          }
+        ],
+        "cache": {
+          "backend": "redis",
+          "saglayici": "memurai",
+          "host": "127.0.0.1",
+          "port": 6379
+        }
       }
     }
   },
   "git": {
     "mevcut": true,
-    "commit": "25f4601e8d86543f1ad09c68e69ee3bcf6f36a23",
+    "commit": "91a1ffd3997359713b3ce6bb4f22390c3db83218",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
       {
         "durum": " M",
         "yol": "config/config.yaml"
+      },
+      {
+        "durum": " M",
+        "yol": "docs/DURUM.md"
+      },
+      {
+        "durum": " M",
+        "yol": "docs/sessiz_hata_kurallari.md"
+      },
+      {
+        "durum": " M",
+        "yol": "docs/tasarim_kisitlari.md"
       },
       {
         "durum": " M",
@@ -507,6 +647,22 @@
       },
       {
         "durum": " M",
+        "yol": "measurements/07_kesinti_adli_analiz.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/07_kesinti_adli_analiz.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/08_modul_oz_testleri.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/08_modul_oz_testleri.json.meta.json"
+      },
+      {
+        "durum": " M",
         "yol": "measurements/09_indirme_ozeti.json"
       },
       {
@@ -519,35 +675,319 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/11_parquet_donusum_ozeti.json.meta.json"
+        "yol": "reports/03_kesinti_profili.md"
       },
       {
         "durum": " M",
-        "yol": "scripts/11_parquet_donustur.py"
+        "yol": "reports/03_kesinti_profili.md.meta.json"
       },
       {
         "durum": " M",
-        "yol": "src/quant/okuyucu.py"
+        "yol": "scripts/08_modul_oz_testleri.py"
       },
       {
         "durum": " M",
-        "yol": "src/quant/saglik.py"
+        "yol": "src/quant/__init__.py"
+      },
+      {
+        "durum": " M",
+        "yol": "src/quant/is_listesi.py"
       },
       {
         "durum": "??",
-        "yol": "measurements/12_capraz_dogrulama.json"
+        "yol": "data/"
       },
       {
         "durum": "??",
-        "yol": "measurements/12_capraz_dogrulama.json.meta.json"
+        "yol": "docs/PROJE_KURALLARI.md"
       },
       {
         "durum": "??",
-        "yol": "scripts/12_capraz_dogrulama.py"
+        "yol": "measurements/03_dayaniklilik_olaylar.onceki_1787255490.jsonl"
       },
       {
         "durum": "??",
-        "yol": "src/quant/guven.py"
+        "yol": "measurements/03_dayaniklilik_sondalar.onceki_1787255490.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/03_dayaniklilik_windows_olaylari.onceki_1787255490.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/07_kesinti_adli_analiz_ONCEKI_72s_2026-08-20.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/12_capraz_dogrulama_ONCEKI_BTC_ETH_2026-08-20.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/12_capraz_dogrulama_ONCEKI_BTC_ETH_2026-08-20.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/13_kalite_denetimi_ONCEKI_BTC_ETH_2026-08-20.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/13_kalite_denetimi_ONCEKI_BTC_ETH_2026-08-20.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/17_nautilus_katalog_yukle.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/17_nautilus_katalog_yukle.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/18_tk1_kurtarma_testi.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/18_tk1_kurtarma_testi.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/19_kesif_journal.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/19_kesif_journal.jsonl.S19_oncesi"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/19_kesif_journal.jsonl.oncesi_izgara_kaydi"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/20_strateji_sozlesme_testi.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/20_strateji_sozlesme_testi.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/21_koint_journal.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/21_koint_journal.jsonl.oncesi_aylik_islem"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/21_koint_journal.jsonl.oncesi_izgara_kaydi"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/22_aile3_on_kosul.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/22_aile3_on_kosul.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/23_momentum_journal.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/23_momentum_journal.jsonl.oncesi_izgara_kaydi"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/24_faz3_oz_testleri.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/24_faz3_oz_testleri.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/25_faz3_dogrulama.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/25_faz3_dogrulama.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/26_aile4_journal.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/26_aile4_journal.jsonl.S19_oncesi"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/28_faz3_dogrulama_aile1.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/28_faz3_dogrulama_aile1.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/29_aile1_kisa_journal.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/29_aile1_kisa_taraf.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/29_aile1_kisa_taraf.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/03_kesinti_profili_ONCEKI_72s_2026-08-20.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/03_kesinti_profili_ONCEKI_72s_2026-08-20.md.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/04_framework_karsilastirma.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/05_faz2_strateji_secimi.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/05_faz2_strateji_secimi.md.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/06_faz2_kointegrasyon.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/06_faz2_kointegrasyon.md.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/07_aile3_on_kosul.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/07_aile3_on_kosul.md.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/08_faz2_kesitsel_momentum.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/08_faz2_kesitsel_momentum.md.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/09_faz3_dogrulama.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/09_faz3_dogrulama.md.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/10_aile4_kesif.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/10_aile4_kesif.md.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/11_faz3_dogrulama_aile1.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/11_faz3_dogrulama_aile1.md.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/12_aile1_kisa_taraf.md"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/17_nautilus_katalog_yukle.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/18_tk1_kurtarma_testi.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/19_strateji_kesif.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/20_strateji_sozlesme_testi.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/21_kointegrasyon_kesif.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/22_aile3_on_kosul.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/23_kesitsel_momentum_kesif.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/24_faz3_oz_testleri.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/25_faz3_dogrulama.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/26_aile4_kesif.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/27_aile1_yogun_siklastirma.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/28_faz3_dogrulama_aile1.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/29_aile1_kisa_taraf.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/30_genis_evren_veri.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/31_kesitsel_momentum_genis_kesif.py"
+      },
+      {
+        "durum": "??",
+        "yol": "src/quant/arastirma/"
+      },
+      {
+        "durum": "??",
+        "yol": "src/quant/faz3/"
+      },
+      {
+        "durum": "??",
+        "yol": "src/quant/nautilus_koprusu.py"
+      },
+      {
+        "durum": "??",
+        "yol": "src/quant/strateji/"
       }
     ]
   },
@@ -568,7 +1008,7 @@
   },
   "cikti": {
     "yol": "11_parquet_donusum_ozeti.json",
-    "sha256": "c27499b4b51e7c7547c047acda798fe46c041507c9639dc1c1704f5da9c936d6",
-    "boyut_bayt": 28337
+    "sha256": "84e646eed4521e808b80307b84a2c2ebf56aa09a8fde4198e889817140888074",
+    "boyut_bayt": 580310
   }
 }

@@ -6,8 +6,10 @@ __pycache__/
 
 # --- Veri: git'e ASLA girmez, boyutu GB mertebesindedir ---
 # Yeniden üretilebilirliği git değil, manifest + .meta.json dosyaları sağlar.
-data/raw/
-data/processed/
+# TK-3: indirilen piyasa verisi yeniden dağıtılmaz — kod paylaşılır, veri değil.
+# 2026-08-22: tüm `data/` kökten kapatıldı (raw + processed + nautilus_katalog;
+# katalog Faz 1'de eklenmişti ama kural güncellenmemişti — S1 sınıfı ihmal).
+data/
 
 # --- Loglar: makineye özgü, gürültülü, yeniden üretilebilir ---
 logs/

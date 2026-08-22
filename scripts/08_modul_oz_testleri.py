@@ -20,6 +20,8 @@ Test edilenler ve bilinen cevapları:
  11. Manifest journal         — anlık görüntü yazılmadan ölmede kayıt kaybı yok (TK-1)
  12. Okuyucu                  — üç kaynağın gerçek satırları, elle doğrulanmış değerler
  13. Sağlık kapıları          — S10 imzasını yakalıyor VE yanlış alarm vermiyor (K7)
+ 14. NautilusTrader köprüsü   — elle hesaplanmış barlar + biçim sapması RET +
+                                 gerçek kanonik veriyle satır satır round-trip (S14/S15)
 
 Çıktı:
     measurements/08_modul_oz_testleri.json
@@ -819,6 +821,284 @@ def test_saglik(log, cfg) -> Dogrulayici:
     return d
 
 
+# --------------------------------------------------------------------------
+# 14. NautilusTrader köprüsü (S14, S15) — Faz 1
+# --------------------------------------------------------------------------
+
+def test_nautilus_koprusu(log, kok: Path) -> Dogrulayici:
+    """Wrangler doğrulama planı — Faz 1 karar şartı (K6+K7).
+
+    Üç bölüm, üçü de kararın kendisinde şart koşuldu:
+      a) bilinen-cevaplı sentetik test — elle hesaplanmış barlar
+      b) dosya bazlı biçim tespiti — sapma sessizce geçilmez, hata fırlatır
+      c) gerçek kanonik veriyle satır satır round-trip — checksum doğrulanmış
+         dosyalardan örneklenen mumlar, dönüşüm sonrası birebir karşılaştırılır
+    """
+    import pandas as pd
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    from nautilus_trader.model.currencies import USDT
+
+    from quant import nautilus_koprusu as nk
+
+    d = Dogrulayici("nautilus_koprusu", log)
+
+    # -- (a) bilinen-cevaplı sentetik test -----------------------------------
+    calisma = kok / "measurements" / "_nautilus_koprusu_gecici"
+    calisma.mkdir(parents=True, exist_ok=True)
+    try:
+        zamanlar_ms = [1704067200000, 1704070800000, 1704074400000]  # 2024-01-01 00/01/02 UTC
+        sentetik = pa.table({
+            "acilis_zamani_ms": pa.array(zamanlar_ms, type=pa.int64()),
+            "acilis_zamani_utc": pa.array(
+                pd.to_datetime(zamanlar_ms, unit="ms", utc=True)),
+            "acilis": pa.array([100.12, 100.55, 101.80], type=pa.float64()),
+            "yuksek": pa.array([101.34, 102.00, 102.40], type=pa.float64()),
+            "dusuk": pa.array([99.01, 100.10, 101.00], type=pa.float64()),
+            "kapanis": pa.array([100.55, 101.80, 101.90], type=pa.float64()),
+            "hacim": pa.array([12.34567890, 5.43210000, 8.00000001], type=pa.float64()),
+            "kaynak": pa.array(["sentetik"] * 3, type=pa.large_string()),
+            "piyasa": pa.array(["spot"] * 3, type=pa.large_string()),
+            "sembol": pa.array(["BTCUSDT"] * 3, type=pa.large_string()),
+            "zaman_dilimi": pa.array(["1h"] * 3, type=pa.large_string()),
+            "kaynak_checksum_dogrulandi": pa.array([True] * 3, type=pa.bool_()),
+            "geri_doldurulmus": pa.array([False] * 3, type=pa.bool_()),
+        })
+        sentetik_yol = calisma / "sentetik_btc_1h.parquet"
+        pq.write_table(sentetik, sentetik_yol)
+
+        barlar = nk.parquet_dosyasindan_barlar(sentetik_yol, "BTCUSDT", "1h")
+        d.esit("sentetik: bar sayısı", len(barlar), 3, "üç satırlık girdi üç bar üretmeli")
+        if len(barlar) == 3:
+            d.esit("sentetik: bar[0].open", float(barlar[0].open), 100.12,
+                   "elle hazırlanmış değer birebir")
+            d.esit("sentetik: bar[1].high", float(barlar[1].high), 102.00,
+                   "elle hazırlanmış değer birebir")
+            d.esit("sentetik: bar[2].hacim", float(barlar[2].volume), 8.00000001,
+                   "8 ondalık hane, size_precision=8 ile kayıpsız kalmalı")
+            d.esit("sentetik: bar[0].ts_event", barlar[0].ts_event,
+                   1704067200000000000,
+                   "2024-01-01T00:00:00Z ns cinsinden — S15: 1000 kat küçük ÇIKMAMALI")
+            d.esit("sentetik: bar sırası artan zaman",
+                   [b.ts_event for b in barlar] == sorted(b.ts_event for b in barlar),
+                   True, "girdi zaten artan sırada verildi")
+
+        # -- (b) dosya bazlı biçim tespiti — sütun eksik ---------------------
+        eksik = sentetik.drop_columns(["hacim"])
+        eksik_yol = calisma / "eksik_sutun.parquet"
+        pq.write_table(eksik, eksik_yol)
+        d.hata_verir("biçim sapması: eksik sütun RET",
+                     lambda: nk.parquet_dosyasindan_barlar(eksik_yol, "BTCUSDT", "1h"),
+                     ValueError,
+                     "K7: eksik/değişmiş sütun varsayılmaz, sessizce geçilmez")
+
+        # -- (b) dosya bazlı biçim tespiti — yanlış tür (tz'siz zaman) -------
+        yanlis_tip = sentetik.set_column(
+            sentetik.schema.get_field_index("acilis_zamani_utc"),
+            "acilis_zamani_utc",
+            pa.array(pd.to_datetime(zamanlar_ms, unit="ms")),  # tz YOK
+        )
+        yanlis_tip_yol = calisma / "yanlis_tip.parquet"
+        pq.write_table(yanlis_tip, yanlis_tip_yol)
+        d.hata_verir("biçim sapması: tz'siz zaman damgası RET",
+                     lambda: nk.parquet_dosyasindan_barlar(yanlis_tip_yol, "BTCUSDT", "1h"),
+                     ValueError,
+                     "kanonik şema UTC tz zorunlu kılıyor; sapma tespit edilmeli")
+    finally:
+        import shutil
+        shutil.rmtree(calisma, ignore_errors=True)
+
+    # -- (c) gerçek kanonik veriyle satır satır round-trip -------------------
+    kombinasyonlar = [
+        ("BTCUSDT", "1h", kok / "data/processed/binance/spot/BTCUSDT/1h.parquet"),
+        ("ETHUSDT", "1h", kok / "data/processed/binance/spot/ETHUSDT/1h.parquet"),
+        ("BTCUSDT", "1d", kok / "data/processed/binance/spot/BTCUSDT/1d.parquet"),
+        ("ETHUSDT", "1d", kok / "data/processed/binance/spot/ETHUSDT/1d.parquet"),
+    ]
+    for sembol, zd, yol in kombinasyonlar:
+        if not yol.is_file():
+            d._ekle(f"round-trip {sembol}/{zd}: dosya mevcut", False, "dosya var",
+                    "dosya yok", "gerçek kanonik veri olmadan round-trip sınanamaz")
+            continue
+
+        orijinal = pq.read_table(yol).to_pandas()
+        # Baş, orta ve son N satır — farklı dönemlerdeki hassasiyet/ölçek
+        # rejimlerini (S10/S11'de görülen türden) tek örneklemde kapsamak için.
+        n = 200
+        idx = sorted(set(
+            list(range(0, min(n, len(orijinal)))) +
+            list(range(max(0, len(orijinal) // 2 - n // 2),
+                       min(len(orijinal), len(orijinal) // 2 + n // 2))) +
+            list(range(max(0, len(orijinal) - n), len(orijinal)))
+        ))
+        ornek = orijinal.iloc[idx].reset_index(drop=True)
+        ornek_yol_klasoru = kok / "measurements" / "_nautilus_koprusu_gecici_c"
+        ornek_yol_klasoru.mkdir(parents=True, exist_ok=True)
+        ornek_yol = ornek_yol_klasoru / f"{sembol}_{zd}_ornek.parquet"
+        try:
+            pa_ornek = pa.Table.from_pandas(ornek, preserve_index=False)
+            pq.write_table(pa_ornek, ornek_yol)
+
+            barlar = nk.parquet_dosyasindan_barlar(ornek_yol, sembol, zd)
+            geri = nk.barlari_tabloya_cevir(barlar)
+
+            d.esit(f"round-trip {sembol}/{zd}: satır sayısı",
+                   len(geri), len(ornek), "her girdi satırı bir bar üretmeli")
+
+            if len(geri) == len(ornek):
+                zaman_ok = (geri["acilis_zamani_ms"].to_numpy()
+                            == ornek["acilis_zamani_ms"].to_numpy()).all()
+                d.dogru(f"round-trip {sembol}/{zd}: zaman sıfır toleranslı eşleşiyor",
+                        zaman_ok, "ts_event -> ms geri çevrimi milisaniyeye kadar birebir olmalı")
+
+                for sutun in ("acilis", "yuksek", "dusuk", "kapanis"):
+                    fark = (geri[sutun].to_numpy() - ornek[sutun].to_numpy())
+                    maks_fark = float(abs(fark).max()) if len(fark) else 0.0
+                    d.yaklasik(f"round-trip {sembol}/{zd}: {sutun} maks fark",
+                               maks_fark, 0.0, 1e-9,
+                               "price_precision=2 kayıpsız olmalı; fark sıfıra yakın")
+
+                fark_h = (geri["hacim"].to_numpy() - ornek["hacim"].to_numpy())
+                maks_fark_h = float(abs(fark_h).max()) if len(fark_h) else 0.0
+                d.yaklasik(f"round-trip {sembol}/{zd}: hacim maks fark",
+                           maks_fark_h, 0.0, 1e-8,
+                           "size_precision=8, gözlenen maks 6 ondalık haneyi kayıpsız kapsamalı")
+        finally:
+            import shutil
+            shutil.rmtree(ornek_yol_klasoru, ignore_errors=True)
+
+    # -- (d) CryptoPerpetual — kısıtlı vadeli genişletme (§3.6) --------------
+    # Enstrüman tanımının margin/funding alanlarının DOĞRU okunduğu: canlı
+    # doğrulanmış (2026-08-20, fapi exchangeInfo) hassasiyet/komisyon
+    # değerleriyle bire bir eşleşiyor mu, ve funding'in BİLEREK dışarıda
+    # bırakıldığı (bu NautilusTrader sürümünde alan yok) doğru mu.
+    inst_btc = nk.enstruman_vadeli("BTCUSDT")
+    inst_eth = nk.enstruman_vadeli("ETHUSDT")
+    d.esit("vadeli BTCUSDT: price_precision", inst_btc.price_precision, 2,
+           "GÖZLENEN veriden (canlı tickSize=0,10 DEĞİL — arşiv verisi cent "
+           "hizalı, tick zamanla genişlemiş olabilir; K6 bu farkı yakaladı)")
+    d.esit("vadeli ETHUSDT: price_precision", inst_eth.price_precision, 2,
+           "gözlenen veride cent hizalı")
+    d.esit("vadeli: size_precision (ikisi de)", inst_btc.size_precision, 3,
+           "canlı doğrulandı: stepSize=0,001 (BTCUSDT ve ETHUSDT aynı)")
+    d.yaklasik("vadeli: maker_fee", float(inst_btc.maker_fee), 0.0002, 1e-12,
+               "ölçüldü: measurements/14_maliyet_envanteri.json (Binance USDT-M VIP 0)")
+    d.yaklasik("vadeli: taker_fee", float(inst_btc.taker_fee), 0.0005, 1e-12,
+               "ölçüldü: measurements/14_maliyet_envanteri.json")
+    d.dogru("vadeli: linear (is_inverse=False)", inst_btc.is_inverse is False,
+            "USDT-M süresiz — margin/PNL USDT cinsinden, ters kontrat DEĞİL")
+    d.esit("vadeli: settlement_currency USDT", inst_btc.settlement_currency, USDT,
+           "linear kontratta uzlaşma para birimi teklif para birimiyle aynı olmalı")
+    d.dogru("vadeli: funding alanı bu sürümde YOK (bilerek dışarıda)",
+            not hasattr(inst_btc, "funding_rate"),
+            "K1/dürüstlük kaydı: funding maliyeti bu turda ÖLÇÜLMEDİ — "
+            "enstrüman tanımının kendisinde de alan yok, ayrı bir veri akışı "
+            "gerektirir. Rapora açıkça yazılmalı (reports/12_aile1_kisa_taraf.md).")
+    d.hata_verir("vadeli: tanımsız sembol RET",
+                 lambda: nk.enstruman_vadeli("SOLUSDT"), ValueError,
+                 "yalnızca BTCUSDT/ETHUSDT tanımlı — sessizce varsayılan üretilmez")
+
+    # Gerçek kanonik VADELİ veriyle round-trip (spot (c)'nin aynısı, piyasa="usdt_vadeli")
+    vadeli_kombinasyonlar = [
+        ("BTCUSDT", "1h", kok / "data/processed/binance/usdt_vadeli/BTCUSDT/1h.parquet"),
+        ("ETHUSDT", "1d", kok / "data/processed/binance/usdt_vadeli/ETHUSDT/1d.parquet"),
+    ]
+    for sembol, zd, yol in vadeli_kombinasyonlar:
+        if not yol.is_file():
+            d._ekle(f"vadeli round-trip {sembol}/{zd}: dosya mevcut", False,
+                    "dosya var", "dosya yok",
+                    "gerçek kanonik vadeli veri olmadan round-trip sınanamaz")
+            continue
+        orijinal = pq.read_table(yol).to_pandas()
+        n = 100
+        idx = sorted(set(list(range(0, min(n, len(orijinal))))
+                         + list(range(max(0, len(orijinal) - n), len(orijinal)))))
+        ornek = orijinal.iloc[idx].reset_index(drop=True)
+        klasor = kok / "measurements" / "_nautilus_koprusu_gecici_vadeli"
+        klasor.mkdir(parents=True, exist_ok=True)
+        ornek_yol = klasor / f"{sembol}_{zd}_vadeli_ornek.parquet"
+        try:
+            pq.write_table(pa.Table.from_pandas(ornek, preserve_index=False), ornek_yol)
+            barlar = nk.parquet_dosyasindan_barlar(ornek_yol, sembol, zd,
+                                                    piyasa="usdt_vadeli")
+            geri = nk.barlari_tabloya_cevir(barlar)
+            d.esit(f"vadeli round-trip {sembol}/{zd}: satır sayısı",
+                   len(geri), len(ornek), "her girdi satırı bir bar üretmeli")
+            if len(geri) == len(ornek):
+                for sutun in ("acilis", "yuksek", "dusuk", "kapanis"):
+                    fark = geri[sutun].to_numpy() - ornek[sutun].to_numpy()
+                    maks_fark = float(abs(fark).max()) if len(fark) else 0.0
+                    d.yaklasik(f"vadeli round-trip {sembol}/{zd}: {sutun} maks fark",
+                               maks_fark, 0.0, 1e-9,
+                               "vadeli enstrüman hassasiyeti kayıpsız olmalı")
+        finally:
+            import shutil
+            shutil.rmtree(klasor, ignore_errors=True)
+
+    return d
+
+
+# --------------------------------------------------------------------------
+# 15. Kalıcı durum zinciri — yapılandırma değişmezleri (TK-1)
+# --------------------------------------------------------------------------
+
+def test_kalicilik_yapilandirmasi(log, cfg) -> Dogrulayici:
+    """Memurai kalıcılık ayarları hâlâ TK-1'i karşılıyor mu?
+
+    Bu grup YIKICI DEĞİLDİR — hiçbir şey öldürmez, yalnızca yapılandırmanın
+    doğru kaldığını sınar; bu yüzden rutin kapıda her koşuda çalışabilir.
+    Asıl ani-ölüm kabul testi ayrı bir scripttedir ve yönetici hakkı ister:
+    `scripts/18_tk1_kurtarma_testi.py`.
+
+    Gerekçe (S17'nin dersi): kurulumun başarılı olması yapılandırmanın doğru
+    olduğu anlamına gelmiyordu — Memurai varsayılanı AOF'u KAPALI getirdi ve
+    servis kurtarma eylemi tanımsızdı. İkisi de elle açıldı; bu test onların
+    sessizce geri alınmasını yakalar.
+    """
+    d = Dogrulayici("kalicilik_yapilandirmasi", log)
+
+    cli = Path(r"C:\Program Files\Memurai\memurai-cli.exe")
+    if not cli.is_file():
+        # K1: "bulunamadı" sessizce geçilmez, açık bir KALDI olur.
+        d._ekle("memurai-cli bulundu", False, str(cli), "yok",
+                "kalıcılık zinciri kurulu olmadan TK-1 karşılanamaz")
+        return d
+    d.dogru("memurai-cli bulundu", True, "kalıcılık zincirinin istemcisi kurulu")
+
+    def _cli(*args: str) -> str:
+        r = subprocess.run([str(cli), *args], capture_output=True, timeout=15)
+        return r.stdout.decode("utf-8", errors="replace").strip()
+
+    d.esit("Memurai yanıt veriyor", _cli("PING"), "PONG",
+           "servis ayakta değilse durum kalıcılığı yok")
+
+    aof = _cli("CONFIG", "GET", "appendonly").splitlines()
+    d.esit("AOF açık (çalışan sunucu)", aof[-1] if aof else None, "yes",
+           "AOF kapalıysa ani ölümde son yazmalar diske hiç ulaşmaz")
+
+    # Çalışan ayar doğru ama conf dosyası yanlışsa, bir sonraki yeniden
+    # başlatmada SESSİZCE geri döner — CONFIG REWRITE bu makinede
+    # başarısız olmuştu, bu yüzden dosya ayrıca sınanır.
+    conf = Path(r"C:\Program Files\Memurai\memurai.conf")
+    if conf.is_file():
+        satirlar = conf.read_text(encoding="utf-8", errors="replace").splitlines()
+        d.dogru("AOF conf dosyasında da açık",
+                any(s.strip() == "appendonly yes" for s in satirlar),
+                "yeniden başlatma sonrası ayarın korunması için conf'ta da yazmalı")
+        d.yanlis("conf'ta 'appendonly no' KALMAMIŞ",
+                 any(s.strip() == "appendonly no" for s in satirlar),
+                 "eski satır duruyorsa hangisinin kazandığı belirsizdir")
+
+    kurtarma = subprocess.run(["sc.exe", "qfailure", "Memurai"],
+                              capture_output=True, timeout=15
+                              ).stdout.decode("utf-8", errors="replace")
+    d.dogru("servis kurtarma eylemi tanımlı", "RESTART" in kurtarma.upper(),
+            "tanımsızsa süreç öldüğünde servis ölü kalır; Automatic başlatma "
+            "yalnızca makine yeniden başlarken devreye girer")
+
+    return d
+
+
 def main() -> int:
     cfg = konfig.yukle()
     log = logging_setup.kur(cfg, SCRIPT_ADI)
@@ -841,6 +1121,8 @@ def main() -> int:
         ("manifest_journal", lambda: test_manifest_journal(log, cfg)),
         ("okuyucu", lambda: test_okuyucu(log, cfg)),
         ("saglik", lambda: test_saglik(log, cfg)),
+        ("nautilus_koprusu", lambda: test_nautilus_koprusu(log, kok)),
+        ("kalicilik_yapilandirmasi", lambda: test_kalicilik_yapilandirmasi(log, cfg)),
     ]:
         log.info("")
         log.info("--- %s ---", ad)

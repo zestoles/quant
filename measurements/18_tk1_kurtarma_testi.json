@@ -1,0 +1,84 @@
+{
+  "calistirildi_utc": "2026-08-20T08:26:37Z",
+  "kural": "TK-1 madde 6 — ölmeye dayanıklılık test edilir",
+  "kapsam_siniri": "Durum KALICILIĞI kanıtlanır. Borsa tarafıyla MUTABAKAT (reconciliation) kanıtlanmaz — canlı borsa bağlantısı gerektirir, Faz 5/6 kapsamındadır.",
+  "kurtarma_suresi_sn": 10.7,
+  "cache_geri_yuklendi": true,
+  "toplam_test": 9,
+  "gecen": 9,
+  "hepsi_gecti": true,
+  "testler": [
+    {
+      "modul": "tk1_kurtarma_zinciri",
+      "test": "AOF açık",
+      "gecti": true,
+      "beklenen": "yes",
+      "alinan": "yes",
+      "gerekce": "AOF kapalıysa ani ölümde son yazmalar diske hiç ulaşmaz"
+    },
+    {
+      "modul": "tk1_kurtarma_zinciri",
+      "test": "servis kurtarma eylemi tanımlı",
+      "gecti": true,
+      "beklenen": true,
+      "alinan": true,
+      "gerekce": "tanımlı değilse süreç öldüğünde servis ölü kalır (makine yeniden başlamadıkça Automatic başlatma devreye girmez)"
+    },
+    {
+      "modul": "tk1_kurtarma_zinciri",
+      "test": "otomatik kurtarma devreye girdi",
+      "gecti": true,
+      "beklenen": true,
+      "alinan": true,
+      "gerekce": "servis 90 sn içinde elle müdahale olmadan Running'e dönmeli"
+    },
+    {
+      "modul": "tk1_kurtarma_zinciri",
+      "test": "kurtarma süresi ölçüldü",
+      "gecti": true,
+      "beklenen": true,
+      "alinan": true,
+      "gerekce": "süre rapora yazılmalı; 'çalıştı' yeterli değil"
+    },
+    {
+      "modul": "tk1_kurtarma_zinciri",
+      "test": "AOF: bilinen anahtar ani ölümden sağ çıktı",
+      "gecti": true,
+      "beklenen": "tk1-kabul-degeri-20260820",
+      "alinan": "tk1-kabul-degeri-20260820",
+      "gerekce": "sert öldürmeden saniyeler önce yazılan değer birebir dönmeli"
+    },
+    {
+      "modul": "tk1_kurtarma_zinciri",
+      "test": "Cache: emir ani ölümden sonra geri yüklendi",
+      "gecti": true,
+      "beklenen": true,
+      "alinan": true,
+      "gerekce": "yeniden başlangıçta yerel emir durumu var olmalı — mutabakat bunun üzerine kurulur"
+    },
+    {
+      "modul": "tk1_kurtarma_zinciri",
+      "test": "Cache: client_order_id birebir",
+      "gecti": true,
+      "beklenen": "O-19700101-000000-001-001-1",
+      "alinan": "O-19700101-000000-001-001-1",
+      "gerekce": "kimlik değişmemeli"
+    },
+    {
+      "modul": "tk1_kurtarma_zinciri",
+      "test": "Cache: miktar birebir",
+      "gecti": true,
+      "beklenen": "0.00100000",
+      "alinan": "0.00100000",
+      "gerekce": "miktar hassasiyet kaybı olmadan dönmeli"
+    },
+    {
+      "modul": "tk1_kurtarma_zinciri",
+      "test": "Cache: yön birebir",
+      "gecti": true,
+      "beklenen": 1,
+      "alinan": 1,
+      "gerekce": "alış/satış yönü korunmalı"
+    }
+  ]
+}

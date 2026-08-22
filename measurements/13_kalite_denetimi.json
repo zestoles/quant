@@ -1,6 +1,6 @@
 {
-  "calistirildi_utc": "2026-08-19T15:21:01Z",
-  "kombinasyon_sayisi": 24,
+  "calistirildi_utc": "2026-08-21T00:06:21Z",
+  "kombinasyon_sayisi": 111,
   "esikler": {
     "sifir_hacim_min_mum": 3,
     "donmus_fiyat_min_mum": 5,
@@ -303,6 +303,834 @@
     "kucoin|spot|ETHUSDT"
   ],
   "kombinasyonlar": {
+    "binance|spot|AAVEUSDT|1d": {
+      "satir": 2135,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-10-15 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2135,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "697/2134",
+        "oran": 0.3266,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|AAVEUSDT|1h": {
+      "satir": 51218,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_AAVEUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-10-15 03:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 51237,
+      "kapsama_orani": 0.999629,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 10,
+      "eksik_mum_toplam": 19,
+      "eksik_mum_orani": 0.000371,
+      "en_uzun_bosluk_saat": 5.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 3,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "16759/51217",
+        "oran": 0.3272,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|ADAUSDT|1d": {
+      "satir": 3047,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2018-04-17 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 3047,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "1255/3046",
+        "oran": 0.412,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|ADAUSDT|1h": {
+      "satir": 73037,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_ADAUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2018-04-17 04:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 73124,
+      "kapsama_orani": 0.99881,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 25,
+      "eksik_mum_toplam": 87,
+      "eksik_mum_orani": 0.00119,
+      "en_uzun_bosluk_saat": 11.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 4,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "30475/73036",
+        "oran": 0.4173,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|ALGOUSDT|1d": {
+      "satir": 2616,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-06-22 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2616,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "1052/2615",
+        "oran": 0.4023,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|ALGOUSDT|1h": {
+      "satir": 62741,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_ALGOUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_ALGOUSDT_1h__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2019-06-22 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 62784,
+      "kapsama_orani": 0.999315,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 18,
+      "eksik_mum_toplam": 43,
+      "eksik_mum_orani": 0.000685,
+      "en_uzun_bosluk_saat": 9.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 3,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 2,
+      "en_uzun_donmus_blok_mum": 6,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "26297/62740",
+        "oran": 0.4191,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|ARBUSDT|1d": {
+      "satir": 1246,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2023-03-23 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 1246,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "581/1245",
+        "oran": 0.4667,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|ARBUSDT|1h": {
+      "satir": 29888,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_ARBUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2023-03-23 15:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 29889,
+      "kapsama_orani": 0.999967,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 1,
+      "eksik_mum_toplam": 1,
+      "eksik_mum_orani": 3.3e-05,
+      "en_uzun_bosluk_saat": 2.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 1,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "12983/29887",
+        "oran": 0.4344,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|ATOMUSDT|1d": {
+      "satir": 2670,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-04-29 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2670,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "916/2669",
+        "oran": 0.3432,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|ATOMUSDT|1h": {
+      "satir": 64023,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_ATOMUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-04-29 04:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 64076,
+      "kapsama_orani": 0.999173,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 19,
+      "eksik_mum_toplam": 53,
+      "eksik_mum_orani": 0.000827,
+      "en_uzun_bosluk_saat": 11.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 4,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "21286/64022",
+        "oran": 0.3325,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|AVAXUSDT|1d": {
+      "satir": 2158,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-09-22 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2158,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "934/2157",
+        "oran": 0.433,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|AVAXUSDT|1h": {
+      "satir": 51767,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_AVAXUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-09-22 06:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 51786,
+      "kapsama_orani": 0.999633,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 10,
+      "eksik_mum_toplam": 19,
+      "eksik_mum_orani": 0.000367,
+      "en_uzun_bosluk_saat": 5.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 3,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "23592/51766",
+        "oran": 0.4557,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|AXSUSDT|1d": {
+      "satir": 2116,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": "measurements\\kalite_dokumleri\\binance_spot_AXSUSDT_1d__tekrarlanan.csv",
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-11-04 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2115,
+      "kapsama_orani": 1.000473,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 2,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "818/2115",
+        "oran": 0.3868,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|AXSUSDT|1h": {
+      "satir": 50728,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_AXSUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_AXSUSDT_1h__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2020-11-04 13:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 50747,
+      "kapsama_orani": 0.999626,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 10,
+      "eksik_mum_toplam": 19,
+      "eksik_mum_orani": 0.000374,
+      "en_uzun_bosluk_saat": 5.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 3,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 1,
+      "en_uzun_donmus_blok_mum": 5,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "19344/50727",
+        "oran": 0.3813,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|BCHUSDT|1d": {
+      "satir": 2457,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-11-28 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2457,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "959/2456",
+        "oran": 0.3905,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|BCHUSDT|1h": {
+      "satir": 58927,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_BCHUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-11-28 10:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 58958,
+      "kapsama_orani": 0.999474,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 15,
+      "eksik_mum_toplam": 31,
+      "eksik_mum_orani": 0.000526,
+      "en_uzun_bosluk_saat": 6.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 3,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "24103/58926",
+        "oran": 0.409,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|BNBUSDT|1d": {
+      "satir": 3209,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2017-11-06 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 3209,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "1345/3208",
+        "oran": 0.4193,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|BNBUSDT|1h": {
+      "satir": 76893,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_BNBUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2017-11-06 03:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 77013,
+      "kapsama_orani": 0.998442,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 43,
+      "bosluk_sayisi": 27,
+      "eksik_mum_toplam": 120,
+      "eksik_mum_orani": 0.001558,
+      "en_uzun_bosluk_saat": 33.471,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 5,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "31168/76892",
+        "oran": 0.4053,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
     "binance|spot|BTCUSDT|1d": {
       "satir": 3288,
       "dokumler": {
@@ -395,6 +1223,650 @@
       "geri_doldurulmus_satir": 0,
       "kaynak_checksum_dogrulandi": true
     },
+    "binance|spot|BUSDUSDT|1d": {
+      "satir": 1548,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_BUSDUSDT_1d__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2019-09-20 00:00:00+00:00",
+      "fiili_son_utc": "2023-12-15 00:00:00+00:00",
+      "beklenen_mum": 1548,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 1,
+      "en_uzun_donmus_blok_mum": 7,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "878/1547",
+        "oran": 0.5676,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|BUSDUSDT|1h": {
+      "satir": 37090,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_BUSDUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_BUSDUSDT_1h__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2019-09-20 08:00:00+00:00",
+      "fiili_son_utc": "2023-12-15 04:00:00+00:00",
+      "beklenen_mum": 37125,
+      "kapsama_orani": 0.999057,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 17,
+      "eksik_mum_toplam": 35,
+      "eksik_mum_orani": 0.000943,
+      "en_uzun_bosluk_saat": 6.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 37,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 338,
+      "en_uzun_donmus_blok_mum": 28,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "21128/37089",
+        "oran": 0.5697,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|CHZUSDT|1d": {
+      "satir": 2540,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-09-06 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2540,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "911/2539",
+        "oran": 0.3588,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|CHZUSDT|1h": {
+      "satir": 60921,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_CHZUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_CHZUSDT_1h__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2019-09-06 04:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 60956,
+      "kapsama_orani": 0.999426,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 17,
+      "eksik_mum_toplam": 35,
+      "eksik_mum_orani": 0.000574,
+      "en_uzun_bosluk_saat": 6.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 12,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 1,
+      "en_uzun_donmus_blok_mum": 7,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "22795/60920",
+        "oran": 0.3742,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|DASHUSDT|1d": {
+      "satir": 2702,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-03-28 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2702,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "772/2701",
+        "oran": 0.2858,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|DASHUSDT|1h": {
+      "satir": 64791,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_DASHUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-03-28 04:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 64844,
+      "kapsama_orani": 0.999183,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 19,
+      "eksik_mum_toplam": 53,
+      "eksik_mum_orani": 0.000817,
+      "en_uzun_bosluk_saat": 11.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 4,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "19790/64790",
+        "oran": 0.3054,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|DOGEUSDT|1d": {
+      "satir": 2603,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-07-05 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2603,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "995/2602",
+        "oran": 0.3824,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|DOGEUSDT|1h": {
+      "satir": 62417,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_DOGEUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-07-05 12:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 62460,
+      "kapsama_orani": 0.999312,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 18,
+      "eksik_mum_toplam": 43,
+      "eksik_mum_orani": 0.000688,
+      "en_uzun_bosluk_saat": 9.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 3,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "24558/62416",
+        "oran": 0.3935,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|ENJUSDT|1d": {
+      "satir": 2681,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-04-18 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2681,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "849/2680",
+        "oran": 0.3168,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|ENJUSDT|1h": {
+      "satir": 64287,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_ENJUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-04-18 04:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 64340,
+      "kapsama_orani": 0.999176,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 19,
+      "eksik_mum_toplam": 53,
+      "eksik_mum_orani": 0.000824,
+      "en_uzun_bosluk_saat": 11.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 5,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "20670/64286",
+        "oran": 0.3215,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|EOSUSDT|1d": {
+      "satir": 2556,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2018-05-28 00:00:00+00:00",
+      "fiili_son_utc": "2025-05-26 00:00:00+00:00",
+      "beklenen_mum": 2556,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "821/2555",
+        "oran": 0.3213,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|EOSUSDT|1h": {
+      "satir": 61231,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_EOSUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_EOSUSDT_1h__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2018-05-28 05:00:00+00:00",
+      "fiili_son_utc": "2025-05-26 02:00:00+00:00",
+      "beklenen_mum": 61318,
+      "kapsama_orani": 0.998581,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 25,
+      "eksik_mum_toplam": 87,
+      "eksik_mum_orani": 0.001419,
+      "en_uzun_bosluk_saat": 11.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 4,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 2,
+      "en_uzun_donmus_blok_mum": 6,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "19612/61230",
+        "oran": 0.3203,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|ETCUSDT|1d": {
+      "satir": 2991,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2018-06-12 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2991,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "1062/2990",
+        "oran": 0.3552,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|ETCUSDT|1h": {
+      "satir": 71705,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_ETCUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": "measurements\\kalite_dokumleri\\binance_spot_ETCUSDT_1h__sifir_hacim.csv",
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_ETCUSDT_1h__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2018-06-12 02:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 71782,
+      "kapsama_orani": 0.998927,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 24,
+      "eksik_mum_toplam": 77,
+      "eksik_mum_orani": 0.001073,
+      "en_uzun_bosluk_saat": 11.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 15,
+      "sifir_hacim_blok": 1,
+      "donmus_fiyat_blok": 1,
+      "en_uzun_donmus_blok_mum": 10,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "26485/71704",
+        "oran": 0.3694,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
     "binance|spot|ETHUSDT|1d": {
       "satir": 3288,
       "dokumler": {
@@ -482,6 +1954,2352 @@
       "beklenen_davranis": {
         "kapanis_n_esittir_acilis_n1": "31773/78780",
         "oran": 0.4033,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|FILUSDT|1d": {
+      "satir": 2135,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-10-15 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2135,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "973/2134",
+        "oran": 0.456,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|FILUSDT|1h": {
+      "satir": 51204,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_FILUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_FILUSDT_1h__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2020-10-15 17:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 51223,
+      "kapsama_orani": 0.999629,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 10,
+      "eksik_mum_toplam": 19,
+      "eksik_mum_orani": 0.000371,
+      "en_uzun_bosluk_saat": 5.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 3,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 3,
+      "en_uzun_donmus_blok_mum": 5,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "22439/51203",
+        "oran": 0.4382,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|FTMUSDT|1d": {
+      "satir": 2044,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-06-11 00:00:00+00:00",
+      "fiili_son_utc": "2025-01-13 00:00:00+00:00",
+      "beklenen_mum": 2044,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "661/2043",
+        "oran": 0.3235,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|FTMUSDT|1h": {
+      "satir": 48988,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_FTMUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-06-11 04:00:00+00:00",
+      "fiili_son_utc": "2025-01-13 02:00:00+00:00",
+      "beklenen_mum": 49031,
+      "kapsama_orani": 0.999123,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 18,
+      "eksik_mum_toplam": 43,
+      "eksik_mum_orani": 0.000877,
+      "en_uzun_bosluk_saat": 9.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 13,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "16007/48987",
+        "oran": 0.3268,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|FTTUSDT|1d": {
+      "satir": 2125,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_FTTUSDT_1d__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-12-20 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2435,
+      "kapsama_orani": 0.87269,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 1,
+      "eksik_mum_toplam": 310,
+      "eksik_mum_orani": 0.12731,
+      "en_uzun_bosluk_saat": 7464.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "476/2124",
+        "oran": 0.2241,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|FTTUSDT|1h": {
+      "satir": 50940,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_FTTUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": "measurements\\kalite_dokumleri\\binance_spot_FTTUSDT_1h__sifir_hacim.csv",
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_FTTUSDT_1h__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2019-12-20 03:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 58437,
+      "kapsama_orani": 0.871708,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 15,
+      "eksik_mum_toplam": 7497,
+      "eksik_mum_orani": 0.128292,
+      "en_uzun_bosluk_saat": 7468.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 64,
+      "sifir_hacim_blok": 1,
+      "donmus_fiyat_blok": 2,
+      "en_uzun_donmus_blok_mum": 5,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "12064/50939",
+        "oran": 0.2368,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|IOTAUSDT|1d": {
+      "satir": 3003,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2018-05-31 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 3003,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "1015/3002",
+        "oran": 0.3381,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|IOTAUSDT|1h": {
+      "satir": 71976,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_IOTAUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_IOTAUSDT_1h__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2018-05-31 09:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 72063,
+      "kapsama_orani": 0.998793,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 25,
+      "eksik_mum_toplam": 87,
+      "eksik_mum_orani": 0.001207,
+      "en_uzun_bosluk_saat": 11.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 4,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 2,
+      "en_uzun_donmus_blok_mum": 7,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "24792/71975",
+        "oran": 0.3445,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|LINKUSDT|1d": {
+      "satir": 2773,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-01-16 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2773,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "986/2772",
+        "oran": 0.3557,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|LINKUSDT|1h": {
+      "satir": 66483,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_LINKUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_LINKUSDT_1h__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2019-01-16 10:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 66542,
+      "kapsama_orani": 0.999113,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 20,
+      "eksik_mum_toplam": 59,
+      "eksik_mum_orani": 0.000887,
+      "en_uzun_bosluk_saat": 11.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 5,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 1,
+      "en_uzun_donmus_blok_mum": 5,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "24102/66482",
+        "oran": 0.3625,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|LTCUSDT|1d": {
+      "satir": 3172,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2017-12-13 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 3172,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "1327/3171",
+        "oran": 0.4185,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|LTCUSDT|1h": {
+      "satir": 76005,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_LTCUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2017-12-13 03:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 76125,
+      "kapsama_orani": 0.998424,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 43,
+      "bosluk_sayisi": 27,
+      "eksik_mum_toplam": 120,
+      "eksik_mum_orani": 0.001576,
+      "en_uzun_bosluk_saat": 33.471,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 4,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "31656/76004",
+        "oran": 0.4165,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|LUNAUSDT|1d": {
+      "satir": 2173,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_LUNAUSDT_1d__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-08-21 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2190,
+      "kapsama_orani": 0.992237,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 1,
+      "eksik_mum_toplam": 17,
+      "eksik_mum_orani": 0.007763,
+      "en_uzun_bosluk_saat": 432.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "676/2172",
+        "oran": 0.3112,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|LUNAUSDT|1h": {
+      "satir": 52094,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_LUNAUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_LUNAUSDT_1h__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2020-08-21 10:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 52550,
+      "kapsama_orani": 0.991323,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 11,
+      "eksik_mum_toplam": 456,
+      "eksik_mum_orani": 0.008677,
+      "en_uzun_bosluk_saat": 438.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 3,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 2,
+      "en_uzun_donmus_blok_mum": 5,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "16605/52093",
+        "oran": 0.3188,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 15093,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|MANAUSDT|1d": {
+      "satir": 2205,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-08-06 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2205,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "657/2204",
+        "oran": 0.2981,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|MANAUSDT|1h": {
+      "satir": 52891,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_MANAUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-08-06 10:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 52910,
+      "kapsama_orani": 0.999641,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 10,
+      "eksik_mum_toplam": 19,
+      "eksik_mum_orani": 0.000359,
+      "en_uzun_bosluk_saat": 5.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 3,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "15823/52890",
+        "oran": 0.2992,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|NEARUSDT|1d": {
+      "satir": 2136,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-10-14 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2136,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "895/2135",
+        "oran": 0.4192,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|NEARUSDT|1h": {
+      "satir": 51240,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_NEARUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-10-14 05:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 51259,
+      "kapsama_orani": 0.999629,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 10,
+      "eksik_mum_toplam": 19,
+      "eksik_mum_orani": 0.000371,
+      "en_uzun_bosluk_saat": 5.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 3,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "21285/51239",
+        "oran": 0.4154,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|NEOUSDT|1d": {
+      "satir": 3195,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2017-11-20 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 3195,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "1102/3194",
+        "oran": 0.345,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|NEOUSDT|1h": {
+      "satir": 76557,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_NEOUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_NEOUSDT_1h__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2017-11-20 03:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 76677,
+      "kapsama_orani": 0.998435,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 43,
+      "bosluk_sayisi": 27,
+      "eksik_mum_toplam": 120,
+      "eksik_mum_orani": 0.001565,
+      "en_uzun_bosluk_saat": 33.471,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 6,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 1,
+      "en_uzun_donmus_blok_mum": 5,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "27258/76556",
+        "oran": 0.3561,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|ONTUSDT|1d": {
+      "satir": 2995,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2018-06-08 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2995,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "853/2994",
+        "oran": 0.2849,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|ONTUSDT|1h": {
+      "satir": 71796,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_ONTUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": "measurements\\kalite_dokumleri\\binance_spot_ONTUSDT_1h__sifir_hacim.csv",
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_ONTUSDT_1h__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2018-06-08 07:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 71873,
+      "kapsama_orani": 0.998929,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 24,
+      "eksik_mum_toplam": 77,
+      "eksik_mum_orani": 0.001071,
+      "en_uzun_bosluk_saat": 11.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 14,
+      "sifir_hacim_blok": 1,
+      "donmus_fiyat_blok": 1,
+      "en_uzun_donmus_blok_mum": 10,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "21345/71795",
+        "oran": 0.2973,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|QTUMUSDT|1d": {
+      "satir": 3076,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2018-03-19 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 3076,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "879/3075",
+        "oran": 0.2859,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|QTUMUSDT|1h": {
+      "satir": 73729,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_QTUMUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2018-03-19 08:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 73816,
+      "kapsama_orani": 0.998821,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 25,
+      "eksik_mum_toplam": 87,
+      "eksik_mum_orani": 0.001179,
+      "en_uzun_bosluk_saat": 11.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 6,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "21364/73728",
+        "oran": 0.2898,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|SANDUSDT|1d": {
+      "satir": 2197,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-08-14 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2197,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "686/2196",
+        "oran": 0.3124,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|SANDUSDT|1h": {
+      "satir": 52696,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_SANDUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-08-14 13:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 52715,
+      "kapsama_orani": 0.99964,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 10,
+      "eksik_mum_toplam": 19,
+      "eksik_mum_orani": 0.00036,
+      "en_uzun_bosluk_saat": 5.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 3,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "16567/52695",
+        "oran": 0.3144,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|SOLUSDT|1d": {
+      "satir": 2200,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-08-11 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2200,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "918/2199",
+        "oran": 0.4175,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|SOLUSDT|1h": {
+      "satir": 52775,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_SOLUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-08-11 06:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 52794,
+      "kapsama_orani": 0.99964,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 10,
+      "eksik_mum_toplam": 19,
+      "eksik_mum_orani": 0.00036,
+      "en_uzun_bosluk_saat": 5.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 3,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "23255/52774",
+        "oran": 0.4407,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|SRMUSDT|1d": {
+      "satir": 840,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-08-11 00:00:00+00:00",
+      "fiili_son_utc": "2022-11-28 00:00:00+00:00",
+      "beklenen_mum": 840,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "231/839",
+        "oran": 0.2753,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|SRMUSDT|1h": {
+      "satir": 20108,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_SRMUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-08-11 13:00:00+00:00",
+      "fiili_son_utc": "2022-11-28 02:00:00+00:00",
+      "beklenen_mum": 20126,
+      "kapsama_orani": 0.999106,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 9,
+      "eksik_mum_toplam": 18,
+      "eksik_mum_orani": 0.000894,
+      "en_uzun_bosluk_saat": 5.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 2,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "5351/20107",
+        "oran": 0.2661,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|THETAUSDT|1d": {
+      "satir": 2689,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-04-10 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2689,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "1071/2688",
+        "oran": 0.3984,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|THETAUSDT|1h": {
+      "satir": 64479,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_THETAUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_THETAUSDT_1h__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2019-04-10 04:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 64532,
+      "kapsama_orani": 0.999179,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 19,
+      "eksik_mum_toplam": 53,
+      "eksik_mum_orani": 0.000821,
+      "en_uzun_bosluk_saat": 11.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 10,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 12,
+      "en_uzun_donmus_blok_mum": 7,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "27077/64478",
+        "oran": 0.4199,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|TRXUSDT|1d": {
+      "satir": 2992,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2018-06-11 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2992,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "1409/2991",
+        "oran": 0.4711,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|TRXUSDT|1h": {
+      "satir": 71710,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_TRXUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2018-06-11 11:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 71797,
+      "kapsama_orani": 0.998788,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 25,
+      "eksik_mum_toplam": 87,
+      "eksik_mum_orani": 0.001212,
+      "en_uzun_bosluk_saat": 11.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 4,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "35946/71709",
+        "oran": 0.5013,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|UNIUSDT|1d": {
+      "satir": 2163,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-09-17 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2163,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "759/2162",
+        "oran": 0.3511,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|UNIUSDT|1h": {
+      "satir": 51890,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_UNIUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-09-17 03:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 51909,
+      "kapsama_orani": 0.999634,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 10,
+      "eksik_mum_toplam": 19,
+      "eksik_mum_orani": 0.000366,
+      "en_uzun_bosluk_saat": 5.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 3,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "18391/51889",
+        "oran": 0.3544,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|USTUSDT|1d": {
+      "satir": 141,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2021-12-24 00:00:00+00:00",
+      "fiili_son_utc": "2022-05-13 00:00:00+00:00",
+      "beklenen_mum": 141,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "68/140",
+        "oran": 0.4857,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|USTUSDT|1h": {
+      "satir": 3353,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_USTUSDT_1h__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2021-12-24 08:00:00+00:00",
+      "fiili_son_utc": "2022-05-13 00:00:00+00:00",
+      "beklenen_mum": 3353,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 10,
+      "en_uzun_donmus_blok_mum": 15,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "1882/3352",
+        "oran": 0.5615,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|VETUSDT|1d": {
+      "satir": 2948,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2018-07-25 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2948,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "1061/2947",
+        "oran": 0.36,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|VETUSDT|1h": {
+      "satir": 70679,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_VETUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2018-07-25 04:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 70748,
+      "kapsama_orani": 0.999025,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 22,
+      "eksik_mum_toplam": 69,
+      "eksik_mum_orani": 0.000975,
+      "en_uzun_bosluk_saat": 11.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 4,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "25335/70678",
+        "oran": 0.3585,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|XLMUSDT|1d": {
+      "satir": 3003,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2018-05-31 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 3003,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "1133/3002",
+        "oran": 0.3774,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|XLMUSDT|1h": {
+      "satir": 71976,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_XLMUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_XLMUSDT_1h__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2018-05-31 09:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 72063,
+      "kapsama_orani": 0.998793,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 25,
+      "eksik_mum_toplam": 87,
+      "eksik_mum_orani": 0.001207,
+      "en_uzun_bosluk_saat": 11.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 4,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 1,
+      "en_uzun_donmus_blok_mum": 7,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "28975/71975",
+        "oran": 0.4026,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|XMRUSDT|1d": {
+      "satir": 1804,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-03-15 00:00:00+00:00",
+      "fiili_son_utc": "2024-02-20 00:00:00+00:00",
+      "beklenen_mum": 1804,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "605/1803",
+        "oran": 0.3356,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|XMRUSDT|1h": {
+      "satir": 43218,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_XMRUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-03-15 04:00:00+00:00",
+      "fiili_son_utc": "2024-02-20 02:00:00+00:00",
+      "beklenen_mum": 43271,
+      "kapsama_orani": 0.998775,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 19,
+      "eksik_mum_toplam": 53,
+      "eksik_mum_orani": 0.001225,
+      "en_uzun_bosluk_saat": 11.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 5,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "15695/43217",
+        "oran": 0.3632,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|XRPUSDT|1d": {
+      "satir": 3030,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2018-05-04 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 3030,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "1214/3029",
+        "oran": 0.4008,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|XRPUSDT|1h": {
+      "satir": 72625,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_XRPUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2018-05-04 08:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 72712,
+      "kapsama_orani": 0.998803,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 25,
+      "eksik_mum_toplam": 87,
+      "eksik_mum_orani": 0.001197,
+      "en_uzun_bosluk_saat": 11.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 4,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "30286/72624",
+        "oran": 0.417,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|XTZUSDT|1d": {
+      "satir": 2522,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-09-24 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2522,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "891/2521",
+        "oran": 0.3534,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|XTZUSDT|1h": {
+      "satir": 60482,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_XTZUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_XTZUSDT_1h__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2019-09-24 11:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 60517,
+      "kapsama_orani": 0.999422,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 17,
+      "eksik_mum_toplam": 35,
+      "eksik_mum_orani": 0.000578,
+      "en_uzun_bosluk_saat": 6.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 6,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 1,
+      "en_uzun_donmus_blok_mum": 5,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "21387/60481",
+        "oran": 0.3536,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|ZECUSDT|1d": {
+      "satir": 2709,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2019-03-21 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2709,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "812/2708",
+        "oran": 0.2999,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|spot|ZECUSDT|1h": {
+      "satir": 64959,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_spot_ZECUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": "measurements\\kalite_dokumleri\\binance_spot_ZECUSDT_1h__donmus_fiyat.csv"
+      },
+      "fiili_ilk_utc": "2019-03-21 04:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 65012,
+      "kapsama_orani": 0.999185,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 19,
+      "eksik_mum_toplam": 53,
+      "eksik_mum_orani": 0.000815,
+      "en_uzun_bosluk_saat": 11.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 4,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 1,
+      "en_uzun_donmus_blok_mum": 5,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "21109/64958",
+        "oran": 0.325,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|usdt_vadeli|BNBUSDT|1h": {
+      "satir": 57184,
+      "dokumler": {
+        "eksik_mumlar": null,
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-02-10 08:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 57184,
+      "kapsama_orani": 1.0,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 0,
+      "eksik_mum_toplam": 0,
+      "eksik_mum_orani": 0.0,
+      "en_uzun_bosluk_saat": 0.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 1,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "23833/57183",
+        "oran": 0.4168,
         "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
       },
       "geri_doldurulmus_satir": 0,
@@ -666,6 +4484,190 @@
       "beklenen_davranis": {
         "kapanis_n_esittir_acilis_n1": "26633/58103",
         "oran": 0.4584,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|usdt_vadeli|SOLUSDT|1d": {
+      "satir": 2161,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_usdt_vadeli_SOLUSDT_1d__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-09-14 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2166,
+      "kapsama_orani": 0.997692,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 2,
+      "eksik_mum_toplam": 5,
+      "eksik_mum_orani": 0.002308,
+      "en_uzun_bosluk_saat": 96.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "827/2160",
+        "oran": 0.3829,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|usdt_vadeli|SOLUSDT|1h": {
+      "satir": 51857,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_usdt_vadeli_SOLUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-09-14 07:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 51977,
+      "kapsama_orani": 0.997691,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 2,
+      "eksik_mum_toplam": 120,
+      "eksik_mum_orani": 0.002309,
+      "en_uzun_bosluk_saat": 73.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 1,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "20033/51856",
+        "oran": 0.3863,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|usdt_vadeli|XRPUSDT|1d": {
+      "satir": 2413,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_usdt_vadeli_XRPUSDT_1d__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-01-06 00:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 00:00:00+00:00",
+      "beklenen_mum": 2418,
+      "kapsama_orani": 0.997932,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 2,
+      "eksik_mum_toplam": 5,
+      "eksik_mum_orani": 0.002068,
+      "en_uzun_bosluk_saat": 96.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 0,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "1260/2412",
+        "oran": 0.5224,
+        "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
+      },
+      "geri_doldurulmus_satir": 0,
+      "kaynak_checksum_dogrulandi": true
+    },
+    "binance|usdt_vadeli|XRPUSDT|1h": {
+      "satir": 57904,
+      "dokumler": {
+        "eksik_mumlar": "measurements\\kalite_dokumleri\\binance_usdt_vadeli_XRPUSDT_1h__eksik_mumlar.csv",
+        "tekrarlanan": null,
+        "mantiksiz": null,
+        "sifir_hacim": null,
+        "donmus_fiyat": null
+      },
+      "fiili_ilk_utc": "2020-01-06 08:00:00+00:00",
+      "fiili_son_utc": "2026-08-19 23:00:00+00:00",
+      "beklenen_mum": 58024,
+      "kapsama_orani": 0.997932,
+      "utc_tutarli": {
+        "dtype": "datetime64[ms, UTC]",
+        "saat_dilimi": "UTC",
+        "ms_sutunuyla_tutarli": true
+      },
+      "mum_siniri_hizasiz": 0,
+      "bosluk_sayisi": 2,
+      "eksik_mum_toplam": 120,
+      "eksik_mum_orani": 0.002068,
+      "en_uzun_bosluk_saat": 73.0,
+      "tekrarlanan_zaman_damgasi_satir": 0,
+      "mantiksiz_deger_sayimi": {
+        "yuksek_dusukten_kucuk": 0,
+        "acilis_aralik_disi": 0,
+        "kapanis_aralik_disi": 0,
+        "fiyat_sifir_veya_negatif": 0,
+        "hacim_negatif": 0,
+        "fiyat_nan": 0,
+        "hacim_nan": 0
+      },
+      "mantiksiz_satir_toplam": 0,
+      "sifir_hacim_mum": 1,
+      "sifir_hacim_blok": 0,
+      "donmus_fiyat_blok": 0,
+      "en_uzun_donmus_blok_mum": 0,
+      "beklenen_davranis": {
+        "kapanis_n_esittir_acilis_n1": "29830/57903",
+        "oran": 0.5152,
         "not": "BEKLENEN DAVRANIŞ — bozukluk DEĞİL. Gerçek borsa mumlarında bir mumun açılışı önceki mumun kapanışına eşit olmak zorunda değildir. Ölçülüyor ama sorun olarak işaretlenmiyor."
       },
       "geri_doldurulmus_satir": 0,

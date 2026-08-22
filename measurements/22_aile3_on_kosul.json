@@ -1,0 +1,233 @@
+{
+  "calistirildi_utc": "2026-08-20T12:49:49Z",
+  "ozet": {
+    "kombinasyon_sayisi": 24,
+    "korelasyon_medyan": 0.37705666759846135,
+    "korelasyon_min": 0.1283442716944524,
+    "korelasyon_maks": 0.5966072555626962,
+    "mutlak_korelasyon_medyan": 0.37705666759846135,
+    "mutabakat_medyan": 0.37448529404789616,
+    "mutabakat_min": 0.25827312231621713,
+    "mutabakat_maks": 0.4844910441240716,
+    "mutabakatin_bagimsizliktan_sapmasi": 0.12551470595210384,
+    "okuma": "KISMEN ÖRTÜŞÜYOR — bağımsızlık sınırlı"
+  },
+  "kombinasyonlar": [
+    {
+      "veri": "BTCUSDT~ETHUSDT|1h",
+      "koint_pencere": 750,
+      "koint_yeniden_tahmin": 250,
+      "momentum_penceresi": 168,
+      "bar": 78032,
+      "korelasyon": 0.4222043948345532,
+      "mutabakat_orani": 0.3054131638302235
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1h",
+      "koint_pencere": 750,
+      "koint_yeniden_tahmin": 250,
+      "momentum_penceresi": 720,
+      "bar": 78032,
+      "korelasyon": 0.444280943456737,
+      "mutabakat_orani": 0.2608160754562231
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1h",
+      "koint_pencere": 750,
+      "koint_yeniden_tahmin": 250,
+      "momentum_penceresi": 2160,
+      "bar": 76621,
+      "korelasyon": 0.18747844527243604,
+      "mutabakat_orani": 0.4253142088983438
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1h",
+      "koint_pencere": 750,
+      "koint_yeniden_tahmin": 250,
+      "momentum_penceresi": 4320,
+      "bar": 74461,
+      "korelasyon": 0.1617160047890261,
+      "mutabakat_orani": 0.37141590899934196
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1h",
+      "koint_pencere": 1000,
+      "koint_yeniden_tahmin": 250,
+      "momentum_penceresi": 168,
+      "bar": 77782,
+      "korelasyon": 0.4037277502124175,
+      "mutabakat_orani": 0.3274665089609421
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1h",
+      "koint_pencere": 1000,
+      "koint_yeniden_tahmin": 250,
+      "momentum_penceresi": 720,
+      "bar": 77782,
+      "korelasyon": 0.4687488654112603,
+      "mutabakat_orani": 0.25827312231621713
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1h",
+      "koint_pencere": 1000,
+      "koint_yeniden_tahmin": 250,
+      "momentum_penceresi": 2160,
+      "bar": 76621,
+      "korelasyon": 0.21510087416209944,
+      "mutabakat_orani": 0.4097571161952989
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1h",
+      "koint_pencere": 1000,
+      "koint_yeniden_tahmin": 250,
+      "momentum_penceresi": 4320,
+      "bar": 74461,
+      "korelasyon": 0.179221182589331,
+      "mutabakat_orani": 0.3587918507675159
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1h",
+      "koint_pencere": 500,
+      "koint_yeniden_tahmin": 50,
+      "momentum_penceresi": 168,
+      "bar": 78282,
+      "korelasyon": 0.4529412827378569,
+      "mutabakat_orani": 0.26528448430035
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1h",
+      "koint_pencere": 500,
+      "koint_yeniden_tahmin": 50,
+      "momentum_penceresi": 720,
+      "bar": 78061,
+      "korelasyon": 0.35738794470374136,
+      "mutabakat_orani": 0.32010863299214715
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1h",
+      "koint_pencere": 500,
+      "koint_yeniden_tahmin": 50,
+      "momentum_penceresi": 2160,
+      "bar": 76621,
+      "korelasyon": 0.15833947615753688,
+      "mutabakat_orani": 0.4256013364482322
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1h",
+      "koint_pencere": 500,
+      "koint_yeniden_tahmin": 50,
+      "momentum_penceresi": 4320,
+      "bar": 74461,
+      "korelasyon": 0.1283442716944524,
+      "mutabakat_orani": 0.4027746068411652
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1d",
+      "koint_pencere": 750,
+      "koint_yeniden_tahmin": 250,
+      "momentum_penceresi": 30,
+      "bar": 2539,
+      "korelasyon": 0.26414172654212004,
+      "mutabakat_orani": 0.4107916502560063
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1d",
+      "koint_pencere": 750,
+      "koint_yeniden_tahmin": 250,
+      "momentum_penceresi": 60,
+      "bar": 2539,
+      "korelasyon": 0.39672539049318134,
+      "mutabakat_orani": 0.3954312721543915
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1d",
+      "koint_pencere": 750,
+      "koint_yeniden_tahmin": 250,
+      "momentum_penceresi": 90,
+      "bar": 2539,
+      "korelasyon": 0.49201465390808397,
+      "mutabakat_orani": 0.3966128397006696
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1d",
+      "koint_pencere": 750,
+      "koint_yeniden_tahmin": 250,
+      "momentum_penceresi": 180,
+      "bar": 2539,
+      "korelasyon": 0.5966072555626962,
+      "mutabakat_orani": 0.37022449783379285
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1d",
+      "koint_pencere": 1000,
+      "koint_yeniden_tahmin": 250,
+      "momentum_penceresi": 30,
+      "bar": 2289,
+      "korelasyon": 0.18651081133886982,
+      "mutabakat_orani": 0.47619047619047616
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1d",
+      "koint_pencere": 1000,
+      "koint_yeniden_tahmin": 250,
+      "momentum_penceresi": 60,
+      "bar": 2289,
+      "korelasyon": 0.2724224448449342,
+      "mutabakat_orani": 0.4844910441240716
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1d",
+      "koint_pencere": 1000,
+      "koint_yeniden_tahmin": 250,
+      "momentum_penceresi": 90,
+      "bar": 2289,
+      "korelasyon": 0.3428194891189209,
+      "mutabakat_orani": 0.47182175622542594
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1d",
+      "koint_pencere": 1000,
+      "koint_yeniden_tahmin": 250,
+      "momentum_penceresi": 180,
+      "bar": 2289,
+      "korelasyon": 0.4274758146497039,
+      "mutabakat_orani": 0.46788990825688076
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1d",
+      "koint_pencere": 500,
+      "koint_yeniden_tahmin": 50,
+      "momentum_penceresi": 30,
+      "bar": 2789,
+      "korelasyon": 0.347711580390857,
+      "mutabakat_orani": 0.37755467909645035
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1d",
+      "koint_pencere": 500,
+      "koint_yeniden_tahmin": 50,
+      "momentum_penceresi": 60,
+      "bar": 2789,
+      "korelasyon": 0.4437149919993859,
+      "mutabakat_orani": 0.3474363571172463
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1d",
+      "koint_pencere": 500,
+      "koint_yeniden_tahmin": 50,
+      "momentum_penceresi": 90,
+      "bar": 2789,
+      "korelasyon": 0.49000352853669865,
+      "mutabakat_orani": 0.34385084259591253
+    },
+    {
+      "veri": "BTCUSDT~ETHUSDT|1d",
+      "koint_pencere": 500,
+      "koint_yeniden_tahmin": 50,
+      "momentum_penceresi": 180,
+      "bar": 2789,
+      "korelasyon": 0.46343304006966496,
+      "mutabakat_orani": 0.33883112226604517
+    }
+  ]
+}

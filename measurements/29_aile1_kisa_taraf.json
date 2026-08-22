@@ -1,0 +1,57 @@
+{
+  "calistirildi_utc": "2026-08-20T16:36:05Z",
+  "aday": {
+    "kisa": 12,
+    "uzun": 70
+  },
+  "funding_dahil": false,
+  "kiyas_uygulandi": false,
+  "aday_sonuc": {
+    "BTCUSDT|1h": {
+      "sharpe": -0.46712150099722166,
+      "maks_dusus": 0.9500291910557033,
+      "toplam_getiri": -0.8773759536112729,
+      "tur_sayisi": 571,
+      "islem_sayisi": 1142,
+      "aylik_islem": 14.34772132727523,
+      "piyasada_kalma_orani": 0.46902106567534074
+    },
+    "BTCUSDT|1d": {
+      "sharpe": -0.2560990481811678,
+      "maks_dusus": 0.8517144190698831,
+      "toplam_getiri": -0.7401841153880823,
+      "tur_sayisi": 22,
+      "islem_sayisi": 44,
+      "aylik_islem": 0.5528018725044748,
+      "piyasada_kalma_orani": 0.45187938868236266
+    },
+    "ETHUSDT|1h": {
+      "sharpe": -0.3356260281814762,
+      "maks_dusus": 0.9580690862099244,
+      "toplam_getiri": -0.9185173594991605,
+      "tur_sayisi": 582,
+      "islem_sayisi": 1164,
+      "aylik_islem": 14.624122263527468,
+      "piyasada_kalma_orani": 0.47306553765661574
+    },
+    "ETHUSDT|1d": {
+      "sharpe": -0.12399477562014088,
+      "maks_dusus": 0.8599573566095314,
+      "toplam_getiri": -0.7107640355864628,
+      "tur_sayisi": 19,
+      "islem_sayisi": 38,
+      "aylik_islem": 0.47741979898113723,
+      "piyasada_kalma_orani": 0.43742255266418834
+    }
+  },
+  "aday_onerilen_kiyas_0_gecti": {
+    "BTCUSDT|1h": false,
+    "BTCUSDT|1d": false,
+    "ETHUSDT|1h": false,
+    "ETHUSDT|1d": false
+  },
+  "izgara_nokta_sayisi": 109,
+  "izgara_gecerli_nokta": 109,
+  "izgara_kendi_sharpe_pozitif_nokta": 0,
+  "toplam_deneme": 436
+}

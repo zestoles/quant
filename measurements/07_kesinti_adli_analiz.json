@@ -1,13 +1,13 @@
 {
-  "uretildi_utc": "2026-08-19T10:35:03Z",
+  "uretildi_utc": "2026-08-20T19:51:00Z",
   "kapsam_gun": 30,
   "not": "BU SCRIPT HİÇBİR AYARI DEĞİŞTİRMEZ. Yalnızca okur ve raporlar.",
   "kesinti_profili": {
     "pencere": {
       "baslangic_utc": "2026-08-17T19:27:06Z",
       "planlanan_bitis_utc": "2026-08-20T19:27:06Z",
-      "su_ana_kadar_saniye": 140877.829791,
-      "su_ana_kadar_saat": 39.13
+      "su_ana_kadar_saniye": 259200.0,
+      "su_ana_kadar_saat": 72.0
     },
     "olculemeyen_pencereler": [
       {
@@ -21,11 +21,17 @@
         "bitis_utc": "2026-08-19T10:25:55Z",
         "sure_saniye": 43156.0,
         "tur": "sonda_calismiyordu"
+      },
+      {
+        "baslangic_utc": "2026-08-19T12:42:55Z",
+        "bitis_utc": "2026-08-19T15:13:18Z",
+        "sure_saniye": 9023.0,
+        "tur": "sonda_calismiyordu"
       }
     ],
-    "olculemeyen_toplam_saniye": 109399.0,
-    "olculemeyen_toplam_saat": 30.39,
-    "olculemeyen_yuzde": 77.66,
+    "olculemeyen_toplam_saniye": 118422.0,
+    "olculemeyen_toplam_saat": 32.9,
+    "olculemeyen_yuzde": 45.69,
     "ag_kesintileri": [
       {
         "zaman_utc": "2026-08-17T21:09:36Z",
@@ -56,13 +62,125 @@
         "bitis_utc": "2026-08-17T21:15:08Z",
         "sure_saniye": 32.0,
         "oturum_id": "9c413420bd42"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:59:55Z",
+        "olay": "kesinti_bitti",
+        "baslangic_utc": "2026-08-19T10:59:25Z",
+        "esik_ardisik_hata": 2,
+        "ilk_hata_ayrintisi": {
+          "tcp_baglanti_sonuclari": [
+            false,
+            false
+          ]
+        },
+        "bitis_utc": "2026-08-19T10:59:55Z",
+        "sure_saniye": 30.4,
+        "oturum_id": "1d8180a85eaa"
+      },
+      {
+        "zaman_utc": "2026-08-19T17:56:48Z",
+        "olay": "kesinti_bitti",
+        "baslangic_utc": "2026-08-19T17:55:48Z",
+        "esik_ardisik_hata": 2,
+        "ilk_hata_ayrintisi": {
+          "tcp_baglanti_sonuclari": [
+            false,
+            false
+          ]
+        },
+        "bitis_utc": "2026-08-19T17:56:48Z",
+        "sure_saniye": 60.1,
+        "oturum_id": "5b0264df9f8e"
+      },
+      {
+        "zaman_utc": "2026-08-19T22:40:48Z",
+        "olay": "kesinti_bitti",
+        "baslangic_utc": "2026-08-19T22:39:48Z",
+        "esik_ardisik_hata": 2,
+        "ilk_hata_ayrintisi": {
+          "tcp_baglanti_sonuclari": [
+            false,
+            false
+          ]
+        },
+        "bitis_utc": "2026-08-19T22:40:48Z",
+        "sure_saniye": 60.1,
+        "oturum_id": "5b0264df9f8e"
+      },
+      {
+        "zaman_utc": "2026-08-20T01:56:18Z",
+        "olay": "kesinti_bitti",
+        "baslangic_utc": "2026-08-20T01:55:48Z",
+        "esik_ardisik_hata": 2,
+        "ilk_hata_ayrintisi": {
+          "tcp_baglanti_sonuclari": [
+            false,
+            false
+          ]
+        },
+        "bitis_utc": "2026-08-20T01:56:18Z",
+        "sure_saniye": 30.4,
+        "oturum_id": "5b0264df9f8e"
+      },
+      {
+        "zaman_utc": "2026-08-20T02:38:48Z",
+        "olay": "kesinti_bitti",
+        "baslangic_utc": "2026-08-20T02:38:20Z",
+        "esik_ardisik_hata": 2,
+        "ilk_hata_ayrintisi": {
+          "tcp_baglanti_sonuclari": [
+            false,
+            false
+          ]
+        },
+        "bitis_utc": "2026-08-20T02:38:48Z",
+        "sure_saniye": 27.7,
+        "oturum_id": "5b0264df9f8e"
+      },
+      {
+        "zaman_utc": "2026-08-20T05:56:18Z",
+        "olay": "kesinti_bitti",
+        "baslangic_utc": "2026-08-20T05:55:48Z",
+        "esik_ardisik_hata": 2,
+        "ilk_hata_ayrintisi": {
+          "tcp_baglanti_sonuclari": [
+            false,
+            false
+          ]
+        },
+        "bitis_utc": "2026-08-20T05:56:18Z",
+        "sure_saniye": 30.5,
+        "oturum_id": "5b0264df9f8e"
+      },
+      {
+        "zaman_utc": "2026-08-20T15:46:48Z",
+        "olay": "kesinti_bitti",
+        "baslangic_utc": "2026-08-20T15:07:48Z",
+        "esik_ardisik_hata": 2,
+        "ilk_hata_ayrintisi": {
+          "tcp_baglanti_sonuclari": [
+            false,
+            false
+          ]
+        },
+        "bitis_utc": "2026-08-20T15:46:48Z",
+        "sure_saniye": 2340.1,
+        "oturum_id": "5b0264df9f8e"
       }
     ],
-    "ag_kesinti_sayisi": 2,
-    "ag_kesinti_toplam_saniye": 62.4,
+    "ag_kesinti_sayisi": 9,
+    "ag_kesinti_toplam_saniye": 2641.7,
     "ag_kesinti_sureleri_saniye": [
+      27.7,
       30.4,
-      32.0
+      30.4,
+      30.4,
+      30.5,
+      32.0,
+      60.1,
+      60.1,
+      2340.1
     ],
     "makine_kapanma_olaylari": [
       {
@@ -164,6 +282,26 @@
         "mesaj": "İşletim sistemi ‎2026‎-‎08‎-‎18T22:27:11.376265500Z sistem saatinde kapatılıyor.",
         "aciklama": "İşletim sistemi kapandı",
         "oturum_id": "1d8180a85eaa"
+      },
+      {
+        "kaydedildi_utc": "2026-08-19T15:13:19Z",
+        "id": 41,
+        "saglayici": "Microsoft-Windows-Kernel-Power",
+        "zaman_utc": "2026-08-19T12:53:43Z",
+        "seviye": "Önemli",
+        "mesaj": "Sistem düzgün kapatılmadan yeniden başlatılmış. Bu hatanın nedeni sistemin yanıt vermeyi durdurması, kilitlenmesi veya beklenmeyen bir şekilde güç kaybına uğramış olması olabilir.",
+        "aciklama": "Beklenmedik kapanma / temiz olmayan yeniden başlatma",
+        "oturum_id": "5b0264df9f8e"
+      },
+      {
+        "kaydedildi_utc": "2026-08-19T15:13:19Z",
+        "id": 6008,
+        "saglayici": "EventLog",
+        "zaman_utc": "2026-08-19T12:53:57Z",
+        "seviye": "Hata",
+        "mesaj": "15:23:40, ‎19.‎08.‎2026 tarihinde gerçekleşen önceki sistem kapanışı beklenmiyordu.",
+        "aciklama": "Önceki kapanma beklenmedikti",
+        "oturum_id": "5b0264df9f8e"
       }
     ],
     "makine_acilis_olaylari": [
@@ -216,24 +354,34 @@
         "mesaj": "İşletim sistemi ‎2026‎-‎08‎-‎19T10:23:20.500000000Z sistem saatinde başlatıldı.",
         "aciklama": "İşletim sistemi başladı",
         "oturum_id": "1d8180a85eaa"
+      },
+      {
+        "kaydedildi_utc": "2026-08-19T15:13:19Z",
+        "id": 12,
+        "saglayici": "Microsoft-Windows-Kernel-General",
+        "zaman_utc": "2026-08-19T12:53:42Z",
+        "seviye": "Bilgi",
+        "mesaj": "İşletim sistemi ‎2026‎-‎08‎-‎19T12:53:41.500000000Z sistem saatinde başlatıldı.",
+        "aciklama": "İşletim sistemi başladı",
+        "oturum_id": "5b0264df9f8e"
       }
     ],
-    "sonda_oturum_sayisi": 3
+    "sonda_oturum_sayisi": 4
   },
   "acilis_kapanis_cizelgesi": {
     "veri": {
       "kapsam_gun": 45,
-      "oturum_sayisi": 54,
-      "temiz_kapanis": 47,
-      "beklenmedik_kapanis": 6,
+      "oturum_sayisi": 53,
+      "temiz_kapanis": 45,
+      "beklenmedik_kapanis": 7,
       "uyku_uyanma_olayi": 0,
       "calisma_suresi_saat": {
         "min": 0.01,
-        "p25": 2.08,
-        "medyan": 4.32,
-        "p75": 8.95,
+        "p25": 2.59,
+        "medyan": 4.74,
+        "p75": 10.08,
         "maks": 39.92,
-        "ortalama": 6.75
+        "ortalama": 7.55
       },
       "en_uzun_kesintisiz_saat": 39.92,
       "beklenmedik_kapanma_imzalari": [
@@ -272,21 +420,15 @@
           "son_kapatma_istegi_utc": "2026-08-18T21:40:00Z",
           "son_temiz_kapanis_utc": null,
           "imza": "askida_kalan_kapanma — kapatma istendi (1074) ama temiz kapanış kaydı (13) yok; kapanma tamamlanamadı"
+        },
+        {
+          "kp41_zaman_utc": "2026-08-19T12:53:43Z",
+          "son_kapatma_istegi_utc": null,
+          "son_temiz_kapanis_utc": null,
+          "imza": "ani_guc_kaybi — hiç kapatma isteği yok; sistem uyarısız durdu (elektrik kesintisi, güç kaynağı, donanım reset)"
         }
       ],
       "oturumlar": [
-        {
-          "acilis_utc": "2026-07-05T19:23:38Z",
-          "bitis_utc": "2026-07-05T21:35:33Z",
-          "kapanis_turu": "temiz",
-          "sure_saat": 2.2
-        },
-        {
-          "acilis_utc": "2026-07-06T15:47:17Z",
-          "bitis_utc": "2026-07-06T21:08:01Z",
-          "kapanis_turu": "temiz",
-          "sure_saat": 5.35
-        },
         {
           "acilis_utc": "2026-07-07T10:35:56Z",
           "bitis_utc": "2026-07-07T20:56:05Z",
@@ -596,8 +738,14 @@
         {
           "acilis_utc": "2026-08-19T10:23:20Z",
           "bitis_utc": null,
+          "kapanis_turu": "beklenmedik",
+          "sure_saat": null
+        },
+        {
+          "acilis_utc": "2026-08-19T12:53:42Z",
+          "bitis_utc": null,
           "kapanis_turu": "devam_ediyor",
-          "sure_saat": 0.2
+          "sure_saat": 30.96
         }
       ]
     },
@@ -605,6 +753,32 @@
   },
   "kernel_power_41": {
     "veri": [
+      {
+        "zaman_utc": "2026-08-19T12:53:43Z",
+        "veri": {
+          "CsEntryScenarioInstanceIdV2": "0",
+          "BugcheckParameter2": "0x0",
+          "Checkpoint": "0",
+          "PowerButtonTimestamp": "0",
+          "LidState": "3",
+          "BugcheckInfoFromEFI": "false",
+          "CheckpointStatus": "0",
+          "ConnectedStandbyInProgress": "false",
+          "CsEntryScenarioInstanceId": "0",
+          "BootAppStatus": "0",
+          "LongPowerButtonPressDetected": "false",
+          "InputSuppressionState": "0",
+          "BugcheckParameter4": "0x0",
+          "BugcheckCode": "0",
+          "SystemSleepTransitionsToOn": "0",
+          "SleepInProgress": "0",
+          "LidReliability": "false",
+          "PowerButtonSuppressionState": "0",
+          "BugcheckParameter1": "0x0",
+          "BugcheckParameter3": "0x0",
+          "WHEABootErrorCount": "0"
+        }
+      },
       {
         "zaman_utc": "2026-08-18T21:41:02Z",
         "veri": {
@@ -739,6 +913,55 @@
     "hata": null
   },
   "kp41_cevre_olaylari": [
+    {
+      "kp41_zaman_utc": "2026-08-19T12:53:43Z",
+      "pencere": "-15dk .. +2dk",
+      "hata": null,
+      "olaylar": [
+        {
+          "zaman_utc": "2026-08-19T12:55:37Z",
+          "id": 10016,
+          "saglayici": "Microsoft-Windows-DistributedCOM",
+          "seviye": "Uyarı",
+          "mesaj": "makine varsayılanı izin ayarları \r\n{00000000-0000-0000-0000-000000000000}\r\n CLSID'sine ve \r\n{316CDED5-E4AE-4B15-9113-7055D84DCC97}\r\n APPID'sine sahip COM Sunucu uygulaması için, Yok SID (Yok) uygulama kapsayıcısında çalışan LocalHost (LRPC "
+        },
+        {
+          "zaman_utc": "2026-08-19T12:55:37Z",
+          "id": 10016,
+          "saglayici": "Microsoft-Windows-DistributedCOM",
+          "seviye": "Uyarı",
+          "mesaj": "uygulamaya özgü izin ayarları \r\n{00000000-0000-0000-0000-000000000000}\r\n CLSID'sine ve \r\n{4839DDB7-58C2-48F5-8283-E1D1807D0D7D}\r\n APPID'sine sahip COM Sunucu uygulaması için, Yok SID (Yok) uygulama kapsayıcısında çalışan LocalHost (LRPC Kul"
+        },
+        {
+          "zaman_utc": "2026-08-19T12:55:37Z",
+          "id": 10016,
+          "saglayici": "Microsoft-Windows-DistributedCOM",
+          "seviye": "Uyarı",
+          "mesaj": "makine varsayılanı izin ayarları \r\n{00000000-0000-0000-0000-000000000000}\r\n CLSID'sine ve \r\n{316CDED5-E4AE-4B15-9113-7055D84DCC97}\r\n APPID'sine sahip COM Sunucu uygulaması için, Yok SID (Yok) uygulama kapsayıcısında çalışan LocalHost (LRPC "
+        },
+        {
+          "zaman_utc": "2026-08-19T12:55:37Z",
+          "id": 10016,
+          "saglayici": "Microsoft-Windows-DistributedCOM",
+          "seviye": "Uyarı",
+          "mesaj": "uygulamaya özgü izin ayarları \r\n{00000000-0000-0000-0000-000000000000}\r\n CLSID'sine ve \r\n{4839DDB7-58C2-48F5-8283-E1D1807D0D7D}\r\n APPID'sine sahip COM Sunucu uygulaması için, Yok SID (Yok) uygulama kapsayıcısında çalışan LocalHost (LRPC Kul"
+        },
+        {
+          "zaman_utc": "2026-08-19T12:53:43Z",
+          "id": 41,
+          "saglayici": "Microsoft-Windows-Kernel-Power",
+          "seviye": "Önemli",
+          "mesaj": "Sistem düzgün kapatılmadan yeniden başlatılmış. Bu hatanın nedeni sistemin yanıt vermeyi durdurması, kilitlenmesi veya beklenmeyen bir şekilde güç kaybına uğramış olması olabilir."
+        },
+        {
+          "zaman_utc": "2026-08-19T12:53:57Z",
+          "id": 6008,
+          "saglayici": "EventLog",
+          "seviye": "Hata",
+          "mesaj": "15:23:40, ‎19.‎08.‎2026 tarihinde gerçekleşen önceki sistem kapanışı beklenmiyordu."
+        }
+      ]
+    },
     {
       "kp41_zaman_utc": "2026-08-18T21:41:02Z",
       "pencere": "-15dk .. +2dk",
@@ -894,6 +1117,54 @@
   "termal_islemci": {
     "veri": [
       {
+        "zaman_utc": "2026-08-19T12:53:49Z",
+        "id": 55,
+        "seviye": "Bilgi",
+        "mesaj": "0 grubunda 7 işlemcisi, aşağıdaki güç yönetimi özelliklerini gösteriyor:\r\n\r\nBoşta durumu türü: ACPI Idle (LPI) States (3 durum)\r\n\r\nPerformans durumu türü: ACPI Collaborative Processor Performance Cont"
+      },
+      {
+        "zaman_utc": "2026-08-19T12:53:49Z",
+        "id": 55,
+        "seviye": "Bilgi",
+        "mesaj": "0 grubunda 6 işlemcisi, aşağıdaki güç yönetimi özelliklerini gösteriyor:\r\n\r\nBoşta durumu türü: ACPI Idle (LPI) States (3 durum)\r\n\r\nPerformans durumu türü: ACPI Collaborative Processor Performance Cont"
+      },
+      {
+        "zaman_utc": "2026-08-19T12:53:49Z",
+        "id": 55,
+        "seviye": "Bilgi",
+        "mesaj": "0 grubunda 5 işlemcisi, aşağıdaki güç yönetimi özelliklerini gösteriyor:\r\n\r\nBoşta durumu türü: ACPI Idle (LPI) States (3 durum)\r\n\r\nPerformans durumu türü: ACPI Collaborative Processor Performance Cont"
+      },
+      {
+        "zaman_utc": "2026-08-19T12:53:49Z",
+        "id": 55,
+        "seviye": "Bilgi",
+        "mesaj": "0 grubunda 4 işlemcisi, aşağıdaki güç yönetimi özelliklerini gösteriyor:\r\n\r\nBoşta durumu türü: ACPI Idle (LPI) States (3 durum)\r\n\r\nPerformans durumu türü: ACPI Collaborative Processor Performance Cont"
+      },
+      {
+        "zaman_utc": "2026-08-19T12:53:49Z",
+        "id": 55,
+        "seviye": "Bilgi",
+        "mesaj": "0 grubunda 3 işlemcisi, aşağıdaki güç yönetimi özelliklerini gösteriyor:\r\n\r\nBoşta durumu türü: ACPI Idle (LPI) States (3 durum)\r\n\r\nPerformans durumu türü: ACPI Collaborative Processor Performance Cont"
+      },
+      {
+        "zaman_utc": "2026-08-19T12:53:49Z",
+        "id": 55,
+        "seviye": "Bilgi",
+        "mesaj": "0 grubunda 2 işlemcisi, aşağıdaki güç yönetimi özelliklerini gösteriyor:\r\n\r\nBoşta durumu türü: ACPI Idle (LPI) States (3 durum)\r\n\r\nPerformans durumu türü: ACPI Collaborative Processor Performance Cont"
+      },
+      {
+        "zaman_utc": "2026-08-19T12:53:49Z",
+        "id": 55,
+        "seviye": "Bilgi",
+        "mesaj": "0 grubunda 1 işlemcisi, aşağıdaki güç yönetimi özelliklerini gösteriyor:\r\n\r\nBoşta durumu türü: ACPI Idle (LPI) States (3 durum)\r\n\r\nPerformans durumu türü: ACPI Collaborative Processor Performance Cont"
+      },
+      {
+        "zaman_utc": "2026-08-19T12:53:49Z",
+        "id": 55,
+        "seviye": "Bilgi",
+        "mesaj": "0 grubunda 0 işlemcisi, aşağıdaki güç yönetimi özelliklerini gösteriyor:\r\n\r\nBoşta durumu türü: ACPI Idle (LPI) States (3 durum)\r\n\r\nPerformans durumu türü: ACPI Collaborative Processor Performance Cont"
+      },
+      {
         "zaman_utc": "2026-08-19T10:23:25Z",
         "id": 55,
         "seviye": "Bilgi",
@@ -2569,54 +2840,6 @@
       },
       {
         "zaman_utc": "2026-07-22T12:38:14Z",
-        "id": 55,
-        "seviye": "Bilgi",
-        "mesaj": "0 grubunda 0 işlemcisi, aşağıdaki güç yönetimi özelliklerini gösteriyor:\r\n\r\nBoşta durumu türü: ACPI Idle (LPI) States (3 durum)\r\n\r\nPerformans durumu türü: ACPI Collaborative Processor Performance Cont"
-      },
-      {
-        "zaman_utc": "2026-07-21T13:43:44Z",
-        "id": 55,
-        "seviye": "Bilgi",
-        "mesaj": "0 grubunda 7 işlemcisi, aşağıdaki güç yönetimi özelliklerini gösteriyor:\r\n\r\nBoşta durumu türü: ACPI Idle (LPI) States (3 durum)\r\n\r\nPerformans durumu türü: ACPI Collaborative Processor Performance Cont"
-      },
-      {
-        "zaman_utc": "2026-07-21T13:43:44Z",
-        "id": 55,
-        "seviye": "Bilgi",
-        "mesaj": "0 grubunda 6 işlemcisi, aşağıdaki güç yönetimi özelliklerini gösteriyor:\r\n\r\nBoşta durumu türü: ACPI Idle (LPI) States (3 durum)\r\n\r\nPerformans durumu türü: ACPI Collaborative Processor Performance Cont"
-      },
-      {
-        "zaman_utc": "2026-07-21T13:43:44Z",
-        "id": 55,
-        "seviye": "Bilgi",
-        "mesaj": "0 grubunda 5 işlemcisi, aşağıdaki güç yönetimi özelliklerini gösteriyor:\r\n\r\nBoşta durumu türü: ACPI Idle (LPI) States (3 durum)\r\n\r\nPerformans durumu türü: ACPI Collaborative Processor Performance Cont"
-      },
-      {
-        "zaman_utc": "2026-07-21T13:43:44Z",
-        "id": 55,
-        "seviye": "Bilgi",
-        "mesaj": "0 grubunda 4 işlemcisi, aşağıdaki güç yönetimi özelliklerini gösteriyor:\r\n\r\nBoşta durumu türü: ACPI Idle (LPI) States (3 durum)\r\n\r\nPerformans durumu türü: ACPI Collaborative Processor Performance Cont"
-      },
-      {
-        "zaman_utc": "2026-07-21T13:43:44Z",
-        "id": 55,
-        "seviye": "Bilgi",
-        "mesaj": "0 grubunda 3 işlemcisi, aşağıdaki güç yönetimi özelliklerini gösteriyor:\r\n\r\nBoşta durumu türü: ACPI Idle (LPI) States (3 durum)\r\n\r\nPerformans durumu türü: ACPI Collaborative Processor Performance Cont"
-      },
-      {
-        "zaman_utc": "2026-07-21T13:43:44Z",
-        "id": 55,
-        "seviye": "Bilgi",
-        "mesaj": "0 grubunda 2 işlemcisi, aşağıdaki güç yönetimi özelliklerini gösteriyor:\r\n\r\nBoşta durumu türü: ACPI Idle (LPI) States (3 durum)\r\n\r\nPerformans durumu türü: ACPI Collaborative Processor Performance Cont"
-      },
-      {
-        "zaman_utc": "2026-07-21T13:43:44Z",
-        "id": 55,
-        "seviye": "Bilgi",
-        "mesaj": "0 grubunda 1 işlemcisi, aşağıdaki güç yönetimi özelliklerini gösteriyor:\r\n\r\nBoşta durumu türü: ACPI Idle (LPI) States (3 durum)\r\n\r\nPerformans durumu türü: ACPI Collaborative Processor Performance Cont"
-      },
-      {
-        "zaman_utc": "2026-07-21T13:43:44Z",
         "id": 55,
         "seviye": "Bilgi",
         "mesaj": "0 grubunda 0 işlemcisi, aşağıdaki güç yönetimi özelliklerini gösteriyor:\r\n\r\nBoşta durumu türü: ACPI Idle (LPI) States (3 durum)\r\n\r\nPerformans durumu türü: ACPI Collaborative Processor Performance Cont"
@@ -2626,6 +2849,376 @@
   },
   "windows_guncelleme": {
     "veri": [
+      {
+        "zaman_utc": "2026-08-20T14:40:27Z",
+        "id": 19,
+        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9MZ95KL8MR0L-Microsoft.ScreenSketch"
+      },
+      {
+        "zaman_utc": "2026-08-20T14:40:26Z",
+        "id": 43,
+        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9MZ95KL8MR0L-Microsoft.ScreenSketch"
+      },
+      {
+        "zaman_utc": "2026-08-20T14:39:50Z",
+        "id": 19,
+        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9N95Q1ZZPMH4-Microsoft.MPEG2VideoExtension"
+      },
+      {
+        "zaman_utc": "2026-08-20T14:39:50Z",
+        "id": 43,
+        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9N95Q1ZZPMH4-Microsoft.MPEG2VideoExtension"
+      },
+      {
+        "zaman_utc": "2026-08-20T14:39:50Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-20T14:39:46Z",
+        "id": 19,
+        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9MVZQVXJBQ9V-Microsoft.AV1VideoExtension"
+      },
+      {
+        "zaman_utc": "2026-08-20T14:39:46Z",
+        "id": 43,
+        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9MVZQVXJBQ9V-Microsoft.AV1VideoExtension"
+      },
+      {
+        "zaman_utc": "2026-08-20T14:39:46Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-20T14:39:46Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-20T14:39:41Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-20T14:39:38Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-20T14:39:38Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-20T14:39:38Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-20T14:39:31Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-20T14:39:28Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-20T14:39:28Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-20T13:04:14Z",
+        "id": 19,
+        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.457.258.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi"
+      },
+      {
+        "zaman_utc": "2026-08-20T13:04:09Z",
+        "id": 43,
+        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.457.258.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi"
+      },
+      {
+        "zaman_utc": "2026-08-20T13:04:09Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-20T10:45:12Z",
+        "id": 19,
+        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.457.256.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi"
+      },
+      {
+        "zaman_utc": "2026-08-20T10:45:07Z",
+        "id": 43,
+        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.457.256.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi"
+      },
+      {
+        "zaman_utc": "2026-08-20T10:45:07Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T22:40:54Z",
+        "id": 19,
+        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.457.245.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi"
+      },
+      {
+        "zaman_utc": "2026-08-19T22:40:50Z",
+        "id": 43,
+        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.457.245.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi"
+      },
+      {
+        "zaman_utc": "2026-08-19T22:40:49Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T14:42:23Z",
+        "id": 19,
+        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NFTCH6J7FHV-Microsoft.PowerAutomateDesktop"
+      },
+      {
+        "zaman_utc": "2026-08-19T14:42:22Z",
+        "id": 43,
+        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9NFTCH6J7FHV-Microsoft.PowerAutomateDesktop"
+      },
+      {
+        "zaman_utc": "2026-08-19T14:37:30Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T14:37:26Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T14:37:23Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T14:37:18Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T14:37:18Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T14:37:13Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T14:37:08Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T14:37:08Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T14:37:08Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T13:04:46Z",
+        "id": 19,
+        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.457.243.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi"
+      },
+      {
+        "zaman_utc": "2026-08-19T13:04:41Z",
+        "id": 43,
+        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.457.243.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi"
+      },
+      {
+        "zaman_utc": "2026-08-19T13:04:41Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:26Z",
+        "id": 19,
+        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:26Z",
+        "id": 43,
+        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:26Z",
+        "id": 19,
+        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:26Z",
+        "id": 43,
+        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:26Z",
+        "id": 19,
+        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:26Z",
+        "id": 43,
+        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:26Z",
+        "id": 19,
+        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:26Z",
+        "id": 43,
+        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:26Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:26Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:26Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:26Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:25Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:25Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:25Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:25Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:07Z",
+        "id": 19,
+        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:07Z",
+        "id": 43,
+        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:07Z",
+        "id": 19,
+        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:07Z",
+        "id": 43,
+        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:07Z",
+        "id": 19,
+        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:07Z",
+        "id": 43,
+        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:07Z",
+        "id": 19,
+        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:07Z",
+        "id": 43,
+        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:07Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:07Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:07Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:07Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:06Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:06Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:06Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T10:38:06Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
+      {
+        "zaman_utc": "2026-08-19T10:36:53Z",
+        "id": 19,
+        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.457.241.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:36:48Z",
+        "id": 43,
+        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.457.241.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi"
+      },
+      {
+        "zaman_utc": "2026-08-19T10:36:48Z",
+        "id": 44,
+        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
+      },
       {
         "zaman_utc": "2026-08-18T21:56:27Z",
         "id": 19,
@@ -5848,191 +6441,6 @@
       },
       {
         "zaman_utc": "2026-07-22T12:38:43Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T14:06:24Z",
-        "id": 20,
-        "mesaj": "Yükleme Hatası: Windows, şu güncelleştirmeyi 0x80073D02 hatası ile yükleyemedi: 9NMPJ99VJBWV-Microsoft.YourPhone."
-      },
-      {
-        "zaman_utc": "2026-07-21T14:06:24Z",
-        "id": 43,
-        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9NMPJ99VJBWV-Microsoft.YourPhone"
-      },
-      {
-        "zaman_utc": "2026-07-21T14:05:20Z",
-        "id": 19,
-        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9WZDNCRFJBMP-MICROSOFT.WINDOWSSTORE"
-      },
-      {
-        "zaman_utc": "2026-07-21T14:05:20Z",
-        "id": 43,
-        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9WZDNCRFJBMP-MICROSOFT.WINDOWSSTORE"
-      },
-      {
-        "zaman_utc": "2026-07-21T14:05:00Z",
-        "id": 19,
-        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9WZDNCRFHWD2-Microsoft.MicrosoftSolitaireCollection"
-      },
-      {
-        "zaman_utc": "2026-07-21T14:05:00Z",
-        "id": 43,
-        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9WZDNCRFHWD2-Microsoft.MicrosoftSolitaireCollection"
-      },
-      {
-        "zaman_utc": "2026-07-21T14:04:34Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T14:04:29Z",
-        "id": 19,
-        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9PC1H9VN18CM-Microsoft.StartExperiencesApp"
-      },
-      {
-        "zaman_utc": "2026-07-21T14:04:29Z",
-        "id": 43,
-        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9PC1H9VN18CM-Microsoft.StartExperiencesApp"
-      },
-      {
-        "zaman_utc": "2026-07-21T14:04:21Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T14:04:16Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T14:04:07Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T14:04:07Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T14:04:07Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T14:03:57Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T14:03:51Z",
-        "id": 19,
-        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NCTDW2W1BH8-Microsoft.RawImageExtension"
-      },
-      {
-        "zaman_utc": "2026-07-21T14:03:51Z",
-        "id": 43,
-        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9NCTDW2W1BH8-Microsoft.RawImageExtension"
-      },
-      {
-        "zaman_utc": "2026-07-21T14:03:51Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T14:03:50Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T14:03:48Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T14:03:48Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T14:03:42Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T14:03:38Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T14:03:33Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T14:03:33Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T13:54:29Z",
-        "id": 19,
-        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.455.252.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi"
-      },
-      {
-        "zaman_utc": "2026-07-21T13:54:24Z",
-        "id": 43,
-        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.455.252.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi"
-      },
-      {
-        "zaman_utc": "2026-07-21T13:54:24Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T13:44:21Z",
-        "id": 19,
-        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
-      },
-      {
-        "zaman_utc": "2026-07-21T13:44:21Z",
-        "id": 43,
-        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
-      },
-      {
-        "zaman_utc": "2026-07-21T13:44:21Z",
-        "id": 19,
-        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
-      },
-      {
-        "zaman_utc": "2026-07-21T13:44:21Z",
-        "id": 43,
-        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
-      },
-      {
-        "zaman_utc": "2026-07-21T13:44:21Z",
-        "id": 19,
-        "mesaj": "Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
-      },
-      {
-        "zaman_utc": "2026-07-21T13:44:21Z",
-        "id": 43,
-        "mesaj": "Yükleme Başlatıldı: Windows şu güncelleştirmeyi yüklemeyi başlattı: 9NRZT3Q9R3DL-Microsoft.WindowsAppRuntime.2"
-      },
-      {
-        "zaman_utc": "2026-07-21T13:44:18Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T13:44:18Z",
-        "id": 44,
-        "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
-      },
-      {
-        "zaman_utc": "2026-07-21T13:44:18Z",
         "id": 44,
         "mesaj": "Windows Update, bir güncelleştirme indirmeye başladı."
       }

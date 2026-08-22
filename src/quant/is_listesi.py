@@ -39,16 +39,52 @@ def _gunler(bas: str, son: str) -> Iterator[date]:
 
 def binance_isleri(k: dict, ham_kok: Path, son_ay: str, son_gun: str,
                    zaman_dilimleri: list[str] | None = None) -> list[Indirilecek]:
-    """Aylık arşivler + aylık arşivin bittiği aydan sonrası için günlük dosyalar."""
+    """Aylık arşivler + aylık arşivin bittiği aydan sonrası için günlük dosyalar.
+
+    Sembol başına gerçek listelenme ayı `k["fiili_baslangic_sembol"]`de
+    (config, `kaynaklar[].fiili_baslangic_sembol`) varsa KULLANILIR — yoksa
+    piyasa düzeyi `p["fiili_baslangic"]`e düşülür. Gerekçe: geniş sembol
+    evreninde çoğu sembol piyasa düzeyi başlangıçtan (2017-08) YILLARCA
+    sonra listelendi; bunu bilmeden aylık iş listesi kurmak, indiriciyi
+    kesin 404 alacağı aylarda üstel geri çekilmeli tekrar denemeye zorlar
+    (`docs/DURUM.md` §7i'de kayıtlı performans bulgusu).
+
+    AYNI sorunun ÜST sınır (`k["fiili_bitis_sembol"]`) hâli: delist edilmiş
+    bir sembolün arşivi `son_ay`e kadar GİTMEZ. Bitiş override'ı varsa
+    (a) aylık döngü `son_ay` yerine `min(son_ay, bitis)`te durur, (b) günlük
+    tamamlayıcı döngü TAMAMEN ATLANIR — o döngü yalnızca "hâlâ aktif işlem
+    gören sembolün son tam aydan bugüne kadarki günlük dosyaları" içindir;
+    delist edilmiş bir sembolün "bugünü" yoktur.
+
+    ÜÇÜNCÜ boyut — PİYASA: `k["semboller"]` KAYNAK düzeyinde paylaşılır
+    (spot ve usdt_vadeli AYNI listeyi görür). Bir piyasa kendi `semboller`
+    listesini tanımlıyorsa (`p["semboller"]`) o piyasa İÇİN bu KULLANILIR,
+    kaynak düzeyi liste değil. Gerekçe (2026-08-21 bulundu — aynı kök
+    nedenin piyasa boyutundaki hâli): geniş sembol evreni yalnızca spot
+    istiyordu, ama paylaşılan liste yüzünden 41 yeni sembol usdt_vadeli
+    için de (çoğunun ya hiç vadeli sözleşmesi yok ya da spot'tan çok sonra
+    listelendi) iş üretiyordu — hem gereksiz hem de aynı retry-storm
+    riskini taşıyordu. `fiili_baslangic_sembol`/`fiili_bitis_sembol` de
+    yalnızca SPOT arşiv listelemesinden ölçüldü; başka bir piyasaya
+    KÖRÜKÖRÜNE uygulanmaz — piyasa kendi sembol listesini vermediyse bu
+    override'lar o piyasada YALNIZCA listede kalan sembollere uygulanır
+    (BTCUSDT/ETHUSDT gibi, ki onların hem spot hem vadeli tarihi zaten
+    piyasa düzeyi `fiili_baslangic`e yakın).
+    """
     zdler = zaman_dilimleri or k["zaman_dilimleri"]
     isler: list[Indirilecek] = []
     taban = k["taban_url"].rstrip("/")
+    sembol_baslangiclari = k.get("fiili_baslangic_sembol") or {}
+    sembol_bitisleri = k.get("fiili_bitis_sembol") or {}
 
     for piyasa, p in k["piyasalar"].items():
-        for sem in k["semboller"]:
+        for sem in (p.get("semboller") or k["semboller"]):
+            sem_baslangic = sembol_baslangiclari.get(sem, p["fiili_baslangic"])
+            sem_bitis = sembol_bitisleri.get(sem)              # None = hâlâ aktif
+            sem_son_ay = min(son_ay, sem_bitis) if sem_bitis else son_ay
             for zd in zdler:
                 # --- aylık ---
-                for ay in _aylar(p["fiili_baslangic"], son_ay):
+                for ay in _aylar(sem_baslangic, sem_son_ay):
                     ad = f"{sem}-{zd}-{ay}.zip"
                     url = f"{taban}/{p['yol']}/{sem}/{zd}/{ad}"
                     isler.append(Indirilecek(
@@ -61,6 +97,8 @@ def binance_isleri(k: dict, ham_kok: Path, son_ay: str, son_gun: str,
                                    "sembol": sem, "zaman_dilimi": zd,
                                    "birim": "aylik", "donem": ay},
                     ))
+                if sem_bitis:
+                    continue    # delist edildi — günlük tamamlayıcı yok
                 # --- günlük tamamlayıcı: aylık arşivin son ayından SONRASI ---
                 gyol = p["yol"].replace("/monthly/", "/daily/")
                 ilk_gun = date.fromisoformat(son_ay + "-01")

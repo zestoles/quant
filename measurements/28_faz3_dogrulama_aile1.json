@@ -1,0 +1,78 @@
+{
+  "calistirildi_utc": "2026-08-20T16:02:18Z",
+  "aday": {
+    "varyant": "ma_kesisim",
+    "parametreler": {
+      "kisa": 12,
+      "uzun": 70
+    }
+  },
+  "gecti": false,
+  "durdugu_adim": "1",
+  "faz1_kaynak": {
+    "toplam_deneme": 468,
+    "varyant_basina": {
+      "ma_kesisim": 328,
+      "donchian_kirilim": 80,
+      "ma_atr_stop": 60
+    }
+  },
+  "gecme_karti": [
+    {
+      "adim": "0",
+      "ad": "Hijyen (UTC · sızıntı · kaydırma · maliyet)",
+      "gecti": true,
+      "olcum": "3 bar noktasında uçtan uca sızıntı yok, kaydırma doğrulandı",
+      "esik": "hepsi geçmeli",
+      "not": "Maliyet açıkça uygulanıyor: %0,1 taker + 5 bps kayma (S19 düzeltmesi sonrası `maliyet_uygula`: pozisyon getiriye çarpılıyor)."
+    },
+    {
+      "adim": "1",
+      "ad": "Temel backtest · örneklem (≥100 işlem) · pay <%25",
+      "gecti": false,
+      "olcum": "BTCUSDT|1h: 1514 işlem, en büyük tek işlem payı %2.6 · BTCUSDT|1d: 60 işlem, en büyük tek işlem payı %43.4 · ETHUSDT|1h: 1570 işlem, en büyük tek işlem payı %3.8 · ETHUSDT|1d: 54 işlem, en büyük tek işlem payı %48.6",
+      "esik": "≥100 işlem VE tek işlem payı <%25 (§4 eşik 2 ve 3, ikisi de)",
+      "not": "Tek varlık yolunda 'işlem' tanımı aile #3'teki gibi ikame gerektirmiyor: `olcut.tur_sayisi`/`olcut.islemler` doğrudan kullanıldı."
+    }
+  ],
+  "olcumler": {
+    "adim1": {
+      "BTCUSDT|1h": {
+        "islem": 1514,
+        "tur": 757,
+        "kapali_islem": 757,
+        "tek_islem_kar_payi": 0.025699447935819235,
+        "fazla_sharpe": 0.09365839297265521,
+        "esik2_gecti": true,
+        "esik3_gecti": "True"
+      },
+      "BTCUSDT|1d": {
+        "islem": 60,
+        "tur": 30,
+        "kapali_islem": 30,
+        "tek_islem_kar_payi": 0.4339495136925943,
+        "fazla_sharpe": 0.15133538397629864,
+        "esik2_gecti": false,
+        "esik3_gecti": "False"
+      },
+      "ETHUSDT|1h": {
+        "islem": 1570,
+        "tur": 785,
+        "kapali_islem": 785,
+        "tek_islem_kar_payi": 0.0384378236864189,
+        "fazla_sharpe": 0.2608024027473006,
+        "esik2_gecti": true,
+        "esik3_gecti": "True"
+      },
+      "ETHUSDT|1d": {
+        "islem": 54,
+        "tur": 27,
+        "kapali_islem": 27,
+        "tek_islem_kar_payi": 0.4856455061536401,
+        "fazla_sharpe": 0.29004571506404764,
+        "esik2_gecti": false,
+        "esik3_gecti": "False"
+      }
+    }
+  }
+}

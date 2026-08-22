@@ -1,6 +1,6 @@
 # ADIM 6 — KESİNTİ PROFİLİ VE BEKLENMEDİK KAPANMA ANALİZİ
 
-**Üretim anı (UTC):** 2026-08-19T10:35:03Z
+**Üretim anı (UTC):** 2026-08-20T19:51:00Z
 **Üreten:** `scripts/07_kesinti_adli_analiz.py`
 **Ham veri:** `measurements/07_kesinti_adli_analiz.json`
 
@@ -16,16 +16,16 @@
 ## 1. KESİNTİ PROFİLİ — ÖLÇÜM PENCERESİ
 
 Pencere: `2026-08-17T19:27:06Z` → `2026-08-20T19:27:06Z`
-Şu ana kadar geçen: **39.13 saat**
+Şu ana kadar geçen: **72.0 saat**
 
 | Büyüklük | Değer |
 |---|---|
-| **Ölçülemeyen toplam süre** | **30.39 saat (%77.66)** |
-| Ölçülemeyen pencere sayısı | 2 |
-| Sonda oturumu sayısı | 3 |
-| Ağ kesintisi (sonda çalışırken) | 2 adet |
-| Ağ kesintisi toplam süre | 62.4 saniye |
-| Ağ kesintisi süreleri | [30.4, 32.0] saniye |
+| **Ölçülemeyen toplam süre** | **32.9 saat (%45.69)** |
+| Ölçülemeyen pencere sayısı | 3 |
+| Sonda oturumu sayısı | 4 |
+| Ağ kesintisi (sonda çalışırken) | 9 adet |
+| Ağ kesintisi toplam süre | 2641.7 saniye |
+| Ağ kesintisi süreleri | [27.7, 30.4, 30.4, 30.4, 30.5, 32.0, 60.1, 60.1, 2340.1] saniye |
 
 ### 1.1 Kesinti nedeniyle ÖLÇÜLEMEYEN pencereler
 
@@ -36,6 +36,7 @@ yoktur**. Boşluk gizlenmemiştir — bulgunun kendisidir.
 |---|---|---|---|
 | `2026-08-18T03:44:06Z` | `2026-08-18T22:08:09Z` | 18.40 | sonda_calismiyordu |
 | `2026-08-18T22:26:39Z` | `2026-08-19T10:25:55Z` | 11.99 | sonda_calismiyordu |
+| `2026-08-19T12:42:55Z` | `2026-08-19T15:13:18Z` | 2.51 | sonda_calismiyordu |
 
 ### 1.2 Ağ kesintileri (sonda çalışırken tespit edilen)
 
@@ -43,6 +44,13 @@ yoktur**. Boşluk gizlenmemiştir — bulgunun kendisidir.
 |---|---|---|
 | `2026-08-17T21:09:06Z` | `2026-08-17T21:09:36Z` | 30.4 |
 | `2026-08-17T21:14:36Z` | `2026-08-17T21:15:08Z` | 32.0 |
+| `2026-08-19T10:59:25Z` | `2026-08-19T10:59:55Z` | 30.4 |
+| `2026-08-19T17:55:48Z` | `2026-08-19T17:56:48Z` | 60.1 |
+| `2026-08-19T22:39:48Z` | `2026-08-19T22:40:48Z` | 60.1 |
+| `2026-08-20T01:55:48Z` | `2026-08-20T01:56:18Z` | 30.4 |
+| `2026-08-20T02:38:20Z` | `2026-08-20T02:38:48Z` | 27.7 |
+| `2026-08-20T05:55:48Z` | `2026-08-20T05:56:18Z` | 30.5 |
+| `2026-08-20T15:07:48Z` | `2026-08-20T15:46:48Z` | 2340.1 |
 
 **Önemli ayrım:** iki tablo farklı şeyleri ölçer. 1.2 "makine açıktı, internet
 gitti" demektir. 1.1 ise "makine kapalıydı ya da sonda çalışmıyordu, ne
@@ -57,16 +65,16 @@ anında nasıl davranacağını tasarlarken temel girdi budur.
 
 | Büyüklük | Değer |
 |---|---|
-| Oturum sayısı | 54 |
-| Temiz kapanış | 47 |
-| **Beklenmedik kapanış** | **6** |
+| Oturum sayısı | 53 |
+| Temiz kapanış | 45 |
+| **Beklenmedik kapanış** | **7** |
 | Uyku/uyanma olayı | 0 |
 
 ### Kesintisiz çalışma süresi (saat)
 
 | min | p25 | **medyan** | p75 | maks | ortalama |
 |---|---|---|---|---|---|
-| 0.01 | 2.08 | **4.32** | 8.95 | 39.92 | 6.75 |
+| 0.01 | 2.59 | **4.74** | 10.08 | 39.92 | 7.55 |
 
 **En uzun kesintisiz çalışma: 39.92 saat.**
 
@@ -77,10 +85,11 @@ hiç girmiyor, bunun yerine kapatılıyor.
 
 ## 3. BEKLENMEDİK KAPANMALAR — KERNEL-POWER 41
 
-Son 30 günde **5** adet.
+Son 30 günde **6** adet.
 
 | Zaman (UTC) | BugcheckCode | SleepInProgress | Güç düğmesi | WHEABootErrorCount | İmza |
 |---|---|---|---|---|---|
+| `2026-08-19T12:53:43Z` | 0 | 0 | hayir | 0 | ani_guc_kaybi |
 | `2026-08-18T21:41:02Z` | 0 | 0 | evet | 0 | askida_kalan_kapanma |
 | `2026-08-18T14:05:11Z` | 0 | 0 | hayir | 0 | belirsiz |
 | `2026-08-17T12:50:16Z` | 0 | 0 | hayir | 0 | ani_guc_kaybi |
@@ -132,6 +141,7 @@ kapanış (`Kernel-General 13`) kaydı olup olmadığına göre sınıflandırı
 - `2026-08-17T12:50:16Z` → **ani_guc_kaybi** — hiç kapatma isteği yok; sistem uyarısız durdu (elektrik kesintisi, güç kaynağı, donanım reset)
 - `2026-08-18T14:05:11Z` → **belirsiz**
 - `2026-08-18T21:41:02Z` → **askida_kalan_kapanma** — kapatma istendi (1074) ama temiz kapanış kaydı (13) yok; kapanma tamamlanamadı
+- `2026-08-19T12:53:43Z` → **ani_guc_kaybi** — hiç kapatma isteği yok; sistem uyarısız durdu (elektrik kesintisi, güç kaynağı, donanım reset)
 
 ---
 
@@ -176,9 +186,9 @@ The following sleep states are not available on this system:
 **Tespit edilenler**
 
 - Makine 7/24 çalışan bir sunucu değil; günlük kullanılıp gece kapatılan bir
-  masaüstü. Medyan kesintisiz çalışma **4.32 saat**, en uzun
+  masaüstü. Medyan kesintisiz çalışma **4.74 saat**, en uzun
   **39.92 saat**.
-- 45 günde **6 beklenmedik kapanma**.
+- 45 günde **7 beklenmedik kapanma**.
 - Beklenmedik kapanmaların hiçbiri mavi ekran değil (`BugcheckCode = 0`, döküm yok).
 - İki farklı imza var: ani güç kaybı ve askıda kalan kapanma.
 - Hızlı Başlatma etkin; aynı makinede daha önce bir `DRIVER_POWER_STATE_FAILURE`.

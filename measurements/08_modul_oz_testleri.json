@@ -1,8 +1,8 @@
 {
-  "calistirildi_utc": "2026-08-19T12:06:30Z",
+  "calistirildi_utc": "2026-08-22T15:17:01Z",
   "kural": "K6 — docs/sessiz_hata_kurallari.md",
-  "toplam_test": 129,
-  "gecen": 129,
+  "toplam_test": 190,
+  "gecen": 190,
   "kalan": 0,
   "tum_moduller_guvenilir": true,
   "moduller": [
@@ -383,7 +383,7 @@
           "gecti": true,
           "beklenen": true,
           "alinan": true,
-          "gerekce": "S4: arşiv güncel olmalı; bulunan son dosya=BTCUSDT-1m-2026-08-18.zip"
+          "gerekce": "S4: arşiv güncel olmalı; bulunan son dosya=BTCUSDT-1m-2026-08-21.zip"
         },
         {
           "modul": "s3_sayfalama",
@@ -1109,7 +1109,7 @@
           "test": "kapı sebebi yazıldı",
           "gecti": true,
           "beklenen": true,
-          "alinan": "'Veri 2024-12-31T00:00:00Z tarihinde bitiyor ama en geç indirilen dönem 2026-07-01. Aradaki fark 578.0 gün. Bu, dosyaların bir kısmının okunamadığına ya da biçi…",
+          "alinan": "Veri 2024-12-31T00:00:00Z tarihinde bitiyor ama en geç indirilen dönem 2026-07-01; fark 578.0 gün (bkz. S10).",
           "gerekce": "neden kaldığı açıkça belirtilmeli"
         },
         {
@@ -1183,6 +1183,512 @@
           "beklenen": true,
           "alinan": true,
           "gerekce": "ondalık hane değişmiyorsa işaretlenmemeli"
+        }
+      ]
+    },
+    {
+      "modul": "nautilus_koprusu",
+      "toplam": 55,
+      "gecen": 55,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "nautilus_koprusu",
+          "test": "sentetik: bar sayısı",
+          "gecti": true,
+          "beklenen": 3,
+          "alinan": 3,
+          "gerekce": "üç satırlık girdi üç bar üretmeli"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "sentetik: bar[0].open",
+          "gecti": true,
+          "beklenen": 100.12,
+          "alinan": 100.12,
+          "gerekce": "elle hazırlanmış değer birebir"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "sentetik: bar[1].high",
+          "gecti": true,
+          "beklenen": 102.0,
+          "alinan": 102.0,
+          "gerekce": "elle hazırlanmış değer birebir"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "sentetik: bar[2].hacim",
+          "gecti": true,
+          "beklenen": 8.00000001,
+          "alinan": 8.00000001,
+          "gerekce": "8 ondalık hane, size_precision=8 ile kayıpsız kalmalı"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "sentetik: bar[0].ts_event",
+          "gecti": true,
+          "beklenen": 1704067200000000000,
+          "alinan": 1704067200000000000,
+          "gerekce": "2024-01-01T00:00:00Z ns cinsinden — S15: 1000 kat küçük ÇIKMAMALI"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "sentetik: bar sırası artan zaman",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "girdi zaten artan sırada verildi"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "biçim sapması: eksik sütun RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: C:\\quant\\measurements\\_nautilus_koprusu_gecici\\eksik_sutun.parquet: kanonik sütu",
+          "gerekce": "K7: eksik/değişmiş sütun varsayılmaz, sessizce geçilmez"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "biçim sapması: tz'siz zaman damgası RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: C:\\quant\\measurements\\_nautilus_koprusu_gecici\\yanlis_tip.parquet: sütun türü ka",
+          "gerekce": "kanonik şema UTC tz zorunlu kılıyor; sapma tespit edilmeli"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip BTCUSDT/1h: satır sayısı",
+          "gecti": true,
+          "beklenen": 600,
+          "alinan": 600,
+          "gerekce": "her girdi satırı bir bar üretmeli"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip BTCUSDT/1h: zaman sıfır toleranslı eşleşiyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "ts_event -> ms geri çevrimi milisaniyeye kadar birebir olmalı"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip BTCUSDT/1h: acilis maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "price_precision=2 kayıpsız olmalı; fark sıfıra yakın"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip BTCUSDT/1h: yuksek maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "price_precision=2 kayıpsız olmalı; fark sıfıra yakın"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip BTCUSDT/1h: dusuk maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "price_precision=2 kayıpsız olmalı; fark sıfıra yakın"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip BTCUSDT/1h: kapanis maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "price_precision=2 kayıpsız olmalı; fark sıfıra yakın"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip BTCUSDT/1h: hacim maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-08",
+          "alinan": 0.0,
+          "gerekce": "size_precision=8, gözlenen maks 6 ondalık haneyi kayıpsız kapsamalı"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip ETHUSDT/1h: satır sayısı",
+          "gecti": true,
+          "beklenen": 600,
+          "alinan": 600,
+          "gerekce": "her girdi satırı bir bar üretmeli"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip ETHUSDT/1h: zaman sıfır toleranslı eşleşiyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "ts_event -> ms geri çevrimi milisaniyeye kadar birebir olmalı"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip ETHUSDT/1h: acilis maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "price_precision=2 kayıpsız olmalı; fark sıfıra yakın"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip ETHUSDT/1h: yuksek maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "price_precision=2 kayıpsız olmalı; fark sıfıra yakın"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip ETHUSDT/1h: dusuk maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "price_precision=2 kayıpsız olmalı; fark sıfıra yakın"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip ETHUSDT/1h: kapanis maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "price_precision=2 kayıpsız olmalı; fark sıfıra yakın"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip ETHUSDT/1h: hacim maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-08",
+          "alinan": 0.0,
+          "gerekce": "size_precision=8, gözlenen maks 6 ondalık haneyi kayıpsız kapsamalı"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip BTCUSDT/1d: satır sayısı",
+          "gecti": true,
+          "beklenen": 600,
+          "alinan": 600,
+          "gerekce": "her girdi satırı bir bar üretmeli"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip BTCUSDT/1d: zaman sıfır toleranslı eşleşiyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "ts_event -> ms geri çevrimi milisaniyeye kadar birebir olmalı"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip BTCUSDT/1d: acilis maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "price_precision=2 kayıpsız olmalı; fark sıfıra yakın"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip BTCUSDT/1d: yuksek maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "price_precision=2 kayıpsız olmalı; fark sıfıra yakın"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip BTCUSDT/1d: dusuk maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "price_precision=2 kayıpsız olmalı; fark sıfıra yakın"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip BTCUSDT/1d: kapanis maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "price_precision=2 kayıpsız olmalı; fark sıfıra yakın"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip BTCUSDT/1d: hacim maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-08",
+          "alinan": 0.0,
+          "gerekce": "size_precision=8, gözlenen maks 6 ondalık haneyi kayıpsız kapsamalı"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip ETHUSDT/1d: satır sayısı",
+          "gecti": true,
+          "beklenen": 600,
+          "alinan": 600,
+          "gerekce": "her girdi satırı bir bar üretmeli"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip ETHUSDT/1d: zaman sıfır toleranslı eşleşiyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "ts_event -> ms geri çevrimi milisaniyeye kadar birebir olmalı"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip ETHUSDT/1d: acilis maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "price_precision=2 kayıpsız olmalı; fark sıfıra yakın"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip ETHUSDT/1d: yuksek maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "price_precision=2 kayıpsız olmalı; fark sıfıra yakın"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip ETHUSDT/1d: dusuk maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "price_precision=2 kayıpsız olmalı; fark sıfıra yakın"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip ETHUSDT/1d: kapanis maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "price_precision=2 kayıpsız olmalı; fark sıfıra yakın"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "round-trip ETHUSDT/1d: hacim maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-08",
+          "alinan": 0.0,
+          "gerekce": "size_precision=8, gözlenen maks 6 ondalık haneyi kayıpsız kapsamalı"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli BTCUSDT: price_precision",
+          "gecti": true,
+          "beklenen": 2,
+          "alinan": 2,
+          "gerekce": "GÖZLENEN veriden (canlı tickSize=0,10 DEĞİL — arşiv verisi cent hizalı, tick zamanla genişlemiş olabilir; K6 bu farkı yakaladı)"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli ETHUSDT: price_precision",
+          "gecti": true,
+          "beklenen": 2,
+          "alinan": 2,
+          "gerekce": "gözlenen veride cent hizalı"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli: size_precision (ikisi de)",
+          "gecti": true,
+          "beklenen": 3,
+          "alinan": 3,
+          "gerekce": "canlı doğrulandı: stepSize=0,001 (BTCUSDT ve ETHUSDT aynı)"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli: maker_fee",
+          "gecti": true,
+          "beklenen": "0.0002 ±1e-12",
+          "alinan": 0.0002,
+          "gerekce": "ölçüldü: measurements/14_maliyet_envanteri.json (Binance USDT-M VIP 0)"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli: taker_fee",
+          "gecti": true,
+          "beklenen": "0.0005 ±1e-12",
+          "alinan": 0.0005,
+          "gerekce": "ölçüldü: measurements/14_maliyet_envanteri.json"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli: linear (is_inverse=False)",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "USDT-M süresiz — margin/PNL USDT cinsinden, ters kontrat DEĞİL"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli: settlement_currency USDT",
+          "gecti": true,
+          "beklenen": "Currency(code='USDT', precision=8, iso4217=0, name='Tether', currency_type=CRYPTO)",
+          "alinan": "Currency(code='USDT', precision=8, iso4217=0, name='Tether', currency_type=CRYPTO)",
+          "gerekce": "linear kontratta uzlaşma para birimi teklif para birimiyle aynı olmalı"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli: funding alanı bu sürümde YOK (bilerek dışarıda)",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "K1/dürüstlük kaydı: funding maliyeti bu turda ÖLÇÜLMEDİ — enstrüman tanımının kendisinde de alan yok, ayrı bir veri akışı gerektirir. Rapora açıkça yazılmalı (reports/12_aile1_kisa_taraf.md)."
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli: tanımsız sembol RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: Tanımsız vadeli enstrüman: 'SOLUSDT'",
+          "gerekce": "yalnızca BTCUSDT/ETHUSDT tanımlı — sessizce varsayılan üretilmez"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli round-trip BTCUSDT/1h: satır sayısı",
+          "gecti": true,
+          "beklenen": 200,
+          "alinan": 200,
+          "gerekce": "her girdi satırı bir bar üretmeli"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli round-trip BTCUSDT/1h: acilis maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "vadeli enstrüman hassasiyeti kayıpsız olmalı"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli round-trip BTCUSDT/1h: yuksek maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "vadeli enstrüman hassasiyeti kayıpsız olmalı"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli round-trip BTCUSDT/1h: dusuk maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "vadeli enstrüman hassasiyeti kayıpsız olmalı"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli round-trip BTCUSDT/1h: kapanis maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "vadeli enstrüman hassasiyeti kayıpsız olmalı"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli round-trip ETHUSDT/1d: satır sayısı",
+          "gecti": true,
+          "beklenen": 200,
+          "alinan": 200,
+          "gerekce": "her girdi satırı bir bar üretmeli"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli round-trip ETHUSDT/1d: acilis maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "vadeli enstrüman hassasiyeti kayıpsız olmalı"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli round-trip ETHUSDT/1d: yuksek maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "vadeli enstrüman hassasiyeti kayıpsız olmalı"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli round-trip ETHUSDT/1d: dusuk maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "vadeli enstrüman hassasiyeti kayıpsız olmalı"
+        },
+        {
+          "modul": "nautilus_koprusu",
+          "test": "vadeli round-trip ETHUSDT/1d: kapanis maks fark",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "vadeli enstrüman hassasiyeti kayıpsız olmalı"
+        }
+      ]
+    },
+    {
+      "modul": "kalicilik_yapilandirmasi",
+      "toplam": 6,
+      "gecen": 6,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "kalicilik_yapilandirmasi",
+          "test": "memurai-cli bulundu",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "kalıcılık zincirinin istemcisi kurulu"
+        },
+        {
+          "modul": "kalicilik_yapilandirmasi",
+          "test": "Memurai yanıt veriyor",
+          "gecti": true,
+          "beklenen": "PONG",
+          "alinan": "PONG",
+          "gerekce": "servis ayakta değilse durum kalıcılığı yok"
+        },
+        {
+          "modul": "kalicilik_yapilandirmasi",
+          "test": "AOF açık (çalışan sunucu)",
+          "gecti": true,
+          "beklenen": "yes",
+          "alinan": "yes",
+          "gerekce": "AOF kapalıysa ani ölümde son yazmalar diske hiç ulaşmaz"
+        },
+        {
+          "modul": "kalicilik_yapilandirmasi",
+          "test": "AOF conf dosyasında da açık",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "yeniden başlatma sonrası ayarın korunması için conf'ta da yazmalı"
+        },
+        {
+          "modul": "kalicilik_yapilandirmasi",
+          "test": "conf'ta 'appendonly no' KALMAMIŞ",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "eski satır duruyorsa hangisinin kazandığı belirsizdir"
+        },
+        {
+          "modul": "kalicilik_yapilandirmasi",
+          "test": "servis kurtarma eylemi tanımlı",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "tanımsızsa süreç öldüğünde servis ölü kalır; Automatic başlatma yalnızca makine yeniden başlarken devreye girer"
         }
       ]
     }

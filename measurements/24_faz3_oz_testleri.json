@@ -1,0 +1,496 @@
+{
+  "calistirildi_utc": "2026-08-21T00:14:47Z",
+  "toplam_test": 52,
+  "gecen": 52,
+  "tum_moduller_guvenilir": true,
+  "moduller": [
+    {
+      "modul": "normal_dagilim",
+      "toplam": 9,
+      "gecen": 9,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "normal_dagilim",
+          "test": "norm_cdf(0)",
+          "gecti": true,
+          "beklenen": "0.5 ±1e-12",
+          "alinan": 0.5,
+          "gerekce": "simetri"
+        },
+        {
+          "modul": "normal_dagilim",
+          "test": "norm_cdf(1.96)",
+          "gecti": true,
+          "beklenen": "0.975 ±1e-09",
+          "alinan": 0.9750000000268815,
+          "gerekce": "standart tablo değeri"
+        },
+        {
+          "modul": "normal_dagilim",
+          "test": "norm_ppf(0.975)",
+          "gecti": true,
+          "beklenen": "1.959963985 ±1e-06",
+          "alinan": 1.959963986120195,
+          "gerekce": "standart tablo değeri — DSR bu fonksiyona dayanır"
+        },
+        {
+          "modul": "normal_dagilim",
+          "test": "norm_ppf(0.5)",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-09",
+          "alinan": 0.0,
+          "gerekce": "medyan"
+        },
+        {
+          "modul": "normal_dagilim",
+          "test": "norm_ppf(0.99)",
+          "gecti": true,
+          "beklenen": "2.326347874 ±1e-06",
+          "alinan": 2.326347874388028,
+          "gerekce": "standart tablo değeri"
+        },
+        {
+          "modul": "normal_dagilim",
+          "test": "norm_ppf(0.001) kuyruk",
+          "gecti": true,
+          "beklenen": "-3.090232306 ±1e-05",
+          "alinan": -3.090232304709404,
+          "gerekce": "alt kuyrukta da doğru olmalı"
+        },
+        {
+          "modul": "normal_dagilim",
+          "test": "ppf ve cdf birbirinin tersi",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "iki fonksiyon tutarlı olmalı"
+        },
+        {
+          "modul": "normal_dagilim",
+          "test": "ppf(0) RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: norm_ppf: p (0,1) aralığında olmalı, verilen: 0.0",
+          "gerekce": "tanım aralığı dışı sessizce kabul edilmemeli"
+        },
+        {
+          "modul": "normal_dagilim",
+          "test": "ppf(1) RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: norm_ppf: p (0,1) aralığında olmalı, verilen: 1.0",
+          "gerekce": "tanım aralığı dışı sessizce kabul edilmemeli"
+        }
+      ]
+    },
+    {
+      "modul": "bolum_getirileri",
+      "toplam": 6,
+      "gecen": 6,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "bolum_getirileri",
+          "test": "iki bacak = iki bölüm",
+          "gecti": true,
+          "beklenen": 2,
+          "alinan": 2,
+          "gerekce": "her bacak geçişi bölüm bitirir"
+        },
+        {
+          "modul": "bolum_getirileri",
+          "test": "bölüm 1 bileşik",
+          "gecti": true,
+          "beklenen": "0.21 ±1e-12",
+          "alinan": 0.2100000000000002,
+          "gerekce": "1,1*1,1-1"
+        },
+        {
+          "modul": "bolum_getirileri",
+          "test": "bölüm 2 bileşik",
+          "gecti": true,
+          "beklenen": "-0.1 ±1e-12",
+          "alinan": -0.09999999999999998,
+          "gerekce": "0,9*1,0-1"
+        },
+        {
+          "modul": "bolum_getirileri",
+          "test": "nakit araya girince iki ayrı bölüm",
+          "gecti": true,
+          "beklenen": 2,
+          "alinan": 2,
+          "gerekce": "aynı bacağa geri dönmek yeni bir karardır"
+        },
+        {
+          "modul": "bolum_getirileri",
+          "test": "hiç pozisyon yoksa bölüm yok",
+          "gecti": true,
+          "beklenen": 0,
+          "alinan": 0,
+          "gerekce": "K1: boş liste, sıfır getirili sahte bölüm değil"
+        },
+        {
+          "modul": "bolum_getirileri",
+          "test": "bacak durumu doğru kodlanıyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "+1 A · -1 B · 0 nakit"
+        }
+      ]
+    },
+    {
+      "modul": "bolmeler",
+      "toplam": 9,
+      "gecen": 9,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "bolmeler",
+          "test": "5 kat",
+          "gecti": true,
+          "beklenen": 5,
+          "alinan": 5,
+          "gerekce": "istenen kat sayısı"
+        },
+        {
+          "modul": "bolmeler",
+          "test": "test blokları örtüşmüyor",
+          "gecti": true,
+          "beklenen": 100,
+          "alinan": 100,
+          "gerekce": "her bar tam olarak bir kez test edilmeli"
+        },
+        {
+          "modul": "bolmeler",
+          "test": "embargo eğitim kümesini küçültüyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "embargo=0 -> 80 · embargo=5 -> 70; küçülmüyorsa temizleme fiilen uygulanmıyordur"
+        },
+        {
+          "modul": "bolmeler",
+          "test": "embargo bölgesi eğitimde YOK",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "test bloğunun hemen öncesi eğitimde kalırsa sızıntı olur"
+        },
+        {
+          "modul": "bolmeler",
+          "test": "eğitim ve test kesişmiyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "aynı bar hem eğitimde hem testte olamaz"
+        },
+        {
+          "modul": "bolmeler",
+          "test": "k<2 RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: k >= 2 olmalı",
+          "gerekce": "anlamsız kat sayısı reddedilmeli"
+        },
+        {
+          "modul": "bolmeler",
+          "test": "CPCV kombinasyon sayısı",
+          "gecti": true,
+          "beklenen": 15,
+          "alinan": 15,
+          "gerekce": "C(6,2) = 15 — tek bir kronolojik bölmenin şansına bağlı kalmamak için"
+        },
+        {
+          "modul": "bolmeler",
+          "test": "CPCV'de eğitim/test kesişmiyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "her kombinasyonda ayrım korunmalı"
+        },
+        {
+          "modul": "bolmeler",
+          "test": "test_grubu >= gruplar RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: 1 <= test_grubu < gruplar olmalı",
+          "gerekce": "tüm bloklar test olamaz"
+        }
+      ]
+    },
+    {
+      "modul": "pbo",
+      "toplam": 6,
+      "gecen": 6,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "pbo",
+          "test": "saf gürültüde PBO ~0,5",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "PBO=0.657; gürültüde seçim değersizdir, PBO şansa yakın çıkmalı — 0'a yakın çıksaydı test iyimser olurdu"
+        },
+        {
+          "modul": "pbo",
+          "test": "gerçek üstünlükte PBO düşük",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "PBO=0.000; gerçek bir edge varsa seçim OOS'ta da tutmalı"
+        },
+        {
+          "modul": "pbo",
+          "test": "PBO gürültüde yüksek, edge'de düşük",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "ölçüt iki durumu AYIRT edebilmeli; edemezse hiçbir şey ölçmüyordur"
+        },
+        {
+          "modul": "pbo",
+          "test": "kombinasyon sayısı C(8,4)",
+          "gecti": true,
+          "beklenen": 70,
+          "alinan": 70,
+          "gerekce": "s=8 için IS/OOS kombinasyonları"
+        },
+        {
+          "modul": "pbo",
+          "test": "tek konfigürasyon RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: PBO için en az 2 konfigürasyon gerekir",
+          "gerekce": "PBO bir seçim sürecini ölçer; seçenek yoksa tanımsızdır"
+        },
+        {
+          "modul": "pbo",
+          "test": "tek sayı s RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: s çift ve >= 2 olmalı",
+          "gerekce": "IS/OOS eşit bölünemez"
+        }
+      ]
+    },
+    {
+      "modul": "dsr",
+      "toplam": 9,
+      "gecen": 9,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "dsr",
+          "test": "tek denemede beklenen maks 0",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-12",
+          "alinan": 0.0,
+          "gerekce": "tek deneme yapıldıysa 'en iyisini seçme' yanlılığı yoktur"
+        },
+        {
+          "modul": "dsr",
+          "test": "deneme arttıkça beklenti büyüyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "daha çok denemeden şans eseri daha yüksek maksimum çıkar"
+        },
+        {
+          "modul": "dsr",
+          "test": "sharpe dağılımı genişse beklenti büyüyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "konfigürasyonlar birbirinden çok farklıysa şans payı büyür"
+        },
+        {
+          "modul": "dsr",
+          "test": "beklenen maks (N=56, sd=0,3) elle hesap",
+          "gecti": true,
+          "beklenen": "0.6958221043582767 ±1e-12",
+          "alinan": 0.6958221043582767,
+          "gerekce": "Bailey/López de Prado formülü"
+        },
+        {
+          "modul": "dsr",
+          "test": "düzeltme t-istatistiği KÜÇÜLTÜYOR",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "56 denemenin en iyisi seçildiyse ham t-istatistik şişkindir"
+        },
+        {
+          "modul": "dsr",
+          "test": "DSR 0-1 aralığında",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "DSR bir olasılıktır"
+        },
+        {
+          "modul": "dsr",
+          "test": "gözlem sayısı doğru",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "T, t-istatistiğine sqrt(T-1) olarak girer"
+        },
+        {
+          "modul": "dsr",
+          "test": "sıfır oynaklık RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: DSR: oynaklık sıfır, Sharpe tanımsız",
+          "gerekce": "Sharpe tanımsızken sayı üretilmemeli"
+        },
+        {
+          "modul": "dsr",
+          "test": "yetersiz gözlem RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: DSR için en az 3 gözlem gerekir",
+          "gerekce": "üç gözlemden az veriyle DSR anlamsız"
+        }
+      ]
+    },
+    {
+      "modul": "monte_carlo",
+      "toplam": 4,
+      "gecen": 4,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "monte_carlo",
+          "test": "karıştırma bileşik getiriyi değiştirmiyor",
+          "gecti": true,
+          "beklenen": "0.4423711147999998 ±1e-09",
+          "alinan": 0.4423711148,
+          "gerekce": "çarpım değişmeli değildir; bu yüzden Monte Carlo'nun asıl çıktısı DÜŞÜŞ dağılımıdır, getiri dağılımı değil"
+        },
+        {
+          "modul": "monte_carlo",
+          "test": "düşüş dağılımı bilgi taşıyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "sıra düşüşü değiştirir; p95 medyandan büyük olmalı"
+        },
+        {
+          "modul": "monte_carlo",
+          "test": "pozitif oran 1",
+          "gecti": true,
+          "beklenen": 1.0,
+          "alinan": 1.0,
+          "gerekce": "bu bölüm kümesi her sırada pozitif biter"
+        },
+        {
+          "modul": "monte_carlo",
+          "test": "tek bölümde RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: Monte Carlo için en az 2 bölüm gerekir",
+          "gerekce": "karıştırılacak bir şey yoksa test anlamsızdır"
+        }
+      ]
+    },
+    {
+      "modul": "rejim",
+      "toplam": 5,
+      "gecen": 5,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "rejim",
+          "test": "ısınma etiketlenmiş",
+          "gecti": true,
+          "beklenen": "isinma",
+          "alinan": "isinma",
+          "gerekce": "pencere dolmadan rejim belirlenemez"
+        },
+        {
+          "modul": "rejim",
+          "test": "boğa dönemi bulundu",
+          "gecti": true,
+          "beklenen": "> 0",
+          "alinan": "88 öğe",
+          "gerekce": "yükselen ilk yarı boğa olarak etiketlenmeli"
+        },
+        {
+          "modul": "rejim",
+          "test": "ayı dönemi bulundu",
+          "gecti": true,
+          "beklenen": "> 0",
+          "alinan": "28 öğe",
+          "gerekce": "düşen ikinci yarı ayı olarak etiketlenmeli"
+        },
+        {
+          "modul": "rejim",
+          "test": "etiket sayısı seri uzunluğuyla aynı",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "her bara bir etiket"
+        },
+        {
+          "modul": "rejim",
+          "test": "NEDENSELLİK: son bar geçmiş etiketleri bozmuyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "ileriye bakan bir rejim etiketi sonucu sessizce iyileştirirdi"
+        }
+      ]
+    },
+    {
+      "modul": "walk_forward",
+      "toplam": 4,
+      "gecen": 4,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "walk_forward",
+          "test": "pencere sayısı",
+          "gecti": true,
+          "beklenen": 7,
+          "alinan": 7,
+          "gerekce": "(1000-300)/100 = 7"
+        },
+        {
+          "modul": "walk_forward",
+          "test": "test daima eğitimden SONRA",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "test eğitimden önce gelirse sızıntı olur"
+        },
+        {
+          "modul": "walk_forward",
+          "test": "test pencereleri örtüşmüyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "örtüşen testler bağımsız değildir"
+        },
+        {
+          "modul": "walk_forward",
+          "test": "donem<1 RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: donem ve egitim >= 1 olmalı",
+          "gerekce": "anlamsız pencere reddedilmeli"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,747 @@
+{
+  "meta_surum": 1,
+  "uretildi_utc": "2026-08-20T14:26:30Z",
+  "script": "25_faz3_dogrulama",
+  "aciklama": "Faz 3 doğrulama hattı",
+  "komut_satiri": "scripts/25_faz3_dogrulama.py",
+  "parametreler": {
+    "tam_config": {
+      "proje": {
+        "ad": "quant-faz0",
+        "faz": 0,
+        "zaman_dilimi": "UTC"
+      },
+      "yollar": {
+        "ham_veri": "data/raw",
+        "islenmis_veri": "data/processed",
+        "olcumler": "measurements",
+        "raporlar": "reports",
+        "loglar": "logs",
+        "nautilus_katalog": "data/nautilus_katalog"
+      },
+      "loglama": {
+        "seviye": "INFO",
+        "konsol_seviye": "INFO",
+        "dosya_seviye": "DEBUG",
+        "max_dosya_mb": 20,
+        "yedek_sayisi": 10
+      },
+      "veri": {
+        "semboller": [
+          "BTC/USDT",
+          "ETH/USDT"
+        ],
+        "zaman_dilimleri": [
+          "1m",
+          "5m",
+          "1h",
+          "1d"
+        ],
+        "piyasa_turleri": [
+          "spot",
+          "usdt_vadeli"
+        ],
+        "kaynaklar": [
+          {
+            "id": "binance",
+            "rol": "birincil",
+            "ad": "Binance Vision",
+            "taban_url": "https://data.binance.vision/",
+            "listeleme_url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision",
+            "veri_turu": "hazir_mum",
+            "toplu_birim": "aylik",
+            "gunluk_tamamlayici": true,
+            "piyasalar": {
+              "spot": {
+                "yol": "data/spot/monthly/klines",
+                "fiili_baslangic": "2017-08"
+              },
+              "usdt_vadeli": {
+                "yol": "data/futures/um/monthly/klines",
+                "fiili_baslangic": "2020-01"
+              }
+            },
+            "semboller": [
+              "BTCUSDT",
+              "ETHUSDT"
+            ],
+            "zaman_dilimleri": [
+              "1m",
+              "5m",
+              "1h",
+              "1d"
+            ],
+            "checksum": {
+              "var": true,
+              "algoritma": "sha256",
+              "uzanti": ".CHECKSUM",
+              "dogrulandi": true
+            },
+            "zaman_birimi": "milisaniye",
+            "baslik_satiri": false,
+            "sutunlar": [
+              "acilis_ms",
+              "acilis",
+              "yuksek",
+              "dusuk",
+              "kapanis",
+              "hacim",
+              "kapanis_ms",
+              "kote_hacim",
+              "islem_sayisi",
+              "alici_taban",
+              "alici_kote",
+              "yoksay"
+            ],
+            "ters_kronolojik": false
+          },
+          {
+            "id": "kucoin",
+            "rol": "denetci",
+            "ad": "KuCoin",
+            "taban_url": "https://historical-data.kucoin.com/",
+            "veri_turu": "hazir_mum",
+            "toplu_birim": "gunluk",
+            "piyasalar": {
+              "spot": {
+                "yol": "data/spot/daily/klines",
+                "fiili_baslangic": "2022-12-31"
+              },
+              "usdt_vadeli": {
+                "yol": "data/futures/daily/klines",
+                "fiili_baslangic": "2023-01-01",
+                "sembol_soneki": "M",
+                "bicim": {
+                  "zaman_birimi": "milisaniye",
+                  "sutunlar": [
+                    "zaman_s",
+                    "acilis",
+                    "yuksek",
+                    "dusuk",
+                    "kapanis",
+                    "hacim"
+                  ],
+                  "baslik_satiri": true,
+                  "ters_kronolojik": true,
+                  "hacim_birimi": "kontrat",
+                  "hacim_notu": "Vadeli hacim KONTRAT cinsindendir, taban varlık değil. Spot hacmiyle doğrudan karşılaştırılamaz."
+                }
+              }
+            },
+            "semboller": [
+              "BTCUSDT",
+              "ETHUSDT"
+            ],
+            "zaman_dilimleri": [
+              "1m",
+              "5m",
+              "1h",
+              "1d"
+            ],
+            "checksum": {
+              "var": true,
+              "algoritma": "md5",
+              "uzanti": ".CHECKSUM",
+              "dogrulandi": true
+            },
+            "zaman_birimi": "saniye",
+            "baslik_satiri": true,
+            "sutunlar": [
+              "zaman_s",
+              "acilis",
+              "kapanis",
+              "yuksek",
+              "dusuk",
+              "hacim",
+              "ciro"
+            ],
+            "ters_kronolojik": true
+          },
+          {
+            "id": "gateio",
+            "rol": "denetci",
+            "ad": "Gate.io (gatedata)",
+            "taban_url": "https://download.gatedata.org/",
+            "veri_turu": "hazir_mum",
+            "toplu_birim": "aylik",
+            "piyasalar": {
+              "spot": {
+                "yol": "spot",
+                "fiili_baslangic": "2017-01",
+                "zaman_dilimi_baslangici": {
+                  "1m": "2017-10",
+                  "5m": "2017-10",
+                  "1h": "2017-10",
+                  "1d": "2017-01"
+                }
+              },
+              "usdt_vadeli": {
+                "yol": "futures_usdt",
+                "fiili_baslangic": "2019-11",
+                "zaman_dilimi_baslangici": {
+                  "1m": "2019-11",
+                  "5m": "2019-11",
+                  "1h": "2019-11",
+                  "1d": "2019-11"
+                }
+              }
+            },
+            "bilinen_eksik_aylar": {
+              "usdt_vadeli": [
+                "201912"
+              ],
+              "spot": []
+            },
+            "semboller": [
+              "BTC_USDT",
+              "ETH_USDT"
+            ],
+            "zaman_dilimleri": [
+              "1h",
+              "1d"
+            ],
+            "checksum": {
+              "var": false,
+              "telafi": "Checksum sunulmuyor. Bütünlük, diğer iki kaynakla çapraz karşılaştırma yoluyla denetlenir."
+            },
+            "zaman_birimi": "saniye",
+            "baslik_satiri": false,
+            "sutunlar": [
+              "zaman_s",
+              "taban_hacim",
+              "kapanis",
+              "yuksek",
+              "dusuk",
+              "acilis"
+            ],
+            "ters_kronolojik": false
+          }
+        ],
+        "ertelenen_kaynaklar": [
+          {
+            "id": "bybit",
+            "ad": "Bybit",
+            "taban_url": "https://public.bybit.com/",
+            "veri_turu": "ham_islem_tick",
+            "not": "Faz 4 dolum/kayma modellemesi için tick kaynağı",
+            "kapsam": "perp BTC 2020-03-25'ten, ETH 2020-10-21'den; spot 2022-11'den"
+          },
+          {
+            "id": "okx",
+            "ad": "OKX",
+            "taban_url": "https://static.okx.com/cdn/okex/traderecords/",
+            "veri_turu": "ham_islem_tick",
+            "not": "Faz 4 dolum/kayma modellemesi için tick kaynağı",
+            "kapsam": "spot trades 2021-09-01'den"
+          }
+        ],
+        "yeniden_dagitim": {
+          "izin": false,
+          "kural": "İndirilen veri yalnızca bu makinede yerel araştırma için kullanılır. Proje paylaşılırsa YALNIZCA kod paylaşılır, veri paylaşılmaz."
+        },
+        "ham_arsivleri_sakla": true,
+        "dogrulama": {
+          "checksum_zorunlu": true,
+          "checksum_yoksa_uyar": true
+        }
+      },
+      "indirme": {
+        "zaman_asimi_saniye": 60,
+        "yeniden_deneme_sayisi": 5,
+        "yeniden_deneme_bekleme_saniye": 5,
+        "es_zamanli_indirme": 4,
+        "istekler_arasi_min_bekleme_saniye": 0.2
+      },
+      "kalite": {
+        "donmus_fiyat_min_mum": 5,
+        "sifir_hacim_min_mum": 3,
+        "borsalar_arasi_sapma_uyari_bps": 50,
+        "eksik_mum_orani_uyari_yuzde": 1.0
+      },
+      "maliyet_duvari": {
+        "tur_basina_islem": 2,
+        "aylik_tur_senaryolari": [
+          1,
+          5,
+          20,
+          100
+        ],
+        "varsayilan_sermaye_usd": 300,
+        "slipaj_senaryolari_bps": [
+          0,
+          5,
+          20
+        ]
+      },
+      "dayaniklilik": {
+        "toplam_sure_saat": 72,
+        "olcum_kosulu": "Ölçüm boyunca bilgisayar normal şekilde kullanılmaya devam edilmiştir. Ölçüm için hiçbir davranış değişikliği yapılmamıştır: uyku ayarları değiştirilmemiş, uygulamalar kapatılmamış, ağ kullanımı kısıtlanmamıştır. Görülen gecikme, jitter, kesinti ve uyku olayları bu gerçek kullanım koşulunun sonucudur.",
+        "katmanlar": {
+          "dns": {
+            "aralik_saniye": 30,
+            "hedefler": [
+              "example.com",
+              "cloudflare.com"
+            ]
+          },
+          "tcp_baglanti": {
+            "aralik_saniye": 30,
+            "hedefler": [
+              {
+                "ad": "cloudflare-dns",
+                "host": "1.1.1.1",
+                "port": 443,
+                "bolge": "anycast"
+              },
+              {
+                "ad": "google-dns",
+                "host": "8.8.8.8",
+                "port": 443,
+                "bolge": "anycast"
+              }
+            ]
+          },
+          "tcp_avrupa_dc": {
+            "aralik_saniye": 60,
+            "hedefler": [
+              {
+                "ad": "hetzner-fsn-de",
+                "host": "fsn1-speed.hetzner.com",
+                "port": 443,
+                "bolge": "DE/Falkenstein"
+              },
+              {
+                "ad": "hetzner-nbg-de",
+                "host": "nbg1-speed.hetzner.com",
+                "port": 443,
+                "bolge": "DE/Nürnberg"
+              },
+              {
+                "ad": "hetzner-hel-fi",
+                "host": "hel1-speed.hetzner.com",
+                "port": 443,
+                "bolge": "FI/Helsinki"
+              },
+              {
+                "ad": "ovh-gra-fr",
+                "host": "proof.ovh.net",
+                "port": 443,
+                "bolge": "FR/Gravelines"
+              }
+            ]
+          },
+          "http_tam_yigin": {
+            "aralik_saniye": 300,
+            "hedefler": [
+              {
+                "ad": "ovh-gra-fr",
+                "url": "https://proof.ovh.net/files/1Mb.dat",
+                "bolge": "FR/Gravelines"
+              },
+              {
+                "ad": "cloudflare-anycast",
+                "url": "https://1.1.1.1/",
+                "bolge": "anycast"
+              }
+            ]
+          }
+        },
+        "elenen_hedefler": [
+          {
+            "ad": "hetzner-nbg-icmp",
+            "uc": "nbg.icmp.hetzner.com",
+            "sebep": "TLS sertifikası bu ana bilgisayar adı için geçerli değil"
+          },
+          {
+            "ad": "hetzner-hel-icmp",
+            "uc": "hel.icmp.hetzner.com",
+            "sebep": "TLS sertifikası bu ana bilgisayar adı için geçerli değil"
+          },
+          {
+            "ad": "scaleway-par-fr",
+            "uc": "ping.online.net",
+            "sebep": "TCP 443 bağlantı zaman aşımı"
+          },
+          {
+            "ad": "tele2-se",
+            "uc": "speedtest.tele2.net",
+            "sebep": "TCP 443 bağlantı reddedildi"
+          },
+          {
+            "ad": "leaseweb-ams-nl",
+            "uc": "mirror.nl.leaseweb.net",
+            "sebep": "HTTP 404"
+          }
+        ],
+        "kesinti_esigi_ardisik_hata": 2,
+        "hedef_saglik_esigi_ardisik_hata": 5,
+        "tcp_adres_ailesi_sirasi": [
+          "v4",
+          "v6"
+        ],
+        "zaman_atlamasi_carpani": 3.0,
+        "olay_gunlugu_tarama_araligi_saniye": 900,
+        "windows_olaylari": [
+          {
+            "log": "System",
+            "saglayici": "Microsoft-Windows-Kernel-Power",
+            "id": 42,
+            "aciklama": "Sistem uyku moduna giriyor"
+          },
+          {
+            "log": "System",
+            "saglayici": "Microsoft-Windows-Kernel-Power",
+            "id": 107,
+            "aciklama": "Sistem uykudan uyandı"
+          },
+          {
+            "log": "System",
+            "saglayici": "Microsoft-Windows-Kernel-Power",
+            "id": 41,
+            "aciklama": "Beklenmedik kapanma / temiz olmayan yeniden başlatma"
+          },
+          {
+            "log": "System",
+            "saglayici": "Microsoft-Windows-Kernel-General",
+            "id": 12,
+            "aciklama": "İşletim sistemi başladı"
+          },
+          {
+            "log": "System",
+            "saglayici": "Microsoft-Windows-Kernel-General",
+            "id": 13,
+            "aciklama": "İşletim sistemi kapandı"
+          },
+          {
+            "log": "System",
+            "saglayici": "User32",
+            "id": 1074,
+            "aciklama": "Kapatma/yeniden başlatma isteği"
+          },
+          {
+            "log": "System",
+            "saglayici": "EventLog",
+            "id": 6008,
+            "aciklama": "Önceki kapanma beklenmedikti"
+          }
+        ]
+      },
+      "solana_arsiv": {
+        "toplam_sure_saat": 6,
+        "sonda_araligi_saniye": 10,
+        "hedef_uc": "https://api.mainnet-beta.solana.com",
+        "referans_uc": "https://solana-rpc.publicnode.com",
+        "elenen_uclar": [
+          {
+            "uc": "https://rpc.ankr.com/solana",
+            "sebep": "HTTP 403 — API anahtarı gerektiriyor"
+          }
+        ],
+        "zaman_asimi_saniye": 10,
+        "yuzdelikler": [
+          50,
+          95,
+          99
+        ]
+      },
+      "hiz_siniri": {
+        "geri_cekilme_saniye": 60,
+        "geri_cekilme_carpani": 2.0,
+        "maks_geri_cekilme_saniye": 900,
+        "hiz_siniri_kodlari": [
+          429,
+          403,
+          503
+        ]
+      },
+      "rapor": {
+        "cikti_dosyasi": "reports/00_final_report.md",
+        "grafik_dpi": 130,
+        "yorum_ekle": false
+      },
+      "nautilus": {
+        "venue": "BINANCE",
+        "yuklenecek_kombinasyonlar": [
+          {
+            "piyasa": "spot",
+            "sembol": "BTCUSDT",
+            "zaman_dilimi": "1h"
+          },
+          {
+            "piyasa": "spot",
+            "sembol": "BTCUSDT",
+            "zaman_dilimi": "1d"
+          },
+          {
+            "piyasa": "spot",
+            "sembol": "ETHUSDT",
+            "zaman_dilimi": "1h"
+          },
+          {
+            "piyasa": "spot",
+            "sembol": "ETHUSDT",
+            "zaman_dilimi": "1d"
+          }
+        ],
+        "cache": {
+          "backend": "redis",
+          "saglayici": "memurai",
+          "host": "127.0.0.1",
+          "port": 6379
+        }
+      }
+    },
+    "aday": {
+      "esik": 0.05,
+      "pencere_gun": 7
+    }
+  },
+  "git": {
+    "mevcut": true,
+    "commit": "91a1ffd3997359713b3ce6bb4f22390c3db83218",
+    "dal": "main",
+    "calisma_agaci_temiz": false,
+    "kirli_dosyalar": [
+      {
+        "durum": " M",
+        "yol": "config/config.yaml"
+      },
+      {
+        "durum": " M",
+        "yol": "docs/DURUM.md"
+      },
+      {
+        "durum": " M",
+        "yol": "docs/sessiz_hata_kurallari.md"
+      },
+      {
+        "durum": " M",
+        "yol": "docs/tasarim_kisitlari.md"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_olaylar.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_sondalar.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/08_modul_oz_testleri.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/08_modul_oz_testleri.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "scripts/08_modul_oz_testleri.py"
+      },
+      {
+        "durum": " M",
+        "yol": "src/quant/__init__.py"
+      },
+      {
+        "durum": "??",
+        "yol": "data/"
+      },
+      {
+        "durum": "??",
+        "yol": "docs/PROJE_KURALLARI.md"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/17_nautilus_katalog_yukle.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/17_nautilus_katalog_yukle.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/18_tk1_kurtarma_testi.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/18_tk1_kurtarma_testi.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/19_kesif_journal.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/19_kesif_journal.jsonl.oncesi_izgara_kaydi"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/20_strateji_sozlesme_testi.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/20_strateji_sozlesme_testi.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/21_koint_journal.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/21_koint_journal.jsonl.oncesi_aylik_islem"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/21_koint_journal.jsonl.oncesi_izgara_kaydi"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/22_aile3_on_kosul.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/22_aile3_on_kosul.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/23_momentum_journal.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/23_momentum_journal.jsonl.oncesi_izgara_kaydi"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/24_faz3_oz_testleri.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/24_faz3_oz_testleri.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/25_faz3_dogrulama.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/25_faz3_dogrulama.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/04_framework_karsilastirma.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/05_faz2_strateji_secimi.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/05_faz2_strateji_secimi.md.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/06_faz2_kointegrasyon.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/06_faz2_kointegrasyon.md.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/07_aile3_on_kosul.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/07_aile3_on_kosul.md.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/08_faz2_kesitsel_momentum.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/08_faz2_kesitsel_momentum.md.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/09_faz3_dogrulama.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/09_faz3_dogrulama.md.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/17_nautilus_katalog_yukle.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/18_tk1_kurtarma_testi.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/19_strateji_kesif.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/20_strateji_sozlesme_testi.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/21_kointegrasyon_kesif.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/22_aile3_on_kosul.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/23_kesitsel_momentum_kesif.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/24_faz3_oz_testleri.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/25_faz3_dogrulama.py"
+      },
+      {
+        "durum": "??",
+        "yol": "src/quant/arastirma/"
+      },
+      {
+        "durum": "??",
+        "yol": "src/quant/faz3/"
+      },
+      {
+        "durum": "??",
+        "yol": "src/quant/nautilus_koprusu.py"
+      },
+      {
+        "durum": "??",
+        "yol": "src/quant/strateji/"
+      }
+    ]
+  },
+  "ortam": {
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "makine": "AMD64",
+    "islemci_sayisi": 8
+  },
+  "paket_surumleri": {
+    "requests": "2.34.2",
+    "PyYAML": "6.0.3",
+    "pandas": "3.0.5",
+    "pyarrow": "25.0.1",
+    "ccxt": "4.5.74",
+    "matplotlib": "3.11.1",
+    "psutil": "7.2.2"
+  },
+  "cikti": {
+    "yol": "25_faz3_dogrulama.json",
+    "sha256": "d8ff3107b0bb8083f4dc5bd8bd5f2264f85cad548a1563b8feb2c0f3bb79e934",
+    "boyut_bayt": 27302
+  }
+}

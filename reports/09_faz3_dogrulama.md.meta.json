@@ -1,0 +1,262 @@
+{
+  "meta_surum": 1,
+  "uretildi_utc": "2026-08-20T14:26:30Z",
+  "script": "25_faz3_dogrulama",
+  "aciklama": "Faz 3 geçme kartı",
+  "komut_satiri": "scripts/25_faz3_dogrulama.py",
+  "parametreler": {
+    "aday": {
+      "esik": 0.05,
+      "pencere_gun": 7
+    },
+    "faz2_deneme": 56
+  },
+  "git": {
+    "mevcut": true,
+    "commit": "91a1ffd3997359713b3ce6bb4f22390c3db83218",
+    "dal": "main",
+    "calisma_agaci_temiz": false,
+    "kirli_dosyalar": [
+      {
+        "durum": " M",
+        "yol": "config/config.yaml"
+      },
+      {
+        "durum": " M",
+        "yol": "docs/DURUM.md"
+      },
+      {
+        "durum": " M",
+        "yol": "docs/sessiz_hata_kurallari.md"
+      },
+      {
+        "durum": " M",
+        "yol": "docs/tasarim_kisitlari.md"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_olaylar.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_sondalar.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/08_modul_oz_testleri.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/08_modul_oz_testleri.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "scripts/08_modul_oz_testleri.py"
+      },
+      {
+        "durum": " M",
+        "yol": "src/quant/__init__.py"
+      },
+      {
+        "durum": "??",
+        "yol": "data/"
+      },
+      {
+        "durum": "??",
+        "yol": "docs/PROJE_KURALLARI.md"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/17_nautilus_katalog_yukle.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/17_nautilus_katalog_yukle.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/18_tk1_kurtarma_testi.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/18_tk1_kurtarma_testi.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/19_kesif_journal.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/19_kesif_journal.jsonl.oncesi_izgara_kaydi"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/20_strateji_sozlesme_testi.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/20_strateji_sozlesme_testi.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/21_koint_journal.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/21_koint_journal.jsonl.oncesi_aylik_islem"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/21_koint_journal.jsonl.oncesi_izgara_kaydi"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/22_aile3_on_kosul.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/22_aile3_on_kosul.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/23_momentum_journal.jsonl"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/23_momentum_journal.jsonl.oncesi_izgara_kaydi"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/24_faz3_oz_testleri.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/24_faz3_oz_testleri.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/25_faz3_dogrulama.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/25_faz3_dogrulama.json.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/04_framework_karsilastirma.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/05_faz2_strateji_secimi.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/05_faz2_strateji_secimi.md.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/06_faz2_kointegrasyon.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/06_faz2_kointegrasyon.md.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/07_aile3_on_kosul.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/07_aile3_on_kosul.md.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/08_faz2_kesitsel_momentum.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/08_faz2_kesitsel_momentum.md.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/09_faz3_dogrulama.md"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/09_faz3_dogrulama.md.meta.json"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/17_nautilus_katalog_yukle.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/18_tk1_kurtarma_testi.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/19_strateji_kesif.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/20_strateji_sozlesme_testi.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/21_kointegrasyon_kesif.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/22_aile3_on_kosul.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/23_kesitsel_momentum_kesif.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/24_faz3_oz_testleri.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/25_faz3_dogrulama.py"
+      },
+      {
+        "durum": "??",
+        "yol": "src/quant/arastirma/"
+      },
+      {
+        "durum": "??",
+        "yol": "src/quant/faz3/"
+      },
+      {
+        "durum": "??",
+        "yol": "src/quant/nautilus_koprusu.py"
+      },
+      {
+        "durum": "??",
+        "yol": "src/quant/strateji/"
+      }
+    ]
+  },
+  "ortam": {
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "makine": "AMD64",
+    "islemci_sayisi": 8
+  },
+  "paket_surumleri": {
+    "requests": "2.34.2",
+    "PyYAML": "6.0.3",
+    "pandas": "3.0.5",
+    "pyarrow": "25.0.1",
+    "ccxt": "4.5.74",
+    "matplotlib": "3.11.1",
+    "psutil": "7.2.2"
+  },
+  "cikti": {
+    "yol": "09_faz3_dogrulama.md",
+    "sha256": "ba304bb1d1270b03fda5cb4afbb0c9b3b727d6b3c6c666f578b063421d144780",
+    "boyut_bayt": 2749
+  }
+}

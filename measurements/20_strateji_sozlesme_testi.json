@@ -1,0 +1,2301 @@
+{
+  "calistirildi_utc": "2026-08-22T15:17:03Z",
+  "kural": "K6 — docs/sessiz_hata_kurallari.md",
+  "toplam_test": 254,
+  "gecen": 254,
+  "kalan": 0,
+  "tum_moduller_guvenilir": true,
+  "moduller": [
+    {
+      "modul": "olcutler",
+      "toplam": 27,
+      "gecen": 27,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "olcutler",
+          "test": "1h yıllık periyot",
+          "gecti": true,
+          "beklenen": 8760,
+          "alinan": 8760,
+          "gerekce": "24*365 — kripto 7/24"
+        },
+        {
+          "modul": "olcutler",
+          "test": "1d yıllık periyot",
+          "gecti": true,
+          "beklenen": 365,
+          "alinan": 365,
+          "gerekce": "365 gün"
+        },
+        {
+          "modul": "olcutler",
+          "test": "bilinmeyen zaman dilimi RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: Yıllıklandırma katsayısı tanımsız: '4h'. Tanımlı: ['1d', '1h']",
+          "gerekce": "K2: yanlış katsayı Sharpe'ı sessizce şişirir; tahmin edilmez"
+        },
+        {
+          "modul": "olcutler",
+          "test": "maks düşüş elle hesap",
+          "gecti": true,
+          "beklenen": "0.5 ±1e-12",
+          "alinan": 0.5,
+          "gerekce": "tepeden dibe 1.10 -> 0.55 = %50"
+        },
+        {
+          "modul": "olcutler",
+          "test": "hep pozitifte düşüş yok",
+          "gecti": true,
+          "beklenen": 0.0,
+          "alinan": 0.0,
+          "gerekce": "hiç geri çekilme yoksa 0"
+        },
+        {
+          "modul": "olcutler",
+          "test": "toplam getiri bileşik",
+          "gecti": true,
+          "beklenen": "0.21 ±1e-12",
+          "alinan": 0.2100000000000002,
+          "gerekce": "1.1*1.1-1 = 0.21, 0.20 DEĞİL"
+        },
+        {
+          "modul": "olcutler",
+          "test": "sabit getiride Sharpe None",
+          "gecti": true,
+          "beklenen": null,
+          "alinan": null,
+          "gerekce": "K1: sıfır oynaklık 'Sharpe=0' DEĞİLDİR, tanımsızdır"
+        },
+        {
+          "modul": "olcutler",
+          "test": "tek gözlemde Sharpe None",
+          "gecti": true,
+          "beklenen": null,
+          "alinan": null,
+          "gerekce": "iki gözlemden az veri yeterli değil"
+        },
+        {
+          "modul": "olcutler",
+          "test": "Sharpe elle hesap",
+          "gecti": true,
+          "beklenen": "13.509256086106296 ±1e-09",
+          "alinan": 13.509256086106296,
+          "gerekce": "ortalama/std*sqrt(365)"
+        },
+        {
+          "modul": "olcutler",
+          "test": "tur: 0,1,1,0,1 -> 2",
+          "gecti": true,
+          "beklenen": 2,
+          "alinan": 2,
+          "gerekce": "iki ayrı giriş"
+        },
+        {
+          "modul": "olcutler",
+          "test": "tur: ilk bardan açık",
+          "gecti": true,
+          "beklenen": 1,
+          "alinan": 1,
+          "gerekce": "seri açık başlıyorsa bu da bir turdur"
+        },
+        {
+          "modul": "olcutler",
+          "test": "tur: hiç pozisyon yok",
+          "gecti": true,
+          "beklenen": 0,
+          "alinan": 0,
+          "gerekce": "giriş yoksa tur yok"
+        },
+        {
+          "modul": "olcutler",
+          "test": "kapalı işlem sayısı",
+          "gecti": true,
+          "beklenen": 1,
+          "alinan": 1,
+          "gerekce": "tek giriş-çıkış"
+        },
+        {
+          "modul": "olcutler",
+          "test": "işlem getirisi bileşik",
+          "gecti": true,
+          "beklenen": "0.21 ±1e-12",
+          "alinan": 0.2100000000000002,
+          "gerekce": "pozisyon dışı barların getirisi ALINMAMALI"
+        },
+        {
+          "modul": "olcutler",
+          "test": "seri sonunda açık pozisyon sayılıyor",
+          "gecti": true,
+          "beklenen": 1,
+          "alinan": 1,
+          "gerekce": "aksi halde son işlem sessizce kaybolur"
+        },
+        {
+          "modul": "olcutler",
+          "test": "tek işlem kâr payı",
+          "gecti": true,
+          "beklenen": "0.75 ±1e-12",
+          "alinan": 0.7499999999999999,
+          "gerekce": "0.30 / (0.30+0.10) = 0.75; ZARARLAR paydaya girmez"
+        },
+        {
+          "modul": "olcutler",
+          "test": "hiç kâr yoksa None",
+          "gecti": true,
+          "beklenen": null,
+          "alinan": null,
+          "gerekce": "K1: 0 değil, tanımsız"
+        },
+        {
+          "modul": "olcutler",
+          "test": "S19: pozisyon 0 iken getiri ALINMIYOR (bar 0)",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-12",
+          "alinan": 0.0,
+          "gerekce": "pozisyon dışı barın getirisi stratejiye YAZILMAMALI"
+        },
+        {
+          "modul": "olcutler",
+          "test": "S19: pozisyon 1 iken getiri alınıyor",
+          "gecti": true,
+          "beklenen": "0.1 ±1e-12",
+          "alinan": 0.1,
+          "gerekce": "pozisyonda olunan barın getirisi"
+        },
+        {
+          "modul": "olcutler",
+          "test": "S19: pozisyon 0 iken getiri ALINMIYOR (bar 2)",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-12",
+          "alinan": 0.0,
+          "gerekce": "%90'lık bar pozisyon dışıysa stratejiye girmemeli"
+        },
+        {
+          "modul": "olcutler",
+          "test": "S19: hep-nakit strateji al-tut'tan FARKLI",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "hiç pozisyon almayan bir strateji al-tut getirisi üretemez; üretiyorsa pozisyon getiriye uygulanmıyordur (S19)"
+        },
+        {
+          "modul": "olcutler",
+          "test": "hizasız pozisyon/getiri RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: pozisyon (3) ve getiri (2) ayni uzunlukta olmali",
+          "gerekce": "hizasız diziler sessizce hesaplanmamalı"
+        },
+        {
+          "modul": "olcutler",
+          "test": "giriş maliyeti düşüldü",
+          "gecti": true,
+          "beklenen": "-0.001 ±1e-12",
+          "alinan": -0.001,
+          "gerekce": "0->1 geçişinde bir işlem maliyeti"
+        },
+        {
+          "modul": "olcutler",
+          "test": "çıkış maliyeti düşüldü",
+          "gecti": true,
+          "beklenen": "-0.001 ±1e-12",
+          "alinan": -0.001,
+          "gerekce": "1->0 geçişinde ikinci işlem maliyeti (tur = 2 işlem)"
+        },
+        {
+          "modul": "olcutler",
+          "test": "hareketsiz barda maliyet yok",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-12",
+          "alinan": 0.0,
+          "gerekce": "pozisyon değişmediyse maliyet yok"
+        },
+        {
+          "modul": "olcutler",
+          "test": "kayma bps ekleniyor",
+          "gecti": true,
+          "beklenen": "-0.0015 ±1e-12",
+          "alinan": -0.0015,
+          "gerekce": "5 bps = 0.0005, komisyona EKLENİR"
+        },
+        {
+          "modul": "olcutler",
+          "test": "aylık tur: 1 yıllık günlük veri, 12 tur",
+          "gecti": true,
+          "beklenen": "1.0 ±1e-09",
+          "alinan": 1.0,
+          "gerekce": "bir yılda 12 tur = ayda 1 tur"
+        }
+      ]
+    },
+    {
+      "modul": "deneme_sayaci",
+      "toplam": 7,
+      "gecen": 7,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "deneme_sayaci",
+          "test": "defter iki deneme üretti",
+          "gecti": true,
+          "beklenen": 2,
+          "alinan": 2,
+          "gerekce": "ızgaradaki her nokta bir deneme"
+        },
+        {
+          "modul": "deneme_sayaci",
+          "test": "SALDIRI 1 — jetonsuz çağrı ENGELLENDİ",
+          "gecti": true,
+          "beklenen": "RuntimeError",
+          "alinan": "RuntimeError: Geçerli bir Jeton gerekli, alınan: NoneType. Her deneme DenemeDefteri'nden geçme",
+          "gerekce": "sayaçtan geçmeyen deneme çalışmamalı"
+        },
+        {
+          "modul": "deneme_sayaci",
+          "test": "SALDIRI 2a — elle Jeton üretimi ENGELLENDİ",
+          "gecti": true,
+          "beklenen": "RuntimeError",
+          "alinan": "RuntimeError: Jeton yalnızca DenemeDefteri tarafından üretilebilir. Deneme sayacını atlamak mü",
+          "gerekce": "Jeton yalnızca defter tarafından üretilebilir"
+        },
+        {
+          "modul": "deneme_sayaci",
+          "test": "SALDIRI 2b — sahte (duck-typed) jeton ENGELLENDİ",
+          "gecti": true,
+          "beklenen": "RuntimeError",
+          "alinan": "RuntimeError: Geçerli bir Jeton gerekli, alınan: SahteJeton. Her deneme DenemeDefteri'nden geç",
+          "gerekce": "tip kontrolü olmadan taklit jeton geçerdi"
+        },
+        {
+          "modul": "deneme_sayaci",
+          "test": "SALDIRI 3 — jetonun ikinci kullanımı ENGELLENDİ",
+          "gecti": true,
+          "beklenen": "RuntimeError",
+          "alinan": "RuntimeError: Jeton #1 zaten tüketildi. Aynı jetonla ikinci bir deneme çalıştırılamaz (çift sa",
+          "gerekce": "çift sayım DSR'yi bozar; jeton tek kullanımlıktır"
+        },
+        {
+          "modul": "deneme_sayaci",
+          "test": "başka deftere ait jeton ENGELLENDİ",
+          "gecti": true,
+          "beklenen": "RuntimeError",
+          "alinan": "RuntimeError: Jeton başka bir deftere ait.",
+          "gerekce": "jeton kendi defterine bağlıdır"
+        },
+        {
+          "modul": "deneme_sayaci",
+          "test": "geçerli jeton ÇALIŞIYOR",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "her şeyi reddeden bir kapı da işe yaramaz"
+        }
+      ]
+    },
+    {
+      "modul": "defter_tk1",
+      "toplam": 7,
+      "gecen": 7,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "defter_tk1",
+          "test": "1. oturumda tamamlanan",
+          "gecti": true,
+          "beklenen": 2,
+          "alinan": 2,
+          "gerekce": "üçüncüsü yarım kaldı"
+        },
+        {
+          "modul": "defter_tk1",
+          "test": "yeniden başlangıçta tamamlananlar okundu",
+          "gecti": true,
+          "beklenen": 2,
+          "alinan": 2,
+          "gerekce": "TK-1: journal'dan mutabakat"
+        },
+        {
+          "modul": "defter_tk1",
+          "test": "yalnızca yarım kalan tekrar koşuluyor",
+          "gecti": true,
+          "beklenen": 1,
+          "alinan": 1,
+          "gerekce": "tamamlanmış iki deneme TEKRARLANMAZ"
+        },
+        {
+          "modul": "defter_tk1",
+          "test": "tekrar koşulan doğru deneme",
+          "gecti": true,
+          "beklenen": {
+            "p": 3
+          },
+          "alinan": {
+            "p": 3
+          },
+          "gerekce": "yarım kalan üçüncü nokta olmalı"
+        },
+        {
+          "modul": "defter_tk1",
+          "test": "toplam deneme sayısı doğru",
+          "gecti": true,
+          "beklenen": 3,
+          "alinan": 3,
+          "gerekce": "çift sayım YOK, eksik sayım YOK — DSR bu sayıya bağlı"
+        },
+        {
+          "modul": "defter_tk1",
+          "test": "ızgara tanımı künyede",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "Faz 3 'ne kadar arandı'yı bu alandan okuyacak"
+        },
+        {
+          "modul": "defter_tk1",
+          "test": "koşu sırasında eklenen aşama YENİDEN BAŞLATMAYI ATLATIYOR",
+          "gecti": true,
+          "beklenen": {
+            "yeni_nokta": 7
+          },
+          "alinan": {
+            "yeni_nokta": 7
+          },
+          "gerekce": "journal'a yazılmazsa sıklaştırma uzayı sessizce kaybolur"
+        }
+      ]
+    },
+    {
+      "modul": "gostergeler",
+      "toplam": 12,
+      "gecen": 12,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "gostergeler",
+          "test": "SMA elle hesap",
+          "gecti": true,
+          "beklenen": [
+            NaN,
+            NaN,
+            2.0,
+            3.0,
+            4.0
+          ],
+          "alinan": [
+            NaN,
+            NaN,
+            2.0,
+            3.0,
+            4.0
+          ],
+          "gerekce": "ortalama(1,2,3)=2 · (2,3,4)=3 · (3,4,5)=4"
+        },
+        {
+          "modul": "gostergeler",
+          "test": "SMA: yetersiz veride hep NaN",
+          "gecti": true,
+          "beklenen": [
+            NaN,
+            NaN
+          ],
+          "alinan": [
+            NaN,
+            NaN
+          ],
+          "gerekce": "K1: 0 dönseydi seri başında sahte sinyal üretirdi"
+        },
+        {
+          "modul": "gostergeler",
+          "test": "SMA periyot 0 RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: periyot >= 1 olmalı, verilen: 0",
+          "gerekce": "anlamsız periyot sessizce kabul edilmemeli"
+        },
+        {
+          "modul": "gostergeler",
+          "test": "EMA elle hesap",
+          "gecti": true,
+          "beklenen": [
+            NaN,
+            1.5,
+            2.5,
+            3.5
+          ],
+          "alinan": [
+            NaN,
+            1.5,
+            2.5,
+            3.5
+          ],
+          "gerekce": "alpha=2/3, tohum ilk 2 barın ortalaması"
+        },
+        {
+          "modul": "gostergeler",
+          "test": "gerçek aralık elle hesap",
+          "gecti": true,
+          "beklenen": [
+            2.0,
+            3.0,
+            4.0
+          ],
+          "alinan": [
+            2.0,
+            3.0,
+            4.0
+          ],
+          "gerekce": "ilk barda önceki kapanış yok, yalnızca yüksek-düşük"
+        },
+        {
+          "modul": "gostergeler",
+          "test": "ATR (Wilder) elle hesap",
+          "gecti": true,
+          "beklenen": [
+            NaN,
+            2.5,
+            3.25
+          ],
+          "alinan": [
+            NaN,
+            2.5,
+            3.25
+          ],
+          "gerekce": "Wilder yumuşatması alpha=1/periyot"
+        },
+        {
+          "modul": "gostergeler",
+          "test": "Donchian üst elle hesap",
+          "gecti": true,
+          "beklenen": [
+            NaN,
+            3.0,
+            3.0,
+            5.0
+          ],
+          "alinan": [
+            NaN,
+            3.0,
+            3.0,
+            5.0
+          ],
+          "gerekce": "pencere t barını DAHİL eder"
+        },
+        {
+          "modul": "gostergeler",
+          "test": "Donchian alt elle hesap",
+          "gecti": true,
+          "beklenen": [
+            NaN,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "alinan": [
+            NaN,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "gerekce": "min(1,2)=1 · min(2,0)=0 · min(0,4)=0"
+        },
+        {
+          "modul": "gostergeler",
+          "test": "kaydır(1)",
+          "gecti": true,
+          "beklenen": [
+            NaN,
+            1.0,
+            2.0
+          ],
+          "alinan": [
+            NaN,
+            1.0,
+            2.0
+          ],
+          "gerekce": "t indisinde t-1'in değeri bulunur"
+        },
+        {
+          "modul": "gostergeler",
+          "test": "kaydır(0) değiştirmez",
+          "gecti": true,
+          "beklenen": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "alinan": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "gerekce": "sıfır kaydırma kimlik işlemi"
+        },
+        {
+          "modul": "gostergeler",
+          "test": "NEDENSELLİK: SMA geleceğe bakmıyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "yalnızca SON bar değişti; önceki hiçbir değer değişmemeli"
+        },
+        {
+          "modul": "gostergeler",
+          "test": "NEDENSELLİK: EMA geleceğe bakmıyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "yalnızca SON bar değişti; önceki hiçbir değer değişmemeli"
+        }
+      ]
+    },
+    {
+      "modul": "sozlesme",
+      "toplam": 22,
+      "gecen": 22,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "sozlesme",
+          "test": "BarSerisi uzunluğu",
+          "gecti": true,
+          "beklenen": 10,
+          "alinan": 10,
+          "gerekce": "kapanış sütunu uzunluğu"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "veri anahtarı",
+          "gecti": true,
+          "beklenen": "BTCUSDT|1h",
+          "alinan": "BTCUSDT|1h",
+          "gerekce": "defter imzasında kullanılır"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "BarSerisi: farklı uzunlukta sütun RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: BarSerisi sütun uzunlukları eşit değil: acilis=2, kapanis=3",
+          "gerekce": "hizasız sütun sessizce kabul edilirse ölçüm kayar"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "BarSerisi: artmayan zaman RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: BarSerisi zamanı kesin artan olmalı (tekrar/geri sıçrama yok)",
+          "gerekce": "sıralanmamış seri sinyal mantığını sessizce bozar"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "getiri: ilk bar 0",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-12",
+          "alinan": 0.0,
+          "gerekce": "ilk barda pozisyon tutulamaz"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "getiri elle hesap +%10",
+          "gecti": true,
+          "beklenen": "0.1 ±1e-12",
+          "alinan": 0.10000000000000009,
+          "gerekce": "110/100-1"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "getiri elle hesap -%10",
+          "gecti": true,
+          "beklenen": "-0.1 ±1e-12",
+          "alinan": -0.09999999999999998,
+          "gerekce": "99/110-1"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "geçerli parametre kabul edildi",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "her şeyi reddeden bir doğrulayıcı da işe yaramaz"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "BİLİNMEYEN parametre RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: Bilinmeyen parametre(ler): ['uydurma']. Tanımlı: ['kisa', 'uzun']",
+          "gerekce": "K1: yok sayılsaydı tarandığını sandığımız parametre HİÇ uygulanmamış olurdu ve hiçbir yerde hata çıkmazdı"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "EKSİK parametre RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: Eksik parametre(ler): ['uzun']",
+          "gerekce": "eksik parametreye varsayılan atanmaz"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "TANIMSIZ değer RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: 'kisa' için geçersiz değer: 7. Tanımlı: [5, 10, 50]",
+          "gerekce": "ızgara dışı değer sessizce kabul edilmez"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "KISIT ihlali RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: Kısıt ihlali: kisa < uzun olmalı",
+          "gerekce": "kisa < uzun kısıtı zorunlu; değerler tek tek geçerli olsa bile"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "sözlük olmayan parametre RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: Parametreler sözlük olmalı, alınan: list",
+          "gerekce": "tip hatası sessizce geçmemeli"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "ızgara nokta sayısı",
+          "gecti": true,
+          "beklenen": 4,
+          "alinan": 4,
+          "gerekce": "3x2=6 kombinasyondan kisa<uzun sağlayan 4'ü kalır (50/20 ve 50/50 elenir)"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "ızgaradaki her nokta geçerli",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "kısıtı ihlal eden kombinasyon üretilmemeli"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "nokta_sayisi ızgarayla tutarlı",
+          "gecti": true,
+          "beklenen": 4,
+          "alinan": 4,
+          "gerekce": "künyeye yazılan sayı gerçek nokta sayısı olmalı"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "uzay tanımı künyeye hazır",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "Faz 3 'ne kadar arandı'yı bu alandan okuyacak"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "NaN üreten strateji RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: 'test': pozisyon dizisinde NaN/sonsuz değer var",
+          "gerekce": "NaN sessizce yayılır ve ölçütleri bozar"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "0/1 dışı pozisyon RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: 'test': pozisyon yalnızca 0 veya 1 olabilir (Faz 2 kararı: yalnızca uzun, spot)",
+          "gerekce": "Faz 2 kararı yalnızca uzun/spot: 0 veya 1"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "yanlış uzunlukta pozisyon RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: 'test': pozisyon uzunluğu 9, seri uzunluğu 10",
+          "gerekce": "hizasız pozisyon getirilerle yanlış eşleşir"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "geçerli strateji çalışıyor",
+          "gecti": true,
+          "beklenen": 10,
+          "alinan": 10,
+          "gerekce": "sözleşme geçerli çıktıyı engellememelidir"
+        },
+        {
+          "modul": "sozlesme",
+          "test": "pozisyon() geçersiz parametreyi RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: 'p' için geçersiz değer: 99. Tanımlı: [1]",
+          "gerekce": "doğrulama tek giriş noktasında zorunlu olmalı"
+        }
+      ]
+    },
+    {
+      "modul": "sizinti",
+      "toplam": 17,
+      "gecen": 17,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "sizinti",
+          "test": "ma_kesisim: pozisyon değişkenlik gösteriyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "hep 0 (veya hep 1) dönen bir varyant sızıntı testini otomatik geçerdi; test anlamsızlaşır"
+        },
+        {
+          "modul": "sizinti",
+          "test": "ma_kesisim: SON bar değişimi geçmişi bozmuyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "399. bar %25 değiştirildi; pozisyon[0..399] aynen kalmalı — değişiyorsa geleceğe bakıyor"
+        },
+        {
+          "modul": "sizinti",
+          "test": "ma_kesisim: ORTA bar değişimi geçmişi bozmuyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "250. bar %25 değiştirildi; pozisyon[0..250] aynen kalmalı — değişiyorsa geleceğe bakıyor"
+        },
+        {
+          "modul": "sizinti",
+          "test": "donchian_kirilim: pozisyon değişkenlik gösteriyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "hep 0 (veya hep 1) dönen bir varyant sızıntı testini otomatik geçerdi; test anlamsızlaşır"
+        },
+        {
+          "modul": "sizinti",
+          "test": "donchian_kirilim: SON bar değişimi geçmişi bozmuyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "399. bar %25 değiştirildi; pozisyon[0..399] aynen kalmalı — değişiyorsa geleceğe bakıyor"
+        },
+        {
+          "modul": "sizinti",
+          "test": "donchian_kirilim: ORTA bar değişimi geçmişi bozmuyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "250. bar %25 değiştirildi; pozisyon[0..250] aynen kalmalı — değişiyorsa geleceğe bakıyor"
+        },
+        {
+          "modul": "sizinti",
+          "test": "ma_atr_stop: pozisyon değişkenlik gösteriyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "hep 0 (veya hep 1) dönen bir varyant sızıntı testini otomatik geçerdi; test anlamsızlaşır"
+        },
+        {
+          "modul": "sizinti",
+          "test": "ma_atr_stop: SON bar değişimi geçmişi bozmuyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "399. bar %25 değiştirildi; pozisyon[0..399] aynen kalmalı — değişiyorsa geleceğe bakıyor"
+        },
+        {
+          "modul": "sizinti",
+          "test": "ma_atr_stop: ORTA bar değişimi geçmişi bozmuyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "250. bar %25 değiştirildi; pozisyon[0..250] aynen kalmalı — değişiyorsa geleceğe bakıyor"
+        },
+        {
+          "modul": "sizinti",
+          "test": "_pozisyona_cevir bir bar kaydırıyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "durum[t] -> pozisyon[t+1]; ilk bar 0 (henüz karar yok)"
+        },
+        {
+          "modul": "sizinti",
+          "test": "_pozisyona_cevir NaN'ı 0 yapıyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "gösterge tanımsızken pozisyon alınmaz"
+        },
+        {
+          "modul": "sizinti",
+          "test": "ma_kesisim: köprüden GEÇİYOR",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "köprü kaydırmayı bıraktığında sonuç değişmeli; değişmiyorsa varyant kendi kaydırmasını elle yapıyordur"
+        },
+        {
+          "modul": "sizinti",
+          "test": "donchian_kirilim: köprüden GEÇİYOR",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "köprü kaydırmayı bıraktığında sonuç değişmeli; değişmiyorsa varyant kendi kaydırmasını elle yapıyordur"
+        },
+        {
+          "modul": "sizinti",
+          "test": "ma_atr_stop: köprüden GEÇİYOR",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "köprü kaydırmayı bıraktığında sonuç değişmeli; değişmiyorsa varyant kendi kaydırmasını elle yapıyordur"
+        },
+        {
+          "modul": "sizinti",
+          "test": "ma_kesisim: köprü geri alındı",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "yamanın sızması sonraki test gruplarını kirletirdi"
+        },
+        {
+          "modul": "sizinti",
+          "test": "donchian_kirilim: köprü geri alındı",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "yamanın sızması sonraki test gruplarını kirletirdi"
+        },
+        {
+          "modul": "sizinti",
+          "test": "ma_atr_stop: köprü geri alındı",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "yamanın sızması sonraki test gruplarını kirletirdi"
+        }
+      ]
+    },
+    {
+      "modul": "trend_takibi_kisa",
+      "toplam": 11,
+      "gecen": 11,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "trend_takibi_kisa",
+          "test": "kisa=12,uzun=70 birleşik ızgarada geçerli",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "aday noktası (§3.6) taranan ızgaranın İÇİNDE olmalı, dışında değil"
+        },
+        {
+          "modul": "trend_takibi_kisa",
+          "test": "ma_kesisim_kisa TAM TERSİ (tanımlı barlarda)",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "her tanımlı barda ya uzun ya kısa aktif, ikisi asla aynı anda 1 veya aynı anda 0 olamaz (kisa SMA uzun SMA'ya eşit olduğu sınır durum hariç — o iki tarafta da 0 sayılır, matematiksel ölçü sıfır bir küme)"
+        },
+        {
+          "modul": "trend_takibi_kisa",
+          "test": "kısa pozisyon değişkenlik gösteriyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "hep 0 dönen bir varyant sızıntı testini otomatik geçerdi"
+        },
+        {
+          "modul": "trend_takibi_kisa",
+          "test": "ma_kesisim_kisa: SON bar değişimi geçmişi bozmuyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "399. bar %25 değiştirildi; pozisyon[0..399] aynen kalmalı"
+        },
+        {
+          "modul": "trend_takibi_kisa",
+          "test": "ma_kesisim_kisa: ORTA bar değişimi geçmişi bozmuyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "250. bar %25 değiştirildi; pozisyon[0..250] aynen kalmalı"
+        },
+        {
+          "modul": "trend_takibi_kisa",
+          "test": "ma_kesisim_kisa: köprüden GEÇİYOR",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "köprü kaydırmayı bıraktığında sonuç değişmeli — değişmiyorsa varyant kendi kaydırmasını elle yapıyordur"
+        },
+        {
+          "modul": "trend_takibi_kisa",
+          "test": "ma_kesisim_kisa: köprü geri alındı",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "yamanın sızması sonraki test gruplarını kirletirdi"
+        },
+        {
+          "modul": "trend_takibi_kisa",
+          "test": "kısa P&L elle hesapla birebir (bar 2, giriş maliyetli)",
+          "gecti": true,
+          "beklenen": "-0.0815 ±1e-12",
+          "alinan": -0.0815,
+          "gerekce": "kısa pozisyon + pozitif getiri = KAYIP; -getiri*poz - maliyet"
+        },
+        {
+          "modul": "trend_takibi_kisa",
+          "test": "kısa P&L elle hesapla birebir (bar 3, maliyet yok)",
+          "gecti": true,
+          "beklenen": "-0.05 ±1e-12",
+          "alinan": -0.05,
+          "gerekce": "pozisyon değişmedi (1->1), ikinci kez maliyet uygulanmamalı"
+        },
+        {
+          "modul": "trend_takibi_kisa",
+          "test": "S19 TEKRARI YAKALANDI: yön çevrilmezse işaret TERS çıkar",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "doğru hesap kayıp (negatif), yanlış (S19 tarzı, çevrilmemiş) hesap kâr (pozitif) veriyor — ikisi ayırt edilemeseydi bu test de S19 kadar kör olurdu"
+        },
+        {
+          "modul": "trend_takibi_kisa",
+          "test": "doğru ve yanlış hesap AYNI DEĞİL",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "farklı olmaları gerekiyor; aynıysa yön çevrimi hiçbir şey yapmıyor demektir"
+        }
+      ]
+    },
+    {
+      "modul": "veri_erisimi",
+      "toplam": 28,
+      "gecen": 28,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "veri_erisimi",
+          "test": "YASAK: KuCoin 1d REDDEDİLDİ",
+          "gecti": true,
+          "beklenen": "KapsamHatasi",
+          "alinan": "KapsamHatasi: YASAKLI kombinasyon (kucoin|BTCUSDT|1d): KuCoin spot 1d kapanışı bozuk — kendi 1",
+          "gerekce": "KuCoin 1d kapanışı 1.326 günün yalnızca 1'inde tutuyor"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "YASAK: Gate.io 2017-10-12 öncesi REDDEDİLDİ",
+          "gecti": true,
+          "beklenen": "KapsamHatasi",
+          "alinan": "KapsamHatasi: YASAKLI kombinasyon (gateio|BTCUSDT|1h): Gate.io spot verisi 2017-10-12 öncesind",
+          "gerekce": "geri doldurulmuş veri farklı üretim hattından gelir"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "Gate.io sonrası dönem FARKLI gerekçeyle reddediliyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "yasak sınırı yanlış yerde olsaydı gerekçe karışırdı"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "kapsam dışı SEMBOL reddedildi",
+          "gecti": true,
+          "beklenen": "KapsamHatasi",
+          "alinan": "KapsamHatasi: Kapsam dışı sembol: 'SOLUSDT'. Tanımlı: ['BTCUSDT', 'ETHUSDT']",
+          "gerekce": "yalnızca BTCUSDT/ETHUSDT doğrulandı"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "kapsam dışı ZAMAN DİLİMİ reddedildi",
+          "gecti": true,
+          "beklenen": "KapsamHatasi",
+          "alinan": "KapsamHatasi: Kapsam dışı zaman dilimi: '5m'. Tanımlı: ['1h', '1d']. 1m/5m indirilmedi (Faz 4 ",
+          "gerekce": "1m/5m indirilmedi — Faz 4 arşivi"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "kapsam dışı PİYASA reddedildi (bilinmeyen piyasa)",
+          "gecti": true,
+          "beklenen": "KapsamHatasi",
+          "alinan": "KapsamHatasi: Kapsam dışı piyasa: 'coin_vadeli'. Faz 2 kararı yalnızca 'spot' (yalnızca uzun, ",
+          "gerekce": "yalnızca 'spot' ve kısıtlı izinli 'usdt_vadeli' tanımlı"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "kapsam dışı BAŞLANGIÇ reddedildi",
+          "gecti": true,
+          "beklenen": "KapsamHatasi",
+          "alinan": "KapsamHatasi: Kapsam dışı başlangıç: 1400000000000 < 1502928000000 (2017-08-17). Öncesinde doğ",
+          "gerekce": "2017-08-17 öncesinde doğrulanmış veri yok"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "YENİ İZİNLİ: usdt_vadeli BTCUSDT/1h veri döndürüyor",
+          "gecti": true,
+          "beklenen": "> 0",
+          "alinan": "58104 öğe",
+          "gerekce": "kısıtlı genişletme fiilen çalışmalı, yalnızca yazıyla değil"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "vadeli seri 2020-01-01'den başlıyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "vadeli veri yalnızca 2020-01-01 sonrasında doğrulanmış"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "HÂLÂ YASAK: vadelide tanımsız sembol",
+          "gecti": true,
+          "beklenen": "KapsamHatasi",
+          "alinan": "KapsamHatasi: Kısıtlı vadeli genişletme yalnızca ['BTCUSDT', 'ETHUSDT'] kapsar: 'SOLUSDT' deği",
+          "gerekce": "kısıtlı izin listesi yalnızca BTCUSDT/ETHUSDT kapsar"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "HÂLÂ YASAK: vadelide izin verilmeyen zaman dilimi",
+          "gecti": true,
+          "beklenen": "KapsamHatasi",
+          "alinan": "KapsamHatasi: Kısıtlı vadeli genişletme yalnızca ['1h', '1d'] kapsar: '5m' değil. (docs/PROJE_",
+          "gerekce": "kısıtlı izin listesi yalnızca 1h/1d kapsar — yeni veri indirilmedi"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "HÂLÂ YASAK: vadelide izin verilmeyen kaynak",
+          "gecti": true,
+          "beklenen": "KapsamHatasi",
+          "alinan": "KapsamHatasi: Kısıtlı vadeli genişletme yalnızca 'binance' kaynağını kapsar: 'kucoin' değil. (",
+          "gerekce": "kısıtlı izin listesi yalnızca Binance kapsar"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "HÂLÂ YASAK: vadelide 2020-01-01 öncesi",
+          "gecti": true,
+          "beklenen": "KapsamHatasi",
+          "alinan": "KapsamHatasi: Kapsam dışı başlangıç: 1500000000000 < 1577836800000 (2020-01-01). Öncesinde doğ",
+          "gerekce": "vadeli veri 2020-01-01 öncesine gitmiyor"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "YENİ İZİNLİ: geniş evrendeki sembol (XRPUSDT/1d/spot) kabul ediliyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "kısıtlı geniş evren izin listesinde — hata fırlatmamalı"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "HÂLÂ YASAK: geniş evren listesinde OLMAYAN sembol",
+          "gecti": true,
+          "beklenen": "KapsamHatasi",
+          "alinan": "KapsamHatasi: Kapsam dışı sembol: 'SHIBUSDT'. Tanımlı: ['BTCUSDT', 'ETHUSDT']",
+          "gerekce": "yalnızca §3.7'de listelenen 43 sembol izinli"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "HÂLÂ YASAK: geniş evren sembolü ama izin verilmeyen zaman dilimi",
+          "gecti": true,
+          "beklenen": "KapsamHatasi",
+          "alinan": "KapsamHatasi: Kapsam dışı sembol: 'XRPUSDT'. Tanımlı: ['BTCUSDT', 'ETHUSDT']",
+          "gerekce": "kısıtlı izin listesi yalnızca 1d kapsar (§4.1 düşük frekans zorunlu)"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "HÂLÂ YASAK: geniş evren sembolü ama izin verilmeyen kaynak",
+          "gecti": true,
+          "beklenen": "KapsamHatasi",
+          "alinan": "KapsamHatasi: YASAKLI kombinasyon (kucoin|XRPUSDT|1d): KuCoin spot 1d kapanışı bozuk — kendi 1",
+          "gerekce": "kısıtlı izin listesi yalnızca Binance kapsar"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "tekrarsız girdi DEĞİŞMEZ",
+          "gecti": true,
+          "beklenen": [
+            10,
+            20,
+            30
+          ],
+          "alinan": [
+            10,
+            20,
+            30
+          ],
+          "gerekce": "zaten artan bir dizi dokunulmadan geçmeli"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "tek tekrar ayıklandı",
+          "gecti": true,
+          "beklenen": [
+            10,
+            20,
+            30
+          ],
+          "alinan": [
+            10,
+            20,
+            30
+          ],
+          "gerekce": "20 iki kez var, bir kez kalmalı"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "İLK görülen satırın indeksi tutuldu",
+          "gecti": true,
+          "beklenen": [
+            0,
+            1,
+            3
+          ],
+          "alinan": [
+            0,
+            1,
+            3
+          ],
+          "gerekce": "ikinci 20 (indeks 2) DEĞİL, ilk 20 (indeks 1) tutulmalı"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "üçlü tekrar tek satıra indi",
+          "gecti": true,
+          "beklenen": [
+            10,
+            20
+          ],
+          "alinan": [
+            10,
+            20
+          ],
+          "gerekce": "art arda üç tekrar da tek satıra inmeli"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "sonuç kesin artan",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "BarSerisi'nin kabul edeceği hâle gelmeli"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "geçerli istek veri döndürüyor",
+          "gecti": true,
+          "beklenen": "> 0",
+          "alinan": "3288 öğe",
+          "gerekce": "her şeyi reddeden bir kapı da işe yaramaz"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "dönen seri doğru sembol",
+          "gecti": true,
+          "beklenen": "BTCUSDT",
+          "alinan": "BTCUSDT",
+          "gerekce": "künye tutarlılığı"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "seri kapsam içinde başlıyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "çalışma alanı cümlesinin başlangıcından önce mum olmamalı"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "başlangıç filtresi uygulanıyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "filtre sessizce yok sayılsaydı tüm seri dönerdi"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "iki veri yolunda bar sayısı aynı",
+          "gecti": true,
+          "beklenen": 3288,
+          "alinan": 3288,
+          "gerekce": "katalog ile kanonik parquet aynı seriyi vermeli"
+        },
+        {
+          "modul": "veri_erisimi",
+          "test": "iki veri yolunda kapanışlar birebir",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "ayrışma olsaydı keşif ve icra farklı veriyle koşardı"
+        }
+      ]
+    },
+    {
+      "modul": "sarmalayici_esdegerlik",
+      "toplam": 21,
+      "gecen": 21,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "EKSEN A — ma_kesisim: artımlı == vektörel",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "bir bar kayması olsaydı diziler ötelenmiş çıkardı"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "EKSEN A — ma_kesisim: kayma tespit edilebiliyor",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "karşılaştırma bir bar kaymasına duyarlı olmalı"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "ma_kesisim: pozisyon == kaydir(durum,1)",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "iki çıktı biçimi arasındaki bağıntı bozulmamalı"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "EKSEN A — donchian_kirilim: artımlı == vektörel",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "bir bar kayması olsaydı diziler ötelenmiş çıkardı"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "EKSEN A — donchian_kirilim: kayma tespit edilebiliyor",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "karşılaştırma bir bar kaymasına duyarlı olmalı"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "donchian_kirilim: pozisyon == kaydir(durum,1)",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "iki çıktı biçimi arasındaki bağıntı bozulmamalı"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "EKSEN A — ma_atr_stop: artımlı == vektörel",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "bir bar kayması olsaydı diziler ötelenmiş çıkardı"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "EKSEN A — ma_atr_stop: kayma tespit edilebiliyor",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "karşılaştırma bir bar kaymasına duyarlı olmalı"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "ma_atr_stop: pozisyon == kaydir(durum,1)",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "iki çıktı biçimi arasındaki bağıntı bozulmamalı"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "EKSEN B — 'geçerli': saf yol beklendiği gibi",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "referans davranış saf fonksiyondur"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "EKSEN B — 'geçerli': sarmalayıcı SAF YOLLA AYNI",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "biri kabul edip diğeri etmiyorsa sessiz ayrışma vardır"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "EKSEN B — 'bilinmeyen anahtar': saf yol beklendiği gibi",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "referans davranış saf fonksiyondur"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "EKSEN B — 'bilinmeyen anahtar': sarmalayıcı SAF YOLLA AYNI",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "biri kabul edip diğeri etmiyorsa sessiz ayrışma vardır"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "EKSEN B — 'eksik anahtar': saf yol beklendiği gibi",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "referans davranış saf fonksiyondur"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "EKSEN B — 'eksik anahtar': sarmalayıcı SAF YOLLA AYNI",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "biri kabul edip diğeri etmiyorsa sessiz ayrışma vardır"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "EKSEN B — 'tanımsız değer': saf yol beklendiği gibi",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "referans davranış saf fonksiyondur"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "EKSEN B — 'tanımsız değer': sarmalayıcı SAF YOLLA AYNI",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "biri kabul edip diğeri etmiyorsa sessiz ayrışma vardır"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "EKSEN B — 'kısıt ihlali': saf yol beklendiği gibi",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "referans davranış saf fonksiyondur"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "EKSEN B — 'kısıt ihlali': sarmalayıcı SAF YOLLA AYNI",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "biri kabul edip diğeri etmiyorsa sessiz ayrışma vardır"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "EKSEN B — 'sözlük değil': saf yol beklendiği gibi",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "referans davranış saf fonksiyondur"
+        },
+        {
+          "modul": "sarmalayici_esdegerlik",
+          "test": "EKSEN B — 'sözlük değil': sarmalayıcı SAF YOLLA AYNI",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "biri kabul edip diğeri etmiyorsa sessiz ayrışma vardır"
+        }
+      ]
+    },
+    {
+      "modul": "cift_sozlesme",
+      "toplam": 9,
+      "gecen": 9,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "cift_sozlesme",
+          "test": "kaymış seriler aynı uzunlukta",
+          "gecti": true,
+          "beklenen": [
+            200,
+            200
+          ],
+          "alinan": [
+            200,
+            200
+          ],
+          "gerekce": "S18'in tuzağı: eşit uzunluk hizalılık kanıtı DEĞİL"
+        },
+        {
+          "modul": "cift_sozlesme",
+          "test": "elle kurulan hizasız çift RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: Çift bacakları hizalı değil. `CiftSerisi.hizala()` kullanın — elle kurulan çiftt",
+          "gerekce": "hizasız çift sessizce kabul edilirse iki varlık kaymayla eşleşir"
+        },
+        {
+          "modul": "cift_sozlesme",
+          "test": "hizala() 11 ms kaymayı düzeltti",
+          "gecti": true,
+          "beklenen": 200,
+          "alinan": 200,
+          "gerekce": "bar aralığına yuvarlama ile kesişim tam"
+        },
+        {
+          "modul": "cift_sozlesme",
+          "test": "hizalama raporu yuvarlanan barları sayıyor",
+          "gecti": true,
+          "beklenen": 200,
+          "alinan": 200,
+          "gerekce": "kaç barın yuvarlandığı künyeye yazılmalı"
+        },
+        {
+          "modul": "cift_sozlesme",
+          "test": "hizalamada bar kaybı yok",
+          "gecti": true,
+          "beklenen": 0,
+          "alinan": 0,
+          "gerekce": "kesişim tam olmalı"
+        },
+        {
+          "modul": "cift_sozlesme",
+          "test": "aşırı kesişim kaybı RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: Hizalamada bar kaybı çok yüksek: %50.00 (eşik %1.00). İki seri aynı dönemi kapsa",
+          "gerekce": "K1: sessizce daraltılmış kesişim üzerinde araştırma yapılmaz"
+        },
+        {
+          "modul": "cift_sozlesme",
+          "test": "aynı anda iki bacak RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: 'test': aynı anda iki bacak birden tutulamaz (Faz 2 kararı A: göreli değer rotas",
+          "gerekce": "Faz 2 kararı A: rotasyon, aynı anda tek bacak"
+        },
+        {
+          "modul": "cift_sozlesme",
+          "test": "geçerli çift stratejisi çalışıyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "sözleşme geçerli çıktıyı engellememeli"
+        },
+        {
+          "modul": "cift_sozlesme",
+          "test": "çift pozisyonu bir bar kaydırılmış",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "durum[t] -> pozisyon[t+1]; tek varlıktaki konvansiyonun aynısı"
+        }
+      ]
+    },
+    {
+      "modul": "cift_olcut",
+      "toplam": 15,
+      "gecen": 15,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "cift_olcut",
+          "test": "S19-çift: A bacağındayken A'nın getirisi",
+          "gecti": true,
+          "beklenen": "0.1 ±1e-12",
+          "alinan": 0.1,
+          "gerekce": "A tutuluyorsa B'nin %90'ı stratejiye GİRMEMELİ"
+        },
+        {
+          "modul": "cift_olcut",
+          "test": "S19-çift: B bacağındayken B'nin getirisi",
+          "gecti": true,
+          "beklenen": "0.2 ±1e-12",
+          "alinan": 0.2,
+          "gerekce": "B tutuluyorsa A'nın %50'si stratejiye GİRMEMELİ"
+        },
+        {
+          "modul": "cift_olcut",
+          "test": "S19-çift: nakitteyken hiçbir getiri alınmıyor",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-12",
+          "alinan": 0.0,
+          "gerekce": "pozisyon yokken getiri sıfır olmalı"
+        },
+        {
+          "modul": "cift_olcut",
+          "test": "S19-çift: hep-nakit strateji al-tut'tan FARKLI",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "hiç pozisyon almayan strateji al-tut getirisi üretemez"
+        },
+        {
+          "modul": "cift_olcut",
+          "test": "nakitten A'ya geçiş: 1 işlem",
+          "gecti": true,
+          "beklenen": "-0.001 ±1e-12",
+          "alinan": -0.001,
+          "gerekce": "yalnızca bir bacak hareket etti"
+        },
+        {
+          "modul": "cift_olcut",
+          "test": "A'dan B'ye geçiş: 2 İŞLEM",
+          "gecti": true,
+          "beklenen": "-0.002 ±1e-12",
+          "alinan": -0.002,
+          "gerekce": "Faz 0'ın notu: bacak değişimi iki işlemdir — tek bacaklı mantık bunu YARIM hesaplar ve maliyeti eksik gösterir"
+        },
+        {
+          "modul": "cift_olcut",
+          "test": "tur sayısı: nakit->A->B tek turdur",
+          "gecti": true,
+          "beklenen": 1,
+          "alinan": 1,
+          "gerekce": "pozisyondan çıkılmadı, bacak değişti"
+        },
+        {
+          "modul": "cift_olcut",
+          "test": "işlem sayısı: nakit->A->B üç işlem",
+          "gecti": true,
+          "beklenen": 3,
+          "alinan": 3,
+          "gerekce": "A al (1) + A sat & B al (2) = 3"
+        },
+        {
+          "modul": "cift_olcut",
+          "test": "kıyas elle hesap",
+          "gecti": true,
+          "beklenen": "0.05 ±1e-12",
+          "alinan": 0.050000000000000044,
+          "gerekce": "0,5*1,10 + 0,5*1,00 = 1,05 -> %5"
+        },
+        {
+          "modul": "cift_olcut",
+          "test": "iki bacak eşit hareket ederse portföy de aynı",
+          "gecti": true,
+          "beklenen": "0.1 ±1e-12",
+          "alinan": 0.10000000000000009,
+          "gerekce": "her iki varlık %10 ise portföy de %10"
+        },
+        {
+          "modul": "cift_olcut",
+          "test": "kıyasta hizasız dizi RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: kıyas için diziler aynı uzunlukta olmalı",
+          "gerekce": "hizasız kıyas sessizce hesaplanmamalı"
+        },
+        {
+          "modul": "cift_olcut",
+          "test": "tuzak: nakde dönülmediği için tur = 1",
+          "gecti": true,
+          "beklenen": 1,
+          "alinan": 1,
+          "gerekce": "rotasyonda 'tur' yalnızca nakit girişlerini sayar"
+        },
+        {
+          "modul": "cift_olcut",
+          "test": "tuzak: gerçek işlem sayısı çok daha büyük",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "islem_sayisi=399 — bacak değişimleri buradadır"
+        },
+        {
+          "modul": "cift_olcut",
+          "test": "aylık İŞLEM, aylık turdan belirgin büyük",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "maliyet duvarı karşılaştırması bu ailede aylık İŞLEM üzerinden yapılmalı; aylık tur sıfıra yakın görünüp uyarıyı susturur"
+        },
+        {
+          "modul": "cift_olcut",
+          "test": "maliyet fiilen düşülmüş",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "sıfır getirili seride yalnızca maliyet kalır; ~200 işlem belirgin bir kayıp üretmeli"
+        }
+      ]
+    },
+    {
+      "modul": "kointegrasyon",
+      "toplam": 12,
+      "gecen": 12,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "kointegrasyon",
+          "test": "yarı ömür elle hesap (AR(1) phi=0,9)",
+          "gecti": true,
+          "beklenen": "6.579 ±0.35",
+          "alinan": 6.829864280865908,
+          "gerekce": "-ln2/ln(0,9) = 6,579 bar"
+        },
+        {
+          "modul": "kointegrasyon",
+          "test": "ortalamaya dönmeyen seride yarı ömür None",
+          "gecti": true,
+          "beklenen": null,
+          "alinan": null,
+          "gerekce": "K1: dönüş yoksa 0 değil, tanımsız"
+        },
+        {
+          "modul": "kointegrasyon",
+          "test": "sızıntı testi: karşılaştırılabilir bar var",
+          "gecti": true,
+          "beklenen": "> 0",
+          "alinan": "1251 öğe",
+          "gerekce": "iki yöntem de bir şey üretmeli, yoksa test anlamsız"
+        },
+        {
+          "modul": "kointegrasyon",
+          "test": "SIZINTI: kayan pencere tüm-veriden FARKLI",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "aynı çıkarsa kayan pencere doğru uygulanmamıştır — tüm veriden tahmin, geleceğin geçmişe sızmasıdır"
+        },
+        {
+          "modul": "kointegrasyon",
+          "test": "SIZINTI: fark eser miktarda değil",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "ortalama |fark| = 0.177; çok küçük olsaydı kayan pencere fiilen tüm veriyi kullanıyor olabilirdi"
+        },
+        {
+          "modul": "kointegrasyon",
+          "test": "NEDENSELLİK: SON bar değişimi geçmişi bozmuyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "hedge oranı yalnızca o ana kadarki veriden tahmin edilmeli"
+        },
+        {
+          "modul": "kointegrasyon",
+          "test": "NEDENSELLİK: ORTA bar değişimi geçmişi bozmuyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "hedge oranı yalnızca o ana kadarki veriden tahmin edilmeli"
+        },
+        {
+          "modul": "kointegrasyon",
+          "test": "rotasyon pozisyon üretiyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "hiç pozisyon almayan bir varyant tüm testleri boş yere geçerdi"
+        },
+        {
+          "modul": "kointegrasyon",
+          "test": "iki bacak da kullanılıyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "yalnızca tek bacağa giriliyorsa rotasyon çalışmıyordur"
+        },
+        {
+          "modul": "kointegrasyon",
+          "test": "yeniden_tahmin parametresi sonucu değiştiriyor",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "parametre sessizce yok sayılıyorsa tarama uzayı sahte olur"
+        },
+        {
+          "modul": "kointegrasyon",
+          "test": "kırılma ölçütü bölüm buluyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "eşiği aşan hiç bölüm yoksa ölçüt anlamsız"
+        },
+        {
+          "modul": "kointegrasyon",
+          "test": "geri dönmeyen oranı 0..1 aralığında",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "oran tanım aralığında olmalı"
+        }
+      ]
+    },
+    {
+      "modul": "kesitsel_momentum",
+      "toplam": 18,
+      "gecen": 18,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "kesitsel_momentum",
+          "test": "1h'te 7 gün = 168 bar",
+          "gecti": true,
+          "beklenen": 168,
+          "alinan": 168,
+          "gerekce": "gün->bar çevrimi zaman dilimine göre yapılmalı"
+        },
+        {
+          "modul": "kesitsel_momentum",
+          "test": "1d'te 7 gün = 7 bar",
+          "gecti": true,
+          "beklenen": 7,
+          "alinan": 7,
+          "gerekce": "aynı parametre iki seride AYNI ekonomik hipotezi test etmeli"
+        },
+        {
+          "modul": "kesitsel_momentum",
+          "test": "bilinmeyen zaman dilimi RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: Günlük bar sayısı tanımsız: '4h'",
+          "gerekce": "K2: çevrim katsayısı tahmin edilmez"
+        },
+        {
+          "modul": "kesitsel_momentum",
+          "test": "7 gün kısa bölge",
+          "gecti": true,
+          "beklenen": "kisa",
+          "alinan": "kisa",
+          "gerekce": "ön koşul: mutabakat ~%26"
+        },
+        {
+          "modul": "kesitsel_momentum",
+          "test": "90 gün uzun bölge",
+          "gecti": true,
+          "beklenen": "uzun",
+          "alinan": "uzun",
+          "gerekce": "ön koşul: mutabakat ~%42"
+        },
+        {
+          "modul": "kesitsel_momentum",
+          "test": "45 gün ara bölge",
+          "gecti": true,
+          "beklenen": "ara",
+          "alinan": "ara",
+          "gerekce": "ızgarada olmayan değer sessizce bir bölgeye atanmamalı"
+        },
+        {
+          "modul": "kesitsel_momentum",
+          "test": "göreli momentum elle hesap",
+          "gecti": true,
+          "beklenen": "0.6931471805599453 ±1e-12",
+          "alinan": 0.6931471805599453,
+          "gerekce": "A 2 katına çıktı, B sabit -> ln(2)"
+        },
+        {
+          "modul": "kesitsel_momentum",
+          "test": "pencere dolmadan NaN",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "K1: yetersiz veride 0 değil NaN"
+        },
+        {
+          "modul": "kesitsel_momentum",
+          "test": "histerezis işlem sayısını azaltıyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "bantsız=13 · bantlı=1; band etkisizse parametre sessizce yok sayılıyor demektir"
+        },
+        {
+          "modul": "kesitsel_momentum",
+          "test": "ısınma sonrası hep yatırımda",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "kesitsel momentum kazananı tutar; nakit yalnızca ısınmadadır"
+        },
+        {
+          "modul": "kesitsel_momentum",
+          "test": "NEDENSELLİK: SON bar değişimi geçmişi bozmuyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "pozisyon yalnızca o ana kadarki veriye dayanmalı"
+        },
+        {
+          "modul": "kesitsel_momentum",
+          "test": "NEDENSELLİK: ORTA bar değişimi geçmişi bozmuyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "pozisyon yalnızca o ana kadarki veriye dayanmalı"
+        },
+        {
+          "modul": "kesitsel_momentum",
+          "test": "ters_cevir bacakları takas ediyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "aile #2'nin 'ucuzu tut' kararının tersi diğer bacaktır"
+        },
+        {
+          "modul": "kesitsel_momentum",
+          "test": "ters_cevir nakti nakit bırakıyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "nakit bir seçim değil sinyal yokluğudur; ters çevrilmez"
+        },
+        {
+          "modul": "kesitsel_momentum",
+          "test": "uyum: aynı seri %100",
+          "gecti": true,
+          "beklenen": 1.0,
+          "alinan": 1.0,
+          "gerekce": "birebir aynı pozisyonlar"
+        },
+        {
+          "modul": "kesitsel_momentum",
+          "test": "uyum: tam ters %0",
+          "gecti": true,
+          "beklenen": 0.3333333333333333,
+          "alinan": 0.3333333333333333,
+          "gerekce": "yalnızca nakit barı örtüşür (3 barın 1'i)"
+        },
+        {
+          "modul": "kesitsel_momentum",
+          "test": "uyum: hizasız dizi RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: uyum oranı için diziler aynı uzunlukta olmalı",
+          "gerekce": "hizasız karşılaştırma sessizce yapılmamalı"
+        },
+        {
+          "modul": "kesitsel_momentum",
+          "test": "uyum: boş dizi RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: boş dizide uyum oranı hesaplanamaz",
+          "gerekce": "K1: boş girdide 0 döndürmek yanlış olurdu"
+        }
+      ]
+    },
+    {
+      "modul": "kesitsel_momentum_genis",
+      "toplam": 20,
+      "gecen": 20,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "4 dönem üretildi (5 tarih -> 4 aralık)",
+          "gecti": true,
+          "beklenen": 4,
+          "alinan": 4,
+          "gerekce": "tarihler = [0,5,10,15,20] -> 4 ardışık aralık"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "dönem 0: uygun sembol yok (lookback t0-5 mevcut değil)",
+          "gecti": true,
+          "beklenen": 0,
+          "alinan": 0,
+          "gerekce": "K1: point-in-time — henüz pencere kadar geçmişi olmayan sembol sıralamaya HİÇ girmemeli"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "dönem 0: seçilen boş",
+          "gecti": true,
+          "beklenen": [],
+          "alinan": [],
+          "gerekce": "uygun aday yoksa nakit"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "dönem 0: brüt getiri 0",
+          "gecti": true,
+          "beklenen": 0.0,
+          "alinan": 0.0,
+          "gerekce": "nakit dönemi getiri üretmez"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "dönem 1: seçilen {A,C}",
+          "gecti": true,
+          "beklenen": "{'A', 'C'}",
+          "alinan": "{'A', 'C'}",
+          "gerekce": "momentum sıralaması: A(+10%) > C(+5%) > B(-10%)"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "dönem 1: brüt getiri = AÇIK ağırlık×getiri toplamı",
+          "gecti": true,
+          "beklenen": "-0.026190476190476153 ±1e-09",
+          "alinan": -0.026190476190476153,
+          "gerekce": "0,5*(A getirisi) + 0,5*(C getirisi) — S19'un çarpımı burada"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "dönem 1: brüt getiri sıfır DEĞİL (A ve C zıt yönde hareket etti)",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "sıfıra yakın/sıfır bir test S19'u yakalayamaz (S19'un dersi)"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "dönem 1: değişen sembol sayısı = 2 (A ve C ikisi de YENİ)",
+          "gecti": true,
+          "beklenen": 2,
+          "alinan": 2,
+          "gerekce": "nakitten girildi; iki yeni pozisyon = iki işlem"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "dönem 2: seçilen {B,C}",
+          "gecti": true,
+          "beklenen": "{'B', 'C'}",
+          "alinan": "{'B', 'C'}",
+          "gerekce": "momentum sıralaması: B(+20%) > C(+4,76%) > A(-10%)"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "dönem 2: brüt getiri elle hesap",
+          "gecti": true,
+          "beklenen": "-0.10454545454545455 ±1e-09",
+          "alinan": -0.10454545454545455,
+          "gerekce": "0,5*(B getirisi) + 0,5*(C getirisi)"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "dönem 2: değişen sembol sayısı = 2 (A çıktı, B girdi; C kaldı)",
+          "gecti": true,
+          "beklenen": 2,
+          "alinan": 2,
+          "gerekce": "yalnızca DEĞİŞEN üyelikler sayılır — C sayılmamalı"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "dönem 1 net = brüt - (2 işlem / 2 tutma) * birim maliyet",
+          "gecti": true,
+          "beklenen": "-0.027690476190476154 ±1e-09",
+          "alinan": -0.027690476190476154,
+          "gerekce": "n_tut=2, degisen=2 -> maliyet = 2*birim/2 = 1*birim"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "maliyet UYGULANMIŞ net'i KÜÇÜLTÜYOR (dönem 1 pozitifse)",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "maliyet her zaman getiriyi aşağı çeker, yukarı değil"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "kıyas: SONRADAN listelenen sembol (D) evrene DAHİL EDİLMEDİ",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "gün 0'da yalnızca A,B,C vardı; D geleceğe bakarak dahil edilemez"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "kıyas: ilk adım getirisi = sembollerin BASİT ortalaması",
+          "gecti": true,
+          "beklenen": "0.016666666666666666 ±1e-09",
+          "alinan": 0.016666666666666607,
+          "gerekce": "eşit ağırlıkla başladığından ilk adımda basit ortalamayla örtüşmeli — bağımsız bir tutarlılık kontrolü"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "kıyas: boş seri sözlüğü RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: kıyas için en az bir sembol gerekir",
+          "gerekce": "K1: boş kıyas sessizce 0 dönmemeli"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "aylık işlem > 0 (dönem 1-2'de işlem oldu)",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "hiç işlem yoksa ekonomik geçerlilik ölçütü anlamsızlaşır"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "30 günlük denge -> yıllık periyot ~12,17",
+          "gecti": true,
+          "beklenen": 12.17,
+          "alinan": 12.17,
+          "gerekce": "365/30 — dönem sıklığından, varsayılmadan"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "denge_gun<1 RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: denge_gun >= 1 olmalı",
+          "gerekce": "anlamsız periyot reddedilmeli"
+        },
+        {
+          "modul": "kesitsel_momentum_genis",
+          "test": "n_tut<1 RET",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: n_tut >= 1 olmalı",
+          "gerekce": "anlamsız N sessizce kabul edilmemeli"
+        }
+      ]
+    },
+    {
+      "modul": "ortalama_donus",
+      "toplam": 28,
+      "gecen": 28,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "ortalama_donus",
+          "test": "1d'te 50 gün = 50 bar",
+          "gecti": true,
+          "beklenen": 50,
+          "alinan": 50,
+          "gerekce": "günlük veride gün ve bar birebir"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "1h RET (gün içi varyant elenmiş)",
+          "gecti": true,
+          "beklenen": "ValueError",
+          "alinan": "ValueError: Bu aile yalnızca günlük veride tanımlı; verilen: '1h'. Gün içi/saatlik varyantla",
+          "gerekce": "Faz 2 kararı: gün içi/saatlik varyantlar elenmiştir; sessizce kabul edilirse maliyet duvarı ihlal edilir"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "sapma elle hesap",
+          "gecti": true,
+          "beklenen": "-0.08163265306122447 ±1e-12",
+          "alinan": -0.08163265306122447,
+          "gerekce": "SMA(5) = (100*4+90)/5 = 98 · 90/98-1"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "referans yokken NaN",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "K1: pencere dolmadan 0 değil NaN"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "sapma sıfır (fiyat = referans)",
+          "gecti": true,
+          "beklenen": "0.0 ±1e-12",
+          "alinan": 0.0,
+          "gerekce": "sabit fiyatta sapma sıfırdır"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "düşüşte pozisyon açıldı",
+          "gecti": true,
+          "beklenen": "> 0",
+          "alinan": "29 öğe",
+          "gerekce": "eşiği aşan düşüşte giriş olmalı; olmazsa mantık ölü"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "dönüş sonrası pozisyon kapandı",
+          "gecti": true,
+          "beklenen": 0.0,
+          "alinan": 0.0,
+          "gerekce": "fiyat referansa döndüyse çıkılmalı"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "kısmi çıkış daha erken kapatıyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "tam=29 bar · kısmi=24 bar; eşit çıksaydı cikis parametresi sessizce yok sayılıyor olurdu"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "pozisyon == kaydir(durum,1)",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "iki çıktı biçimi arasındaki bağıntı bozulmamalı"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "köprüden GEÇİYOR (kaydırmasız sonuç farklı)",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "köprü kaydırmayı bıraktığında sonuç değişmeli"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "köprü geri alındı",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "yamanın sızması sonraki testleri kirletirdi"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "pozisyon değişkenlik gösteriyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "hep 0 dönen bir varyant nedensellik testini otomatik geçerdi"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "NEDENSELLİK: SON bar değişimi geçmişi bozmuyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "pozisyon yalnızca o ana kadarki veriye dayanmalı"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "NEDENSELLİK: ORTA bar değişimi geçmişi bozmuyor",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "pozisyon yalnızca o ana kadarki veriye dayanmalı"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "EKSEN A: artımlı == vektörel",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "bir bar kayması olsaydı diziler ötelenmiş çıkardı"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "EKSEN A: kayma tespit edilebiliyor",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "karşılaştırma bir bar kaymasına duyarlı olmalı"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "EKSEN B 'geçerli': saf yol beklendiği gibi",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "referans davranış saf fonksiyondur"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "EKSEN B 'geçerli': sarmalayıcı SAF YOLLA AYNI",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "biri kabul edip diğeri etmiyorsa sessiz ayrışma vardır"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "EKSEN B 'bilinmeyen anahtar': saf yol beklendiği gibi",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "referans davranış saf fonksiyondur"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "EKSEN B 'bilinmeyen anahtar': sarmalayıcı SAF YOLLA AYNI",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "biri kabul edip diğeri etmiyorsa sessiz ayrışma vardır"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "EKSEN B 'eksik anahtar': saf yol beklendiği gibi",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "referans davranış saf fonksiyondur"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "EKSEN B 'eksik anahtar': sarmalayıcı SAF YOLLA AYNI",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "biri kabul edip diğeri etmiyorsa sessiz ayrışma vardır"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "EKSEN B 'tanımsız değer': saf yol beklendiği gibi",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "referans davranış saf fonksiyondur"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "EKSEN B 'tanımsız değer': sarmalayıcı SAF YOLLA AYNI",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "biri kabul edip diğeri etmiyorsa sessiz ayrışma vardır"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "EKSEN B 'tanımsız çıkış': saf yol beklendiği gibi",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "referans davranış saf fonksiyondur"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "EKSEN B 'tanımsız çıkış': sarmalayıcı SAF YOLLA AYNI",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "biri kabul edip diğeri etmiyorsa sessiz ayrışma vardır"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "EKSEN B 'sözlük değil': saf yol beklendiği gibi",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "referans davranış saf fonksiyondur"
+        },
+        {
+          "modul": "ortalama_donus",
+          "test": "EKSEN B 'sözlük değil': sarmalayıcı SAF YOLLA AYNI",
+          "gecti": true,
+          "beklenen": false,
+          "alinan": false,
+          "gerekce": "biri kabul edip diğeri etmiyorsa sessiz ayrışma vardır"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "etiket_sayimi": {
+    "orta": 84,
+    "dusuk": 19,
+    "yuksek": 8
+  },
+  "dusuk_likidite_semboller": [
+    "ENJUSDT",
+    "FTTUSDT",
+    "LUNAUSDT",
+    "MANAUSDT",
+    "NEOUSDT",
+    "ONTUSDT",
+    "QTUMUSDT",
+    "SANDUSDT",
+    "THETAUSDT",
+    "VETUSDT",
+    "XTZUSDT"
+  ],
+  "likidite": {
+    "AAVEUSDT": {
+      "ort_gunluk_usd_hacim_90g": 13780575.319520999,
+      "bar_sayisi": 2135,
+      "yeterli_likidite": true
+    },
+    "ADAUSDT": {
+      "ort_gunluk_usd_hacim_90g": 24770140.037951775,
+      "bar_sayisi": 3047,
+      "yeterli_likidite": true
+    },
+    "ALGOUSDT": {
+      "ort_gunluk_usd_hacim_90g": 2482354.1364644445,
+      "bar_sayisi": 2616,
+      "yeterli_likidite": true
+    },
+    "ARBUSDT": {
+      "ort_gunluk_usd_hacim_90g": 4789132.200472,
+      "bar_sayisi": 1246,
+      "yeterli_likidite": true
+    },
+    "ATOMUSDT": {
+      "ort_gunluk_usd_hacim_90g": 2096068.4376531115,
+      "bar_sayisi": 2670,
+      "yeterli_likidite": true
+    },
+    "AVAXUSDT": {
+      "ort_gunluk_usd_hacim_90g": 14661249.915288446,
+      "bar_sayisi": 2158,
+      "yeterli_likidite": true
+    },
+    "AXSUSDT": {
+      "ort_gunluk_usd_hacim_90g": 1611474.4832122226,
+      "bar_sayisi": 2116,
+      "yeterli_likidite": true
+    },
+    "BCHUSDT": {
+      "ort_gunluk_usd_hacim_90g": 9565519.779693335,
+      "bar_sayisi": 2457,
+      "yeterli_likidite": true
+    },
+    "BNBUSDT": {
+      "ort_gunluk_usd_hacim_90g": 81200040.77833222,
+      "bar_sayisi": 3209,
+      "yeterli_likidite": true
+    },
+    "BTCUSDT": {
+      "ort_gunluk_usd_hacim_90g": 1051166628.8832073,
+      "bar_sayisi": 3288,
+      "yeterli_likidite": true
+    },
+    "BUSDUSDT": {
+      "ort_gunluk_usd_hacim_90g": 74247544.31741889,
+      "bar_sayisi": 1548,
+      "yeterli_likidite": true
+    },
+    "CHZUSDT": {
+      "ort_gunluk_usd_hacim_90g": 3908943.5166165563,
+      "bar_sayisi": 2540,
+      "yeterli_likidite": true
+    },
+    "DASHUSDT": {
+      "ort_gunluk_usd_hacim_90g": 5563512.191940889,
+      "bar_sayisi": 2702,
+      "yeterli_likidite": true
+    },
+    "DOGEUSDT": {
+      "ort_gunluk_usd_hacim_90g": 40649403.15725256,
+      "bar_sayisi": 2603,
+      "yeterli_likidite": true
+    },
+    "ENJUSDT": {
+      "ort_gunluk_usd_hacim_90g": 737921.7576465221,
+      "bar_sayisi": 2681,
+      "yeterli_likidite": false
+    },
+    "EOSUSDT": {
+      "ort_gunluk_usd_hacim_90g": 28310837.84031167,
+      "bar_sayisi": 2556,
+      "yeterli_likidite": true
+    },
+    "ETCUSDT": {
+      "ort_gunluk_usd_hacim_90g": 1838888.2044322223,
+      "bar_sayisi": 2991,
+      "yeterli_likidite": true
+    },
+    "ETHUSDT": {
+      "ort_gunluk_usd_hacim_90g": 474923236.26073855,
+      "bar_sayisi": 3288,
+      "yeterli_likidite": true
+    },
+    "FILUSDT": {
+      "ort_gunluk_usd_hacim_90g": 6972351.82449339,
+      "bar_sayisi": 2135,
+      "yeterli_likidite": true
+    },
+    "FTMUSDT": {
+      "ort_gunluk_usd_hacim_90g": 91428557.07905558,
+      "bar_sayisi": 2044,
+      "yeterli_likidite": true
+    },
+    "FTTUSDT": {
+      "ort_gunluk_usd_hacim_90g": 379407.7379337222,
+      "bar_sayisi": 2125,
+      "yeterli_likidite": false
+    },
+    "IOTAUSDT": {
+      "ort_gunluk_usd_hacim_90g": 1021076.3536366667,
+      "bar_sayisi": 3003,
+      "yeterli_likidite": true
+    },
+    "LINKUSDT": {
+      "ort_gunluk_usd_hacim_90g": 15998877.656359779,
+      "bar_sayisi": 2773,
+      "yeterli_likidite": true
+    },
+    "LTCUSDT": {
+      "ort_gunluk_usd_hacim_90g": 12575024.218849333,
+      "bar_sayisi": 3172,
+      "yeterli_likidite": true
+    },
+    "LUNAUSDT": {
+      "ort_gunluk_usd_hacim_90g": 588845.1076941888,
+      "bar_sayisi": 2173,
+      "yeterli_likidite": false
+    },
+    "MANAUSDT": {
+      "ort_gunluk_usd_hacim_90g": 445702.20486555557,
+      "bar_sayisi": 2205,
+      "yeterli_likidite": false
+    },
+    "NEARUSDT": {
+      "ort_gunluk_usd_hacim_90g": 49179787.39149778,
+      "bar_sayisi": 2136,
+      "yeterli_likidite": true
+    },
+    "NEOUSDT": {
+      "ort_gunluk_usd_hacim_90g": 400027.97924722225,
+      "bar_sayisi": 3195,
+      "yeterli_likidite": false
+    },
+    "ONTUSDT": {
+      "ort_gunluk_usd_hacim_90g": 457968.9061683334,
+      "bar_sayisi": 2995,
+      "yeterli_likidite": false
+    },
+    "QTUMUSDT": {
+      "ort_gunluk_usd_hacim_90g": 220252.30363333333,
+      "bar_sayisi": 3076,
+      "yeterli_likidite": false
+    },
+    "SANDUSDT": {
+      "ort_gunluk_usd_hacim_90g": 961019.8632511112,
+      "bar_sayisi": 2197,
+      "yeterli_likidite": false
+    },
+    "SOLUSDT": {
+      "ort_gunluk_usd_hacim_90g": 152357078.19890255,
+      "bar_sayisi": 2200,
+      "yeterli_likidite": true
+    },
+    "SRMUSDT": {
+      "ort_gunluk_usd_hacim_90g": 4641798.465297966,
+      "bar_sayisi": 840,
+      "yeterli_likidite": true
+    },
+    "THETAUSDT": {
+      "ort_gunluk_usd_hacim_90g": 505711.9352511111,
+      "bar_sayisi": 2689,
+      "yeterli_likidite": false
+    },
+    "TRXUSDT": {
+      "ort_gunluk_usd_hacim_90g": 32978008.947916444,
+      "bar_sayisi": 2992,
+      "yeterli_likidite": true
+    },
+    "UNIUSDT": {
+      "ort_gunluk_usd_hacim_90g": 14875363.56489511,
+      "bar_sayisi": 2163,
+      "yeterli_likidite": true
+    },
+    "USTUSDT": {
+      "ort_gunluk_usd_hacim_90g": 217954861.19103575,
+      "bar_sayisi": 141,
+      "yeterli_likidite": true
+    },
+    "VETUSDT": {
+      "ort_gunluk_usd_hacim_90g": 815193.5139663733,
+      "bar_sayisi": 2948,
+      "yeterli_likidite": false
+    },
+    "XLMUSDT": {
+      "ort_gunluk_usd_hacim_90g": 33737831.26882667,
+      "bar_sayisi": 3003,
+      "yeterli_likidite": true
+    },
+    "XMRUSDT": {
+      "ort_gunluk_usd_hacim_90g": 14140516.413973333,
+      "bar_sayisi": 1804,
+      "yeterli_likidite": true
+    },
+    "XRPUSDT": {
+      "ort_gunluk_usd_hacim_90g": 87412205.62081766,
+      "bar_sayisi": 3030,
+      "yeterli_likidite": true
+    },
+    "XTZUSDT": {
+      "ort_gunluk_usd_hacim_90g": 545605.7867111112,
+      "bar_sayisi": 2522,
+      "yeterli_likidite": false
+    },
+    "ZECUSDT": {
+      "ort_gunluk_usd_hacim_90g": 111872744.6253078,
+      "bar_sayisi": 2709,
+      "yeterli_likidite": true
+    }
+  }
+}

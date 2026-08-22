@@ -1,0 +1,750 @@
+{
+  "calistirildi_utc": "2026-08-20T14:26:30Z",
+  "aday": {
+    "esik": 0.05,
+    "pencere_gun": 7
+  },
+  "gecti": false,
+  "durdugu_adim": "3",
+  "faz2_kaynak": {
+    "kunye_uretildi": "2026-08-20T13:50:38Z",
+    "toplam_deneme": 56,
+    "konfigurasyon": 28
+  },
+  "gecme_karti": [
+    {
+      "adim": "0",
+      "ad": "Hijyen (UTC · sızıntı · kaydırma · maliyet)",
+      "gecti": true,
+      "olcum": "3 bar noktasında uçtan uca sızıntı yok, kaydırma doğrulandı",
+      "esik": "hepsi geçmeli",
+      "not": "Maliyet açıkça uygulanıyor: %0,1 taker + 5 bps kayma, bacak değişimi iki işlem."
+    },
+    {
+      "adim": "1",
+      "ad": "Temel backtest · örneklem (≥100 işlem)",
+      "gecti": true,
+      "olcum": "BTCUSDT~ETHUSDT|1h: 187 bölüm (tur 1, işlem 373) · BTCUSDT~ETHUSDT|1d: 135 bölüm (tur 1, işlem 269)",
+      "esik": "≥100",
+      "not": "TANIMSAL KARAR: bu strateji nakde hiç dönmüyor, klasik 'tur' sayısı 1'dir ve bu tanımla eşik anlamsızlaşır (her zaman-yatırımda strateji için 1). Eşiğin AMACI (yeterli örneklem) korunacaksa bağımsız karar birimi BACAK TUTMA BÖLÜMÜ'dür. Üç sayı da yukarıda; okuyucu hangi tanımın kullanıldığını görmeden eşiği yorumlamamalı."
+    },
+    {
+      "adim": "2",
+      "ad": "Parametre haritasi - genis plato",
+      "gecti": true,
+      "olcum": "gecerli 34 noktanin 29'i pozitif (%85) - adayin gecerli komsularinin hepsi pozitif - sivri uc yok",
+      "esik": ">=%70 pozitif - komsular pozitif - sivri uc yok",
+      "not": "§4.1 uygulandi: aylik islem > 40 olan 2 nokta plato yargisindan CIKARILDI (silinmedi, etiketli kaldi, PBO/DSR deneme sayisina dahil). Bu noktalarin MALIYETSIZ fazla Sharpe'i pozitiftir - yani kaybi sinyal kararsizligindan degil maliyet duvarini asmaktan gelir."
+    },
+    {
+      "adim": "3",
+      "ad": "CPCV · alt çeyrek pozitif",
+      "gecti": false,
+      "olcum": "BTCUSDT~ETHUSDT|1h: p25=+0.090 · BTCUSDT~ETHUSDT|1d: p25=-0.002",
+      "esik": "p25 > 0",
+      "not": "Embargo = pencere uzunluğu; test bloğunun her iki yanından temizlendi."
+    }
+  ],
+  "olcumler": {
+    "adim1": {
+      "BTCUSDT~ETHUSDT|1h": {
+        "bolum": 187,
+        "tur": 1,
+        "islem": 373,
+        "en_buyuk_bolum_kar_payi": 0.06068143703654019,
+        "fazla_sharpe": 0.26437202766686496
+      },
+      "BTCUSDT~ETHUSDT|1d": {
+        "bolum": 135,
+        "tur": 1,
+        "islem": 269,
+        "en_buyuk_bolum_kar_payi": 0.08694270462105509,
+        "fazla_sharpe": 0.22189394347455427
+      }
+    },
+    "adim2": {
+      "ince_esikler": [
+        0.0,
+        0.005,
+        0.01,
+        0.02,
+        0.03,
+        0.04,
+        0.05,
+        0.075,
+        0.1
+      ],
+      "pencereler": [
+        5,
+        7,
+        10,
+        14
+      ],
+      "maliyet_duvari_islem": 40,
+      "kombinasyon_bazinda": {
+        "BTCUSDT~ETHUSDT|1h": {
+          "pg=5": {
+            "0": {
+              "fazla_sharpe": -0.9311939338689423,
+              "maliyetsiz_fazla_sharpe": 0.34924623038155345,
+              "aylik_islem": 57.16314847488607
+            },
+            "0.005": {
+              "fazla_sharpe": -0.22254855506914573,
+              "maliyetsiz_fazla_sharpe": 0.33525741909933304,
+              "aylik_islem": 24.842665109607644
+            },
+            "0.01": {
+              "fazla_sharpe": -0.007894460290095995,
+              "maliyetsiz_fazla_sharpe": 0.34107920619798227,
+              "aylik_islem": 15.539406709739657
+            },
+            "0.02": {
+              "fazla_sharpe": 0.07671802943053108,
+              "maliyetsiz_fazla_sharpe": 0.2961135603151325,
+              "aylik_islem": 9.794366662012413
+            },
+            "0.03": {
+              "fazla_sharpe": 0.09648871699172157,
+              "maliyetsiz_fazla_sharpe": 0.25576522235508947,
+              "aylik_islem": 7.088638123405389
+            },
+            "0.04": {
+              "fazla_sharpe": 0.10330372470799798,
+              "maliyetsiz_fazla_sharpe": 0.22253924784101253,
+              "aylik_islem": 5.309528947335017
+            },
+            "0.05": {
+              "fazla_sharpe": 0.1244767764770941,
+              "maliyetsiz_fazla_sharpe": 0.21591461207539475,
+              "aylik_islem": 4.086391388786636
+            },
+            "0.075": {
+              "fazla_sharpe": 0.1590192042749493,
+              "maliyetsiz_fazla_sharpe": 0.21030512825847247,
+              "aylik_islem": 2.2887498254655307
+            },
+            "0.1": {
+              "fazla_sharpe": 0.16754026809473077,
+              "maliyetsiz_fazla_sharpe": 0.199631955448493,
+              "aylik_islem": 1.4362600119318107
+            }
+          },
+          "pg=7": {
+            "0": {
+              "fazla_sharpe": -0.5437076405015153,
+              "maliyetsiz_fazla_sharpe": 0.4298786384869765,
+              "aylik_islem": 43.37505236034069
+            },
+            "0.005": {
+              "fazla_sharpe": 0.07550036283672767,
+              "maliyetsiz_fazla_sharpe": 0.46889244259912,
+              "aylik_islem": 17.50383975831736
+            },
+            "0.01": {
+              "fazla_sharpe": 0.1492574151589835,
+              "maliyetsiz_fazla_sharpe": 0.4235426518553077,
+              "aylik_islem": 12.203577004607709
+            },
+            "0.02": {
+              "fazla_sharpe": 0.18491457092584773,
+              "maliyetsiz_fazla_sharpe": 0.35689006830880443,
+              "aylik_islem": 7.64460974092738
+            },
+            "0.03": {
+              "fazla_sharpe": 0.24975503761480222,
+              "maliyetsiz_fazla_sharpe": 0.3719693698233629,
+              "aylik_islem": 5.439255658090148
+            },
+            "0.04": {
+              "fazla_sharpe": 0.2496730653353606,
+              "maliyetsiz_fazla_sharpe": 0.3473825271108578,
+              "aylik_islem": 4.3458448102968985
+            },
+            "0.05": {
+              "fazla_sharpe": 0.26437202766686496,
+              "maliyetsiz_fazla_sharpe": 0.342083154429886,
+              "aylik_islem": 3.4562902222617127
+            },
+            "0.075": {
+              "fazla_sharpe": 0.2333385735576955,
+              "maliyetsiz_fazla_sharpe": 0.2791039752979666,
+              "aylik_islem": 2.047828791206001
+            },
+            "0.1": {
+              "fazla_sharpe": 0.20578515834568412,
+              "maliyetsiz_fazla_sharpe": 0.23616906086297929,
+              "aylik_islem": 1.3621304629288786
+            }
+          },
+          "pg=10": {
+            "0": {
+              "fazla_sharpe": -0.49512437477220406,
+              "maliyetsiz_fazla_sharpe": 0.3252007304769483,
+              "aylik_islem": 36.851652048082656
+            },
+            "0.005": {
+              "fazla_sharpe": -0.0212381565335793,
+              "maliyetsiz_fazla_sharpe": 0.32415999469881995,
+              "aylik_islem": 15.50234193523819
+            },
+            "0.01": {
+              "fazla_sharpe": 0.03606121800436024,
+              "maliyetsiz_fazla_sharpe": 0.2706588047534495,
+              "aylik_islem": 10.535662152041734
+            },
+            "0.02": {
+              "fazla_sharpe": 0.11840360615161016,
+              "maliyetsiz_fazla_sharpe": 0.2645855007794746,
+              "aylik_islem": 6.569731280384864
+            },
+            "0.03": {
+              "fazla_sharpe": 0.13625182660776525,
+              "maliyetsiz_fazla_sharpe": 0.2446689816073674,
+              "aylik_islem": 4.864751653317424
+            },
+            "0.04": {
+              "fazla_sharpe": 0.19445985058184756,
+              "maliyetsiz_fazla_sharpe": 0.27871131645226777,
+              "aylik_islem": 3.789873192774907
+            },
+            "0.05": {
+              "fazla_sharpe": 0.23721370045789703,
+              "maliyetsiz_fazla_sharpe": 0.30322108228468825,
+              "aylik_islem": 2.9744481537426535
+            },
+            "0.075": {
+              "fazla_sharpe": 0.21860195110724623,
+              "maliyetsiz_fazla_sharpe": 0.2601422989964076,
+              "aylik_islem": 1.8625049186986709
+            },
+            "0.1": {
+              "fazla_sharpe": 0.1525449015061059,
+              "maliyetsiz_fazla_sharpe": 0.1828531094042991,
+              "aylik_islem": 1.3621304629288786
+            }
+          },
+          "pg=14": {
+            "0": {
+              "fazla_sharpe": -0.3594135280005084,
+              "maliyetsiz_fazla_sharpe": 0.3025744223783423,
+              "aylik_islem": 29.8093448928041
+            },
+            "0.005": {
+              "fazla_sharpe": 0.04294307574872891,
+              "maliyetsiz_fazla_sharpe": 0.31585572223541936,
+              "aylik_islem": 12.27770655361064
+            },
+            "0.01": {
+              "fazla_sharpe": 0.1640675554226979,
+              "maliyetsiz_fazla_sharpe": 0.34391157442781306,
+              "aylik_islem": 8.089387034944973
+            },
+            "0.02": {
+              "fazla_sharpe": 0.1339185160598274,
+              "maliyetsiz_fazla_sharpe": 0.24829260237039918,
+              "aylik_islem": 5.142737462078419
+            },
+            "0.03": {
+              "fazla_sharpe": 0.19653750502863476,
+              "maliyetsiz_fazla_sharpe": 0.28086514298871024,
+              "aylik_islem": 3.789873192774907
+            },
+            "0.04": {
+              "fazla_sharpe": 0.22651055493153416,
+              "maliyetsiz_fazla_sharpe": 0.2943651861646296,
+              "aylik_islem": 3.0485777027455856
+            },
+            "0.05": {
+              "fazla_sharpe": 0.23494057976579552,
+              "maliyetsiz_fazla_sharpe": 0.29197936063225616,
+              "aylik_islem": 2.5667356342265264
+            },
+            "0.075": {
+              "fazla_sharpe": 0.1965489794485673,
+              "maliyetsiz_fazla_sharpe": 0.23641778057640572,
+              "aylik_islem": 1.7883753696957387
+            },
+            "0.1": {
+              "fazla_sharpe": 0.222895750321786,
+              "maliyetsiz_fazla_sharpe": 0.2487520383280144,
+              "aylik_islem": 1.158274203170815
+            }
+          }
+        },
+        "BTCUSDT~ETHUSDT|1d": {
+          "pg=5": {
+            "0": {
+              "fazla_sharpe": -0.05242995381957283,
+              "maliyetsiz_fazla_sharpe": 0.23610710926236567,
+              "aylik_islem": 12.29432785888078
+            },
+            "0.005": {
+              "fazla_sharpe": 0.00334563461785764,
+              "maliyetsiz_fazla_sharpe": 0.24178727324144733,
+              "aylik_islem": 10.148139699918898
+            },
+            "0.01": {
+              "fazla_sharpe": 0.04262986365222998,
+              "maliyetsiz_fazla_sharpe": 0.23891389362782012,
+              "aylik_islem": 8.37198398215734
+            },
+            "0.02": {
+              "fazla_sharpe": 0.076117848460319,
+              "maliyetsiz_fazla_sharpe": 0.22151082723047566,
+              "aylik_islem": 6.188792579075427
+            },
+            "0.03": {
+              "fazla_sharpe": 0.09776103893049459,
+              "maliyetsiz_fazla_sharpe": 0.2091570877169967,
+              "aylik_islem": 4.7086628142741285
+            },
+            "0.04": {
+              "fazla_sharpe": 0.13049611956802143,
+              "maliyetsiz_fazla_sharpe": 0.21696988364591752,
+              "aylik_islem": 3.6355687347931878
+            },
+            "0.05": {
+              "fazla_sharpe": 0.11488489838133531,
+              "maliyetsiz_fazla_sharpe": 0.1813615763131492,
+              "aylik_islem": 2.821497364152474
+            },
+            "0.075": {
+              "fazla_sharpe": 0.2596112481438654,
+              "maliyetsiz_fazla_sharpe": 0.29392326622825393,
+              "aylik_islem": 1.4708789537712896
+            },
+            "0.1": {
+              "fazla_sharpe": 0.060205365666847976,
+              "maliyetsiz_fazla_sharpe": 0.08379125054697478,
+              "aylik_islem": 1.0268400243309004
+            }
+          },
+          "pg=7": {
+            "0": {
+              "fazla_sharpe": 0.07223982217304037,
+              "maliyetsiz_fazla_sharpe": 0.2972653031696938,
+              "aylik_islem": 9.519084549878347
+            },
+            "0.005": {
+              "fazla_sharpe": 0.08228529138165974,
+              "maliyetsiz_fazla_sharpe": 0.26664903756377156,
+              "aylik_islem": 7.779932076236822
+            },
+            "0.01": {
+              "fazla_sharpe": 0.12339485223414604,
+              "maliyetsiz_fazla_sharpe": 0.276428122368381,
+              "aylik_islem": 6.447815287915653
+            },
+            "0.02": {
+              "fazla_sharpe": 0.12847932755809854,
+              "maliyetsiz_fazla_sharpe": 0.24667118524727993,
+              "aylik_islem": 4.949183901054339
+            },
+            "0.03": {
+              "fazla_sharpe": 0.17477901294646647,
+              "maliyetsiz_fazla_sharpe": 0.26835848838457965,
+              "aylik_islem": 3.9500963098134636
+            },
+            "0.04": {
+              "fazla_sharpe": 0.13614668875237468,
+              "maliyetsiz_fazla_sharpe": 0.21423730264329244,
+              "aylik_islem": 3.302539537712896
+            },
+            "0.05": {
+              "fazla_sharpe": 0.22189394347455427,
+              "maliyetsiz_fazla_sharpe": 0.28066291736451465,
+              "aylik_islem": 2.488468167072182
+            },
+            "0.075": {
+              "fazla_sharpe": 0.21498492080171616,
+              "maliyetsiz_fazla_sharpe": 0.25049352923815915,
+              "aylik_islem": 1.5263838199513384
+            },
+            "0.1": {
+              "fazla_sharpe": 0.06118687126152178,
+              "maliyetsiz_fazla_sharpe": 0.08606776079841882,
+              "aylik_islem": 1.1008465125709652
+            }
+          },
+          "pg=10": {
+            "0": {
+              "fazla_sharpe": 0.06825889685487296,
+              "maliyetsiz_fazla_sharpe": 0.25662381673951895,
+              "aylik_islem": 8.038954785077049
+            },
+            "0.005": {
+              "fazla_sharpe": 0.08342326045878357,
+              "maliyetsiz_fazla_sharpe": 0.2357510147770715,
+              "aylik_islem": 6.484818532035686
+            },
+            "0.01": {
+              "fazla_sharpe": 0.024440935776158357,
+              "maliyetsiz_fazla_sharpe": 0.15373762014469672,
+              "aylik_islem": 5.522734184914842
+            },
+            "0.02": {
+              "fazla_sharpe": 0.17992196474687017,
+              "maliyetsiz_fazla_sharpe": 0.274733172363543,
+              "aylik_islem": 4.042604420113545
+            },
+            "0.03": {
+              "fazla_sharpe": 0.2482038962668488,
+              "maliyetsiz_fazla_sharpe": 0.3217454337264406,
+              "aylik_islem": 3.154526561232766
+            },
+            "0.04": {
+              "fazla_sharpe": 0.2827515623581133,
+              "maliyetsiz_fazla_sharpe": 0.34546136042208675,
+              "aylik_islem": 2.673484387672344
+            },
+            "0.05": {
+              "fazla_sharpe": 0.27016676585865074,
+              "maliyetsiz_fazla_sharpe": 0.3222673851231125,
+              "aylik_islem": 2.2294454582319547
+            },
+            "0.075": {
+              "fazla_sharpe": 0.18465122253374866,
+              "maliyetsiz_fazla_sharpe": 0.22080951113664915,
+              "aylik_islem": 1.5448854420113547
+            },
+            "0.1": {
+              "fazla_sharpe": 0.09008209134137402,
+              "maliyetsiz_fazla_sharpe": 0.11635930141047002,
+              "aylik_islem": 1.1378497566909977
+            }
+          },
+          "pg=14": {
+            "0": {
+              "fazla_sharpe": 0.14204184526659125,
+              "maliyetsiz_fazla_sharpe": 0.2977010746980989,
+              "aylik_islem": 6.632831508515816
+            },
+            "0.005": {
+              "fazla_sharpe": 0.17752537402238777,
+              "maliyetsiz_fazla_sharpe": 0.29510053128098945,
+              "aylik_islem": 5.004688767234389
+            },
+            "0.01": {
+              "fazla_sharpe": 0.2209547616530816,
+              "maliyetsiz_fazla_sharpe": 0.31748543556964337,
+              "aylik_islem": 4.11661090835361
+            },
+            "0.02": {
+              "fazla_sharpe": 0.23737138801757762,
+              "maliyetsiz_fazla_sharpe": 0.310975751388202,
+              "aylik_islem": 3.154526561232766
+            },
+            "0.03": {
+              "fazla_sharpe": 0.23295688192554898,
+              "maliyetsiz_fazla_sharpe": 0.29529688427452216,
+              "aylik_islem": 2.673484387672344
+            },
+            "0.04": {
+              "fazla_sharpe": 0.22425410968710668,
+              "maliyetsiz_fazla_sharpe": 0.2773589927708472,
+              "aylik_islem": 2.2664487023519873
+            },
+            "0.05": {
+              "fazla_sharpe": 0.18457172010964162,
+              "maliyetsiz_fazla_sharpe": 0.23004475729460128,
+              "aylik_islem": 1.9334195052716954
+            },
+            "0.075": {
+              "fazla_sharpe": 0.11353746040836243,
+              "maliyetsiz_fazla_sharpe": 0.14741040978906872,
+              "aylik_islem": 1.4523773317112736
+            },
+            "0.1": {
+              "fazla_sharpe": 0.10685092583934253,
+              "maliyetsiz_fazla_sharpe": 0.12966028958675446,
+              "aylik_islem": 0.989836780210868
+            }
+          }
+        }
+      },
+      "nokta_ozetleri": {
+        "pg=5|esik=0": {
+          "en_kotu_fazla": -0.9311939338689423,
+          "en_kotu_maliyetsiz": 0.23610710926236567,
+          "maks_aylik_islem": 57.16314847488607,
+          "ekonomik_gecerli": false
+        },
+        "pg=5|esik=0.005": {
+          "en_kotu_fazla": -0.22254855506914573,
+          "en_kotu_maliyetsiz": 0.24178727324144733,
+          "maks_aylik_islem": 24.842665109607644,
+          "ekonomik_gecerli": true
+        },
+        "pg=5|esik=0.01": {
+          "en_kotu_fazla": -0.007894460290095995,
+          "en_kotu_maliyetsiz": 0.23891389362782012,
+          "maks_aylik_islem": 15.539406709739657,
+          "ekonomik_gecerli": true
+        },
+        "pg=5|esik=0.02": {
+          "en_kotu_fazla": 0.076117848460319,
+          "en_kotu_maliyetsiz": 0.22151082723047566,
+          "maks_aylik_islem": 9.794366662012413,
+          "ekonomik_gecerli": true
+        },
+        "pg=5|esik=0.03": {
+          "en_kotu_fazla": 0.09648871699172157,
+          "en_kotu_maliyetsiz": 0.2091570877169967,
+          "maks_aylik_islem": 7.088638123405389,
+          "ekonomik_gecerli": true
+        },
+        "pg=5|esik=0.04": {
+          "en_kotu_fazla": 0.10330372470799798,
+          "en_kotu_maliyetsiz": 0.21696988364591752,
+          "maks_aylik_islem": 5.309528947335017,
+          "ekonomik_gecerli": true
+        },
+        "pg=5|esik=0.05": {
+          "en_kotu_fazla": 0.11488489838133531,
+          "en_kotu_maliyetsiz": 0.1813615763131492,
+          "maks_aylik_islem": 4.086391388786636,
+          "ekonomik_gecerli": true
+        },
+        "pg=5|esik=0.075": {
+          "en_kotu_fazla": 0.1590192042749493,
+          "en_kotu_maliyetsiz": 0.21030512825847247,
+          "maks_aylik_islem": 2.2887498254655307,
+          "ekonomik_gecerli": true
+        },
+        "pg=5|esik=0.1": {
+          "en_kotu_fazla": 0.060205365666847976,
+          "en_kotu_maliyetsiz": 0.08379125054697478,
+          "maks_aylik_islem": 1.4362600119318107,
+          "ekonomik_gecerli": true
+        },
+        "pg=7|esik=0": {
+          "en_kotu_fazla": -0.5437076405015153,
+          "en_kotu_maliyetsiz": 0.2972653031696938,
+          "maks_aylik_islem": 43.37505236034069,
+          "ekonomik_gecerli": false
+        },
+        "pg=7|esik=0.005": {
+          "en_kotu_fazla": 0.07550036283672767,
+          "en_kotu_maliyetsiz": 0.26664903756377156,
+          "maks_aylik_islem": 17.50383975831736,
+          "ekonomik_gecerli": true
+        },
+        "pg=7|esik=0.01": {
+          "en_kotu_fazla": 0.12339485223414604,
+          "en_kotu_maliyetsiz": 0.276428122368381,
+          "maks_aylik_islem": 12.203577004607709,
+          "ekonomik_gecerli": true
+        },
+        "pg=7|esik=0.02": {
+          "en_kotu_fazla": 0.12847932755809854,
+          "en_kotu_maliyetsiz": 0.24667118524727993,
+          "maks_aylik_islem": 7.64460974092738,
+          "ekonomik_gecerli": true
+        },
+        "pg=7|esik=0.03": {
+          "en_kotu_fazla": 0.17477901294646647,
+          "en_kotu_maliyetsiz": 0.26835848838457965,
+          "maks_aylik_islem": 5.439255658090148,
+          "ekonomik_gecerli": true
+        },
+        "pg=7|esik=0.04": {
+          "en_kotu_fazla": 0.13614668875237468,
+          "en_kotu_maliyetsiz": 0.21423730264329244,
+          "maks_aylik_islem": 4.3458448102968985,
+          "ekonomik_gecerli": true
+        },
+        "pg=7|esik=0.05": {
+          "en_kotu_fazla": 0.22189394347455427,
+          "en_kotu_maliyetsiz": 0.28066291736451465,
+          "maks_aylik_islem": 3.4562902222617127,
+          "ekonomik_gecerli": true
+        },
+        "pg=7|esik=0.075": {
+          "en_kotu_fazla": 0.21498492080171616,
+          "en_kotu_maliyetsiz": 0.25049352923815915,
+          "maks_aylik_islem": 2.047828791206001,
+          "ekonomik_gecerli": true
+        },
+        "pg=7|esik=0.1": {
+          "en_kotu_fazla": 0.06118687126152178,
+          "en_kotu_maliyetsiz": 0.08606776079841882,
+          "maks_aylik_islem": 1.3621304629288786,
+          "ekonomik_gecerli": true
+        },
+        "pg=10|esik=0": {
+          "en_kotu_fazla": -0.49512437477220406,
+          "en_kotu_maliyetsiz": 0.25662381673951895,
+          "maks_aylik_islem": 36.851652048082656,
+          "ekonomik_gecerli": true
+        },
+        "pg=10|esik=0.005": {
+          "en_kotu_fazla": -0.0212381565335793,
+          "en_kotu_maliyetsiz": 0.2357510147770715,
+          "maks_aylik_islem": 15.50234193523819,
+          "ekonomik_gecerli": true
+        },
+        "pg=10|esik=0.01": {
+          "en_kotu_fazla": 0.024440935776158357,
+          "en_kotu_maliyetsiz": 0.15373762014469672,
+          "maks_aylik_islem": 10.535662152041734,
+          "ekonomik_gecerli": true
+        },
+        "pg=10|esik=0.02": {
+          "en_kotu_fazla": 0.11840360615161016,
+          "en_kotu_maliyetsiz": 0.2645855007794746,
+          "maks_aylik_islem": 6.569731280384864,
+          "ekonomik_gecerli": true
+        },
+        "pg=10|esik=0.03": {
+          "en_kotu_fazla": 0.13625182660776525,
+          "en_kotu_maliyetsiz": 0.2446689816073674,
+          "maks_aylik_islem": 4.864751653317424,
+          "ekonomik_gecerli": true
+        },
+        "pg=10|esik=0.04": {
+          "en_kotu_fazla": 0.19445985058184756,
+          "en_kotu_maliyetsiz": 0.27871131645226777,
+          "maks_aylik_islem": 3.789873192774907,
+          "ekonomik_gecerli": true
+        },
+        "pg=10|esik=0.05": {
+          "en_kotu_fazla": 0.23721370045789703,
+          "en_kotu_maliyetsiz": 0.30322108228468825,
+          "maks_aylik_islem": 2.9744481537426535,
+          "ekonomik_gecerli": true
+        },
+        "pg=10|esik=0.075": {
+          "en_kotu_fazla": 0.18465122253374866,
+          "en_kotu_maliyetsiz": 0.22080951113664915,
+          "maks_aylik_islem": 1.8625049186986709,
+          "ekonomik_gecerli": true
+        },
+        "pg=10|esik=0.1": {
+          "en_kotu_fazla": 0.09008209134137402,
+          "en_kotu_maliyetsiz": 0.11635930141047002,
+          "maks_aylik_islem": 1.3621304629288786,
+          "ekonomik_gecerli": true
+        },
+        "pg=14|esik=0": {
+          "en_kotu_fazla": -0.3594135280005084,
+          "en_kotu_maliyetsiz": 0.2977010746980989,
+          "maks_aylik_islem": 29.8093448928041,
+          "ekonomik_gecerli": true
+        },
+        "pg=14|esik=0.005": {
+          "en_kotu_fazla": 0.04294307574872891,
+          "en_kotu_maliyetsiz": 0.29510053128098945,
+          "maks_aylik_islem": 12.27770655361064,
+          "ekonomik_gecerli": true
+        },
+        "pg=14|esik=0.01": {
+          "en_kotu_fazla": 0.1640675554226979,
+          "en_kotu_maliyetsiz": 0.31748543556964337,
+          "maks_aylik_islem": 8.089387034944973,
+          "ekonomik_gecerli": true
+        },
+        "pg=14|esik=0.02": {
+          "en_kotu_fazla": 0.1339185160598274,
+          "en_kotu_maliyetsiz": 0.24829260237039918,
+          "maks_aylik_islem": 5.142737462078419,
+          "ekonomik_gecerli": true
+        },
+        "pg=14|esik=0.03": {
+          "en_kotu_fazla": 0.19653750502863476,
+          "en_kotu_maliyetsiz": 0.28086514298871024,
+          "maks_aylik_islem": 3.789873192774907,
+          "ekonomik_gecerli": true
+        },
+        "pg=14|esik=0.04": {
+          "en_kotu_fazla": 0.22425410968710668,
+          "en_kotu_maliyetsiz": 0.2773589927708472,
+          "maks_aylik_islem": 3.0485777027455856,
+          "ekonomik_gecerli": true
+        },
+        "pg=14|esik=0.05": {
+          "en_kotu_fazla": 0.18457172010964162,
+          "en_kotu_maliyetsiz": 0.23004475729460128,
+          "maks_aylik_islem": 2.5667356342265264,
+          "ekonomik_gecerli": true
+        },
+        "pg=14|esik=0.075": {
+          "en_kotu_fazla": 0.11353746040836243,
+          "en_kotu_maliyetsiz": 0.14741040978906872,
+          "maks_aylik_islem": 1.7883753696957387,
+          "ekonomik_gecerli": true
+        },
+        "pg=14|esik=0.1": {
+          "en_kotu_fazla": 0.10685092583934253,
+          "en_kotu_maliyetsiz": 0.12966028958675446,
+          "maks_aylik_islem": 1.158274203170815,
+          "ekonomik_gecerli": true
+        }
+      },
+      "ekonomik_gecersiz_noktalar": [
+        {
+          "pencere_gun": 5,
+          "esik": 0.0,
+          "aylik_islem": 57.16314847488607,
+          "fazla_sharpe": -0.9311939338689423,
+          "maliyetsiz_fazla_sharpe": 0.23610710926236567
+        },
+        {
+          "pencere_gun": 7,
+          "esik": 0.0,
+          "aylik_islem": 43.37505236034069,
+          "fazla_sharpe": -0.5437076405015153,
+          "maliyetsiz_fazla_sharpe": 0.2972653031696938
+        }
+      ],
+      "gecerli_nokta": 34,
+      "pozitif_nokta": 29,
+      "pozitif_oran": 0.8529411764705882,
+      "aday_komsulari": [
+        {
+          "pencere_gun": 7,
+          "esik": 0.04,
+          "en_kotu_fazla": 0.13614668875237468,
+          "ekonomik_gecerli": true
+        },
+        {
+          "pencere_gun": 7,
+          "esik": 0.075,
+          "en_kotu_fazla": 0.21498492080171616,
+          "ekonomik_gecerli": true
+        },
+        {
+          "pencere_gun": 5,
+          "esik": 0.05,
+          "en_kotu_fazla": 0.11488489838133531,
+          "ekonomik_gecerli": true
+        },
+        {
+          "pencere_gun": 10,
+          "esik": 0.05,
+          "en_kotu_fazla": 0.23721370045789703,
+          "ekonomik_gecerli": true
+        }
+      ],
+      "komsu_hepsi_pozitif": true,
+      "aday_deger": 0.22189394347455427,
+      "gecerli_medyan": 0.11664425226647274,
+      "gecerli_p90": 0.20945069606979172,
+      "sivri_uc": false
+    },
+    "adim3": {
+      "BTCUSDT~ETHUSDT|1h": {
+        "bolme": 28,
+        "medyan": 0.2642261435877064,
+        "alt_ceyrek": 0.08950526479994986,
+        "pozitif_oran": 0.8214285714285714
+      },
+      "BTCUSDT~ETHUSDT|1d": {
+        "bolme": 28,
+        "medyan": 0.18492699912318672,
+        "alt_ceyrek": -0.001660488967757251,
+        "pozitif_oran": 0.75
+      }
+    }
+  }
+}
