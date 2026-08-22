@@ -230,6 +230,46 @@ def olaylari_okut(cfg, adet_emir: int = 15, adet_ozet: int = 8) -> dict:
 #  HTTP
 # ---------------------------------------------------------------------------
 
+def faz6_oku(cfg) -> dict:
+    """Faz 6 mikro-canlı durumunu okur (yoksa aktif=False)."""
+    olcum = cfg.yol("olcumler") / "faz6"
+    durum_yolu = olcum / "durum.json"
+    if not durum_yolu.is_file():
+        return {"aktif": False}
+    try:
+        d = json.loads(durum_yolu.read_text(encoding="utf-8"))
+    except Exception:
+        return {"aktif": False}
+    f6 = cfg["faz6"]
+    emirler = []
+    olay_yolu = olcum / "olaylar.jsonl"
+    if olay_yolu.is_file():
+        for k in kayit.oku(olay_yolu):
+            if k.get("_bozuk_satir"):
+                continue
+            if k.get("oturum_tur") == "emir":
+                emirler.append(k)
+    gir = d.get("giris_toplam_deger_usdt")
+    suan = d.get("toplam_deger_usdt")
+    kz = round((float(suan) / float(gir) - 1) * 100, 2) \
+        if gir and suan else None
+    return {
+        "aktif": True,
+        "testnet": bool(f6.get("testnet", True)),
+        "sembol": f6["sembol"],
+        "pozisyon": d.get("pozisyon", 0),
+        "durdu": bool(d.get("durdu", False)),
+        "giris_usdt": gir,
+        "deger_usdt": suan,
+        "kar_zarar_yuzde": kz,
+        "son_emirler": [{"zaman": _utc_iso(o.get("zaman_ms")),
+                         "yon": o.get("yon"), "fiyat": o.get("fiyat"),
+                         "miktar": o.get("miktar"),
+                         "neden": o.get("neden")}
+                        for o in emirler[-8:]][::-1],
+    }
+
+
 class Panel(BaseHTTPRequestHandler):
 
     def log_message(self, *a):   # konsolu kirletme
@@ -256,6 +296,9 @@ class Panel(BaseHTTPRequestHandler):
                 return
             if url.path == "/api/ozet":
                 self._json(ozet_topla())
+                return
+            if url.path == "/api/faz6":
+                self._json(faz6_oku(konfig.yukle()))
                 return
             if url.path == "/api/olaylar":
                 self._json(olaylari_okut(konfig.yukle()))
@@ -382,6 +425,20 @@ HTML = """<!doctype html>
 piyasada gözlemler. Hiçbir şey buradan gerçek hesaba bağlanmaz.</p>
 
 <div class="serit" id="kpiSerit"></div>
+
+<section id="faz6Bolum" style="display:none">
+ <h2><span class="rozet k" id="faz6Mod">FAZ 6</span> Gerçek hesap akışı
+  <span class="not" id="faz6Alt"></span></h2>
+ <div class="izgara" id="faz6Kartlar"></div>
+ <div class="kart"><h3>Son emirler (CANLI)</h3>
+  <table><thead><tr><th>zaman (UTC)</th><th>yön</th><th>fiyat</th>
+    <th>miktar</th><th>neden</th></tr></thead><tbody id="faz6EmirGovde"></tbody></table></div>
+ <details><summary>Faz 6 nedir? (§6.2)</summary>
+  <p>Gerçek borsa hesabıyla çalışan mikro deneme — şu an
+  <b id="faz6Mod2">testnet</b>'te, yani para SAHTE. Başarı ölçütü kâr değil:
+  sinyal → emir → mutabakat zincirinin hatasız akışı. Kill-switch: toplam
+  değer girişten −%40 düşerse her şey kapatılır ve sistem durur.</p></details>
+</section>
 
 <section><h2>Portföyler
  <span class="not">— her biri bağımsız 10.000 USDT sanal hesap</span></h2>
@@ -582,22 +639,60 @@ async function digerleriniCek(){
    'henüz emir yok');
 }
 
-function hepsiniYenile(){Promise.allSettled([ozetCek(),egriCek(),digerleriniCek()])}
+async function faz6Cek(){
+ const f=await jget('/api/faz6');
+ const bolum=$('faz6Bolum');
+ if(!f.aktif){bolum.style.display='none';return}
+ bolum.style.display='block';
+ $('faz6Mod').textContent=f.testnet?'FAZ 6 · TESTNET (para SAHTE)':'FAZ 6 · 🔴 CANLI';
+ $('faz6Mod2').textContent=f.testnet?'testnet':'CANLI';
+ $('faz6Alt').textContent=`${f.sembol} · §6.2`;
+ const poz=f.pozisyon===1?`<span class="rozet-poz">BTC TUTUYOR</span>`
+                          :'<span class="rozet-duz">NAKİT</span>';
+ const durum=f.durdu?'<span class="rozet k">DURDU — kill-switch</span>':'';
+ const kz=f.kar_zarar_yuzde==null?'—':`${isaret(f.kar_zarar_yuzde)}${fmt(f.kar_zarar_yuzde)}%`;
+ $('faz6Kartlar').innerHTML=
+  kpi('Hesap değeri', fmt(f.deger_usdt)+' USDT', `giriş referansı: ${fmt(f.giris_usdt)}`, null)+
+  kpi('Kâr / Zarar', `<span class="${snf(f.kar_zarar_yuzde??0)}">${kz}</span>`, 'girişten beri', null)+
+  kpi('Pozisyon', poz, durum||null, null);
+ tablo('faz6EmirGovde',(f.son_emirler||[]).map(o=>`<tr><td>${o.zaman??'-'}</td>
+   <td class="${o.yon==='AL'?'pozitif':'negatif'}">${o.yon}</td>
+   <td>${fmt(o.fiyat)}</td><td>${fmt(o.miktar,6)}</td>
+   <td>${o.neden?'kill-switch':'sinyal'}</td></tr>`),'henüz emir yok');
+}
+
+function hepsiniYenile(){Promise.allSettled([ozetCek(),egriCek(),digerleriniCek(),faz6Cek()])}
 hepsiniYenile();
 setInterval(hepsiniYenile,30000);
 </script></body></html>"""
 
 
 def main() -> int:
+    import socket
+
     aparat = argparse.ArgumentParser(description="Faz 5 canlı izleme sunucusu")
     aparat.add_argument("--port", type=int, default=None)
     args = aparat.parse_args()
 
     cfg = konfig.yukle()
     port = args.port or int(cfg.al("faz5.panel_port", 8765))
+    url = f"http://127.0.0.1:{port}"
+
+    # ÇİFTE ÖRNEK KORUMASI: Windows'ta SO_REUSEADDR aynı porta ikinci
+    # bağlanmayı SESSİZCE kabul eder; iki sunucu çakışıp istekleri rastgele
+    # yanıtlardı (2026-08-22: 4 eşzamanlı örnek bulundu). Port dinliyorsa
+    # yeni örnek AÇILMAZ, yalnızca tarayıcı açılır.
+    s = socket.socket()
+    s.settimeout(1.0)
+    zaten_calisiyor = s.connect_ex(("127.0.0.1", port)) == 0
+    s.close()
+    if zaten_calisiyor:
+        print(f"Panel zaten çalışıyor: {url} — tarayıcı açılıyor.")
+        webbrowser.open(url)
+        return 0
+
     adres = ("127.0.0.1", port)
     sunucu = ThreadingHTTPServer(adres, Panel)
-    url = f"http://127.0.0.1:{port}"
     print(f"Faz 5 canlı panel: {url}  (Ctrl+C ile durdur)")
     threading.Timer(1.0, lambda: webbrowser.open(url)).start()
     try:
