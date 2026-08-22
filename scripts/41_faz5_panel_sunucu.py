@@ -249,8 +249,8 @@ def faz6_oku(cfg) -> dict:
                 continue
             if k.get("oturum_tur") == "emir":
                 emirler.append(k)
-    gir = d.get("giris_toplam_deger_usdt")
-    suan = d.get("toplam_deger_usdt")
+    gir = d.get("calisma_baslangic_usdt")
+    suan = d.get("calisma_deger_usdt")
     kz = round((float(suan) / float(gir) - 1) * 100, 2) \
         if gir and suan else None
     return {

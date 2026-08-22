@@ -615,7 +615,10 @@ faz6:
     varyant: "ma_kesisim"
     parametreler: { kisa: 10, uzun: 50 }
   canli_sermaye_cap_tl: 3000       # tek seferlik — S1
-  kill_switch_dusus_yuzde: 40      # S5: girişten itibaren toplam değer düşüşü
+  # Gerçekçi çalışma sermayesi: bot yalnızca BU kadarki bütçeyle işlem kurar
+  # (3000 TL ≈ ~75 USDT). Testnet/cüzdan fazlası görmezden gelinir.
+  calisma_sermaye_usdt: 75
+  kill_switch_dusus_yuzde: 40      # S5: ÇALIŞMA sermayesindeki düşüş
   maks_islem_per_ay: 4             # S4
   min_emir_usdt: 11                # borsa minimum notional + tampon (S4)
   testnet: true                    # Aşama 2'ye kadar TRUE kalır — elle FALSE yapılmaz, karar gerekir

@@ -1,11 +1,15 @@
 {
- "giris_toplam_deger_usdt": 87448.4,
+ "calisma_baslangic_usdt": 75.0,
+ "calisma_usdt": 0.7631903999999992,
+ "calisma_taban": 0.00096,
  "pozisyon": 1,
  "bekleyen_hedef": null,
  "son_islenmis_zaman_ms": 1787184000000,
- "aylik_islemler": {},
+ "aylik_islemler": {
+  "2026-08": 1
+ },
  "durdu": false,
- "kayitli_taban": 1.0,
- "kayitli_usdt": 10000.0,
- "toplam_deger_usdt": 87448.39
+ "islem_sayisi": 1,
+ "cuzdan_toplam_usdt": 87330.0,
+ "calisma_deger_usdt": 75.0
 }
