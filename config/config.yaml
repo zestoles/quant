@@ -156,6 +156,17 @@ veri:
         BUSDUSDT: "2023-12"
         SRMUSDT: "2022-11"
         USTUSDT: "2022-05"
+      # KAYNAKTAN KALDIRILMIŞ DOSYALAR — 2026-08-22'de canlı HTTP ile ölçüldü:
+      # FTTUSDT spot aylık arşivinin 2022-12..2023-08 arası DOKUZ ayı Binance
+      # Vision'dan kaldırılmış (kalıcı HTTP 404; FTX çöküşü dönemi). Bu geçici
+      # bir hata değil, BELGELENMİŞ bir boşluktur — gate.io `bilinen_eksik_aylar`
+      # mekanizmasının sembol başına karşılığı. Bu işler iş listesine hiç
+      # girmez; indirici sonsuza dek yeniden denemez (üstel geri çekilme
+      # fırtınasının kök nedeni buydu).
+      bilinen_eksik_aylar_sembol_basina:
+        spot:
+          FTTUSDT: ["2022-12", "2023-01", "2023-02", "2023-03",
+                    "2023-04", "2023-05", "2023-06", "2023-07", "2023-08"]
       # GENİŞ SEMBOL EVRENİ — 2026-08-20, `docs/PROJE_KURALLARI.md` §3.7
       # (kısıtlı kapı açılması). BTCUSDT/ETHUSDT'nin ALTINDAKİ tüm satırlar
       # bu turda eklendi. Seçim yöntemi (dürüstlük kaydı, `reports/13_genis_evren_veri.md`'de

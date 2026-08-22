@@ -70,21 +70,37 @@ def binance_isleri(k: dict, ham_kok: Path, son_ay: str, son_gun: str,
     override'lar o piyasada YALNIZCA listede kalan sembollere uygulanır
     (BTCUSDT/ETHUSDT gibi, ki onların hem spot hem vadeli tarihi zaten
     piyasa düzeyi `fiili_baslangic`e yakın).
+
+    DÖRDÜNCÜ boyut — kaynaktan KALDIRILMIŞ dosyalar:
+    `k["bilinen_eksik_aylar_sembol_basina"]` ({piyasa: {sembol: [ay...]}}).
+    2026-08-22'de canlı HTTP ile doğrulandı: FTTUSDT spot aylık arşivinin
+    2022-12..2023-08 arası dokuz ayı Binance Vision'dan kaldırılmış (kalıcı
+    HTTP 404; FTX çöküşü dönemi). Bunlar "başarısız indirme" değil,
+    BELGELENMİŞ boşluktur (gate.io `bilinen_eksik_aylar` mekanizmasının
+    sembol başına karşılığı) — iş listesine hiç girmezler, indirici sonsuza
+    dek yeniden denemez.
     """
     zdler = zaman_dilimleri or k["zaman_dilimleri"]
     isler: list[Indirilecek] = []
     taban = k["taban_url"].rstrip("/")
     sembol_baslangiclari = k.get("fiili_baslangic_sembol") or {}
     sembol_bitisleri = k.get("fiili_bitis_sembol") or {}
+    kaldirilmis = k.get("bilinen_eksik_aylar_sembol_basina") or {}
 
     for piyasa, p in k["piyasalar"].items():
+        piyasa_kaldirilan = kaldirilmis.get(piyasa) or {}
         for sem in (p.get("semboller") or k["semboller"]):
             sem_baslangic = sembol_baslangiclari.get(sem, p["fiili_baslangic"])
             sem_bitis = sembol_bitisleri.get(sem)              # None = hâlâ aktif
             sem_son_ay = min(son_ay, sem_bitis) if sem_bitis else son_ay
+            sem_kaldirilan = set(piyasa_kaldirilan.get(sem) or [])
             for zd in zdler:
                 # --- aylık ---
                 for ay in _aylar(sem_baslangic, sem_son_ay):
+                    if ay in sem_kaldirilan:
+                        # Kaynaktan kaldırılmış — belgelenmiş boşluk. İş
+                        # listesine girmez; "başarısız indirme" sayılmaz.
+                        continue
                     ad = f"{sem}-{zd}-{ay}.zip"
                     url = f"{taban}/{p['yol']}/{sem}/{zd}/{ad}"
                     isler.append(Indirilecek(

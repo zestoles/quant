@@ -287,6 +287,18 @@ def donustur(grup_anahtari: tuple, kayitlar: list[dict], cfg, kaynaklar: dict,
     }
 
 
+def _ham_yolu(kaynak: str, piyasa: str, sembol: str, zd: str,
+              k: dict, hedef_kok: Path) -> Path:
+    """Manifestteki kaydın tam ham dosya yolunu türetir (donustur ile aynı kural)."""
+    e = k["etiketler"]
+    if kaynak == "binance":
+        return (hedef_kok.parent / "raw" / "binance" / piyasa / sembol / zd
+                / e["birim"] / k["dosya"])
+    if kaynak == "kucoin":
+        return hedef_kok.parent / "raw" / "kucoin" / piyasa / sembol / zd / k["dosya"]
+    return hedef_kok.parent / "raw" / "gateio" / piyasa / sembol / zd / k["dosya"]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--zaman-dilimi", nargs="*", default=None)
@@ -316,9 +328,21 @@ def main() -> int:
         hedef = hedef_kok / kaynak / piyasa / sembol / f"{zd}.parquet"
         etiket = "|".join(g)
         if hedef.is_file() and not args.yeniden:
-            log.info("  %-46s zaten var, atlanıyor", etiket)
-            sonuclar[etiket] = {"durum": "atlandi"}
-            continue
+            # ARTIMLI TAZELİK DENETİMİ (2026-08-22): parquet var ama
+            # kombinasyonun ham dosyalarından biri ondan SONRA değiştiyse
+            # yeniden üret. Eskiden koşulsuz atlanıyordu — günlük tamamlama
+            # dosyaları iniyor ama parquet sonsuza dek eski kalıyordu ve
+            # bunu hiçbir şey söylemiyordu (sessiz bayatlık, K1 sınıfı).
+            pq_zaman = hedef.stat().st_mtime
+            bayat = any(
+                (y := _ham_yolu(kaynak, piyasa, sembol, zd, k, hedef_kok)).is_file()
+                and y.stat().st_mtime > pq_zaman
+                for k in gruplar[g])
+            if not bayat:
+                log.info("  %-46s güncel, atlanıyor", etiket)
+                sonuclar[etiket] = {"durum": "atlandi"}
+                continue
+            log.info("  %-46s ham veri değişti — yeniden üretiliyor", etiket)
         try:
             sonuclar[etiket] = donustur(g, gruplar[g], cfg, kaynaklar,
                                         hedef_kok, log)

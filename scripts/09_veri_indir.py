@@ -94,8 +94,17 @@ def main() -> int:
         oturum.close()
 
     tamam = sum(1 for k in manifest.kayitlar.values() if k.get("durum") == "tamam")
+    # Yalnızca GÜNCEL iş listesindeki anahtarların başarısızlığı çıkış kodunu
+    # belirler. Manifest, geçmiş kampanyaların kayıtlarını da taşır (örn. S21
+    # öncesi yanlış başlangıçtan denenen XRPUSDT 2017 ayları; kaynaktan
+    # kaldırılmış FTTUSDT ayları) — bu anahtarlar artık üretilmiyor, sonsuza
+    # dek "başarısız" kalmaları bu koşuyu kirletmemeli (K1: sayılır ama
+    # ayrıştırılır).
+    guncel = {i.anahtar for i in isler}
     basarisiz = [a for a, k in manifest.kayitlar.items()
-                 if k.get("durum") == "basarisiz"]
+                 if k.get("durum") == "basarisiz" and a in guncel]
+    eski_kalinti = sum(1 for a, k in manifest.kayitlar.items()
+                       if k.get("durum") == "basarisiz" and a not in guncel)
     dogrulanan = sum(1 for k in manifest.kayitlar.values()
                      if k.get("dogrulama", {}).get("dogrulandi"))
     dogrulanmayan = tamam - dogrulanan
@@ -110,6 +119,7 @@ def main() -> int:
         "checksum_dogrulanmayan": dogrulanmayan,
         "basarisiz_anahtarlar": basarisiz[:200],
         "basarisiz_sayisi": len(basarisiz),
+        "eski_kalinti_basarisiz": eski_kalinti,
         "son_ay": son_ay, "son_gun": son_gun,
     }
     hedef = cfg.yol("olcumler") / "09_indirme_ozeti.json"
@@ -128,7 +138,10 @@ def main() -> int:
     log.info("manifest 'tamam' = %d · checksum doğrulanan = %d · "
              "checksum SUNULMAYAN = %d", tamam, dogrulanan, dogrulanmayan)
     if basarisiz:
-        log.error("BAŞARISIZ %d dosya. İlk 5: %s", len(basarisiz), basarisiz[:5])
+        log.error("BAŞARISIZ %d dosya (güncel iş listesi). İlk 5: %s",
+                  len(basarisiz), basarisiz[:5])
+    log.info("Emekli anahtar kalıntısı (güncel listede yok, sayılmaz): %d",
+             eski_kalinti)
     log.info("Özet: %s", hedef)
     return 0 if not basarisiz else 1
 
