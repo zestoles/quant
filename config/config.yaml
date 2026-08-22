@@ -598,3 +598,24 @@ faz5:
       parametreler: { giris: 20, cikis: 10 }
       sembol: "BTCUSDT"
       zaman_dilimi: "1d"
+
+# -----------------------------------------------------------------------------
+#  FAZ 6 — MİKRO-CANLI DENEME (2026-08-22, PROJE_KURALLARI.md §6.2)
+#  GERÇEK PARA. Sınırlar §6.2'de sabittir; buradaki değerler onların
+#  makine-okur kopyasıdır ve koddan bağımsız olarak bağlayıcıdır.
+# -----------------------------------------------------------------------------
+faz6:
+  borsa: "binance"                 # ccxt borsa kimliği
+  piyasa_tipi: "spot"
+  sembol: "BTC/USDT"               # emir çifti
+  veri_sembol: "BTCUSDT"           # kanonik parquet sembolü (sinyal kaynağı)
+  zaman_dilimi: "1d"
+  strateji:
+    aile: "trend_takibi"
+    varyant: "ma_kesisim"
+    parametreler: { kisa: 10, uzun: 50 }
+  canli_sermaye_cap_tl: 3000       # tek seferlik — S1
+  kill_switch_dusus_yuzde: 40      # S5: girişten itibaren toplam değer düşüşü
+  maks_islem_per_ay: 4             # S4
+  min_emir_usdt: 11                # borsa minimum notional + tampon (S4)
+  testnet: true                    # Aşama 2'ye kadar TRUE kalır — elle FALSE yapılmaz, karar gerekir

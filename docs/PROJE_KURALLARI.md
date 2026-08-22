@@ -612,6 +612,35 @@ ekonomisidir; canlı likidite/kısa-vade sapma riski ayrıca Faz 6 konusudur.
 
 ---
 
+## 6.2 FAZ 6 — MİKRO-CANLI DENEME · 2026-08-22
+
+**Karar (kullanıcı):** Faz 6, önceden sabitlenmiş ön koşulların (§3.9 E-tabanı:
+90 gün gölge ✓✗ / kenar ✗ / ≥$5k ✗ / makine 🟡) ÜÇÜ SAĞLANMADAN,
+kullanıcının açık iradesiyle ve **yalnızca aşağıdaki dar sınırlarla** açılır.
+Bu, §3.9'un geçersiz kılınması DEĞİLDİR: burada amaç kenar aramak değil,
+**tesisat denemesidir** — sinyal ile gerçek borsa arasındaki zincirin
+hatasız çalıştığının kanıtlanması.
+
+**Sabit sınırlar (K9 — sonuç görülmeden yazıldı):**
+
+| # | Kural |
+|---|---|
+| S1 | Sermaye: **tek seferlik 3.000 TL.** Kayıp halinde ek para konulmaz; kar halinde eklenmez |
+| S2 | Yalnızca **spot BTC/USDT**, yalnızca uzun, kaldıraç yok, türev yok |
+| S3 | Strateji: `ma_kesisim(kisa=10, uzun=50)` BTC\|1d — parametre değiştirilemez |
+| S4 | İşlem sıklığı ≤ **4/ay**; minimum emir büyüklüğü altında emir kurulmaz |
+| S5 | **Kill-switch:** toplam hesap değeri girişten itibaren **−%40**'a inerse tüm pozisyon kapatılır, sistem durur, karar kullanıcıya döner |
+| S6 | Borsa: Binance global (veri kaynağıyla aynı venue). Anahtarlar çekim izni OLMADAN oluşturulur, makine dışına çıkmaz, depoya girmez |
+| S7 | Başarı ölçütü **kâr değildir**: 30 gün boyunca kesintisiz, mutabakatlı (yerel=borsa), uyarılan, denetlenebilir emir akışı = sistem TAMAM |
+| S8 | Bu denemenin sonucu hiçbir şekilde §6.1'in veya kapalı ailelerin kararını DEĞİŞTİRMEZ |
+
+**Dürüst beklenti kaydı:** kenar olmadığından beklenen değer bilinemez;
+tasarım üst zarar sınırı −%40'tır (~1.200 TL). "Sürekli arttırma" bir hedef
+olarak saygıyla kaydedilmiştir ama bu denemenin ölçtüğü şey onun
+**sağlanması değil**, sistemin gerçek piyasa koşullarındaki davranışıdır.
+
+---
+
 ## 5. Çalışma şekli
 
 - **Kullanıcı aracı rolündedir, kod yazmaz.** Kod, refactor, test ve analiz
