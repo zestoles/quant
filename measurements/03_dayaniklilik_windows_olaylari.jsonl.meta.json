@@ -1,9 +1,9 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-22T18:24:11Z",
+  "uretildi_utc": "2026-08-22T19:05:09Z",
   "script": "03_dayaniklilik_sondasi",
   "aciklama": "72 saatlik dayanıklılık ölçümü — Windows uyku/yeniden başlatma olayları",
-  "komut_satiri": "scripts\\03_dayaniklilik_sondasi.py --yeniden-basla",
+  "komut_satiri": "scripts/03_dayaniklilik_sondasi.py",
   "parametreler": {
     "olcum_kosulu": "Ölçüm boyunca bilgisayar normal şekilde kullanılmaya devam edilmiştir. Ölçüm için hiçbir davranış değişikliği yapılmamıştır: uyku ayarları değiştirilmemiş, uygulamalar kapatılmamış, ağ kullanımı kısıtlanmamıştır. Görülen gecikme, jitter, kesinti ve uyku olayları bu gerçek kullanım koşulunun sonucudur.",
     "planlanan_baslangic_utc": "2026-08-22T18:24:11Z",
@@ -666,7 +666,7 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "9e11a55414d7987cd297b5bec068066c43031c8c",
+    "commit": "fb2e2dae07160145f299ee980521fca702edd484",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
@@ -689,18 +689,6 @@
       {
         "durum": " M",
         "yol": "measurements/03_dayaniklilik_sondalar.jsonl.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/03_dayaniklilik_olaylar.onceki_1787423051.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/03_dayaniklilik_sondalar.onceki_1787423051.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/03_dayaniklilik_windows_olaylari.onceki_1787423051.jsonl"
       }
     ]
   },
