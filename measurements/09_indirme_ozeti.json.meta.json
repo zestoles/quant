@@ -1,9 +1,9 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-22T15:49:47Z",
+  "uretildi_utc": "2026-08-23T22:39:33Z",
   "script": "09_veri_indir",
   "aciklama": "Toplu arşiv indirme özeti",
-  "komut_satiri": "scripts/09_veri_indir.py --zaman-dilimi 1h 1d",
+  "komut_satiri": "C:\\quant\\scripts\\09_veri_indir.py --zaman-dilimi 1h 1d",
   "parametreler": {
     "kaynak": null,
     "zaman_dilimi": [
@@ -11,7 +11,7 @@
       "1d"
     ],
     "son_ay": "2026-07",
-    "son_gun": "2026-08-20",
+    "son_gun": "2026-08-22",
     "tam_config": {
       "proje": {
         "ad": "quant-faz0",
@@ -615,6 +615,7 @@
         "sanal_sermaye_usdt": 10000.0,
         "taker_ucret_orani": 0.001,
         "dongu_araligi_saniye": 3600,
+        "panel_port": 8765,
         "portfoyler": [
           {
             "ad": "altut_btcusdt_1d",
@@ -665,26 +666,63 @@
             "zaman_dilimi": "1d"
           }
         ]
+      },
+      "faz6": {
+        "borsa": "binance",
+        "piyasa_tipi": "spot",
+        "sembol": "BTC/USDT",
+        "veri_sembol": "BTCUSDT",
+        "zaman_dilimi": "1d",
+        "strateji": {
+          "aile": "trend_takibi",
+          "varyant": "ma_kesisim",
+          "parametreler": {
+            "kisa": 10,
+            "uzun": 50
+          }
+        },
+        "canli_sermaye_cap_tl": 3000,
+        "calisma_sermaye_usdt": 75,
+        "kill_switch_dusus_yuzde": 40,
+        "maks_islem_per_ay": 4,
+        "min_emir_usdt": 11,
+        "testnet": true
       }
     }
   },
   "git": {
     "mevcut": true,
-    "commit": "8b05f551b206d292324090bb936d3e4426ea0939",
+    "commit": "f159c3d925a9768f22907a44d8e8eeff446bc840",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
       {
         "durum": " M",
-        "yol": "config/config.yaml"
+        "yol": "measurements/03_dayaniklilik_durum.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/08_modul_oz_testleri.json"
+        "yol": "measurements/03_dayaniklilik_olaylar.jsonl"
       },
       {
         "durum": " M",
-        "yol": "measurements/08_modul_oz_testleri.json.meta.json"
+        "yol": "measurements/03_dayaniklilik_olaylar.jsonl.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_sondalar.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_sondalar.jsonl.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl.meta.json"
       },
       {
         "durum": " M",
@@ -692,34 +730,14 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/09_indirme_ozeti.json.meta.json"
+        "yol": "measurements/faz6/durum.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/11_parquet_donusum_ozeti.json"
+        "yol": "measurements/faz6/olaylar.jsonl"
       },
       {
         "durum": " M",
-        "yol": "measurements/11_parquet_donusum_ozeti.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz5/olaylar.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/09_veri_indir.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/11_parquet_donustur.py"
-      },
-      {
-        "durum": " M",
-        "yol": "src/quant/is_listesi.py"
-      },
-      {
-        "durum": "??",
         "yol": "scripts/36_gunluk_bakim.py"
       }
     ]
@@ -741,7 +759,7 @@
   },
   "cikti": {
     "yol": "09_indirme_ozeti.json",
-    "sha256": "13cda904bf96d3f83a237b477fdcb1e03c676c826788f7d4ea54a29f1bd7e522",
-    "boyut_bayt": 519
+    "sha256": "a6b5bd71fbce920b9bae8114bc1dda67253e76612978d9b1e2195f8486a7f113",
+    "boyut_bayt": 526
   }
 }

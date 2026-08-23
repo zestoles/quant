@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-22T18:54:12Z",
+  "uretildi_utc": "2026-08-23T22:45:28Z",
   "script": "17_nautilus_katalog_yukle",
   "aciklama": "NautilusTrader katalog yükleme özeti",
   "komut_satiri": "C:\\quant\\scripts\\17_nautilus_katalog_yukle.py",
@@ -608,6 +608,7 @@
         "sanal_sermaye_usdt": 10000.0,
         "taker_ucret_orani": 0.001,
         "dongu_araligi_saniye": 3600,
+        "panel_port": 8765,
         "portfoyler": [
           {
             "ad": "altut_btcusdt_1d",
@@ -658,23 +659,36 @@
             "zaman_dilimi": "1d"
           }
         ]
+      },
+      "faz6": {
+        "borsa": "binance",
+        "piyasa_tipi": "spot",
+        "sembol": "BTC/USDT",
+        "veri_sembol": "BTCUSDT",
+        "zaman_dilimi": "1d",
+        "strateji": {
+          "aile": "trend_takibi",
+          "varyant": "ma_kesisim",
+          "parametreler": {
+            "kisa": 10,
+            "uzun": 50
+          }
+        },
+        "canli_sermaye_cap_tl": 3000,
+        "calisma_sermaye_usdt": 75,
+        "kill_switch_dusus_yuzde": 40,
+        "maks_islem_per_ay": 4,
+        "min_emir_usdt": 11,
+        "testnet": true
       }
     }
   },
   "git": {
     "mevcut": true,
-    "commit": "9e11a55414d7987cd297b5bec068066c43031c8c",
+    "commit": "f159c3d925a9768f22907a44d8e8eeff446bc840",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
-      {
-        "durum": " M",
-        "yol": "docs/DURUM.md"
-      },
-      {
-        "durum": " M",
-        "yol": "docs/PROJE_KURALLARI.md"
-      },
       {
         "durum": " M",
         "yol": "measurements/03_dayaniklilik_durum.json"
@@ -697,15 +711,27 @@
       },
       {
         "durum": " M",
+        "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl"
+      },
+      {
+        "durum": " M",
         "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl.meta.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/08_modul_oz_testleri.json"
+        "yol": "measurements/09_indirme_ozeti.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/08_modul_oz_testleri.json.meta.json"
+        "yol": "measurements/09_indirme_ozeti.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/11_parquet_donusum_ozeti.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/11_parquet_donusum_ozeti.json.meta.json"
       },
       {
         "durum": " M",
@@ -713,91 +739,15 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/17_nautilus_katalog_yukle.json.meta.json"
+        "yol": "measurements/faz6/durum.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/20_strateji_sozlesme_testi.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/20_strateji_sozlesme_testi.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/17_nautilus_katalog_yukle.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/32_funding_veri_edinim.py"
+        "yol": "measurements/faz6/olaylar.jsonl"
       },
       {
         "durum": " M",
         "yol": "scripts/36_gunluk_bakim.py"
-      },
-      {
-        "durum": " M",
-        "yol": "src/quant/faz5/motor.py"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/03_dayaniklilik_olaylar.onceki_1787423051.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/03_dayaniklilik_sondalar.onceki_1787423051.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/03_dayaniklilik_windows_olaylari.onceki_1787423051.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/32_funding_edinim.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/32_funding_edinim.json.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/32_funding_edinim_journal.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/faz5/funding_tasima_olcumu.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/faz5/funding_tasima_olcumu.json.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/faz5/tam_gecmis_simulasyonu.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/faz5/tam_gecmis_simulasyonu.json.meta.json"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/faz5_panel.html"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/37_faz5_tam_gecmis_simulasyonu.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/38_faz5_panel.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/39_sonda_bakici.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/40_funding_tasima_olcumu.py"
       }
     ]
   },
@@ -819,28 +769,28 @@
   "girdiler": [
     {
       "yol": "data\\processed\\binance\\spot\\BTCUSDT\\1h.parquet",
-      "sha256": "d59f036eb6e5782837ad0bd8398e01faa75e0a371f196dc3725f713a8379486b",
-      "boyut_bayt": 3876480
+      "sha256": "286c663ab32bda8fc03a16e70cdc56a480e1ed16e96e32b565e776fc4b41c171",
+      "boyut_bayt": 3880154
     },
     {
       "yol": "data\\processed\\binance\\spot\\BTCUSDT\\1d.parquet",
-      "sha256": "17885638e400791d042d93830a1a17a163b90fcc28d6e02ed8b36f0a8c72126d",
-      "boyut_bayt": 200430
+      "sha256": "76c609267e825e7bc618c6a8654a7523f44de3be6a7e66982c11a28c6a451cd7",
+      "boyut_bayt": 201695
     },
     {
       "yol": "data\\processed\\binance\\spot\\ETHUSDT\\1h.parquet",
-      "sha256": "bc377e8fa91e32a5e30df5f5769b87a1e607516bd018f9f34421763ea19486c8",
-      "boyut_bayt": 3190936
+      "sha256": "babc0ab6cfea943b92e5d1f1e93885283c9798e00c2ee73a7016ff9d45a4fb57",
+      "boyut_bayt": 3194259
     },
     {
       "yol": "data\\processed\\binance\\spot\\ETHUSDT\\1d.parquet",
-      "sha256": "2027d1275d2caeb666b4b496f44e369b7c0362c226949f6fbef58c7e15326fcb",
-      "boyut_bayt": 188133
+      "sha256": "a6664db9427084a073263362a0a8156a6ab3c83d2776962247ba9b0137537b68",
+      "boyut_bayt": 189372
     }
   ],
   "cikti": {
     "yol": "17_nautilus_katalog_yukle.json",
-    "sha256": "a30493658654d379ac27981bf595995623ad1e01214cb31da51cefcecef557f3",
+    "sha256": "8437c541840c6a9d0d394061198450aa0fb4ba9f946f0789d28a137346616782",
     "boyut_bayt": 1152
   }
 }

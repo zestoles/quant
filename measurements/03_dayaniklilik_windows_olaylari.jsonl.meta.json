@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-22T19:05:09Z",
+  "uretildi_utc": "2026-08-23T20:32:04Z",
   "script": "03_dayaniklilik_sondasi",
   "aciklama": "72 saatlik dayanıklılık ölçümü — Windows uyku/yeniden başlatma olayları",
   "komut_satiri": "scripts/03_dayaniklilik_sondasi.py",
@@ -611,6 +611,7 @@
         "sanal_sermaye_usdt": 10000.0,
         "taker_ucret_orani": 0.001,
         "dongu_araligi_saniye": 3600,
+        "panel_port": 8765,
         "portfoyler": [
           {
             "ad": "altut_btcusdt_1d",
@@ -661,12 +662,33 @@
             "zaman_dilimi": "1d"
           }
         ]
+      },
+      "faz6": {
+        "borsa": "binance",
+        "piyasa_tipi": "spot",
+        "sembol": "BTC/USDT",
+        "veri_sembol": "BTCUSDT",
+        "zaman_dilimi": "1d",
+        "strateji": {
+          "aile": "trend_takibi",
+          "varyant": "ma_kesisim",
+          "parametreler": {
+            "kisa": 10,
+            "uzun": 50
+          }
+        },
+        "canli_sermaye_cap_tl": 3000,
+        "calisma_sermaye_usdt": 75,
+        "kill_switch_dusus_yuzde": 40,
+        "maks_islem_per_ay": 4,
+        "min_emir_usdt": 11,
+        "testnet": true
       }
     }
   },
   "git": {
     "mevcut": true,
-    "commit": "fb2e2dae07160145f299ee980521fca702edd484",
+    "commit": "f159c3d925a9768f22907a44d8e8eeff446bc840",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
@@ -689,6 +711,18 @@
       {
         "durum": " M",
         "yol": "measurements/03_dayaniklilik_sondalar.jsonl.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/03_dayaniklilik_windows_olaylari.jsonl.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/faz6/durum.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/faz6/olaylar.jsonl"
       }
     ]
   },

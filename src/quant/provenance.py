@@ -32,6 +32,10 @@ from .config import KOK
 
 META_SURUM = 1
 
+# Penceresiz çalıştırma (pythonw/görev zamanlayıcı): konsol uygulamaları
+# (git vb.) başlatılırken siyah pencere belirmemesi için.
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
 
 # ---------------------------------------------------------------------------
 #  Yardımcılar
@@ -63,6 +67,7 @@ def _git(*args: str) -> str | None:
             capture_output=True,
             text=True,
             timeout=15,
+            creationflags=NO_WINDOW,
         )
     except (OSError, subprocess.SubprocessError):
         return None

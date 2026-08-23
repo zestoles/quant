@@ -29,15 +29,27 @@ import argparse
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 PYTHON = sys.executable
 
 
-def _adim(etiket: str, args: list[str]) -> int:
+def _adim(kok, etiket: str, args: list[str]) -> int:
     baslangic = time.time()
+    # Zamanlanmış görev CWD'si System32'dir (2026-08-24'te yakalandı):
+    # göreli script yolu orada bulunamaz → zincir sessizce çökerdi.
+    # Bu yüzden script yolu MUTLAK hale getirilir ve cwd=kok verilir.
+    tam_yol = str(Path(kok) / args[0])
+    yazdirilan = [tam_yol, *args[1:]]
     print(f"\n{'=' * 70}\n>>> {etiket}\n    $ {PYTHON.rsplit(chr(92), 1)[-1]} "
-          f"{' '.join(args)}\n{'-' * 70}", flush=True)
-    kod = subprocess.run([PYTHON, *args]).returncode
+          f"{' '.join(yazdirilan)}\n{'-' * 70}", flush=True)
+    try:
+        tamamlandi = subprocess.run(
+            [PYTHON, tam_yol, *args[1:]], cwd=str(kok))
+        kod = tamamlandi.returncode
+    except Exception as e:                      # çocuk hiç başlamazsa bile
+        print(f"HATA: çocuk süreç başlatılamadı: {e}")
+        kod = 9
     sure = time.time() - baslangic
     print(f"<<< {etiket}: {'OK' if kod == 0 else f'HATA (kod {kod})'} "
           f"[{sure:.0f} sn]")
@@ -50,27 +62,30 @@ def main() -> int:
                         help="indirme/dönüştürme adımlarını atla (yalnızca döngü + rapor)")
     args = aparat.parse_args()
 
+    from quant import config as konfig
+    kok = konfig.KOK
+
     print("FAZ 5 GÜNLÜK BAKIM · " + time.strftime("%Y-%m-%d %H:%M:%S"))
 
     sonuclar: list[tuple[str, int]] = []
     if not args.cevrimdisi:
         sonuclar.append(("veri_indir", _adim(
-            "1/4 VERİ İNDİR (yalnızca 1h+1d)",
+            kok, "1/4 VERİ İNDİR (yalnızca 1h+1d)",
             ["scripts/09_veri_indir.py", "--zaman-dilimi", "1h", "1d"])))
         sonuclar.append(("parquet_donustur", _adim(
-            "2/4 PARQUET DÖNÜŞTÜR",
+            kok, "2/4 PARQUET DÖNÜŞTÜR",
             ["scripts/11_parquet_donustur.py", "--zaman-dilimi", "1h", "1d"])))
         # Katalog türetilmiş veridir; kanonik parquet tazelendiği için her
         # bakımda yeniden kurulur (17 artık idempotent — bar klasörünü sıfırlar).
         sonuclar.append(("nautilus_katalog", _adim(
-            "2b/4 NAUTILUS KATALOĞU YENİLE",
+            kok, "2b/4 NAUTILUS KATALOĞU YENİLE",
             ["scripts/17_nautilus_katalog_yukle.py"])))
     sonuclar.append(("faz5_dongusu", _adim(
-        "3/4 FAZ 5 DÖNGÜSÜ", ["scripts/33_faz5_dongusu.py"])))
+        kok, "3/4 FAZ 5 DÖNGÜSÜ", ["scripts/33_faz5_dongusu.py"])))
     sonuclar.append(("durum_raporu", _adim(
-        "4/4 DURUM RAPORU", ["scripts/35_faz5_durumu.py"])))
+        kok, "4/4 DURUM RAPORU", ["scripts/35_faz5_durumu.py"])))
     sonuclar.append(("panel", _adim(
-        "5/4 HTML PANEL", ["scripts/38_faz5_panel.py"])))
+        kok, "5/4 HTML PANEL", ["scripts/38_faz5_panel.py"])))
 
     dusenler = [a for a, k in sonuclar if k != 0]
     print("\n" + "=" * 70)
