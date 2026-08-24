@@ -63,6 +63,103 @@ def seri_dilim(seri: BarSerisi, n: int) -> BarSerisi:
     )
 
 
+# ---------------------------------------------------------------------------
+#  Kampanya-2 veri erişimi: vadeli (perp), funding, çoklu borsa
+# ---------------------------------------------------------------------------
+
+def _parquet_df(yol: str):
+    df = pd.read_parquet(yol)
+    df = df.drop_duplicates(subset=["acilis_zamani_ms"], keep="first")
+    return df.sort_values("acilis_zamani_ms").reset_index(drop=True)
+
+
+def bar_serisi_dfden(sembol: str, zaman_dilimi: str, df) -> BarSerisi:
+    return BarSerisi(
+        sembol=sembol, zaman_dilimi=zaman_dilimi,
+        zaman_ms=np.asarray(df["acilis_zamani_ms"].to_numpy(), dtype="int64"),
+        acilis=np.asarray(df["acilis"].to_numpy(), dtype="float64"),
+        yuksek=np.asarray(df["yuksek"].to_numpy(), dtype="float64"),
+        dusuk=np.asarray(df["dusuk"].to_numpy(), dtype="float64"),
+        kapanis=np.asarray(df["kapanis"].to_numpy(), dtype="float64"),
+        hacim=np.asarray(df["hacim"].to_numpy(), dtype="float64"),
+    )
+
+
+def vadeli_yukle(sembol: str, zaman_dilimi: str) -> BarSerisi:
+    """Binance USDT-M vadeli (perpetual) bar serisi."""
+    yol = os.path.join("data", "processed", "binance", "usdt_vadeli",
+                       sembol, f"{zaman_dilimi}.parquet")
+    if not os.path.exists(yol):
+        raise FileNotFoundError(f"Vadeli veri yok: {yol}")
+    return bar_serisi_dfden(sembol + "-PERP", zaman_dilimi, _parquet_df(yol))
+
+
+def borsa_spot_yukle(borsa: str, sembol_klasor: str, zaman_dilimi: str) -> BarSerisi:
+    """Farklı borsadan spot serisi (ör. gateio 'BTC_USDT', kucoin 'BTCUSDT')."""
+    yol = os.path.join("data", "processed", borsa, "spot",
+                       sembol_klasor, f"{zaman_dilimi}.parquet")
+    if not os.path.exists(yol):
+        raise FileNotFoundError(f"Borsa verisi yok: {yol}")
+    return bar_serisi_dfden(f"{borsa}:{sembol_klasor}", zaman_dilimi,
+                            _parquet_df(yol))
+
+
+def funding_gunluk_yukle(sembol: str) -> tuple[np.ndarray, np.ndarray]:
+    """Binance funding arşivini GÜNLÜK toplam orana indirger.
+
+    Dönüş: (gun_zaman_ms, gun_toplam_oran). Pozitif toplam => short perp
+    pozisyonu o gün FONING ALIR (long'lar öder). Zip arşivindeki 8h kayıtlar
+    gün başına toplanır; eksik günler yok sayılır (kapsama raporlanır).
+    """
+    import zipfile
+    import io
+    klasor = os.path.join("data", "raw", "binance", "funding_arsiv", sembol)
+    if not os.path.isdir(klasor):
+        raise FileNotFoundError(f"Funding arşivi yok: {klasor}")
+    gunler: dict[int, float] = {}
+    sayi = 0
+    for ad in sorted(os.listdir(klasor)):
+        if not ad.endswith(".zip"):
+            continue
+        with zipfile.ZipFile(os.path.join(klasor, ad)) as z:
+            for e in z.namelist():
+                if not e.endswith(".csv"):
+                    continue
+                with z.open(e) as f:
+                    import csv
+                    rd = csv.reader(io.TextIOWrapper(f, "utf-8"))
+                    baslik = next(rd)
+                    ix = {h: i for i, h in enumerate(baslik)}
+                    for satir in rd:
+                        if len(satir) < 3:
+                            continue
+                        try:
+                            t = int(satir[ix["calc_time"]])
+                            r = float(satir[ix["last_funding_rate"]])
+                        except Exception:
+                            continue
+                        gun = (t // 86_400_000) * 86_400_000
+                        gunler[gun] = gunler.get(gun, 0.0) + r
+                        sayi += 1
+    if not gunler:
+        raise ValueError(f"Funding kaydı bulunamadı: {sembol}")
+    z = np.array(sorted(gunler.keys()), dtype="int64")
+    v = np.array([gunler[k] for k in z], dtype="float64")
+    return z, v
+
+
+def ortak_zaman_hizala(zamanlar: list[np.ndarray]) -> np.ndarray:
+    """Tüm zaman dizilerinin kesişimini sıralı döndürür."""
+    ortak = zamanlar[0]
+    for z in zamanlar[1:]:
+        ortak = np.intersect1d(ortak, z)
+    return ortak
+
+
+def zaman_indeksle(z: np.ndarray, ortak: np.ndarray) -> dict[int, int]:
+    return {int(t): i for i, t in enumerate(z)}
+
+
 def evren_yukle(semboller: Iterable[str], zaman_dilimi: str) -> dict[str, BarSerisi]:
     return {s: bar_serisi_yukle(s, zaman_dilimi) for s in semboller}
 
