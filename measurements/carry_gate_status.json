@@ -1,0 +1,11 @@
+{
+  "degerlendirme_utc": "2026-08-24T23:58:21.304108+00:00",
+  "gate_fingerprint": "64ad44912483eea99e76c0ffd47a2c581876ccd1a2069ae617fc7d5a813b4095",
+  "sonuc": "INSUFFICIENT_EVIDENCE",
+  "kapsam": {
+    "gun": 2,
+    "olay": 7,
+    "max_bosluk_saat": 0
+  },
+  "neden": "minimum forward kapsam dolmadi"
+}

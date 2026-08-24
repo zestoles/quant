@@ -1,0 +1,18 @@
+{
+  "utc": "2026-08-24T23:55:30.039195+00:00",
+  "backfill": {
+    "kod": 0,
+    "son": [
+      "[OK] XRPUSDT: {'yeni_ay': 0, 'toplam_dosya': 79}"
+    ]
+  },
+  "gate": {
+    "kod": 0,
+    "son": [
+      "GATE: INSUFFICIENT_EVIDENCE | fp=64ad44912483â€¦ | detay -> measurements/carry_gate_status.json"
+    ],
+    "sonuc": "INSUFFICIENT_EVIDENCE"
+  },
+  "watchdog": "saglikli (0.8h)",
+  "shadow_kayit": 8
+}

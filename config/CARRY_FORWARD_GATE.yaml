@@ -1,0 +1,27 @@
+# CARRY FORWARD GATE — FROZEN 2026-08-25 (Campaign-4 Part A)
+# Turetim: YALNIZCA Campaign-3 historical/OOS dagilimlarindan (measurements/carry_adversarial.json).
+# Forward sonuclar gorulmeden once donduruldu; fingerprint dosyasi: measurements/gate_fingerprint.txt
+# Threshold'ları forward sonuca bakarak degistirmek YASAK. PASS otomatik LIVE yetkisi VERMEZ.
+gate_version: "CARRY_FORWARD_GATE_v1"
+derived_from:
+  - measurements/carry_adversarial.json
+  - docs/CARRY_ADVERSARIAL_VALIDATION_REPORT.md
+frozen_utc: "2026-08-25T00:00:00Z"
+thresholds:
+  min_forward_funding_events: 90          # ~30 gun x 3 olay
+  min_calendar_days: 30                   # mevcut karar esigi (donmus)
+  min_net_shadow_pnl_pct_capitalC: 0.0    # mutlak pozitif net PnL (sermaye C uzerinden)
+  min_annualized_roce_pct_capitalC: 2.0   # C3 model-C alt sinirinin (~3.1%) yarisi
+  calibration_max_abs_pp: 3.0             # |beklenen - gerceklesen yillik carry| (puan)
+  calibration_max_rel_of_pred: 0.50       # ... veya tahminin %50'si (hangisi buyukse)
+  realized_cost_max_mult_of_base: 1.5     # simule tur maliyeti <= 1.5 x %0.15 bacak
+  min_free_margin_buffer_frac_C: 0.15     # sermaye-C icin serbest tampon alt siniri
+  max_margin_utilization_x: 3.75          # IMR %10 x 3 guvenlik katsayisi ust siniri
+  recon_abs_error_tol_per_event: 1.0e-4   # muhasebe uzlasma toleransi (NAV kesri)
+  basis_stress_hard_limit: 0.02           # |basis|>%2 -> FAIL (C3 stres turetimi)
+  max_forward_drawdown_pct_capitalC: 3.0  # ~1.5 x en kotu tarihsel model-C DD
+  max_stale_gap_hours: 26                 # gozlem boslugu; asilirse pencere SIFIRLANIR
+outcome_space: [PASS, FAIL, INSUFFICIENT_EVIDENCE]
+notes: >
+  PASS yalnizca 'forward kanit yeterli' demektir; canli gecis karari AYRI bir
+  insan/preregistration surecidir ve bu gate tarafindan yetkilendirilemez.

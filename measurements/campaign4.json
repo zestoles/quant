@@ -1,0 +1,75 @@
+{
+  "C2": {
+    "oos_net_cagr_pct": 21.38106933994561,
+    "oos_sharpe": 0.6312984601172714,
+    "oos_maxdd_pct": 57.300362214922416,
+    "beta_btc": 0.024785631007568636,
+    "kor_mevcut_carry": -0.00997584188104862,
+    "fon_vs_fiyat_pct": {
+      "fon": 80.73093900000063,
+      "fiyat": 317.7276508104957
+    },
+    "marj_kullanimi_x": 1.0,
+    "trade_sayisi": 196,
+    "mahalle": [
+      {
+        "min_tutgun": 7,
+        "net_pnl_pct": 153.04411256977596
+      },
+      {
+        "min_tutgun": 14,
+        "net_pnl_pct": 1.5505329355006925
+      }
+    ],
+    "sermaye_modeli": "segregated 2.0x notional, kaldiracsiz"
+  },
+  "D1": {
+    "denemeler": [
+      {
+        "L": 21,
+        "oos_sharpe": 1.3472052737302431,
+        "oos_net_cagr_pct": 79.30678671689874,
+        "oos_maxdd_pct": 37.9712948382418,
+        "turnover": 266.6666666666668
+      },
+      {
+        "L": 10,
+        "oos_sharpe": 1.4535408166032526,
+        "oos_net_cagr_pct": 89.09240455621979,
+        "oos_maxdd_pct": 49.49543447552249,
+        "turnover": 378.66666666666686
+      },
+      {
+        "L": 42,
+        "oos_sharpe": 1.694172240537763,
+        "oos_net_cagr_pct": 113.36336664432815,
+        "oos_maxdd_pct": 25.73174506734769,
+        "turnover": 186.66666666666666
+      }
+    ],
+    "beta_tam_orneklem": 0.02609008129749719,
+    "kor_btc": 0.024728210595646154,
+    "dsr_p_3trial": 0.0,
+    "evren_notu": "Campaign-1 on-kayitli evren; delisted YOK (bilinen survivorship siniri)",
+    "short_maliyet_modeli": "gerçek funding; yoksa %0.02/gün"
+  },
+  "D2": {
+    "olay_sayisi": 7274,
+    "basis_degisimi_ort_bp": 0.2352363490607189,
+    "basis_degisimi_t": 6.919642155448853,
+    "post_perp_getiri_pct": 0.007591401238910661,
+    "tur_maliyeti_pct": 0.3,
+    "maliyet_ustu_mu": false,
+    "granulerite_notu": "1h kullanildi; 1m/5m veri YOK"
+  },
+  "ozet": {
+    "deney_sayisi": 4,
+    "toplam_trial": 8,
+    "sinif_dagilimi": {
+      "NEEDS_MORE_EVIDENCE": 3,
+      "REJECTED": 1
+    },
+    "arkatest_versiyon": "V2-E",
+    "registry_aday_sayisi": 0
+  }
+}
