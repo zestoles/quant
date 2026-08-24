@@ -1,0 +1,16 @@
+{
+  "BTCUSDT": {
+    "kaynak": "campaign-2 historical OOS (donmus anlik)",
+    "beklenen_yillik_carry_pct": 7.25444066974541,
+    "beklenen_yillik_vol_pct": 0.7251426207722802,
+    "beklenen_yillik_maliyet_pct": 0.5012484394506866,
+    "oos_gozlem_gun": 2403
+  },
+  "ETHUSDT": {
+    "kaynak": "campaign-2 historical OOS (donmus anlik)",
+    "beklenen_yillik_carry_pct": 7.640698854259309,
+    "beklenen_yillik_vol_pct": 0.701844288307196,
+    "beklenen_yillik_maliyet_pct": 0.5923845193508115,
+    "oos_gozlem_gun": 2403
+  }
+}

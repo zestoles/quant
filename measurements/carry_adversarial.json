@@ -1,0 +1,293 @@
+{
+  "prereg": {
+    "sermaye_modelleri": {
+      "A_idealize": 1.0,
+      "B_ayrik": 2.0,
+      "C_gercekci": 1.4,
+      "D_siddetli_kesinti": 2.5
+    },
+    "stresler": [
+      "basis_genisleme_+%2_gunluk",
+      "siddetli_hareket_spot-20/perp-18",
+      "uzun_negatif_funding_r90",
+      "en_uzun_negatif_streak",
+      "tek_bacak_gecikme_1g",
+      "tek_bacak_gecikme_3g"
+    ],
+    "maliyet_izgara_bacak_tur_pct": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.45
+    ],
+    "konsantrasyon_esik_pct": 60.0,
+    "breakeven_min_mult": 2.0,
+    "breadth_kapsam_min_gun": 900,
+    "breadth_kural": "yerel islenmis vadeli evrenden spot+vadeli+funding ortak kapsam>=900 gun; secim sonuclar gormeden"
+  },
+  "semboller": {
+    "BTCUSDT": {
+      "sermaye_modelleri": [
+        {
+          "model": "A_idealize",
+          "toplam_sermaye": 1.0,
+          "islem_notional": 2.0,
+          "roce_net_pct": 22.357159564265782,
+          "roce_cagr_pct": 7.964941429274286,
+          "maks_dusuk_pct": 0.8072230072963269,
+          "sharpe": 9.693653915880736,
+          "marj_kullanimi_x": null,
+          "gross_carry_pct": 21.702375543869934,
+          "net_carry_pct": 20.24850583162394
+        },
+        {
+          "model": "B_ayrik",
+          "toplam_sermaye": 2.0,
+          "islem_notional": 2.0,
+          "roce_net_pct": 10.618032322740078,
+          "roce_cagr_pct": 3.907200526213961,
+          "maks_dusuk_pct": 0.40408707439936137,
+          "sharpe": 9.69365391588074,
+          "marj_kullanimi_x": null,
+          "gross_carry_pct": 21.702375543869934,
+          "net_carry_pct": 20.24850583162394
+        },
+        {
+          "model": "C_gercekci",
+          "toplam_sermaye": 1.4,
+          "islem_notional": 2.0,
+          "roce_net_pct": 15.505214505347276,
+          "roce_cagr_pct": 5.627470325817541,
+          "maks_dusuk_pct": 0.5769760410879782,
+          "sharpe": 9.693653915880848,
+          "marj_kullanimi_x": 3.33,
+          "gross_carry_pct": 21.702375543869934,
+          "net_carry_pct": 20.24850583162394
+        },
+        {
+          "model": "D_siddetli_kesinti",
+          "toplam_sermaye": 2.5,
+          "islem_notional": 2.0,
+          "roce_net_pct": 8.408301686874186,
+          "roce_cagr_pct": 3.113896433608221,
+          "maks_dusuk_pct": 0.3233457740449272,
+          "sharpe": 9.69365391588078,
+          "marj_kullanimi_x": null,
+          "gross_carry_pct": 21.702375543869934,
+          "net_carry_pct": 20.24850583162394
+        }
+      ],
+      "maliyet_izgara": [
+        {
+          "bacak_tur_pct": 0.1,
+          "net_cagr_pct": 7.417919925706262
+        },
+        {
+          "bacak_tur_pct": 0.15,
+          "net_cagr_pct": 7.25444066974541
+        },
+        {
+          "bacak_tur_pct": 0.2,
+          "net_cagr_pct": 7.091046533785184
+        },
+        {
+          "bacak_tur_pct": 0.25,
+          "net_cagr_pct": 6.9277375589005485
+        },
+        {
+          "bacak_tur_pct": 0.3,
+          "net_cagr_pct": 6.764513786227555
+        },
+        {
+          "bacak_tur_pct": 0.35,
+          "net_cagr_pct": 6.601375256963871
+        },
+        {
+          "bacak_tur_pct": 0.45,
+          "net_cagr_pct": 6.275354093760233
+        }
+      ],
+      "breakeven_mult": 3.0,
+      "stres": {
+        "basis_+2pct": {
+          "maxdd_pct": 2.0241914211561167,
+          "tampon_gerekli_capital_C_pct": 2.0241914211561167
+        },
+        "siddetli_gun": {
+          "gunluk_roce_pct": -2.019819955677281,
+          "capital_C_serbest_marj_dususu_pct": 1.4427285397694865
+        },
+        "negatif_rejim": {
+          "en_uzun_negatif_streak_gun": 11,
+          "en_kotu_rolling30_toplam_funding_pct": -0.29114399999999996,
+          "en_kotu_rolling90_toplam_funding_pct": -0.38558400000000004
+        },
+        "tek_bacak_gecikme": {
+          "1g": {
+            "en_kotu_pencere_spot_pct": -14.017431361060218
+          },
+          "3g": {
+            "en_kotu_pencere_spot_pct": -21.22458182161786
+          }
+        }
+      },
+      "rejim": {
+        "ortalama_gunluk_funding_pct": 0.032481955490848584,
+        "medyan_gunluk_funding_pct": 0.0227695,
+        "pozitif_aralik_orani": 0.8752079866888519,
+        "en_uzun_negatif_streak_gun": 11,
+        "worst_rolling30_pct": -1.3114260000000002,
+        "worst_rolling90_pct": -0.38558400000000004,
+        "top10_funding_gelir_payi_pct": 46.369768375616175,
+        "strateji_karinin_top10_gun_payi_pct": 46.10002607003902
+      }
+    },
+    "ETHUSDT": {
+      "sermaye_modelleri": [
+        {
+          "model": "A_idealize",
+          "toplam_sermaye": 1.0,
+          "islem_notional": 2.0,
+          "roce_net_pct": 23.760238629793882,
+          "roce_cagr_pct": 8.433503865117586,
+          "maks_dusuk_pct": 1.0195319546966233,
+          "sharpe": 10.449685616556264,
+          "marj_kullanimi_x": null,
+          "gross_carry_pct": 22.123681689429663,
+          "net_carry_pct": 21.392038712428075
+        },
+        {
+          "model": "B_ayrik",
+          "toplam_sermaye": 2.0,
+          "islem_notional": 2.0,
+          "roce_net_pct": 11.250434599668413,
+          "roce_cagr_pct": 4.132424381248567,
+          "maks_dusuk_pct": 0.5106828632852373,
+          "sharpe": 10.449685616556714,
+          "marj_kullanimi_x": null,
+          "gross_carry_pct": 22.123681689429663,
+          "net_carry_pct": 21.392038712428075
+        },
+        {
+          "model": "C_gercekci",
+          "toplam_sermaye": 1.4,
+          "islem_notional": 2.0,
+          "roce_net_pct": 16.449729427044524,
+          "roce_cagr_pct": 5.954702345740892,
+          "maks_dusuk_pct": 0.7289853441987251,
+          "sharpe": 10.4496856165561,
+          "marj_kullanimi_x": 3.33,
+          "gross_carry_pct": 22.123681689429663,
+          "net_carry_pct": 21.392038712428075
+        },
+        {
+          "model": "D_siddetli_kesinti",
+          "toplam_sermaye": 2.5,
+          "islem_notional": 2.0,
+          "roce_net_pct": 8.903830784424471,
+          "roce_cagr_pct": 3.292659912169671,
+          "maks_dusuk_pct": 0.4086931266501935,
+          "sharpe": 10.449685616556643,
+          "marj_kullanimi_x": null,
+          "gross_carry_pct": 22.123681689429663,
+          "net_carry_pct": 21.392038712428075
+        }
+      ],
+      "maliyet_izgara": [
+        {
+          "bacak_tur_pct": 0.1,
+          "net_cagr_pct": 7.722701617626604
+        },
+        {
+          "bacak_tur_pct": 0.15,
+          "net_cagr_pct": 7.640698854259309
+        },
+        {
+          "bacak_tur_pct": 0.2,
+          "net_cagr_pct": 7.558676317810553
+        },
+        {
+          "bacak_tur_pct": 0.25,
+          "net_cagr_pct": 7.476633983652792
+        },
+        {
+          "bacak_tur_pct": 0.3,
+          "net_cagr_pct": 7.394571827102925
+        },
+        {
+          "bacak_tur_pct": 0.35,
+          "net_cagr_pct": 7.312489823422497
+        },
+        {
+          "bacak_tur_pct": 0.45,
+          "net_cagr_pct": 7.14826617543578
+        }
+      ],
+      "breakeven_mult": 3.0,
+      "stres": {
+        "basis_+2pct": {
+          "maxdd_pct": 1.9838656427498287,
+          "tampon_gerekli_capital_C_pct": 1.9838656427498287
+        },
+        "siddetli_gun": {
+          "gunluk_roce_pct": -1.9817602740449045,
+          "capital_C_serbest_marj_dususu_pct": 1.4155430528892177
+        },
+        "negatif_rejim": {
+          "en_uzun_negatif_streak_gun": 13,
+          "en_kotu_rolling30_toplam_funding_pct": -0.3212399999999999,
+          "en_kotu_rolling90_toplam_funding_pct": -0.5496089999999999
+        },
+        "tek_bacak_gecikme": {
+          "1g": {
+            "en_kotu_pencere_spot_pct": -14.962341616005526
+          },
+          "3g": {
+            "en_kotu_pencere_spot_pct": -23.615644532170155
+          }
+        }
+      },
+      "rejim": {
+        "ortalama_gunluk_funding_pct": 0.03850275665557404,
+        "medyan_gunluk_funding_pct": 0.024274,
+        "pozitif_aralik_orani": 0.8789517470881864,
+        "en_uzun_negatif_streak_gun": 13,
+        "worst_rolling30_pct": -1.777489,
+        "worst_rolling90_pct": -1.6688429999999996,
+        "top10_funding_gelir_payi_pct": 49.15877755302528,
+        "strateji_karinin_top10_gun_payi_pct": 48.65807510596535
+      }
+    }
+  },
+  "breadth": {
+    "SOLUSDT": {
+      "etiket": "OBSERVATION_NOT_VALIDATION",
+      "ortak_gun": 162,
+      "uygunluk_barini_gecti": false,
+      "net_carry_pct_pencere": -0.6796510520986843,
+      "pozisyon_gun": 73,
+      "trades": 3
+    },
+    "XRPUSDT": {
+      "etiket": "OBSERVATION_NOT_VALIDATION",
+      "ortak_gun": 162,
+      "uygunluk_barini_gecti": false,
+      "net_carry_pct_pencere": -1.2592805878557711,
+      "pozisyon_gun": 58,
+      "trades": 5
+    }
+  },
+  "ozet": {
+    "deney_sayisi": 8,
+    "toplam_trial": 36,
+    "sinif_dagilimi": {
+      "PASS": 1,
+      "NEEDS_MORE_EVIDENCE": 7
+    },
+    "arkatest_versiyon": "V2-E",
+    "registry_aday_sayisi": 0
+  }
+}
