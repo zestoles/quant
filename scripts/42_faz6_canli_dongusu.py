@@ -42,6 +42,12 @@ from quant.arastirma import veri_erisimi
 from quant.faz6 import bildirim, risk_yoneticisi as ry
 from quant.provenance import atomik_yaz, simdi_utc
 from quant.strateji.aileler import trend_takibi
+from quant.v2 import emir_gunlugu as eg
+from quant.v2 import mutabakat as mb
+from quant.v2 import taze as tz
+from quant.v2 import kalp_atisi as ka
+from quant.v2 import durum_deposu as dd
+from quant.v2 import risk as rk
 
 UCRET_ORANI = 0.001          # taker — §6.2 varsayımı
 
@@ -75,7 +81,8 @@ def main() -> int:
 
     try:
         from quant.faz6.emir_adapter import EmirAdapter
-        adapter = EmirAdapter(f6["sembol"], testnet=bool(f6.get("testnet", True)))
+        adapter = EmirAdapter(f6["sembol"], testnet=bool(f6.get("testnet", True)),
+                              ucret_yuzde=float(f6.get("islem_ucreti_yuzde", 0.1)))
     except Exception as e:
         log.error("Adaptör kurulamadı: %s", e)
         return 2
@@ -84,6 +91,13 @@ def main() -> int:
     params = dict(f6["strateji"]["parametreler"])
     s.uzay.dogrula(params)
     kurallar = adapter.piyasa_kurallari()
+    # V2-C: tek deterministik risk kapısı (ajanlar bypass edemez).
+    rk_core = rk.RiskCore(
+        maks_islem_per_ay=int(f6["maks_islem_per_ay"]),
+        kill_switch_dusus_yuzde=float(f6["kill_switch_dusus_yuzde"]),
+        min_emir_usdt=float(f6["min_emir_usdt"]),
+        islem_ucreti_yuzde=float(f6.get("islem_ucreti_yuzde", 0.1)),
+        risk_yuzde=100.0)
     log.info("Borsa filtreleri: min_miktar=%s min_notional=%s",
              kurallar["min_miktar"], kurallar["min_notional"])
 
@@ -105,6 +119,31 @@ def main() -> int:
             "durdu": False,
             "islem_sayisi": 0,
         }
+    # --- V2-A: emir günlüğü + nabız + başlangıç uzlaştırması (fail-closed) ---
+    gunluk = eg.EmirGunlugu(olcum / "emir_gunlugu.jsonl")
+    kalp = ka.KalpAtisi(current_state="BASLADI",
+                        current_risk_mode=ka.RiskMod.NORMAL.value)
+    kalp.last_cycle_start_ms = int(time.time() * 1000)
+    try:
+        borsa_tabani = adapter.bakiye().get("TABAN", 0.0)
+        durum, uz = dd.baslangic_uzlasmasi(
+            durum_yolu=durum_yolu, gunluk=gunluk, borsa_pozisyon=borsa_tabani,
+            acik_emirler=adapter.acik_emirler())
+        if uz.sinif == mb.MutabakatSinif.BELIRSIZ:
+            log.error("BAŞLANGIÇ UZLAŞMASI BELİRSİZ → fail-closed: %s", uz.mesaj)
+            bildirim.bildir(f"🛑 Faz6 uzlaşılamadı: {uz.mesaj}")
+            kalp.current_risk_mode = ka.RiskMod.KARANTINA.value
+            kalp.last_error = uz.mesaj
+            kalp.yaz(olcum / "kalp_atisi.json")
+            return 2
+        kalp.last_reconciliation_ms = int(time.time() * 1000)
+    except Exception as e:
+        log.error("Uzlaştırma hatası: %s", e)
+        kalp.last_error = str(e)
+        kalp.current_risk_mode = ka.RiskMod.KARANTINA.value
+        kalp.yaz(olcum / "kalp_atisi.json")
+        return 2
+
     yeni_mi = durum.get("son_islenmis_zaman_ms") is None
 
     seri = veri_erisimi.yukle(f6["veri_sembol"], f6["zaman_dilimi"],
@@ -126,9 +165,8 @@ def main() -> int:
             durum["calisma_taban"] * fiyat
 
         # --- S5: KILL-SWITCH (çalışma sermayesi bazlı) ---
-        if ry.kill_switch_gerekli(
-                float(durum["calisma_baslangic_usdt"]), calisma_deger,
-                float(f6["kill_switch_dusus_yuzde"])):
+        if rk_core.kill_switch(
+                float(durum["calisma_baslangic_usdt"]), calisma_deger):
             log.error("KILL-SWITCH: çalışma değeri %.2f → %.2f USDT "
                       "(−%s%%)", cap, calisma_deger,
                       f6["kill_switch_dusus_yuzde"])
@@ -137,7 +175,19 @@ def main() -> int:
                 try:
                     miktar = float(adapter.borsa.amount_to_precision(
                         f6["sembol"], satilacak))
-                    sonuc = adapter.piyasa_emri("SAT", miktar)
+                    mid = gunluk.niyet_yaz(sembol=f6["sembol"],
+                                           bar_ms=int(time.time() * 1000),
+                                           yon="SAT", miktar=miktar,
+                                           fiyat_ref=bakiye.get("USDT", 0.0))
+                    sonuc = adapter.piyasa_emri("SAT", miktar,
+                                                musteri_emir_id=mid)
+                    gunluk.yanit_yaz(musteri_emir_id=mid,
+                                     durum=sonuc.get("durum", "FILLED"),
+                                     borsa_emir_id=sonuc.get("emir_id"),
+                                     dolum_miktar=sonuc.get("miktar", miktar),
+                                     ortalama_fiyat=sonuc.get("fiyat", 0.0),
+                                     ucret=sonuc.get("ucret", 0.0))
+                    sonuc["neden"] = "kill_switch"
                     with kayit.JsonlKaydedici(olay_yolu) as k:
                         k.yaz({"oturum_tur": "emir", "portfoy": "CANLI",
                                **sonuc, "neden": "kill_switch"})
@@ -179,7 +229,7 @@ def main() -> int:
             maske = seri.zaman_ms > wm
             zs = seri.zaman_ms[maske]
             ac = seri.acilis[maske]
-            ka = karar_full[maske]
+            ka_karar = karar_full[maske]
             for j in range(len(zs)):
                 bekleyen = durum.get("bekleyen_hedef")
                 if bekleyen is not None and int(bekleyen) != durum["pozisyon"]:
@@ -206,50 +256,79 @@ def main() -> int:
                             f6["sembol"], satilacak))
                         emir_usdt = miktar * fiyat_ref
                     ay_sayisi = durum["aylik_islemler"].get(_ay_anahtari(), 0)
-                    izin, sebep = ry.emir_izni(
-                        son_ay_islem=ay_sayisi,
-                        maks_islem_per_ay=int(f6["maks_islem_per_ay"]),
-                        emir_usdt=emir_usdt,
-                        min_emir_usdt=float(f6["min_emir_usdt"]),
-                        min_miktar_borsa=kurallar["min_miktar"],
-                        emir_miktar=miktar)
+                    aylik = rk_core.aylik_kap(ay_sayisi)
+                    if not aylik.izin:
+                        log.warning("Emir reddedildi (aylık limit): %s", aylik.sebep)
+                        izin, sebep = False, aylik.sebep
+                    else:
+                        karar_r = rk_core.izin(
+                            emir_usdt=emir_usdt,
+                            emir_miktar=miktar,
+                            min_miktar_borsa=kurallar["min_miktar"])
+                        izin, sebep = karar_r.izin, karar_r.sebep
                     if not izin:
                         log.warning("Emir reddedildi (%s): %s", yon, sebep)
                     elif miktar <= 0:
                         log.warning("Miktar sıfırlandı (%s) — atlandı.", yon)
                     else:
-                        try:
-                            sonuc = adapter.piyasa_emri(yon, miktar)
-                            sonuc["zaman_ms"] = int(zs[j])
-                            with kayit.JsonlKaydedici(olay_yolu) as k:
-                                k.yaz({"oturum_tur": "emir",
-                                       "portfoy": "CANLI", **sonuc})
-                            gercek_miktar = sonuc.get("miktar") or miktar
-                            if yon == "AL":
-                                durum["calisma_usdt"] -= \
-                                    gercek_miktar * sonuc["fiyat"]
-                                durum["calisma_usdt"] -= sonuc.get("ucret") or 0
-                                durum["calisma_taban"] += gercek_miktar
-                            else:
-                                durum["calisma_usdt"] += \
-                                    gercek_miktar * sonuc["fiyat"] \
-                                    - (sonuc.get("ucret") or 0)
-                                durum["calisma_taban"] = max(
-                                    0.0, durum["calisma_taban"] - gercek_miktar)
-                            durum["pozisyon"] = int(bekleyen)
-                            durum["islem_sayisi"] += 1
-                            durum["aylik_islemler"][_ay_anahtari()] = \
-                                durum["aylik_islemler"].get(_ay_anahtari(), 0) + 1
-                            bildirim.bildir(
-                                f"🤖 Faz6 {yon} {gercek_miktar} @ "
-                                f"{sonuc['fiyat']}")
-                            log.info("EMİR %s %s @ %s", yon, gercek_miktar,
-                                     sonuc["fiyat"])
-                        except Exception as e:
-                            log.exception("EMİR HATASI (%s)", yon)
-                            bildirim.bildir(f"⚠️ Faz6 EMİR HATASI {yon}: {e}")
+                        bar_ms = int(zs[j])
+                        # --- V2-A/A5: bayat/kopuk veri → emir KURMA (fail-closed) ---
+                        taze_acik, taze_hatalar = tz.kapilar_acik_mi(
+                            son_bar_ms=bar_ms,
+                            onceki_bar_ms=int(seri.zaman_ms[j - 1]) if j > 0 else None,
+                            zaman_dilimi=f6["zaman_dilimi"],
+                            borsa_ping=lambda: adapter.son_fiyat())
+                        if not taze_acik:
+                            log.warning("Emir engellendi (A5 bayat/kopuk): %s", taze_hatalar)
+                            bildirim.bildir("⚠️ Faz6 emir engellendi: bayat/kopuk veri")
                             cikis = max(cikis, 1)
-                k_deger = int(ka[j]) if j < len(ka) else 0
+                        # --- V2-A/A2: aynı bar için yinelenen emir ENGELLE ---
+                        elif gunluk.gonderildi_mi(f6["sembol"], bar_ms, yon):
+                            log.warning("A2: aynı bar için emir zaten günlükte — atlandı")
+                        else:
+                            mid = gunluk.niyet_yaz(sembol=f6["sembol"], bar_ms=bar_ms,
+                                                   yon=yon, miktar=miktar,
+                                                   fiyat_ref=fiyat_ref)
+                            try:
+                                sonuc = adapter.piyasa_emri(
+                                    yon, miktar, musteri_emir_id=mid)
+                                gunluk.yanit_yaz(
+                                    musteri_emir_id=mid,
+                                    durum=sonuc.get("durum", "FILLED"),
+                                    borsa_emir_id=sonuc.get("emir_id"),
+                                    dolum_miktar=sonuc.get("miktar", miktar),
+                                    ortalama_fiyat=sonuc.get("fiyat", 0.0),
+                                    ucret=sonuc.get("ucret", 0.0))
+                                sonuc["zaman_ms"] = bar_ms
+                                with kayit.JsonlKaydedici(olay_yolu) as k:
+                                    k.yaz({"oturum_tur": "emir",
+                                           "portfoy": "CANLI", **sonuc})
+                                gercek_miktar = sonuc.get("miktar") or miktar
+                                if yon == "AL":
+                                    durum["calisma_usdt"] -= \
+                                        gercek_miktar * sonuc["fiyat"]
+                                    durum["calisma_usdt"] -= sonuc.get("ucret") or 0
+                                    durum["calisma_taban"] += gercek_miktar
+                                else:
+                                    durum["calisma_usdt"] += \
+                                        gercek_miktar * sonuc["fiyat"] \
+                                        - (sonuc.get("ucret") or 0)
+                                    durum["calisma_taban"] = max(
+                                        0.0, durum["calisma_taban"] - gercek_miktar)
+                                durum["pozisyon"] = int(bekleyen)
+                                durum["islem_sayisi"] += 1
+                                durum["aylik_islemler"][_ay_anahtari()] = \
+                                    durum["aylik_islemler"].get(_ay_anahtari(), 0) + 1
+                                bildirim.bildir(
+                                    f"🤖 Faz6 {yon} {gercek_miktar} @ "
+                                    f"{sonuc['fiyat']}")
+                                log.info("EMİR %s %s @ %s", yon, gercek_miktar,
+                                         sonuc["fiyat"])
+                            except Exception as e:
+                                log.exception("EMİR HATASI (%s)", yon)
+                                bildirim.bildir(f"⚠️ Faz6 EMİR HATASI {yon}: {e}")
+                                cikis = max(cikis, 1)
+                k_deger = int(ka_karar[j]) if j < len(ka_karar) else 0
                 durum["bekleyen_hedef"] = \
                     None if k_deger == durum["pozisyon"] else k_deger
                 durum["son_islenmis_zaman_ms"] = int(zs[j])
@@ -279,8 +358,16 @@ def main() -> int:
                    "pozisyon": durum["pozisyon"],
                    "islenen_bar": len(z)})
         log.info("tur sonu: bar=%d · çalışma=%.2f USDT (başlangıç %.2f) · "
-                 "cüzdan=%.2f · pozisyon=%d", len(z), calisma_deger, cap,
-                 cuzdan_deger, durum["pozisyon"])
+                  "cüzdan=%.2f · pozisyon=%d", len(z), calisma_deger, cap,
+                  cuzdan_deger, durum["pozisyon"])
+
+        # --- V2-A/A6: nabız yaz ---
+        kalp.last_successful_cycle_ms = int(time.time() * 1000)
+        kalp.last_market_data_ts_ms = int(seri.zaman_ms[-1])
+        kalp.last_exchange_comm_ms = kalp.last_successful_cycle_ms
+        kalp.current_state = "CALISIYOR"
+        kalp.current_position = float(durum["calisma_taban"])
+        kalp.yaz(olcum / "kalp_atisi.json")
 
         if args.dongue:
             time.sleep(int(cfg.al("faz5.dongu_araligi_saniye", 3600)))

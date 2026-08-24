@@ -20,6 +20,8 @@ from typing import Any
 
 import ccxt
 
+from quant.v2 import maliyet as ml
+
 
 class AnahtarYok(RuntimeError):
     """Ortam değişkenlerinde API anahtarı yok."""
@@ -37,9 +39,10 @@ def _anahtarlar() -> tuple[str, str]:
 class EmirAdapter:
     """Binance spot emir arayüzü. Kurulumdan sonra tüm metotlar ağa gider."""
 
-    def __init__(self, sembol: str, testnet: bool):
+    def __init__(self, sembol: str, testnet: bool, ucret_yuzde: float = 0.1):
         self.sembol = sembol
         self.testnet = testnet
+        self.ucret_yuzde = ucret_yuzde
         key, secret = _anahtarlar()
         self.borsa = ccxt.binance({
             "apiKey": key,
@@ -64,6 +67,20 @@ class EmirAdapter:
     def son_fiyat(self) -> float:
         return float(self.borsa.fetch_ticker(self.sembol)["last"])
 
+    def acik_emirler(self) -> list[dict[str, Any]]:
+        """Borsadaki açık emirleri normalize edilmiş biçimde döndürür.
+
+        V2-A uzlaştırması için: açık emir varsa durum finansal olarak
+        belirsiz kabul edilir (fail-closed).
+        """
+        emirler = self.borsa.fetch_open_orders(self.sembol)
+        return [{
+            "id": str(e.get("id")),
+            "durum": str(e.get("status")),
+            "miktar": float(e.get("amount") or 0.0),
+            "kalan": float(e.get("remaining") or 0.0),
+        } for e in emirler]
+
     def piyasa_kurallari(self) -> dict[str, float]:
         """Emir kurulmadan önce uyulacak borsa filtreleri."""
         m = self.borsa.market(self.sembol)
@@ -75,25 +92,53 @@ class EmirAdapter:
 
     # -- emir ---------------------------------------------------------------
 
-    def piyasa_emri(self, yon: str, miktar: float) -> dict[str, Any]:
+    def piyasa_emri(self, yon: str, miktar: float,
+                    musteri_emir_id: str | None = None) -> dict[str, Any]:
         """MARKET emir gönderir; gerçekleşme özetini döndürür.
 
         yon: 'AL' | 'SAT'. Dönen sözlük: fiyat, miktar, ucret, emir_id,
-        zaman_utc — kayıt (JSONL) buradan yazılır.
+        durum (NEW/PARTIALLY_FILLED/FILLED/...), zaman_utc — kayıt (JSONL)
+        buradan yazılır.
+
+        musteri_emir_id: V2-A idempotency anahtarı; verilirse borsaya
+        clientOrderId olarak geçirilir (aynı niyet → aynı id → yinelenen
+        emir engellenir).
         """
         taraf = "buy" if yon == "AL" else "sell"
+        params = {}
+        if musteri_emir_id:
+            params["clientOrderId"] = musteri_emir_id
         emir = self.borsa.create_order(
-            self.sembol, "market", taraf, miktar)
+            self.sembol, "market", taraf, miktar, params=params)
         dolum = emir.get("info", {})
         ortalama = emir.get("average")
         if ortalama is None:
-            ortalama = self.borsa.fetch_order(emir["id"], self.sembol).get("average")
+            emir2 = self.borsa.fetch_order(emir["id"], self.sembol)
+            ortalama = emir2.get("average")
         ucretler = emir.get("fee") or {}
+        durum = str(emir.get("status") or "FILLED")
+        # Kısmi dolumu BELİRTİK olarak taşı: FILLED değilse pozisyon tam sayılmaz.
+        fiyat_val = float(ortalama or float(dolum.get("avgPrice", 0.0) or 0.0)
+                          or emir.get("price") or 0.0)
+        dolum_miktar = float(emir.get("filled") or miktar)
+        dolum_yuzde = (dolum_miktar / miktar) if miktar else 1.0
+        # V2-B: deterministik maliyet tahmini (gerçek dolum fiyatı, kayma=0).
+        mal = ml.hesapla_piyasa_maliyeti(
+            yon, miktar, fiyat_val,
+            ucret_yuzde=self.ucret_yuzde, kayma_yuzde=0.0, dolum_yuzde=dolum_yuzde)
         return {
             "emir_id": str(emir.get("id")),
+            "musteri_emir_id": musteri_emir_id,
             "yon": yon,
-            "fiyat": float(ortalama or emir.get("price") or 0.0),
-            "miktar": float(emir.get("filled") or miktar),
+            "fiyat": fiyat_val,
+            "miktar": dolum_miktar,
             "ucret": float(ucretler.get("cost") or 0.0),
-            "durum": str(emir.get("status")),
+            "durum": durum,
+            "maliyet": {
+                "nakit_etkisi": mal.nakit_etkisi,
+                "ucret": mal.ucret,
+                "etkin_fiyat": mal.etkin_fiyat,
+                "dolum_yuzde": mal.dolum_yuzde,
+            },
+            "borsa_ucreti": float(ucretler.get("cost") or 0.0),
         }

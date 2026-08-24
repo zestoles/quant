@@ -116,7 +116,7 @@ class SahteBorsa:
                            "cost": {"min": 10.0}},
                 "precision": {"amount": 6}}
 
-    def create_order(self, sembol, tip, taraf, miktar):
+    def create_order(self, sembol, tip, taraf, miktar, params=None):
         return {"id": "SAHTE-1", "status": "closed", "filled": miktar,
                 "average": 117_000.0, "price": None,
                 "fee": {"cost": 0.00001 * 117_000.0},
