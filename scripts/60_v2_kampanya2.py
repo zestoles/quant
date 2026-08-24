@@ -266,6 +266,7 @@ def main() -> int:
     defter = lg.ResearchLedger(_lf)
     deneyler_out = []
     toplam_trial = 0
+    carry_serisi: dict[str, np.ndarray] = {}
 
     def prereg_yap(did, aile, mandat, gerekce, evren, tf, mantik, aralik,
                    maks, oos_plani, wf_plani, maliyet, bench, metrikler,
@@ -355,6 +356,8 @@ def main() -> int:
              "%100 sermaye 1x spot + cross-margin 1x short perp; likidasyon "
              "1x/1x'te bağlayıcı değildir ama borsa riski vardır"})
         detay, trial = [], 0
+        eniyi_sharpe = -1e9
+        eniyi_r_full = None
         for cfg in plist:
             mask_full = acik_maske_funding(fg, fo, ortak, idx_f,
                                            cfg["lookback"], cfg["esik"])
@@ -394,8 +397,13 @@ def main() -> int:
                 "pozitif_fon_gun_orani": (kos["pozitif_fon_gun"] /
                                           max(kos["pozisyon_gun"], 1)),
                 "trades": kos["trades"], "maliyet_usdt": kos["maliyet_toplam"],
+                "gozlem_sayisi": int(len(r_s)),
             })
+            if met_f["sharpe"] > eniyi_sharpe:
+                eniyi_sharpe = met_f["sharpe"]
+                eniyi_r_full = r_s
             trial += 1
+        carry_serisi[sembol] = eniyi_r_full
         med_oos = {
             k: float(np.median([d["oos"][k] for d in detay]))
             for k in ("cagr_pct", "maks_dusuk_pct", "sharpe", "btc_korelasyon")}
@@ -492,6 +500,7 @@ def main() -> int:
         detay.append({"params": cfg, "full": met_f, "oos": met_o,
                       "alt_yil_net_pct": alt_yil, "wf_pencere_net_pct": wf,
                       "wf_pos_oran": wf_pos, "trades": kos["trades"],
+                      "gozlem_sayisi": int(len(r_s)),
                       "pozisyon_gun": kos["pozisyon_gun"],
                       "maliyet_usdt": kos["maliyet_toplam"]})
         trial += 1
@@ -532,7 +541,7 @@ def main() -> int:
                                    np.abs(kg / kk - 1)])
         sinir = (2 * UCRET_BACAK + XEXCH_SINIR_EK) / 100.0
         ustunde = sapma > sinir
-        kalicilik = float(np.mean(ustunde[1:] & ustonde[:-1])) if ustunde.sum() else 0.0
+        kalicilik = float(np.mean(ustunde[1:] & ustunde[:-1])) if ustunde.sum() else 0.0
         brut_ust_sinir = float(np.mean(np.maximum(sapma - sinir, 0.0))) * PPY * 100.0
         fpx = ";".join(vd.veri_parmak_izi(s) for s in (btc, gate, kuco))
         pre = prereg_yap(
@@ -596,6 +605,8 @@ def main() -> int:
         "son %40 kronolojik cold-start", "730g warmup + 365g pencereler",
         "%0.15 birim devir üstünden (komisyon+slip)",
         "Portfolio A=pasif BTC vs Portfolio B=kural; DD/vol/Sharpe/yakalama",
+        ["oos_dd_rel", "oos_vol_rel", "sharpe_delta", "capture_farki",
+         "wf_dd_iyilesme", "en_kotu_yil"],
         ["risk azalimi yok", "net expectancy negatif", "sharpe pasifin altinda"],
         ["oos_maxdd<=0.75*pasif", "oos_vol<=0.80*pasif", "sharpe>=pasif",
          "downside_capture<upside_capture", "wf_dd_iyilesme>=%50",
@@ -639,6 +650,7 @@ def main() -> int:
                       "wf_dd_iyilesme_orani": wf_oran,
                       "nakit_gun_orani": kos["nakit_gun"] / max(len(r_s), 1),
                       "turnover": kos["turnover"],
+                      "gozlem_sayisi": int(len(r_s)),
                       "fee_drag_pct": met_f["net_return_pct"] -
                                       met_f["gross_return_pct"]})
         trial += 1
@@ -718,6 +730,34 @@ def main() -> int:
     print(f"[EXP] post-hoc TF-DON corr(BTC)={kor_tf:.2f} "
           f"70/30 Sharpe {mix['sharpe']:.2f} vs BH {bh_only['sharpe']:.2f}")
 
+    # ---- Artımlı / portföy değerlendirmesi (şeffaf, basit ağırlıklar) ----
+    portfoy_artimli: dict = {}
+    if len(carry_serisi) >= 2:
+        r1 = carry_serisi["BTCUSDT"]
+        r2 = carry_serisi["ETHUSDT"]
+        m = min(len(r1), len(r2))
+        kor_cift = float(np.corrcoef(r1[:m], r2[:m])[0, 1])
+        pf_carry = ol.portfoy_istatistik(0.5, 0.5, r1, r2, PPY)
+        nb = min(len(r_bh_full), m)
+        pf_bhp = ol.portfoy_istatistik(1.0, 0.0, r_bh_full[:nb], r1[:nb], PPY)
+        pf_mix10 = ol.portfoy_istatistik(0.9, 0.1, r_bh_full[:nb], r1[:nb], PPY)
+        portfoy_artimli = {
+            "not": ("F1-BTC ve F1-ETH AYNI mekanizmanın iki varlığıdır; "
+                    "'ekonomik olarak ayrı' çoklu-strateji portföyü sayılmaz. "
+                    "Aşağıda yalnızca şeffaf çapraz-varlık kombinasyonu ve "
+                    "%10 pasif-bindirme artımlı etkisi raporlanır."),
+            "carryBTC_carryETH_korelasyon": kor_cift,
+            "portfoy_50_50_carryBTC_ETH": pf_carry,
+            "portfoy_100_pasif_BTC": pf_bhp,
+            "portfoy_90pasif_10carryBTC": pf_mix10,
+            "sharpe_delta_10_bindirme": pf_mix10["sharpe"] - pf_bhp["sharpe"],
+            "dd_delta_10_bindirme_pct": (pf_mix10["maks_dusuk_pct"] -
+                                         pf_bhp["maks_dusuk_pct"]),
+        }
+        print(f"[PF] carryBTC~ETH corr={kor_cift:.2f} | 50/50 Sharpe="
+              f"{pf_carry['sharpe']:.2f} DD={pf_carry['maks_dusuk_pct']:.1f}% | "
+              f"90/10 dSharpe={pf_mix10['sharpe']-pf_bhp['sharpe']:+.2f}")
+
     # ---- çıktı ------------------------------------------------------------
     ozet = defter.ozet()
     val = [d["deney_id"] for d in deneyler_out if d["sinif"] == "VALIDATED_FOR_SHADOW"]
@@ -730,6 +770,7 @@ def main() -> int:
             "bacak_tur_pct": UCRET_BACAK, "xexch_tampon_pct": XEXCH_SINIR_EK,
             "voltgt_devir_pct": UCRET_BACAK},
         "deneyler": deneyler_out,
+        "portfoy_artimli": portfoy_artimli,
         "post_hoc_exploratory": exploratory,
         "mainnet_kilitli": True,
     }

@@ -100,7 +100,7 @@ def beta_korelasyon(r: np.ndarray, b: np.ndarray) -> tuple[float, float]:
     b = np.asarray(b, dtype="float64")
     n = min(r.size, b.size)
     r, b = r[:n], b[:n]
-    if n < 10 or np.std(b) == 0:
+    if n < 10 or float(np.std(b)) == 0 or float(np.std(r)) == 0:
         return 0.0, 0.0
     kov = float(np.cov(r, b, ddof=1)[0, 1])
     beta = kov / float(np.var(b, ddof=1))
