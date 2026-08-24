@@ -1,5 +1,5 @@
 {
-  "calistirildi_utc": "2026-08-21T00:06:10Z",
+  "calistirildi_utc": "2026-08-24T19:06:13Z",
   "zaman_dilimleri": [
     "1h",
     "1d"
@@ -63,22 +63,22 @@
       "geri_doldurulmus_donem": null
     },
     "spot|BTCUSDT|1h|binance-vs-kucoin": {
-      "kesisen_mum": 31823,
+      "kesisen_mum": 31943,
       "kesisen_ilk_utc": "2022-12-31 00:00:00+00:00",
-      "kesisen_son_utc": "2026-08-17 23:00:00+00:00",
+      "kesisen_son_utc": "2026-08-22 23:00:00+00:00",
       "mutlak_sapma_bps_dagilimi": {
-        "p50": 0.508361,
-        "p75": 0.914966,
-        "p90": 1.387184,
-        "p95": 1.746485,
-        "p99": 2.73004,
-        "p99.9": 5.147887
+        "p50": 0.508656,
+        "p75": 0.915885,
+        "p90": 1.389173,
+        "p95": 1.747741,
+        "p99": 2.729019,
+        "p99.9": 5.13281
       },
-      "ortalama_mutlak_bps": 0.6685,
+      "ortalama_mutlak_bps": 0.669,
       "kategori_a_kucuk_rastgele": {
-        "mum": 31821,
+        "mum": 31941,
         "oran": 0.999937,
-        "medyan_bps": 0.5084,
+        "medyan_bps": 0.5086,
         "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
       },
       "kategori_b_kumelenme": {
@@ -91,10 +91,10 @@
       },
       "kategori_c_sistematik": {
         "supheli": false,
-        "ayni_yon_orani": 0.5631,
-        "medyan_yonlu_bps": 0.1015,
-        "medyan_mutlak_bps": 0.5084,
-        "oran_medyani": 1.00001015,
+        "ayni_yon_orani": 0.5636,
+        "medyan_yonlu_bps": 0.1023,
+        "medyan_mutlak_bps": 0.5087,
+        "oran_medyani": 1.00001023,
         "oran_degisim_katsayisi": 0.000156,
         "sabit_kayma_supheli": false,
         "sabit_carpan_supheli": false,
@@ -188,39 +188,39 @@
       }
     },
     "spot|BTCUSDT|1d|binance-vs-kucoin": {
-      "kesisen_mum": 1326,
+      "kesisen_mum": 1331,
       "kesisen_ilk_utc": "2022-12-31 00:00:00+00:00",
-      "kesisen_son_utc": "2026-08-17 00:00:00+00:00",
+      "kesisen_son_utc": "2026-08-22 00:00:00+00:00",
       "mutlak_sapma_bps_dagilimi": {
-        "p50": 56.27507,
-        "p75": 118.733053,
-        "p90": 223.058961,
-        "p95": 302.340531,
-        "p99": 526.636844,
-        "p99.9": 733.458926
+        "p50": 56.281065,
+        "p75": 118.720106,
+        "p90": 222.933887,
+        "p95": 301.171735,
+        "p99": 525.962286,
+        "p99.9": 733.444623
       },
-      "ortalama_mutlak_bps": 91.9922,
+      "ortalama_mutlak_bps": 91.9214,
       "kategori_a_kucuk_rastgele": {
-        "mum": 610,
-        "oran": 0.46003,
-        "medyan_bps": 20.4938,
+        "mum": 612,
+        "oran": 0.459805,
+        "medyan_bps": 20.4629,
         "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
       },
       "kategori_b_kumelenme": {
         "buyuk_sapma_esigi_bps": 50.0,
-        "buyuk_sapma_mum": 716,
-        "buyuk_sapma_orani": 0.53997,
+        "buyuk_sapma_mum": 719,
+        "buyuk_sapma_orani": 0.540195,
         "kume_sayisi": 0,
         "kumeler": [],
         "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
       },
       "kategori_c_sistematik": {
         "supheli": false,
-        "ayni_yon_orani": 0.5347,
-        "medyan_yonlu_bps": 6.1517,
-        "medyan_mutlak_bps": 56.2751,
-        "oran_medyani": 1.00061536,
-        "oran_degisim_katsayisi": 0.014092,
+        "ayni_yon_orani": 0.5349,
+        "medyan_yonlu_bps": 6.1526,
+        "medyan_mutlak_bps": 56.2811,
+        "oran_medyani": 1.00061545,
+        "oran_degisim_katsayisi": 0.014075,
         "sabit_kayma_supheli": false,
         "sabit_carpan_supheli": false,
         "yorum": null
@@ -341,38 +341,38 @@
       "geri_doldurulmus_donem": null
     },
     "spot|ETHUSDT|1h|binance-vs-kucoin": {
-      "kesisen_mum": 31823,
+      "kesisen_mum": 31943,
       "kesisen_ilk_utc": "2022-12-31 00:00:00+00:00",
-      "kesisen_son_utc": "2026-08-17 23:00:00+00:00",
+      "kesisen_son_utc": "2026-08-22 23:00:00+00:00",
       "mutlak_sapma_bps_dagilimi": {
-        "p50": 0.592142,
-        "p75": 1.058398,
-        "p90": 1.608256,
-        "p95": 2.007542,
-        "p99": 3.118202,
-        "p99.9": 6.269009
+        "p50": 0.592809,
+        "p75": 1.059285,
+        "p90": 1.610042,
+        "p95": 2.011816,
+        "p99": 3.122857,
+        "p99.9": 6.263704
       },
-      "ortalama_mutlak_bps": 0.7789,
+      "ortalama_mutlak_bps": 0.7795,
       "kategori_a_kucuk_rastgele": {
-        "mum": 31819,
-        "oran": 0.999874,
-        "medyan_bps": 0.5921,
+        "mum": 31939,
+        "oran": 0.999875,
+        "medyan_bps": 0.5926,
         "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
       },
       "kategori_b_kumelenme": {
         "buyuk_sapma_esigi_bps": 50.0,
         "buyuk_sapma_mum": 4,
-        "buyuk_sapma_orani": 0.000126,
+        "buyuk_sapma_orani": 0.000125,
         "kume_sayisi": 0,
         "kumeler": [],
         "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
       },
       "kategori_c_sistematik": {
         "supheli": false,
-        "ayni_yon_orani": 0.5154,
-        "medyan_yonlu_bps": 0.0521,
-        "medyan_mutlak_bps": 0.5921,
-        "oran_medyani": 1.00000521,
+        "ayni_yon_orani": 0.5159,
+        "medyan_yonlu_bps": 0.0526,
+        "medyan_mutlak_bps": 0.5928,
+        "oran_medyani": 1.00000526,
         "oran_degisim_katsayisi": 0.000204,
         "sabit_kayma_supheli": false,
         "sabit_carpan_supheli": false,
@@ -466,39 +466,39 @@
       }
     },
     "spot|ETHUSDT|1d|binance-vs-kucoin": {
-      "kesisen_mum": 1326,
+      "kesisen_mum": 1331,
       "kesisen_ilk_utc": "2022-12-31 00:00:00+00:00",
-      "kesisen_son_utc": "2026-08-17 00:00:00+00:00",
+      "kesisen_son_utc": "2026-08-22 00:00:00+00:00",
       "mutlak_sapma_bps_dagilimi": {
-        "p50": 72.268835,
-        "p75": 157.900953,
-        "p90": 276.55405,
-        "p95": 367.308922,
-        "p99": 664.065939,
-        "p99.9": 1051.986064
+        "p50": 72.41949,
+        "p75": 158.540839,
+        "p90": 277.523676,
+        "p95": 370.64286,
+        "p99": 698.807305,
+        "p99.9": 1051.708497
       },
-      "ortalama_mutlak_bps": 118.9287,
+      "ortalama_mutlak_bps": 119.498,
       "kategori_a_kucuk_rastgele": {
-        "mum": 500,
-        "oran": 0.377074,
-        "medyan_bps": 23.9748,
+        "mum": 502,
+        "oran": 0.37716,
+        "medyan_bps": 23.7259,
         "yorum": "Normal borsa farkı: likidite ve yerel arz/talep farklıdır."
       },
       "kategori_b_kumelenme": {
         "buyuk_sapma_esigi_bps": 50.0,
-        "buyuk_sapma_mum": 826,
-        "buyuk_sapma_orani": 0.622926,
+        "buyuk_sapma_mum": 829,
+        "buyuk_sapma_orani": 0.62284,
         "kume_sayisi": 0,
         "kumeler": [],
         "yorum": "Belirli günlerde toplanan büyük sapmalar borsa kesintisi veya olay şüphesidir; rastgele dağılmış farklardan ayrılmalıdır."
       },
       "kategori_c_sistematik": {
         "supheli": false,
-        "ayni_yon_orani": 0.543,
-        "medyan_yonlu_bps": 10.3118,
-        "medyan_mutlak_bps": 72.2688,
-        "oran_medyani": 1.00103171,
-        "oran_degisim_katsayisi": 0.018305,
+        "ayni_yon_orani": 0.5424,
+        "medyan_yonlu_bps": 10.2553,
+        "medyan_mutlak_bps": 72.4195,
+        "oran_medyani": 1.00102606,
+        "oran_degisim_katsayisi": 0.01844,
         "sabit_kayma_supheli": false,
         "sabit_carpan_supheli": false,
         "yorum": null

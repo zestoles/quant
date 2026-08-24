@@ -1,5 +1,5 @@
 {
-  "calistirildi_utc": "2026-08-22T20:30:53Z",
+  "calistirildi_utc": "2026-08-24T19:05:14Z",
   "kural": "K6 — docs/sessiz_hata_kurallari.md",
   "toplam_test": 254,
   "gecen": 254,
@@ -1049,7 +1049,7 @@
           "test": "YENİ İZİNLİ: usdt_vadeli BTCUSDT/1h veri döndürüyor",
           "gecti": true,
           "beklenen": "> 0",
-          "alinan": "58176 öğe",
+          "alinan": "58224 öğe",
           "gerekce": "kısıtlı genişletme fiilen çalışmalı, yalnızca yazıyla değil"
         },
         {
@@ -1199,7 +1199,7 @@
           "test": "geçerli istek veri döndürüyor",
           "gecti": true,
           "beklenen": "> 0",
-          "alinan": "3291 öğe",
+          "alinan": "3293 öğe",
           "gerekce": "her şeyi reddeden bir kapı da işe yaramaz"
         },
         {
@@ -1230,8 +1230,8 @@
           "modul": "veri_erisimi",
           "test": "iki veri yolunda bar sayısı aynı",
           "gecti": true,
-          "beklenen": 3291,
-          "alinan": 3291,
+          "beklenen": 3293,
+          "alinan": 3293,
           "gerekce": "katalog ile kanonik parquet aynı seriyi vermeli"
         },
         {

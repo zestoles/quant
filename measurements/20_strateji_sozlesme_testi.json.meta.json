@@ -1,9 +1,9 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-22T20:30:53Z",
+  "uretildi_utc": "2026-08-24T19:05:14Z",
   "script": "20_strateji_sozlesme_testi",
   "aciklama": "Faz 2 strateji katmanı sözleşme testleri",
-  "komut_satiri": "C:\\quant\\scripts\\20_strateji_sozlesme_testi.py",
+  "komut_satiri": "C:\\quant\\scripts\\20_strateji_sozlesme_testi.py C:\\quant\\config\\config.yaml",
   "parametreler": {
     "tam_config": {
       "proje": {
@@ -685,7 +685,7 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "932926a7d28dcac908f40f3862325f45115e9895",
+    "commit": "f10d0cf9f2473edfdd87ce18b6b9142680f77a87",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
@@ -704,10 +704,6 @@
       {
         "durum": " M",
         "yol": "measurements/00_temel_dogrula_sonuc.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/03_dayaniklilik_sondalar.jsonl"
       },
       {
         "durum": " M",
@@ -740,7 +736,7 @@
   },
   "cikti": {
     "yol": "20_strateji_sozlesme_testi.json",
-    "sha256": "59ce4786f828cfab7c23efac2639fee0204b1d97a34165b59ae172aae1448840",
+    "sha256": "98d050b77db958cdd4759cd4a64c2124602572de571ed0bb1a3c6fbea706cb57",
     "boyut_bayt": 78127
   }
 }

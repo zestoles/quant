@@ -1,9 +1,9 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-22T20:30:51Z",
+  "uretildi_utc": "2026-08-24T19:05:12Z",
   "script": "08_modul_oz_testleri",
   "aciklama": "Ölçüm modüllerinin bilinen cevaplı öz-testleri",
-  "komut_satiri": "C:\\quant\\scripts\\08_modul_oz_testleri.py",
+  "komut_satiri": "C:\\quant\\scripts\\08_modul_oz_testleri.py C:\\quant\\config\\config.yaml",
   "parametreler": {
     "tam_config": {
       "proje": {
@@ -685,7 +685,7 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "932926a7d28dcac908f40f3862325f45115e9895",
+    "commit": "f10d0cf9f2473edfdd87ce18b6b9142680f77a87",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
@@ -704,10 +704,6 @@
       {
         "durum": " M",
         "yol": "measurements/00_temel_dogrula_sonuc.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/03_dayaniklilik_sondalar.jsonl"
       },
       {
         "durum": " M",
@@ -732,7 +728,7 @@
   },
   "cikti": {
     "yol": "08_modul_oz_testleri.json",
-    "sha256": "25fed0761e20fa4c48069cb0bf44904eebf758855ba64b4522907a078e1e0d11",
+    "sha256": "d6fa0b1b4b9af2a39db9d1e8705a0e930beaef0874330c4581622e6df43ebebf",
     "boyut_bayt": 54807
   }
 }
