@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-23T22:39:33Z",
+  "uretildi_utc": "2026-08-24T14:32:03Z",
   "script": "09_veri_indir",
   "aciklama": "Toplu arşiv indirme özeti",
   "komut_satiri": "C:\\quant\\scripts\\09_veri_indir.py --zaman-dilimi 1h 1d",
@@ -692,7 +692,7 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "f159c3d925a9768f22907a44d8e8eeff446bc840",
+    "commit": "204c3d16c53deb9f8001fb0dc77503cc2d004e05",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
@@ -730,6 +730,30 @@
       },
       {
         "durum": " M",
+        "yol": "measurements/09_indirme_ozeti.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/11_parquet_donusum_ozeti.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/11_parquet_donusum_ozeti.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/17_nautilus_katalog_yukle.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/17_nautilus_katalog_yukle.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/faz5/olaylar.jsonl"
+      },
+      {
+        "durum": " M",
         "yol": "measurements/faz6/durum.json"
       },
       {
@@ -738,7 +762,7 @@
       },
       {
         "durum": " M",
-        "yol": "scripts/36_gunluk_bakim.py"
+        "yol": "reports/faz5_panel.html"
       }
     ]
   },
@@ -759,7 +783,7 @@
   },
   "cikti": {
     "yol": "09_indirme_ozeti.json",
-    "sha256": "a6b5bd71fbce920b9bae8114bc1dda67253e76612978d9b1e2195f8486a7f113",
-    "boyut_bayt": 526
+    "sha256": "09bc4da67a37025afd305014d15e4ec7a0b177169085f8d0a82d6f446b195712",
+    "boyut_bayt": 519
   }
 }

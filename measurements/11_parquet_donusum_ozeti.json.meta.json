@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-23T22:45:25Z",
+  "uretildi_utc": "2026-08-24T14:32:05Z",
   "script": "11_parquet_donustur",
   "aciklama": "Parquet dönüşüm özeti",
   "komut_satiri": "C:\\quant\\scripts\\11_parquet_donustur.py --zaman-dilimi 1h 1d",
@@ -690,7 +690,7 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "f159c3d925a9768f22907a44d8e8eeff446bc840",
+    "commit": "204c3d16c53deb9f8001fb0dc77503cc2d004e05",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
@@ -736,6 +736,22 @@
       },
       {
         "durum": " M",
+        "yol": "measurements/11_parquet_donusum_ozeti.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/17_nautilus_katalog_yukle.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/17_nautilus_katalog_yukle.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/faz5/olaylar.jsonl"
+      },
+      {
+        "durum": " M",
         "yol": "measurements/faz6/durum.json"
       },
       {
@@ -744,7 +760,7 @@
       },
       {
         "durum": " M",
-        "yol": "scripts/36_gunluk_bakim.py"
+        "yol": "reports/faz5_panel.html"
       }
     ]
   },
@@ -765,7 +781,7 @@
   },
   "cikti": {
     "yol": "11_parquet_donusum_ozeti.json",
-    "sha256": "9f2563227191a39507d9a959336f22feb6ea0984a9ff245f2abde5e1054a9e35",
-    "boyut_bayt": 574316
+    "sha256": "0009d832c0ba1b46003fb2e4131e2ecfbb27406289f24926d4f238101793fd8a",
+    "boyut_bayt": 7726
   }
 }

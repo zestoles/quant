@@ -32,6 +32,23 @@
       "baslangic_utc": "2026-08-23T20:32:03Z",
       "onceki_sonda_satiri": 18472,
       "makine_acilis_utc": "2026-08-23T20:31:27Z"
+    },
+    {
+      "oturum_id": "d762f91a198d",
+      "baslangic_utc": "2026-08-24T01:32:02Z",
+      "onceki_sonda_satiri": 21802,
+      "makine_acilis_utc": "2026-08-23T20:31:27Z"
+    },
+    {
+      "oturum_id": "13fe445bd6e8",
+      "baslangic_utc": "2026-08-24T07:32:02Z",
+      "onceki_sonda_satiri": 25195,
+      "makine_acilis_utc": "2026-08-24T07:15:45Z",
+      "bitis_utc": "2026-08-24T18:24:12Z",
+      "yazilan_sonda": 8138,
+      "kesinti_sayisi": 0
     }
-  ]
+  ],
+  "kesintiler": [],
+  "tamamlandi": true
 }

@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-23T20:32:03Z",
+  "uretildi_utc": "2026-08-24T07:32:02Z",
   "script": "03_dayaniklilik_sondasi",
   "aciklama": "72 saatlik dayanıklılık ölçümü — ham sonda kayıtları",
   "komut_satiri": "scripts/03_dayaniklilik_sondasi.py",
@@ -688,7 +688,7 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "f159c3d925a9768f22907a44d8e8eeff446bc840",
+    "commit": "204c3d16c53deb9f8001fb0dc77503cc2d004e05",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
@@ -718,11 +718,43 @@
       },
       {
         "durum": " M",
+        "yol": "measurements/09_indirme_ozeti.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/09_indirme_ozeti.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/11_parquet_donusum_ozeti.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/11_parquet_donusum_ozeti.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/17_nautilus_katalog_yukle.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/17_nautilus_katalog_yukle.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/faz5/olaylar.jsonl"
+      },
+      {
+        "durum": " M",
         "yol": "measurements/faz6/durum.json"
       },
       {
         "durum": " M",
         "yol": "measurements/faz6/olaylar.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "reports/faz5_panel.html"
       }
     ]
   },

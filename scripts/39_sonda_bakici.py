@@ -55,8 +55,33 @@ def _son_kayit_yasi_dakika(yol: Path) -> float | None:
     return (datetime.now(timezone.utc) - sonra).total_seconds() / 60
 
 
+def _panel_calisiyor_mu() -> bool:
+    """Panel sunucusu 127.0.0.1:8765'te dinliyor mu? (yeniden başlatma sonrası
+    panel kalıyordu — artık bekçi onu da ayağa kaldırır)."""
+    import socket
+    s = socket.socket()
+    s.settimeout(1.5)
+    try:
+        return s.connect_ex(("127.0.0.1", 8765)) == 0
+    finally:
+        s.close()
+
+
+def _panel_esitle(cfg) -> None:
+    if _panel_calisiyor_mu():
+        return
+    print("ONARIM: panel sunucusu kapalı → yeniden başlatılıyor")
+    subprocess.Popen(
+        [str(cfg.kok / ".venv" / "Scripts" / "pythonw.exe"),
+         "scripts/41_faz5_panel_sunucu.py"],
+        cwd=str(cfg.kok),
+        creationflags=subprocess.CREATE_NO_WINDOW,
+    )
+
+
 def main() -> int:
     cfg = konfig.yukle()
+    _panel_esitle(cfg)            # ölçüm penceresinden bağımsız — her zaman
     olcum = cfg.yol("olcumler")
     durum_yolu = olcum / "03_dayaniklilik_durum.json"
     if not durum_yolu.is_file():

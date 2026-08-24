@@ -1,5 +1,5 @@
 {
-  "calistirildi_utc": "2026-08-23T22:39:33Z",
+  "calistirildi_utc": "2026-08-24T14:32:03Z",
   "is_sayisi": 20418,
   "mutabakat": {
     "duzeltilen": [],
@@ -7,11 +7,11 @@
     "journalden_kurtarilan": 0
   },
   "sayac": {
-    "indirilen": 172,
-    "atlanan": 20246,
+    "indirilen": 0,
+    "atlanan": 20418,
     "basarisiz": 0,
     "yeniden_denenen": 0,
-    "bayt": 132797
+    "bayt": 0
   },
   "manifest_tamam": 20891,
   "checksum_dogrulanan": 20129,

@@ -4,12 +4,12 @@
  "calisma_taban": 0.00096,
  "pozisyon": 1,
  "bekleyen_hedef": null,
- "son_islenmis_zaman_ms": 1787184000000,
+ "son_islenmis_zaman_ms": 1787356800000,
  "aylik_islemler": {
   "2026-08": 1
  },
  "durdu": false,
  "islem_sayisi": 1,
- "cuzdan_toplam_usdt": 87757.73,
- "calisma_deger_usdt": 75.45
+ "cuzdan_toplam_usdt": 88999.95,
+ "calisma_deger_usdt": 76.64
 }

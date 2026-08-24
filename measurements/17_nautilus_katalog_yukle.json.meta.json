@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-23T22:45:28Z",
+  "uretildi_utc": "2026-08-24T14:32:08Z",
   "script": "17_nautilus_katalog_yukle",
   "aciklama": "NautilusTrader katalog yükleme özeti",
   "komut_satiri": "C:\\quant\\scripts\\17_nautilus_katalog_yukle.py",
@@ -685,7 +685,7 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "f159c3d925a9768f22907a44d8e8eeff446bc840",
+    "commit": "204c3d16c53deb9f8001fb0dc77503cc2d004e05",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
@@ -739,6 +739,14 @@
       },
       {
         "durum": " M",
+        "yol": "measurements/17_nautilus_katalog_yukle.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/faz5/olaylar.jsonl"
+      },
+      {
+        "durum": " M",
         "yol": "measurements/faz6/durum.json"
       },
       {
@@ -747,7 +755,7 @@
       },
       {
         "durum": " M",
-        "yol": "scripts/36_gunluk_bakim.py"
+        "yol": "reports/faz5_panel.html"
       }
     ]
   },
@@ -790,7 +798,7 @@
   ],
   "cikti": {
     "yol": "17_nautilus_katalog_yukle.json",
-    "sha256": "8437c541840c6a9d0d394061198450aa0fb4ba9f946f0789d28a137346616782",
+    "sha256": "6bad99cf3c4ba36dd343840a8a1c1b6df9a925ac75cbe52288b4629212c74ecc",
     "boyut_bayt": 1152
   }
 }
