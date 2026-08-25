@@ -118,6 +118,54 @@ kurmaktır. Şu an DRY_RUN, ledger boş, görevi yok. **İnsan kararı gerekir.*
 
 ---
 
+## 4b. Carry motoru (ENGINE_A) — 2026-08-26 denetimi
+
+Momentum denetiminden sonra carry motoru da denetlendi ve **daha ağır** kusurlar
+bulundu. Eşikler değiştirilmedi; uygulama düzeltildi.
+
+| Kod | Sapma | Durum |
+|---|---|---|
+| **C1** | Gate'te `maliyet_mult = 1.0` ve `dd_pct = 0.0` **sabit kodluydu**. İkisi de donmuş eşikle kıyaslanıp **otomatik PASS** üretiyordu. Yani kapı, iki güvenlik ölçütünü hiç ölçmeden geçirebiliyordu. | düzeltildi |
+| **C2** | 13 eşikten **4'ü hiç değerlendirilmiyordu**: `min_annualized_roce_pct_capitalC`, `min_free_margin_buffer_frac_C`, `max_margin_utilization_x`, `recon_abs_error_tol_per_event`. | 3'ü ölçülür oldu, 1'i ölçülemez |
+| **C3** | Aynı funding olayı hem ileriye (`funding_next_ts`) hem geriye (`funding_ts`) dönük sayılıyordu → **90 olaylık eşik ~45 gerçek olayla** doluyordu. Veriyle doğrulandı: 16 → 8. | düzeltildi |
+| **C4** | Takvim kapsamı **gelecek** zaman damgalarını sayıyordu (bir sonraki funding anı). Veriyle doğrulandı: 3 gün → 2 gün. | düzeltildi |
+| **C5** | `net_pnl` yerine **brüt yıllık carry** kıyaslanıyordu; maliyet hiç düşülmüyordu ve sermaye-C çarpanı yoksayılıyordu. | düzeltildi |
+| **C6** | `_oku_pred()` herhangi bir hatada sessizce **0.0** dönüyordu; o durumda kalibrasyon testi "carry sıfıra 3 puan yakın mı"ya dönüşüyordu. | artık sessiz değil |
+| **C7** | `basis` **uygulama sonrası** fiyatlardan türüyordu (bid/ask geçişi + kayma), yani gerçek piyasa basis'inin ~2×kayma altındaydı — ama `basis_stress_hard_limit` piyasa basis'ine bakmalı. | `basis_mid` eklendi |
+
+### En derin sorun: sinyal kaydedilmiyordu
+
+Kolektör yalnızca piyasa gözlemi yazıyordu; **stratejinin o an pozisyonda olup
+olmadığı hiçbir yerde kayıtlı değildi.** Donmuş spec "trailing-30 ortalama
+günlük funding > 0 ise aç" diyor. Sinyal bilinmeden forward net PnL sadık
+şekilde hesaplanamaz — "hep pozisyondayız" varsaymak funding rejimine göre
+sonucu şişirir ya da düşürür. Gate'teki sabit kodlu değerlerin asıl sebebi
+buydu.
+
+İki düzeltme:
+
+1. **Kolektör sinyali canlı yazıyor** (`pozisyon_acik`,
+   `trailing30_ort_gunluk_funding`). Sonradan hesaplansa "geriye dönük
+   hesaplandı" şerhi taşırdı; ön-kayıt disiplini kararın **anında** yazılmasını
+   gerektirir. Hesaplanamazsa `None` + gerekçe yazılır, uydurulmaz.
+2. **Forward ekonomisi donmuş motorun kendi koduyla koşuyor**
+   (`109_carry_forward_replay.py` → `60.acik_maske_funding` + `60.carry_kosu2`).
+   Böylece forward ile tarihsel arasında mekanik farkı olamaz.
+
+Mekanik sağlaması (90 günlük geriye dönük replay, yalnızca doğrulama amaçlı):
+BTC net **+%1,31 / 89 gün** → yıllık ~%5,4 notional → ROCE-C ~%3,8. Tarihsel
+C3 değeri %5,63 idi; aynı mertebe, funding rejimi bugün daha düşük.
+
+### Maliyet eşiği: vekil ölçüm
+
+`realized_cost_max_mult_of_base` gerçek fill ister. Onun yerine kolektörün
+zaten kaydettiği **gerçek bid/ask'tan** yarı-spread + komisyon hesaplanıp donmuş
+taban maliyetle kıyaslanıyor. Çıktıda `maliyet_notu: "VEKIL"` olarak
+etiketlenir — fill kalibrasyonu yerine geçmez, ama sabit `1.0`'dan sonsuz kez
+dürüsttür.
+
+---
+
 ## 5. Bilinen açık riskler
 
 * **Likidite/spread** — S2 düzeltmesi seçimi daha ince isimlere kaydırdı.

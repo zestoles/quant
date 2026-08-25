@@ -1,5 +1,5 @@
 {
-  "calistirildi_utc": "2026-08-25T22:41:47Z",
+  "calistirildi_utc": "2026-08-25T23:05:36Z",
   "kural": "K6 — docs/sessiz_hata_kurallari.md",
   "toplam_test": 254,
   "gecen": 254,
@@ -1970,8 +1970,8 @@
           "modul": "kesitsel_momentum_genis",
           "test": "dönem 2: seçilen {B,C}",
           "gecti": true,
-          "beklenen": "{'B', 'C'}",
-          "alinan": "{'B', 'C'}",
+          "beklenen": "{'C', 'B'}",
+          "alinan": "{'C', 'B'}",
           "gerekce": "momentum sıralaması: B(+20%) > C(+4,76%) > A(-10%)"
         },
         {

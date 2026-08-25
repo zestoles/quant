@@ -1,12 +1,13 @@
 {
   "ENGINE_A_CARRY": {
-    "sha256_bilesik": "72497f17ef74b329222ae4fe9869a54e9818d4322d37c2a701bdacaf4e45b6ce",
+    "sha256_bilesik": "b7b2ad6e6c25a39af887d38f9c3c618765b275fb97ebe315c1b78bf7fc0fca7c",
     "ozet": "C3/C4 frozen: trailing30 mean funding>0 -> long spot + short perp; maliyet %0.15/bacak; seg-capital C=1.40",
     "shadow_gorev": "QuantV2-CarryShadow (saatlik :07)",
     "kaynaklar": [
       "60_v2_kampanya2.py",
       "CARRY_FORWARD_GATE.yaml",
-      "66_carry_shadow_collector.py"
+      "66_carry_shadow_collector.py",
+      "109_carry_forward_replay.py"
     ]
   },
   "ENGINE_B_PLAIN_MOMENTUM": {

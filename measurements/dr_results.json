@@ -1,15 +1,15 @@
 {
- "utc": "2026-08-25T22:43:10.526548",
+ "utc": "2026-08-25T23:06:00.760245",
  "sonuclar": [
   {
    "senaryo": "S1_cift_calistirma_idempotent",
    "pass": true,
-   "detay": "satir 1->1->1"
+   "detay": "satir 1->2->2"
   },
   {
    "senaryo": "S2_bozuk_json_fail_closed",
    "pass": true,
-   "detay": "{'dosya': 'C:\\\\Users\\\\tunag\\\\AppData\\\\Local\\\\Temp\\\\tmpqbbwjkp9\\\\test.jsonl', 'durum': 'FAIL_BOZUK_JSON', 'satir': 2}"
+   "detay": "{'dosya': 'C:\\\\Users\\\\tunag\\\\AppData\\\\Local\\\\Temp\\\\tmpvpiutaqo\\\\test.jsonl', 'durum': 'FAIL_BOZUK_JSON', 'satir': 3}"
   },
   {
    "senaryo": "S3_yarim_yazma_tespit",
@@ -19,7 +19,7 @@
   {
    "senaryo": "S4_surec_oldurme_zincir_saglam",
    "pass": true,
-   "detay": "325 satir, OK"
+   "detay": "294 satir, OK"
   },
   {
    "senaryo": "S5_internet_stale_fail_closed",
@@ -34,7 +34,7 @@
   {
    "senaryo": "S7_state_kaliciligi",
    "pass": true,
-   "detay": "1 slot kayıtlı"
+   "detay": "2 slot kayıtlı"
   }
  ],
  "ozet": {

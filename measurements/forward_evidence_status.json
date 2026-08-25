@@ -1,14 +1,19 @@
 {
- "degerlendirme_utc": "2026-08-25T22:39:44.241872+00:00",
+ "degerlendirme_utc": "2026-08-25T23:05:18.313645+00:00",
  "engine_fingerprint_uyumsuz": [],
  "ENGINE_A_CARRY": {
   "spec": "C3/C4 frozen",
   "gate_dosya": "CARRY_FORWARD_GATE.yaml",
   "sonuc": "INSUFFICIENT_EVIDENCE",
   "kapsam": {
-   "gun": 3,
-   "olay": 16,
+   "gun": 2,
+   "olay": 8,
+   "gerekli_gun": 30,
+   "gerekli_olay": 90,
    "max_bosluk_saat": 8.0
+  },
+  "olculemeyen_esikler": {
+   "recon_abs_error_tol_per_event": "gerçek emir/mutabakat kaydı yok (testnet mirror DRY_RUN)"
   },
   "neden": "minimum forward kapsam dolmadi"
  },

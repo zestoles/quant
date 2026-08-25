@@ -23,6 +23,8 @@ SLIP = 0.0005                                # bacak başı kayma varsayımı
 FEE = 0.0010                                 # bacak başı taker
 SERMAYE_B = 2.00                             # ayrik model
 SERMAYE_C = 1.40                             # gercekci model (perp marj 0.30)
+LOOKBACK_GUN = 30                            # donmuş sinyal: trailing-30
+SINYAL_ESIK = 0.0                            # ortalama funding > 0 -> pozisyon
 KOK = r"C:\quant"
 JSONL = os.path.join(KOK, "measurements", "shadow", "carry_shadow.jsonl")
 HEARTBEAT = os.path.join(KOK, "measurements", "shadow", "heartbeat.json")
@@ -39,6 +41,41 @@ def _oku_json(yol, varsayilan):
 def gozlem_yaz(satir: dict) -> None:
     ev.append_hashed(os.path.join(KOK, "measurements", "shadow",
                                   "carry_shadow.jsonl"), satir)
+
+
+def pozisyon_sinyali(ex_p, sym: str) -> dict:
+    """Donmuş sinyal: trailing-30 gün ortalama GÜNLÜK funding > 0 ise pozisyon.
+
+    Neden satıra yazılıyor: kolektör eskiden yalnızca piyasa gözlemi tutuyordu;
+    stratejinin o an pozisyonda olup olmadığı hiçbir yerde kayıtlı değildi.
+    Sinyal sonradan da hesaplanabilir, ama o zaman "geriye dönük hesaplandı"
+    şerhi taşır. Projenin ön-kayıt disiplini gereği karar ANINDA yazılır.
+
+    Yalnızca KAPANMIŞ günler kullanılır (bugünün kısmi funding'i hariç).
+    """
+    try:
+        bugun0 = int(datetime.now(timezone.utc).replace(
+            hour=0, minute=0, second=0, microsecond=0).timestamp() * 1000)
+        since = bugun0 - (LOOKBACK_GUN + 2) * 86_400_000
+        kayit = ex_p.fetch_funding_rate_history(symbol=sym, since=since,
+                                                limit=1000)
+        gunluk: dict[int, float] = {}
+        for r in kayit:
+            g = int(r["timestamp"]) // 86_400_000 * 86_400_000
+            if g < bugun0:
+                gunluk[g] = gunluk.get(g, 0.0) + float(r["fundingRate"])
+        pencere = [gunluk[g] for g in sorted(gunluk)[-LOOKBACK_GUN:]]
+        if len(pencere) < max(3, LOOKBACK_GUN // 2):
+            return {"pozisyon_acik": None,
+                    "sinyal_notu": f"yetersiz funding gecmisi ({len(pencere)}g)"}
+        ort = sum(pencere) / len(pencere)
+        return {"pozisyon_acik": bool(ort > SINYAL_ESIK),
+                "trailing30_ort_gunluk_funding": ort,
+                "sinyal_pencere_gun": len(pencere)}
+    except Exception as e:
+        # Sinyal hesaplanamadıysa UYDURMA: None yazılır, gerekçesiyle.
+        return {"pozisyon_acik": None,
+                "sinyal_notu": f"{type(e).__name__}: {str(e)[:60]}"}
 
 
 def toplu_gozlem(ex_s, ex_p, sym: str, state: dict) -> int:
@@ -62,14 +99,21 @@ def toplu_gozlem(ex_s, ex_p, sym: str, state: dict) -> int:
     giris_spot = s_ask * (1 + SLIP)
     giris_perp = p_bid * (1 - SLIP)
     ucret_toplam = FEE * (giris_spot + giris_perp)      # notional=1+1
+    # `basis` UYGULAMA SONRASI fiyatlardan türer (bid/ask geçişi + kayma dâhil),
+    # yani gerçek piyasa basis'inin ~2xSLIP altındadır. Gate'in
+    # `basis_stress_hard_limit` eşiği PİYASA basis'ine bakmalı; bu yüzden orta
+    # fiyatlardan türeyen `basis_mid` ayrıca yazılır. Eski alan geriye dönük
+    # uyumluluk için korunur.
     basis = giris_perp / giris_spot - 1.0
+    basis_mid = ((p_bid + p_ask) / 2.0) / ((s_bid + s_ask) / 2.0) - 1.0
     nakit_akisi_proj = funding_rate                      # 8h, short perp pozitifse alır
     sermaye_gerekli_B = SERMAYE_B
     sermaye_gerekli_C = SERMAYE_C
     marj_tampon_C = SERMAYE_C - 1.0 - 0.10              # rezerv haric tampon
+    sinyal = pozisyon_sinyali(ex_p, sym)
 
     gozlem_yaz({
-        "schema": "carry_shadow_v1",
+        "schema": "carry_shadow_v2",
         "ts_utc": datetime.now(timezone.utc).isoformat(),
         "sembol": sym,
         "funding_next_ts": next_fts,
@@ -79,6 +123,8 @@ def toplu_gozlem(ex_s, ex_p, sym: str, state: dict) -> int:
         "mark_price": mark, "index_price": index,
         "current_funding_rate": funding_rate,
         "basis": basis,
+        "basis_mid": basis_mid,
+        **sinyal,
         "sim_giris_spot": giris_spot, "sim_giris_perp": giris_perp,
         "sim_ucret_toplam": ucret_toplam,
         "sim_slippage_bacak": SLIP, "sim_fee_bacak": FEE,

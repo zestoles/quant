@@ -1,5 +1,5 @@
 {
-  "calistirildi_utc": "2026-08-25T17:58:58Z",
+  "calistirildi_utc": "2026-08-25T22:48:00Z",
   "toplam_kontrol": 5,
   "gecen": 5,
   "kalan": 0,
@@ -27,19 +27,19 @@
     {
       "kontrol": "surec_oldurme_dayanikliligi",
       "gecti": true,
-      "detay": "tur1={'tur': 1, 'oldurme_sonrasi_satir': 96, 'bozuk_satir': 0, 'oturum_sayisi': 1}, tur2={'tur': 2, 'oldurme_sonrasi_satir': 192, 'bozuk_satir': 0, 'oturum_sayisi': 2} · beklenen: satırlar korunur, üstüne eklenir, bozuk satır yok, 2 oturum"
+      "detay": "tur1={'tur': 1, 'oldurme_sonrasi_satir': 95, 'bozuk_satir': 0, 'oturum_sayisi': 1}, tur2={'tur': 2, 'oldurme_sonrasi_satir': 190, 'bozuk_satir': 0, 'oturum_sayisi': 2} · beklenen: satırlar korunur, üstüne eklenir, bozuk satır yok, 2 oturum"
     }
   ],
   "kill_testi_ayrinti": [
     {
       "tur": 1,
-      "oldurme_sonrasi_satir": 96,
+      "oldurme_sonrasi_satir": 95,
       "bozuk_satir": 0,
       "oturum_sayisi": 1
     },
     {
       "tur": 2,
-      "oldurme_sonrasi_satir": 192,
+      "oldurme_sonrasi_satir": 190,
       "bozuk_satir": 0,
       "oturum_sayisi": 2
     }

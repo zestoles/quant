@@ -34,6 +34,7 @@ MOTORLAR: dict[str, dict] = {
             rf"{KOK}\scripts\60_v2_kampanya2.py",       # carry_kosu2 + kural
             rf"{KOK}\config\CARRY_FORWARD_GATE.yaml",
             rf"{KOK}\scripts\66_carry_shadow_collector.py",   # forward üretici
+            rf"{KOK}\scripts\109_carry_forward_replay.py",    # forward ekonomisi
         ],
         "spec_ozet": "C3/C4 frozen: trailing30 mean funding>0 -> long spot "
                      "+ short perp; maliyet %0.15/bacak; seg-capital C=1.40",
