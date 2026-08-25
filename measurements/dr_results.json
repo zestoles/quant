@@ -1,0 +1,44 @@
+{
+ "utc": "2026-08-25T11:06:40.372647",
+ "sonuclar": [
+  {
+   "senaryo": "S1_cift_calistirma_idempotent",
+   "pass": true,
+   "detay": "satir 6->6->6"
+  },
+  {
+   "senaryo": "S2_bozuk_json_fail_closed",
+   "pass": true,
+   "detay": "{'dosya': 'C:\\\\Users\\\\tunag\\\\AppData\\\\Local\\\\Temp\\\\tmpdzrn5mnj\\\\test.jsonl', 'durum': 'FAIL_BOZUK_JSON', 'satir': 7}"
+  },
+  {
+   "senaryo": "S3_yarim_yazma_tespit",
+   "pass": true,
+   "detay": "FAIL_BOZUK_JSON"
+  },
+  {
+   "senaryo": "S4_surec_oldurme_zincir_saglam",
+   "pass": true,
+   "detay": "362 satir, OK"
+  },
+  {
+   "senaryo": "S5_internet_stale_fail_closed",
+   "pass": true,
+   "detay": "kopya kolektör bağlantısız çalıştı, uydurma satır üretmedi"
+  },
+  {
+   "senaryo": "S6_gorev_yok_tespit",
+   "pass": true,
+   "detay": "schtasks yokluğunu hata ile bildiriyor"
+  },
+  {
+   "senaryo": "S7_state_kaliciligi",
+   "pass": true,
+   "detay": "6 slot kayıtlı"
+  }
+ ],
+ "ozet": {
+  "pass": 7,
+  "toplam": 7
+ }
+}

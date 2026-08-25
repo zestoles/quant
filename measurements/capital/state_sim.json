@@ -1,0 +1,19 @@
+{
+ "contributions_usdt": 3000.0,
+ "withdrawals_usdt": 0.0,
+ "trading_pnl_usdt": 41.5,
+ "fees_usdt": 4.5,
+ "equity_usdt": 3037.0,
+ "hwm_usdt": 3037.0,
+ "unallocated_cash_usdt": 3000.0,
+ "allocated_usdt": 0.0,
+ "hareketler": [
+  {
+   "tur": "DEPOSIT",
+   "miktar": 3000.0,
+   "kaynak": "user",
+   "utc": "2026-08-25T11:08:18.544124+00:00"
+  }
+ ],
+ "guncelleme_utc": "2026-08-25T11:08:18.544613+00:00"
+}

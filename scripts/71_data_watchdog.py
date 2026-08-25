@@ -69,8 +69,51 @@ def main() -> int:
     except Exception:
         pass
     rapor["shadow_kayit"] = satir
-    json.dump(rapor, open(PANEL, "w", encoding="utf-8"), indent=2,
+
+    # ---- Campaign-8: birleşik gate değerlendirici + görev denetimi ----------
+    kod_g, cikti_g = calistir([r"C:\quant\scripts\87_gate_controller.py"])
+    rapor["gate_controller"] = {"kod": kod_g, "son": cikti_g}
+
+    gorevler = ["QuantV2-CarryShadow", "QuantV2-DataRefresh",
+                "QuantV2-ResearchShadow", "QuantV2-C6Shadow",
+                "QuantV2-C7Shadow"]
+    gorev_durum = {}
+    for g in gorevler:
+        q = subprocess.run(["schtasks", "/Query", "/TN", g],
+                           capture_output=True, text=True)
+        gorev_durum[g] = {"var": q.returncode == 0}
+    rapor["gorevler"] = gorev_durum
+
+    # heartbeat yaşları
+    def yas(yol):
+        try:
+            hb = json.load(open(yol, encoding="utf-8"))
+            ts = (hb.get("son_kosultma_utc") or hb.get("guncelleme_utc")
+                  or hb.get("son_utc"))
+            return round((datetime.now(timezone.utc) -
+                          datetime.fromisoformat(ts)).total_seconds() / 3600, 1)
+        except Exception:
+            return None
+    rapor["heartbeat_yas_saat"] = {
+        "carry": yas(os.path.join(KOK, "measurements", "shadow",
+                                  "heartbeat.json")),
+        "research_shadow": yas(os.path.join(KOK, "measurements",
+                                            "research_shadow", "state.json")),
+        "c6a": yas(os.path.join(KOK, "measurements", "research_shadow",
+                                "c6a", "state.json")),
+        "c7plain": yas(os.path.join(KOK, "measurements", "research_shadow",
+                                    "c7plain", "state.json")),
+    }
+    json.dump(rapor, open(os.path.join(KOK, "measurements", "ops_health.json"),
+                          "w", encoding="utf-8"), indent=1,
               ensure_ascii=False)
+
+    # dashboard yenile
+    kod_d, cikti_d = calistir([r"C:\quant\scripts\91_dashboard.py"])
+    rapor["dashboard"] = {"kod": kod_d, "son": cikti_d}
+    json.dump(rapor, open(PANEL, "w", encoding="utf-8"), indent=1,
+              ensure_ascii=False)
+
     print(json.dumps(rapor, ensure_ascii=False))
     return 0
 

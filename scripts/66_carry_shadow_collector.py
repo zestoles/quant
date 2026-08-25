@@ -16,6 +16,8 @@ from datetime import datetime, timezone
 
 import ccxt
 
+from quant.v2 import evidence as ev
+
 SEMBOLLER = ["BTCUSDT", "ETHUSDT"]          # yalnızca VALIDATED_FOR_SHADOW adayları
 SLIP = 0.0005                                # bacak başı kayma varsayımı
 FEE = 0.0010                                 # bacak başı taker
@@ -35,9 +37,8 @@ def _oku_json(yol, varsayilan):
 
 
 def gozlem_yaz(satir: dict) -> None:
-    os.makedirs(os.path.dirname(JSONL), exist_ok=True)
-    with open(JSONL, "a", encoding="utf-8") as f:
-        f.write(json.dumps(satir, ensure_ascii=False, default=str) + "\n")
+    ev.append_hashed(os.path.join(KOK, "measurements", "shadow",
+                                  "carry_shadow.jsonl"), satir)
 
 
 def toplu_gozlem(ex_s, ex_p, sym: str, state: dict) -> int:

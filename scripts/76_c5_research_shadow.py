@@ -16,6 +16,8 @@ import numpy as np
 
 import ccxt
 
+from quant.v2 import evidence as ev
+
 KOK = r"C:\quant"
 DIR = os.path.join(KOK, "measurements", "research_shadow")
 STATE = os.path.join(DIR, "state.json")
@@ -36,9 +38,7 @@ def _oku(yol, varsayilan):
 
 
 def yaz(klasor, ad, satir):
-    os.makedirs(klasor, exist_ok=True)
-    with open(os.path.join(klasor, ad), "a", encoding="utf-8") as f:
-        f.write(json.dumps(satir, ensure_ascii=False, default=str) + "\n")
+    ev.append_hashed(os.path.join(klasor, ad), satir)
 
 
 def c2_gozlem(ex, slot, state):

@@ -1,0 +1,65 @@
+{
+ "not": "Takas KANITIDIR; en iyi eşik SEÇİLMEDİ. Sermaye politikası kararı ileride insan+preregistration ile yapılacaktır.",
+ "referans_saf_alfa": {
+  "esik_pct": 100,
+  "toplam_getiri_pct": 2900.159735364574,
+  "cagr_pct": 47.86553181233521,
+  "maxdd_pct": 91.76479459495677,
+  "sharpe": 0.8961435922921942,
+  "nakit_gun_orani": 0.0,
+  "kacan_artisi_pct": 0.0,
+  "kill_tetikleme_sayisi": 0
+ },
+ "senaryolar": [
+  {
+   "esik_pct": 50,
+   "toplam_getiri_pct": -48.92120829652369,
+   "cagr_pct": -7.4346196531771,
+   "maxdd_pct": 52.5245971367398,
+   "sharpe": -0.3813075153106439,
+   "nakit_gun_orani": 0.924,
+   "kacan_artisi_pct": 6052.2,
+   "kill_tetikleme_sayisi": 1
+  },
+  {
+   "esik_pct": 45,
+   "toplam_getiri_pct": -42.020437481701414,
+   "cagr_pct": -6.075830580255603,
+   "maxdd_pct": 46.11064599234695,
+   "sharpe": -0.30621803862831765,
+   "nakit_gun_orani": 0.925,
+   "kacan_artisi_pct": 6056.8,
+   "kill_tetikleme_sayisi": 1
+  },
+  {
+   "esik_pct": 40,
+   "toplam_getiri_pct": -37.39810233212298,
+   "cagr_pct": -5.243676234836958,
+   "maxdd_pct": 41.81439668658452,
+   "sharpe": -0.2831597305689032,
+   "nakit_gun_orani": 0.934,
+   "kacan_artisi_pct": 6090.5,
+   "kill_tetikleme_sayisi": 1
+  },
+  {
+   "esik_pct": 35,
+   "toplam_getiri_pct": -32.519193602211836,
+   "cagr_pct": -4.422367529361148,
+   "maxdd_pct": 37.27967396193078,
+   "sharpe": -0.5807707359592549,
+   "nakit_gun_orani": 0.967,
+   "kacan_artisi_pct": 6243.1,
+   "kill_tetikleme_sayisi": 1
+  },
+  {
+   "esik_pct": 30,
+   "toplam_getiri_pct": -26.49677202696171,
+   "cagr_pct": -3.4781452635172516,
+   "maxdd_pct": 31.682108299900236,
+   "sharpe": -0.49476711717681443,
+   "nakit_gun_orani": 0.968,
+   "kacan_artisi_pct": 6243.6,
+   "kill_tetikleme_sayisi": 1
+  }
+ ]
+}

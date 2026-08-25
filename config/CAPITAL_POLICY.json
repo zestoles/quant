@@ -1,0 +1,8 @@
+{
+  "income_mode": "DISABLED",
+  "min_capital_floor_usdt": 1000,
+  "reserve_fraction": 0.10,
+  "max_distributable_fraction": 0.50,
+  "not": "Bu politika mühürlüdür; ENABLED'a alınması ayrı insan kararı + yeni preregistration gerektirir. Campaign-8 içinde gelir mimarisi yalnızca SIMULATION/SHADOW.",
+  "muhur_sha256": "DOLDURULACAK_92_healthcheck_tarafindan"
+}

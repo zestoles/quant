@@ -15,6 +15,8 @@ import numpy as np
 
 import ccxt
 
+from quant.v2 import evidence as ev
+
 KOK = r"C:\quant"
 DIR = os.path.join(KOK, "measurements", "research_shadow", "c7plain")
 STATE = os.path.join(DIR, "state.json")
@@ -24,9 +26,7 @@ RM_SPOT = ["BTC/USDT", "ETH/USDT", "BNB/USDT", "AAVE/USDT", "ADA/USDT",
 
 
 def yaz(satir):
-    os.makedirs(DIR, exist_ok=True)
-    with open(os.path.join(DIR, "c7plain_shadow.jsonl"), "a", encoding="utf-8") as f:
-        f.write(json.dumps(satir, ensure_ascii=False, default=str) + "\n")
+    ev.append_hashed(os.path.join(DIR, "c7plain_shadow.jsonl"), satir)
 
 
 def main() -> int:
