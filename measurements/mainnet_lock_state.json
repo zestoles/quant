@@ -1,0 +1,14 @@
+{
+ "utc": "2026-08-25T18:56:40.838444+00:00",
+ "kosullar": {
+  "config_unlock": false,
+  "env_unlock": false,
+  "gates_pass": false,
+  "healthcheck_pass": true,
+  "fingerprint_match": true,
+  "riskcore_healthy": true,
+  "recon_healthy": true
+ },
+ "armed": false,
+ "not": "armed=true olsa bile gerçek emir için ayrıca insan onaylı runbook adımları gerekir (docs/MAINNET_CANARY_RUNBOOK.md). Env değeri bu projede ÜRETİLMEDİ."
+}

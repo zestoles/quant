@@ -1,13 +1,13 @@
 {
- "degerlendirme_utc": "2026-08-25T12:58:53.241968+00:00",
+ "degerlendirme_utc": "2026-08-25T22:39:44.241872+00:00",
  "engine_fingerprint_uyumsuz": [],
  "ENGINE_A_CARRY": {
   "spec": "C3/C4 frozen",
   "gate_dosya": "CARRY_FORWARD_GATE.yaml",
   "sonuc": "INSUFFICIENT_EVIDENCE",
   "kapsam": {
-   "gun": 2,
-   "olay": 13,
+   "gun": 3,
+   "olay": 16,
    "max_bosluk_saat": 8.0
   },
   "neden": "minimum forward kapsam dolmadi"
@@ -17,40 +17,47 @@
   "gate_dosya": "C7_GATE_PLAIN.yaml",
   "statu": "COLLECTING",
   "gun": 1,
-  "event": 7,
+  "slot": 1,
+  "rebalans_olayi": 1,
   "gerekli_gun": 30,
+  "gerekli_rebalans_olayi": 4,
+  "olculemeyen_esikler": {
+   "cost_calibration_max_mult_of_base": "gerçek fill yok (99_testnet_mirror DRY_RUN, ledger boş, zamanlanmış görevi yok)",
+   "max_model_vs_forward_deviation_pp": "modelin ileri-getiri serisi üretilmiyor",
+   "recon_tol_per_event_frac": "mutabakat için gerçek emir kaydı yok"
+  },
   "neden": "kapsam yetersiz"
  },
  "zincir_butunlugu": {
   "shadow/carry_shadow.jsonl": {
    "dosya": "C:\\quant\\measurements\\shadow\\carry_shadow.jsonl",
    "durum": "OK_LEGACY_VAR",
-   "satir": 16,
+   "satir": 20,
    "legacy_satir": 16
   },
   "c2/c2_research_shadow.jsonl": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\c2\\c2_research_shadow.jsonl",
    "durum": "OK_LEGACY_VAR",
-   "satir": 12,
+   "satir": 20,
    "legacy_satir": 10
   },
   "rm/rm_research_shadow.jsonl": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\rm\\rm_research_shadow.jsonl",
    "durum": "OK_LEGACY_VAR",
-   "satir": 12,
+   "satir": 20,
    "legacy_satir": 10
   },
   "c6a/c6a_shadow.jsonl": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\c6a\\c6a_shadow.jsonl",
-   "durum": "OK_LEGACY_VAR",
-   "satir": 12,
-   "legacy_satir": 10
+   "durum": "OK",
+   "satir": 1,
+   "legacy_satir": 0
   },
   "c7plain/c7plain_shadow.jsonl": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\c7plain\\c7plain_shadow.jsonl",
-   "durum": "OK_LEGACY_VAR",
-   "satir": 7,
-   "legacy_satir": 5
+   "durum": "OK",
+   "satir": 1,
+   "legacy_satir": 0
   }
  },
  "not": "PASS otomatik LIVE yetkisi DEGILDIR."

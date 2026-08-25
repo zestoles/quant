@@ -32,13 +32,18 @@ def kaydet(ad, ok, detay=""):
 
 
 def calistir(args, timeout=120):
+    # encoding acikca UTF-8: varsayilan cp1254 kolektorun Turkce/UTF-8
+    # ciktisinda UnicodeDecodeError atiyor ve okuma is parcaciginda
+    # patlayinca yakalanan stdout SESSIZCE bosaliyordu -- testler bu
+    # bos ciktiyi degerlendirip yanlis PASS verebilirdi (K1).
     return subprocess.run([PY] + args, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace",
                           timeout=timeout)
 
 
 def main() -> int:
     # ---- S1: duplicate execution (C7 shadow idempotent mi?) -----------------
-    c7 = r"C:\quant\scripts\85_c7_shadow.py"
+    c7 = r"C:\quant\scripts\108_momentum_forward_kolektor.py"
     j7 = r"C:\quant\measurements\research_shadow\c7plain\c7plain_shadow.jsonl"
     onceki_satir = sum(1 for _ in open(j7, encoding="utf-8")) \
         if os.path.exists(j7) else 0
@@ -94,7 +99,7 @@ def main() -> int:
 
     # ---- S5: internet yok / hatalı host -> fail-closed ---------------------
     sandbox = tempfile.mkdtemp()
-    kaynak = open(r"C:\quant\scripts\85_c7_shadow.py",
+    kaynak = open(r"C:\quant\scripts\108_momentum_forward_kolektor.py",
                   encoding="utf-8").read().replace(
         "ccxt.binance({\"enableRateLimit\": True})",
         "ccxt.binance({\"enableRateLimit\": True, \"proxies\": "
@@ -111,7 +116,8 @@ def main() -> int:
 
     # ---- S6: varolmayan görev sorgusu ---------------------------------------
     r6 = subprocess.run(["schtasks", "/Query", "/TN", "YOK-GOREV-X"],
-                        capture_output=True, text=True)
+                        capture_output=True, text=True,
+                        encoding="utf-8", errors="replace")
     kaydet("S6_gorev_yok_tespit", r6.returncode != 0,
            "schtasks yokluğunu hata ile bildiriyor")
 

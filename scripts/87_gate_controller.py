@@ -17,6 +17,7 @@ import numpy as np
 
 from quant.v2 import evidence as ev
 from quant.v2 import ledger as lg
+from quant.v2 import motor_spec as ms
 from quant.v2 import prereg as pr
 
 KOK = r"C:\quant"
@@ -64,7 +65,48 @@ def ex_s(ex, mkt, adet):
     return ex.fetch_ohlcv(mkt, "1d", limit=adet)
 
 
-def momentum_degerlendir(gate):
+def _kitap(o):
+    """Kanıt satırındaki seçim listesi.
+
+    S1: bu modül `o["long_book"]` okuyordu; kolektörler (80/85)
+    `long_book_capped_equal` yazıyor -> KeyError. Diğer tüketiciler (95, 99,
+    100) fallback ile yamalanmış, KARAR VEREN bu modül atlanmıştı. Hata
+    `min_calendar_days` erken dönüşünce maskeleniyordu: kanıtın tamamlandığı
+    gün, yani kapının ilk kez gerçekten çalışacağı anda patlayacaktı.
+    """
+    return o.get("long_book_capped_equal") or o.get("long_book") or []
+
+
+def _slot_an(o):
+    try:
+        return datetime.strptime(o["slot_utc"], "%Y-%m-%dT%H").replace(
+            tzinfo=timezone.utc)
+    except Exception:
+        return None
+
+
+def _rebalans_olaylari(satirlar, rebal_gun):
+    """Saatlik slot akışından spec'in rebalans takvimini türetir.
+
+    S3: `min_rebalance_events` eşiği C7 spec'inin `rebal_gun: 7`'sini varsayar
+    (>=4 olay ~ 28 gün). Controller `len(slotlar)` sayıyordu; bunlar SAATLİK
+    slotlar olduğu için eşik 4 SAATTE doluyordu. Ayrıca her saatlik satır
+    bağımsız gözlem sayıldığından aynı gün 24 kez ağırlıklanıyordu.
+
+    Her rebalans kovasının ilk satırı = o rebalansın seçim anı.
+    """
+    tarihli = [(a, o) for a, o in ((_slot_an(o), o) for o in satirlar) if a]
+    if not tarihli:
+        return []
+    tarihli.sort(key=lambda p: p[0])
+    t0 = tarihli[0][0].date()
+    kovalar = {}
+    for a, o in tarihli:
+        kovalar.setdefault((a.date() - t0).days // max(1, int(rebal_gun)), o)
+    return [kovalar[k] for k in sorted(kovalar)]
+
+
+def momentum_degerlendir(gate, rebal_gun=7):
     t = gate["thresholds"]
     if not os.path.exists(C7_JSONL):
         return {"statu": "INSUFFICIENT_EVIDENCE", "neden": "veri yok"}
@@ -76,68 +118,197 @@ def momentum_degerlendir(gate):
                 satirlar.append(json.loads(s))
             except Exception:
                 pass
+    # Kolektör ölçemediği gözlemi `gecerli: false` olarak yazar (fail-closed).
+    # Bunlar zincirde durur ama KANIT SAYILMAZ.
+    ham_satir = len(satirlar)
+    satirlar = [o for o in satirlar if o.get("gecerli", True)]
+    gecersiz = ham_satir - len(satirlar)
+    if not satirlar:
+        return {"statu": "INSUFFICIENT_EVIDENCE", "gecersiz_satir": gecersiz,
+                "neden": "geçerli gözlem yok"}
+
     slotlar = sorted({o["slot_utc"] for o in satirlar})
     gunler = len({s[:10] for s in slotlar})
-    if gunler < t["min_calendar_days"] or len(slotlar) < t["min_rebalance_events"]:
+    # Kolektör rebalans takvimini artık kendisi kaydediyor (`rebalans: true`).
+    # Kayıtlı takvim varsa o kullanılır; yoksa slot akışından türetilir.
+    kayitli = [o for o in satirlar if o.get("rebalans") is True]
+    olaylar = kayitli if kayitli else _rebalans_olaylari(satirlar, rebal_gun)
+
+    # Donmuş eşiklerden shadow verisiyle ÖLÇÜLEMEYENLER. Bunlar sessizce
+    # atlanamaz (K1). Eşikler DEĞİŞTİRİLMEZ; ölçülemeyen bir eşik varken
+    # statü PASS olamaz (fail-closed).
+    olculemeyen = {
+        "cost_calibration_max_mult_of_base":
+            "gerçek fill yok (99_testnet_mirror DRY_RUN, ledger boş, "
+            "zamanlanmış görevi yok)",
+        "max_model_vs_forward_deviation_pp":
+            "modelin ileri-getiri serisi üretilmiyor",
+        "recon_tol_per_event_frac":
+            "mutabakat için gerçek emir kaydı yok",
+    }
+    # `benchmark_relative_floor` C7 dosyasında muğlak yorumlanmıştı
+    # ("EW-passive forward getirisi katkisi"). Aynı sürüm ailesindeki
+    # C6_GATE_HA.yaml aynı eşiği açıkça tanımlıyor:
+    #   "EW-passive forward getirinin en az %80'i"
+    # Bu tanım uygulanır; eşik DEĞİŞTİRİLMEDİ.
+    olculemeyen = {k: v for k, v in olculemeyen.items() if k in t}
+
+    if gunler < t["min_calendar_days"] or \
+            len(olaylar) < t["min_rebalance_events"]:
         return {"statu": "COLLECTING" if gunler > 0 else "INSUFFICIENT_EVIDENCE",
-                "gun": gunler, "event": len(slotlar),
+                "gun": gunler, "slot": len(slotlar),
+                "rebalans_olayi": len(olaylar),
                 "gerekli_gun": t["min_calendar_days"],
+                "gerekli_rebalans_olayi": t["min_rebalance_events"],
+                "olculemeyen_esikler": olculemeyen,
                 "neden": "kapsam yetersiz"}
-    # ileriye dönük seçim değeri (7g tutma varsayımı, cache'li fiyatlarla)
+
+    # --- bayatlık: eşik tanımlıydı ama hiç değerlendirilmiyordu (TK-1) ----
+    anlar = sorted(a for a in (_slot_an(o) for o in satirlar) if a)
+    max_bosluk = max(((anlar[i + 1] - anlar[i]).total_seconds() / 3600.0
+                      for i in range(len(anlar) - 1)), default=0.0)
+    if "max_stale_gap_hours" in t and max_bosluk > t["max_stale_gap_hours"]:
+        return {"statu": "INSUFFICIENT_EVIDENCE",
+                "gun": gunler, "rebalans_olayi": len(olaylar),
+                "max_bosluk_saat": round(max_bosluk, 1),
+                "izin_verilen_bosluk_saat": t["max_stale_gap_hours"],
+                "olculemeyen_esikler": olculemeyen,
+                "neden": "kanıt zincirinde eşik üstü boşluk"}
+
+    # --- ileriye dönük değerlendirme: REBALANS BAŞINA bir gözlem ---------
     import ccxt
     ex = ccxt.binance({"enableRateLimit": True})
+    # S2 kalıntısı: evren artık ikinci bir sabit-kodlu listeden değil, kanıt
+    # satırının kendi skorladığı sembollerden türetilir.
+    evren = sorted({s_ for o in satirlar for s_ in (o.get("puanlar") or {})}) \
+        or list(RM_UNIVERSE)
+    evren_serileri = {mk: gunluk_kapanis_cache(ex, mk, 60) for mk in evren}
+
+    def kapanis(seri, ts):
+        uyan = [c for z, c in seri if z <= ts]
+        return uyan[-1] if uyan else None
+
+    def olgun(seri, ts):
+        """Serinin ts'i FİİLEN kapsayıp kapsamadığı.
+
+        K1: `kapanis()` ts geleceğe düşünce sessizce en son fiyatı döndürür;
+        bu, vadesi dolmamış bir tutma penceresi için %0 getiri UYDURUR.
+        Vadesi dolmamış olay değerlendirmeye alınmaz, sayılır.
+        """
+        return bool(seri) and max(z for z, _ in seri) >= ts
+
     secim_degerleri = []
-    btc_serisi = gunluk_kapanis_cache(ex, "BTC/USDT", 60)
-    evren_serileri = {mk: gunluk_kapanis_cache(ex, mk, 60)
-                      for mk in RM_UNIVERSE}
+    kitap_getirileri = []
+    ew_getirileri = []
+    varlik_kar = {}
     eksik_veri = 0
-    for o in satirlar:
-        try:
-            gun0 = datetime.strptime(o["slot_utc"], "%Y-%m-%dT%H").date()
-        except Exception:
-            continue
-        ts0 = int(np.datetime64(gun0, "ms").astype("int64"))
-        ts1 = ts0 + 7 * 86_400_000
-
-        def kapanis(seri, ts):
-            uyan = [c for z, c in seri if z <= ts]
-            return uyan[-1] if uyan else None
-
-        p0s = [kapanis(evren_serileri.get(s_, []), ts0) for s_ in o["long_book"]]
-        p1s = [kapanis(evren_serileri.get(s_, []), ts1) for s_ in o["long_book"]]
-        if any(x is None for x in p0s + p1s):
+    olgunlasmamis = 0
+    esit_agirlik_dusus = 0
+    for o in olaylar:
+        a0 = _slot_an(o)
+        kitap_sembolleri = _kitap(o)
+        if a0 is None or not kitap_sembolleri:
             eksik_veri += 1
             continue
-        kitap = float(np.mean([a / b - 1 for a, b in zip(p1s, p0s)]))
-        b0, b1 = kapanis(btc_serisi, ts0), kapanis(btc_serisi, ts1)
-        if b0 is None or b1 is None:
+        ts0 = int(np.datetime64(a0.date(), "ms").astype("int64"))
+        ts1 = ts0 + int(rebal_gun) * 86_400_000
+        ilgili = set(kitap_sembolleri) | set(evren)
+        if not all(olgun(evren_serileri.get(s_, []), ts1) for s_ in ilgili):
+            olgunlasmamis += 1
             continue
-        ew_p0 = [kapanis(v, ts0) for v in evren_serileri.values()]
-        ew_p1 = [kapanis(v, ts1) for v in evren_serileri.values()]
-        if any(x is None for x in ew_p0 + ew_p1):
+        p0s = [kapanis(evren_serileri.get(s_, []), ts0)
+               for s_ in kitap_sembolleri]
+        p1s = [kapanis(evren_serileri.get(s_, []), ts1)
+               for s_ in kitap_sembolleri]
+        ew_p0 = [kapanis(evren_serileri.get(s_, []), ts0) for s_ in evren]
+        ew_p1 = [kapanis(evren_serileri.get(s_, []), ts1) for s_ in evren]
+        if any(x is None for x in p0s + p1s + ew_p0 + ew_p1):
+            eksik_veri += 1
             continue
-        ew = float(np.mean([a / b - 1 for a, b in zip(ew_p1, ew_p0)]))
-        secim_degerleri.append((kitap - ew) * 100)
+        tekil = [b / a - 1.0 for a, b in zip(p0s, p1s)]
+        # Ağırlık: doğrulanmış koşu (79.ha_kosu) açgözlü tavan doldurma
+        # kullanır (0.35/0.35/0.30), EŞİT AĞIRLIK DEĞİL. Kolektör bunu satıra
+        # yazar; yazmamışsa eşit ağırlığa düşülür ve bu durum sayılır.
+        agir = o.get("agirliklar") or {}
+        if agir and all(s_ in agir for s_ in kitap_sembolleri):
+            w = [float(agir[s_]) for s_ in kitap_sembolleri]
+        else:
+            w = [1.0 / len(tekil)] * len(tekil)
+            esit_agirlik_dusus += 1
+        tw = sum(w) or 1.0
+        kitap = float(sum(wi * ri for wi, ri in zip(w, tekil)) / tw)
+        ew = float(np.mean([b / a - 1.0 for a, b in zip(ew_p0, ew_p1)]))
+        secim_degerleri.append((kitap - ew) * 100.0)
+        kitap_getirileri.append(kitap)
+        ew_getirileri.append(ew)
+        for s_, r_, wi in zip(kitap_sembolleri, tekil, w):
+            varlik_kar[s_] = varlik_kar.get(s_, 0.0) + r_ * wi / tw
+
     ort_secim = float(np.mean(secim_degerleri)) if secim_degerleri else None
-    # seçim frekans konsantrasyonu
-    frek = {}
-    for o in satirlar:
-        for s_ in o["long_book"]:
-            frek[s_] = frek.get(s_, 0) + 1
-    toplam_freq = sum(frek.values()) or 1
-    sirali = sorted(frek.values(), reverse=True)
-    top3_freks = sum(sirali[:3]) / toplam_freq * 100
+    ort_kitap = float(np.mean(kitap_getirileri)) if kitap_getirileri else None
+
+    # forward düşüş: rebalans zincirinin bileşik eğrisi
+    dd_pct = None
+    if kitap_getirileri:
+        eq = np.cumprod([1.0 + r for r in kitap_getirileri])
+        zirve = np.maximum.accumulate(eq)
+        dd_pct = float(np.max((zirve - eq) / zirve) * 100.0)
+
+    # S3b: sözleşme kriteri "top3 varlık KÂR PAYI >= %50" bir kâr payıdır.
+    # Controller bunu SEÇİM FREKANSI olarak uyguluyordu; top-3 seçen bir
+    # strateji için frekans konsantrasyonu yapısal olarak ~%100 çıkar, yani
+    # kapı kriterle ilgisiz bir sebeple FAIL verirdi.
+    pozitif = {s_: v for s_, v in varlik_kar.items() if v > 0}
+    toplam_kar = sum(pozitif.values())
+    top3_kar_payi = (sum(sorted(pozitif.values(), reverse=True)[:3])
+                     / toplam_kar * 100.0) if toplam_kar > 0 else None
+
+    ort_ew = float(np.mean(ew_getirileri)) if ew_getirileri else None
+    zemin = t.get("benchmark_relative_floor")
     kontroller = {
-        "benchmark_relative_selection>0": (ort_secim or 0) > 0,
-        "top3_concentration<=50": top3_freks <= t["max_top3_concentration_pct"],
-        "data_integrity_ok": True,   # zincir denetimi aşağıda eklenir
+        "OOS_net>0": None if ort_kitap is None else ort_kitap > 0,
+        "OOS_net>EW_passive": None if ort_secim is None else ort_secim > 0,
+        "benchmark_relative_floor":
+            None if (ort_kitap is None or ort_ew is None or zemin is None)
+            else ort_kitap >= float(zemin) * ort_ew,
+        "top3_kar_payi<%50":
+            None if top3_kar_payi is None
+            else top3_kar_payi < t["max_top3_concentration_pct"],
+        "forward_DD<=esik":
+            None if dd_pct is None
+            else dd_pct <= t["max_forward_drawdown_pct"],
+        "bayatlik_ok": max_bosluk <= t.get("max_stale_gap_hours", float("inf")),
     }
-    return {"statu": ("PASS" if all(kontroller.values()) else "FAIL"),
-            "gun": gunler, "event": len(slotlar),
-            "ortalama_7g_secim_degeri_pp": ort_secim,
-            "top3_pick_freks_pct": round(top3_freks, 1),
-            "eksik_fiyat_satiri": eksik_veri,
+    basarisiz = [k for k, v in kontroller.items() if v is False]
+    olculemez = [k for k, v in kontroller.items() if v is None]
+
+    if basarisiz:
+        statu = "FAIL"
+    elif olculemez or olculemeyen:
+        statu = "INSUFFICIENT_EVIDENCE"
+    else:
+        statu = "PASS"
+
+    return {"statu": statu,
+            "gun": gunler, "slot": len(slotlar),
+            "rebalans_olayi": len(olaylar),
+            "degerlendirilen_olay": len(kitap_getirileri),
+            "ortalama_rebalans_secim_degeri_pp": ort_secim,
+            "ortalama_rebalans_kitap_getirisi": ort_kitap,
+            "ortalama_rebalans_ew_getirisi": ort_ew,
+            "gecersiz_satir": gecersiz,
+            "esit_agirliga_dusulen_olay": esit_agirlik_dusus,
+            "forward_dd_pct": dd_pct,
+            "top3_kar_payi_pct": (None if top3_kar_payi is None
+                                  else round(top3_kar_payi, 1)),
+            "max_bosluk_saat": round(max_bosluk, 1),
+            "evren_boyutu": len(evren),
+            "eksik_fiyat_olayi": eksik_veri,
+            "olgunlasmamis_olay": olgunlasmamis,
             "kontroller": kontroller,
+            "basarisiz_kontroller": basarisiz,
+            "olculemeyen_kontroller": olculemez,
+            "olculemeyen_esikler": olculemeyen,
             "cost_calibration": "SIM_ASSUMED (%0.15/bacak; gerçek fill yok)"}
 
 
@@ -147,17 +318,9 @@ def main() -> int:
     fp_kayit = json.load(open(fp_yol, encoding="utf-8"))
     uyumsuz = []
     for ad, m in fp_kayit.items():
-        h = hashlib.sha256()
-        kaynaklar = {"ENGINE_A_CARRY": [
-            r"C:\quant\scripts\60_v2_kampanya2.py",
-            r"C:\quant\config\CARRY_FORWARD_GATE.yaml"],
-            "ENGINE_B_PLAIN_MOMENTUM": [
-                r"C:\quant\scripts\83_c7_adjudicate.py",
-                r"C:\quant\config\C7_CONTRACT_PLAIN.yaml",
-                r"C:\quant\config\C7_GATE_PLAIN.yaml"]}[ad]
-        for yol in kaynaklar:
-            h.update(open(yol, "rb").read())
-        if h.hexdigest() != m["sha256_bilesik"]:
+        # Kaynak listesi TEK YERDE (motor_spec); eskiden burada ayrıca sabit
+        # kodluydu ve forward kolektörü kapsamıyordu.
+        if ms.bilesik_sha(ad) != m["sha256_bilesik"]:
             uyumsuz.append(ad)
 
     # ---- CARRY --------------------------------------------------------------
@@ -230,7 +393,9 @@ def main() -> int:
           "| detay:", {k: v for k, v in carry.items()
                        if k in ("gun", "olay", "kapsam")})
     print("MOMENT:", mom.get("statu"), "| gün=", mom.get("gun"),
-          "event=", mom.get("event"))
+          "rebalans=", mom.get("rebalans_olayi"),
+          "slot=", mom.get("slot"),
+          "| ölçülemeyen eşik=", len(mom.get("olculemeyen_esikler") or {}))
     print(f"zincir: " +
           ", ".join(f"{k.split('/')[-1]}:{v['durum']}"
                     for k, v in zincirler.items()))

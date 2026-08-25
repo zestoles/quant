@@ -1,5 +1,5 @@
 {
-  "calistirildi_utc": "2026-08-24T19:05:12Z",
+  "calistirildi_utc": "2026-08-25T22:41:45Z",
   "kural": "K6 — docs/sessiz_hata_kurallari.md",
   "toplam_test": 190,
   "gecen": 190,
@@ -383,7 +383,7 @@
           "gecti": true,
           "beklenen": true,
           "alinan": true,
-          "gerekce": "S4: arşiv güncel olmalı; bulunan son dosya=BTCUSDT-1m-2026-08-23.zip"
+          "gerekce": "S4: arşiv güncel olmalı; bulunan son dosya=BTCUSDT-1m-2026-08-24.zip"
         },
         {
           "modul": "s3_sayfalama",

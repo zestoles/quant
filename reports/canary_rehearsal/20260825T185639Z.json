@@ -1,0 +1,59 @@
+{
+ "utc": "2026-08-25T18:56:39.762618+00:00",
+ "adimlar": {
+  "healthcheck": {
+   "pass": true,
+   "detay": "SYSTEM_OK"
+  },
+  "fingerprint": {
+   "pass": true,
+   "detay": "engine+gate fp"
+  },
+  "gate-state": {
+   "pass": true,
+   "detay": "carry=INSUFFICIENT_EVIDENCE momentum=COLLECTING (prova modu: PASS sartı ileriye bırakıldı)"
+  },
+  "balance-reconcile": {
+   "pass": true,
+   "detay": "uzlasma farki=0.0000 USDT"
+  },
+  "data-freshness": {
+   "pass": true,
+   "detay": "BTC son bar 2.8 gun"
+  },
+  "riskcore": {
+   "pass": true,
+   "detay": "emergency flag yok"
+  },
+  "order-intent": {
+   "pass": true,
+   "detay": "OI-46ecc23dc8dcc4d0"
+  },
+  "execution": {
+   "pass": true,
+   "detay": "}"
+  },
+  "reconciliation": {
+   "pass": true,
+   "detay": "{\"reconciled\": 0, \"reason\": \"CREDENTIALS_UNAVAILABLE\"}"
+  },
+  "accounting": {
+   "pass": true,
+   "detay": "simulation modu dogrulandi"
+  },
+  "alerting": {
+   "pass": true,
+   "detay": "INFO bildirimi loglandi"
+  },
+  "rollback-rehearsal": {
+   "pass": true,
+   "detay": "zincir OK"
+  },
+  "final-audit": {
+   "pass": true,
+   "detay": "PASS"
+  }
+ },
+ "durum": "PASS",
+ "iptal_nedenleri": []
+}

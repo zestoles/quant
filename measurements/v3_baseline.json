@@ -1,0 +1,25 @@
+{
+ "mainnet_locked": true,
+ "engines": [
+  "ENGINE_A_CARRY",
+  "ENGINE_B_PLAIN_MOMENTUM"
+ ],
+ "carry_gate": "INSUFFICIENT_EVIDENCE",
+ "mom_gate": "COLLECTING",
+ "zincir": {
+  "shadow/carry_shadow.jsonl": "OK_LEGACY_VAR",
+  "c2/c2_research_shadow.jsonl": "OK_LEGACY_VAR",
+  "rm/rm_research_shadow.jsonl": "OK_LEGACY_VAR",
+  "c6a/c6a_shadow.jsonl": "OK_LEGACY_VAR",
+  "c7plain/c7plain_shadow.jsonl": "OK_LEGACY_VAR"
+ },
+ "ledger_deney": 32,
+ "tasks": {
+  "CarryShadow": true,
+  "DataRefresh": true,
+  "ResearchShadow": true,
+  "C6Shadow": true,
+  "C7Shadow": true,
+  "CCServer": true
+ }
+}

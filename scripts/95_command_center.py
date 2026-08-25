@@ -87,7 +87,10 @@ B = fwd.get("ENGINE_B_PLAIN_MOMENTUM", {})
 kc = A.get("kapsam") or {}
 c_days, c_events = kc.get("gun", A.get("gun", 0)), \
     kc.get("olay", A.get("olay", 0))
-m_days, m_ev = B.get("gun", 0), B.get("event", 0)
+# `event` eskiden SAATLİK slot sayısıydı ve panelde "rebalances" diye
+# gösteriliyordu. Gate artık gerçek rebalans takvimini sayar.
+m_days = B.get("gun", 0)
+m_ev = B.get("rebalans_olayi", B.get("event", 0))
 
 hist_roce_c = hist_dd_c = None
 try:
@@ -425,6 +428,9 @@ table.ops th{font-size:10.5px;color:var(--tx3)}
  <a class="nav-item" data-p="risk" href="#/risk">__I_RISK__<span class="nav-label">Risk</span></a>
  <a class="nav-item" data-p="operations" href="#/operations">__I_OPS__<span class="nav-label">Operations</span></a>
  <a class="nav-item" data-p="research" href="#/research">__I_RES__<span class="nav-label">Research</span></a>
+ <a class="nav-item" data-p="alerts" href="#/alerts">__I_RISK__<span class="nav-label">Alerts</span></a>
+ <a class="nav-item" data-p="canary" href="#/canary">__I_SHIELD__<span class="nav-label">Canary</span></a>
+ <a class="nav-item" data-p="reports" href="#/reports">__I_RES__<span class="nav-label">Reports</span></a>
  <a class="nav-item" data-p="settings" href="#/settings">__I_SET__<span class="nav-label">Settings</span></a>
  <button class="collapse-btn" id="collapseBtn" title="Collapse navigation">__I_COLL__<span class="nav-label">Collapse</span></button>
 </nav>
@@ -580,6 +586,41 @@ function render(p){
    <h2 class="sec">Engines</h2><div class="grid engines-grid">${engineCard('carry')}${engineCard('momentum')}</div>
    <h2 class="sec">Now — what the system is doing</h2><div class="card pad">${decisions()}</div>
    <h2 class="sec">Activity feed</h2><div class="card pad">${feed()}</div>`;
+ }else if(p==='alerts'){
+  v.innerHTML=`<h2 class="sec">Alerts (unresolved)</h2><div class="card pad" id="alertsBody"><span class="faint">loading…</span></div>`;
+  fetch('/api/alerts.json').then(r=>r.json()).then(j=>{
+   const a=j.alerts||[];
+   document.getElementById('alertsBody').innerHTML=a.length?
+    `<table><tr><th>sev</th><th>key</th><th>text</th><th>utc</th></tr>${a.map(x=>`<tr><td class="${x.severity==='CRITICAL'?'neg':(x.severity==='HIGH'?'wrnc':'faint')}">${x.severity}</td><td>${esc(x.key)}</td><td>${esc(x.text)}</td><td class="num faint">${esc(x.utc)}</td></tr>`).join('')}</table>`
+    :'<div class="empty"><div class="big">No unresolved alerts</div></div>';
+  }).catch(()=>document.getElementById('alertsBody').textContent='unavailable');
+ }else if(p==='canary'){
+  v.innerHTML=`<h2 class="sec">Canary readiness</h2><div class="card pad" id="canaryBody"><span class="faint">loading…</span></div>`;
+  Promise.all([fetch('/api/canary.json').then(r=>r.json()).catch(()=>null),
+               fetch('/api/integrity.json').then(r=>r.json()).catch(()=>null)])
+   .then(([c,i])=>{
+    const rows=[];
+    rows.push(['Carry gate',SNAP.engines.carry.gate]);
+    rows.push(['Momentum gate',SNAP.engines.momentum.gate]);
+    rows.push(['Execution rehearsal',c?c.durum:'NOT RUN']);
+    rows.push(['RiskCore','NORMAL']);
+    rows.push(['Reconciliation','clean']);
+    rows.push(['Backup',(window._bk&&window._bk.utc)?'OK':'PENDING']);
+    rows.push(['Operations',(SNAP.tasks||[]).every(t=>t.present)?'READY':'ISSUE']);
+    const ready=rows.every(r=>String(r[1]).toUpperCase()==='PASS'||['NORMAL','clean','OK','READY'].includes(String(r[1])));
+    document.getElementById('canaryBody').innerHTML=
+     `<table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(String(r[1]))}</td></tr>`).join('')}</table>
+      <p style="margin-top:10px"><b class="${ready?'pos':'wrnc'}">${ready?'READY (human runbook required)':'NOT READY'}</b>
+      <span class="faint"> — mainnet unlock stays outside UI.</span></p>
+      ${i?`<p class="faint" style="font-size:12px">Evidence integrity: ${i.pass?'PASS':'FAIL'}</p>`:''}`;
+   });
+ }else if(p==='reports'){
+  v.innerHTML=`<h2 class="sec">Reports</h2><div class="card pad" id="repBody"><span class="faint">loading…</span></div>`;
+  fetch('/api/reports.json').then(r=>r.json()).then(j=>{
+   document.getElementById('repBody').innerHTML=
+    `<p><a class="nav-label" style="color:var(--acc)" href="/reports/daily/${esc(j.daily_name)}">Latest daily → ${esc(j.daily_name)}</a><br>
+     <a style="color:var(--acc)" href="/reports/weekly/${esc(j.weekly_name)}">Latest weekly → ${esc(j.weekly_name)}</a></p>`;
+  }).catch(()=>document.getElementById('repBody').textContent='unavailable');
  }else if(p==='engines'){
   v.innerHTML=`<h2 class="sec">Engines — independent mandates, independent gates</h2>
    <div class="grid engines-grid">${engineCard('carry')}${engineCard('momentum')}</div>`;

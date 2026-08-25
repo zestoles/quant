@@ -1,0 +1,23 @@
+{
+ "alerts": [
+  {
+   "severity": "INFO",
+   "key": "system_ok_restored",
+   "text": "SYSTEM_OK restored",
+   "utc": "2026-08-25T21:17:13.842849+00:00"
+  },
+  {
+   "severity": "INFO",
+   "key": "gate_state:carry:INSUFFICIENT_EVIDENCE",
+   "text": "carry gate = INSUFFICIENT_EVIDENCE",
+   "utc": "2026-08-25T21:17:13.842859+00:00"
+  },
+  {
+   "severity": "INFO",
+   "key": "gate_state:momentum:COLLECTING",
+   "text": "momentum gate = COLLECTING",
+   "utc": "2026-08-25T21:17:13.842862+00:00"
+  }
+ ],
+ "guncelleme_utc": "2026-08-25T21:17:13.842865+00:00"
+}

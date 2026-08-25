@@ -1,0 +1,183 @@
+{
+ "not": "Operasyonel hazırlık kanıtı; parametre değişikliği YAPILMADI. RiskCore overlay ayrı sütundur.",
+ "senaryolar": {
+  "baz": {
+   "momentum": {
+    "cagr_pct": 85.1100125800623,
+    "maxdd_pct": 91.76479459495677,
+    "toplam_pct": 5623.471961569633
+   },
+   "carry": {
+    "cagr_pct": -30.61912424764044,
+    "maxdd_pct": 98.90336294477589,
+    "toplam_pct": -90.9795698628593
+   }
+  },
+  "btc_-10_gun": {
+   "momentum": {
+    "cagr_pct": 82.25057475814349,
+    "maxdd_pct": 91.76479459495677,
+    "toplam_pct": 5066.145079450498
+   },
+   "carry": {
+    "cagr_pct": -31.75830337013057,
+    "maxdd_pct": 98.90336294477589,
+    "toplam_pct": -91.91069165027727
+   }
+  },
+  "btc_-20_gun": {
+   "momentum": {
+    "cagr_pct": 79.1163975331157,
+    "maxdd_pct": 91.76479459495677,
+    "toplam_pct": 4508.818197331363
+   },
+   "carry": {
+    "cagr_pct": -33.01467915646988,
+    "maxdd_pct": 98.90336294477589,
+    "toplam_pct": -92.84181343769525
+   }
+  },
+  "altcoin_-30_son_hafta": {
+   "momentum": {
+    "cagr_pct": 77.1107241842727,
+    "maxdd_pct": 91.76479459495677,
+    "toplam_pct": 4179.629300518826
+   },
+   "carry": {
+    "cagr_pct": -33.84482984660495,
+    "maxdd_pct": 98.90336294477589,
+    "toplam_pct": -93.40579777402165
+   }
+  },
+  "momentum_reversal_son10": {
+   "momentum": {
+    "cagr_pct": 67.41854243435554,
+    "maxdd_pct": 91.76479459495677,
+    "toplam_pct": 2855.0327248439976
+   },
+   "carry": {
+    "cagr_pct": -31.618522898304025,
+    "maxdd_pct": 98.90336294477589,
+    "toplam_pct": -91.80102586501415
+   }
+  },
+  "funding_reversal_carry": {
+   "momentum": {
+    "cagr_pct": 85.1100125800623,
+    "maxdd_pct": 91.76479459495677,
+    "toplam_pct": 5623.471961569633
+   },
+   "carry": {
+    "cagr_pct": -40.233358800154384,
+    "maxdd_pct": 99.61229134718901,
+    "toplam_pct": -96.62000934803547
+   }
+  },
+  "uzun_negatif_carry": {
+   "momentum": {
+    "cagr_pct": 54.22189824360626,
+    "maxdd_pct": 93.7839822355745,
+    "toplam_pct": 1620.6329171696311
+   },
+   "carry": {
+    "cagr_pct": -42.219478198030004,
+    "maxdd_pct": 99.54040672442491,
+    "toplam_pct": -97.2953628682631
+   }
+  },
+  "internet_outage_3g": {
+   "momentum": {
+    "cagr_pct": 79.12988994171855,
+    "maxdd_pct": 91.76479459495677,
+    "toplam_pct": 4511.103349588465
+   },
+   "carry": {
+    "cagr_pct": -29.60465062466644,
+    "maxdd_pct": 98.90336294477589,
+    "toplam_pct": -90.07537724673288
+   }
+  },
+  "stale_data_7g": {
+   "momentum": {
+    "cagr_pct": 76.19662056552028,
+    "maxdd_pct": 91.76479459495677,
+    "toplam_pct": 4036.348990632583
+   },
+   "carry": {
+    "cagr_pct": -30.357667509711717,
+    "maxdd_pct": 98.90336294477589,
+    "toplam_pct": -90.75350321194655
+   }
+  },
+  "withdrawal_20pct": {
+   "momentum": {
+    "cagr_pct": 81.14451383963237,
+    "maxdd_pct": 84.26426693899522,
+    "toplam_pct": 4868.433531268215
+   },
+   "carry": {
+    "cagr_pct": -19.703966401441487,
+    "maxdd_pct": 96.95605037026083,
+    "toplam_pct": -76.40560762674448
+   }
+  },
+  "deposit_yeni_100": {
+   "momentum": {
+    "cagr_pct": 85.06258334033714,
+    "maxdd_pct": 91.76479459495677,
+    "toplam_pct": 5623.471961569633
+   },
+   "carry": {
+    "cagr_pct": -30.608568805520154,
+    "maxdd_pct": 98.90336294477589,
+    "toplam_pct": -90.9795698628593
+   }
+  }
+ },
+ "riskcore_kill_ozet": {
+  "baz": {
+   "momentum_kill_dd": 66.70138721419018,
+   "momentum_kill_toplam": -51.13032503870707
+  },
+  "btc_-10_gun": {
+   "momentum_kill_dd": 66.70138721419018,
+   "momentum_kill_toplam": -51.13032503870707
+  },
+  "btc_-20_gun": {
+   "momentum_kill_dd": 66.70138721419018,
+   "momentum_kill_toplam": -51.13032503870707
+  },
+  "altcoin_-30_son_hafta": {
+   "momentum_kill_dd": 66.70138721419018,
+   "momentum_kill_toplam": -51.13032503870707
+  },
+  "momentum_reversal_son10": {
+   "momentum_kill_dd": 66.70138721419018,
+   "momentum_kill_toplam": -51.13032503870707
+  },
+  "funding_reversal_carry": {
+   "momentum_kill_dd": 66.70138721419018,
+   "momentum_kill_toplam": -51.13032503870707
+  },
+  "uzun_negatif_carry": {
+   "momentum_kill_dd": 66.70138721419018,
+   "momentum_kill_toplam": -51.13032503870707
+  },
+  "internet_outage_3g": {
+   "momentum_kill_dd": 66.70138721419018,
+   "momentum_kill_toplam": -51.13032503870707
+  },
+  "stale_data_7g": {
+   "momentum_kill_dd": 66.70138721419018,
+   "momentum_kill_toplam": -51.13032503870707
+  },
+  "withdrawal_20pct": {
+   "momentum_kill_dd": 66.70138721419018,
+   "momentum_kill_toplam": -51.13032503870707
+  },
+  "deposit_yeni_100": {
+   "momentum_kill_dd": 66.70138721419018,
+   "momentum_kill_toplam": -51.13032503870707
+  }
+ }
+}

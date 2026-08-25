@@ -1,9 +1,9 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-24T19:04:54Z",
+  "uretildi_utc": "2026-08-25T17:58:58Z",
   "script": "00_temel_dogrula",
   "aciklama": "Adım 1 temel doğrulama sonuçları",
-  "komut_satiri": "C:\\quant\\scripts\\00_temel_dogrula.py C:\\quant\\config\\config.yaml",
+  "komut_satiri": "C:\\quant\\scripts\\00_temel_dogrula.py",
   "parametreler": {
     "tam_config": {
       "proje": {
@@ -685,7 +685,7 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "f10d0cf9f2473edfdd87ce18b6b9142680f77a87",
+    "commit": "46ea62929d87c9b04f1b1d60b75f64bfa8f2f5e1",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
@@ -700,6 +700,182 @@
       {
         "durum": " M",
         "yol": "measurements/00_temel_dogrula_sonuc.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/00_temel_dogrula_sonuc.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/08_modul_oz_testleri.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/08_modul_oz_testleri.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/09_indirme_ozeti.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/09_indirme_ozeti.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/11_parquet_donusum_ozeti.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/11_parquet_donusum_ozeti.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/12_capraz_dogrulama.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/12_capraz_dogrulama.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/17_nautilus_katalog_yukle.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/17_nautilus_katalog_yukle.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/20_strateji_sozlesme_testi.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/20_strateji_sozlesme_testi.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/c5_pit_universe.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/carry_gate_status.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/faz5/olaylar.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/faz5/portfoy/altut_btcusdt_1d.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/faz5/portfoy/altut_ethusdt_1d.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/faz5/portfoy/donchian_20_10_btcusdt_1d.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/faz5/portfoy/makesisim_10_50_btcusdt_1d.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/faz5/portfoy/makesisim_10_50_ethusdt_1d.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/faz6/durum.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/faz6/olaylar.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/funding_backfill_son.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/ops_health.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/research_shadow/c2/c2_research_shadow.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/research_shadow/c6a/c6a_shadow.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/research_shadow/c6a/state.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/research_shadow/c7plain/c7plain_shadow.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/research_shadow/c7plain/state.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/research_shadow/rm/rm_research_shadow.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/research_shadow/state.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/shadow/carry_shadow.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/shadow/cc_server_heartbeat.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/shadow/heartbeat.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/shadow/panel_snapshot.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/shadow/state.json"
+      },
+      {
+        "durum": " M",
+        "yol": "reports/faz5_panel.html"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/faz6/kalp_atisi.json"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/v2_baseline_00_temel_dogrula.log"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/v2_baseline_08_modul_oz_testleri.log"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/v2_baseline_12_capraz.log"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/v2_baseline_20_strateji_sozlesme_testi.log"
+      },
+      {
+        "durum": "??",
+        "yol": "measurements/v2_baseline_43_faz6_oz_testleri.log"
       }
     ]
   },
@@ -720,7 +896,7 @@
   },
   "cikti": {
     "yol": "00_temel_dogrula_sonuc.json",
-    "sha256": "586e6c2c1de386ffefdf8062b6b45a0f2fa43da4f76710e52e356eaa6ea505c4",
+    "sha256": "6dde75c24509c88e19232eb83ba6e3a128c7270e372c524563206d2f9e8b9241",
     "boyut_bayt": 1592
   }
 }

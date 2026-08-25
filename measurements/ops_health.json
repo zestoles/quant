@@ -1,5 +1,5 @@
 {
- "utc": "2026-08-25T11:53:16.938795+00:00",
+ "utc": "2026-08-25T21:17:02.094708+00:00",
  "backfill": {
   "kod": 0,
   "son": [
@@ -13,14 +13,48 @@
   ],
   "sonuc": "INSUFFICIENT_EVIDENCE"
  },
- "watchdog": "saglikli (0.8h)",
- "shadow_kayit": 16,
+ "watchdog": "saglikli (0.2h)",
+ "shadow_kayit": 20,
  "gate_controller": {
   "kod": 0,
   "son": [
    "zincir: carry_shadow.jsonl:OK_LEGACY_VAR, c2_research_shadow.jsonl:OK_LEGACY_VAR, rm_research_shadow.jsonl:OK_LEGACY_VAR, c6a_shadow.jsonl:OK_LEGACY_VAR, c7plain_shadow.jsonl:OK_LEGACY_VAR"
   ]
  },
+ "watchdog_evaluate": {
+  "kod": 0,
+  "son": [
+   "alerts: yeni=0 acik=3"
+  ]
+ },
+ "watchdog_101_reports": {
+  "kod": 0,
+  "son": [
+   "weekly: C:\\quant\\reports\\weekly\\2026-W35.md"
+  ]
+ },
+ "watchdog_102_capital": {
+  "kod": 0,
+  "son": [
+   "MIN_PRACTICAL: 75"
+  ]
+ },
+ "watchdog_105_rotate": {
+  "kod": 0,
+  "son": [
+   "ROTATION OK: quant_backup_20260825T211714Z.zip (51 dosya) · silinen=0 · spotcheck OK"
+  ]
+ },
+ "watchdog_106_audit": {
+  "kod": 0,
+  "son": [
+   "FORWARD EVIDENCE INTEGRITY: PASS"
+  ]
+ },
+ "alerts_open": 0,
+ "integrity_pass": true,
+ "backup_utc": "2026-08-25T21:17:14.271115+00:00",
+ "cc_server_alive": true,
  "gorevler": {
   "QuantV2-CarryShadow": {
    "var": true
@@ -36,13 +70,17 @@
   },
   "QuantV2-C7Shadow": {
    "var": true
+  },
+  "QuantV2-CCServer": {
+   "var": true
   }
  },
+ "cc_selfheal": "restart denendi (deneme 3/3)",
  "heartbeat_yas_saat": {
-  "carry": 0.8,
-  "research_shadow": 0.5,
-  "c6a": 0.2,
-  "c7plain": 0.8
+  "carry": 0.2,
+  "research_shadow": 2.9,
+  "c6a": 0.6,
+  "c7plain": 0.4
  },
  "dashboard": {
   "kod": 0,
@@ -53,7 +91,7 @@
  "command_center": {
   "kod": 0,
   "son": [
-   "COMMAND CENTER -> docs/command_center.html (46 KB)"
+   "research.json -> docs/"
   ]
  }
 }

@@ -9,11 +9,13 @@ Kullanım:
 
 from __future__ import annotations
 
-import hashlib
 import json
+import hashlib
 import os
 import subprocess
 import sys
+
+from quant.v2 import motor_spec as ms
 from datetime import datetime, timezone
 
 KOK = r"C:\quant"
@@ -55,20 +57,13 @@ def main() -> int:
                 r"C:\quant\config\C7_GATE_PLAIN.yaml",
                 r"C:\quant\config\CAPITAL_POLICY.json"):
         kontrol(os.path.exists(yol), "config", yol)
-    eng = json.load(open(r"C:\quant\measurements"
-                         "\\engine_fingerprints.json", encoding="utf-8"))
-    kaynaklar = {
-        "ENGINE_A_CARRY": [r"C:\quant\scripts\60_v2_kampanya2.py",
-                           r"C:\quant\config\CARRY_FORWARD_GATE.yaml"],
-        "ENGINE_B_PLAIN_MOMENTUM": [
-            r"C:\quant\scripts\83_c7_adjudicate.py",
-            r"C:\quant\config\C7_CONTRACT_PLAIN.yaml",
-            r"C:\quant\config\C7_GATE_PLAIN.yaml"]}
-    for ad, ks in kaynaklar.items():
-        h = hashlib.sha256()
-        for y in ks:
-            h.update(open(y, "rb").read())
-        kontrol(h.hexdigest() == eng[ad]["sha256_bilesik"],
+    eng = json.load(open(os.path.join(KOK, "measurements"
+                         "\\engine_fingerprints.json"), encoding="utf-8"))
+    # Kaynak listesi TEK YERDE: src/quant/v2/motor_spec.py
+    # (bu DÖRDÜNCÜ kopyaydı; 86/87/106 ile bağımsız sürükleniyordu ve
+    #  forward kolektörü kapsamıyordu)
+    for ad in ms.MOTORLAR:
+        kontrol(ms.bilesik_sha(ad) == eng[ad]["sha256_bilesik"],
                 "engine-spec", ad)
 
     # 3) mainnet kilidi
@@ -110,7 +105,7 @@ def main() -> int:
                                      "forward_evidence_status.json"),
                         encoding="utf-8")) \
         if os.path.exists(os.path.join(KOK, "measurements",
-                                       "forward_evidence_status.json")) \
+                                         "forward_evidence_status.json")) \
         else {}
     kontrol(bool(st), "forward-gates", "status dosyası yok")
     for ad, z in st.get("zincir_butunlugu", {}).items():
@@ -145,7 +140,7 @@ def main() -> int:
         kontrol(r.status == 200, "cc-server", "health endpoint")
         body = urllib.request.urlopen(
             "http://127.0.0.1:8086/", timeout=4).read().decode("utf-8",
-                                                               "ignore")
+                                                                 "ignore")
         kontrol("QUANT V2" in body, "cc-page", "ana sayfa marker")
         snap = json.loads(urllib.request.urlopen(
             "http://127.0.0.1:8086/api/snapshot.json",
@@ -156,6 +151,47 @@ def main() -> int:
     except Exception as e:
         kontrol(False, "cc-server",
                 f"Command Center HTTP service unavailable ({e})")
+
+    # 11) Forward evidence integrity
+    eff = json.load(open(os.path.join(KOK, "measurements",
+                                       "evidence_integrity.json"),
+                          encoding="utf-8")) \
+        if os.path.exists(os.path.join(KOK, "measurements",
+                                       "evidence_integrity.json")) \
+        else {}
+    kontrol(eff.get("pass") is True, "evidence-integrity",
+            "forward evidence integrity check")
+
+    # 12) Alerts unresolved file exists
+    kontrol(os.path.exists(os.path.join(KOK, "measurements",
+                              "alerts", "unresolved.json")),
+             "alerts-file", "unresolved alerts file")
+
+    # 13) Mirror ledger exists
+    mirror = os.path.exists(os.path.join(KOK, "measurements",
+                          "mirror_ledger.jsonl"))
+    kontrol(mirror, "mirror-ledger", "mirror ledger present")
+
+    # 14) Backup rotation freshness (<30h)
+    bak = json.load(open(os.path.join(KOK, "measurements",
+                                       "backup_rotation.json"),
+                          encoding="utf-8")) \
+        if os.path.exists(os.path.join(KOK, "measurements",
+                                         "backup_rotation.json")) else {}
+    bak_utc = bak.get("utc")
+    if bak_utc:
+        from datetime import timedelta
+        dt = datetime.fromisoformat(bak_utc)
+        fresh = datetime.now(timezone.utc) - dt < timedelta(hours=30)
+        kontrol(fresh, "backup-freshness", f"backup utc age={(datetime.now(timezone.utc)-dt).total_seconds()/3600:.1f}h")
+    else:
+        kontrol(False, "backup-freshness", "no backup rotation record")
+
+    # 15) Mainnet lock quick check (config + env)
+    cfg2 = open(os.path.join(KOK, "config", "config.yaml"),
+               encoding="utf-8").read()
+    kontrol("testnet: true" in cfg2, "mainnet-lock-quick",
+            "config testnet enabled")
 
     # SONUÇ
     if SEBEP:

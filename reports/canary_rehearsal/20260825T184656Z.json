@@ -1,0 +1,25 @@
+{
+ "utc": "2026-08-25T18:46:56.779290+00:00",
+ "adimlar": {
+  "healthcheck": {
+   "pass": false,
+   "detay": "ACTION_REQUIRED"
+  },
+  "fingerprint": "SKIPPED (onceki adim basarisiz)",
+  "gate-state": "SKIPPED (onceki adim basarisiz)",
+  "balance-reconcile": "SKIPPED (onceki adim basarisiz)",
+  "data-freshness": "SKIPPED (onceki adim basarisiz)",
+  "riskcore": "SKIPPED (onceki adim basarisiz)",
+  "order-intent": "SKIPPED (onceki adim basarisiz)",
+  "execution": "SKIPPED (onceki adim basarisiz)",
+  "reconciliation": "SKIPPED (onceki adim basarisiz)",
+  "accounting": "SKIPPED (onceki adim basarisiz)",
+  "alerting": "SKIPPED (onceki adim basarisiz)",
+  "rollback-rehearsal": "SKIPPED (onceki adim basarisiz)",
+  "final-audit": "SKIPPED (onceki adim basarisiz)"
+ },
+ "durum": "ABORTED",
+ "iptal_nedenleri": [
+  "healthcheck: ACTION_REQUIRED"
+ ]
+}

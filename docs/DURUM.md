@@ -1,3 +1,13 @@
+> ## ⚠️ BU DOSYA TARİHSEL KAYITTIR (2026-08-20)
+>
+> Aşağıdaki "PROJE DURDURULDU / REPO KİLİDİ" kararı **aşılmıştır**: 24–26
+> Ağustos 2026'da Campaign 4–8 koştu, iki motor donduruldu ve forward kanıt
+> toplama başladı. Bu dosya Faz 0–3 için hâlâ iyi bir haritadır.
+>
+> **Güncel ve bağlayıcı durum:** [`GECERLI_DURUM.md`](GECERLI_DURUM.md)
+
+---
+
 # DURUM — devir dokümanı
 
 ## 🔒 PROJE DURDURULDU — 2026-08-20

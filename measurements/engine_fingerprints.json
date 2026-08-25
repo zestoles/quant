@@ -1,21 +1,23 @@
 {
   "ENGINE_A_CARRY": {
-    "sha256_bilesik": "32b711db329f20b1db93c54a792b5e99207d4da000d3c024d2c693e4c0752b6f",
+    "sha256_bilesik": "72497f17ef74b329222ae4fe9869a54e9818d4322d37c2a701bdacaf4e45b6ce",
     "ozet": "C3/C4 frozen: trailing30 mean funding>0 -> long spot + short perp; maliyet %0.15/bacak; seg-capital C=1.40",
     "shadow_gorev": "QuantV2-CarryShadow (saatlik :07)",
     "kaynaklar": [
       "60_v2_kampanya2.py",
-      "CARRY_FORWARD_GATE.yaml"
+      "CARRY_FORWARD_GATE.yaml",
+      "66_carry_shadow_collector.py"
     ]
   },
   "ENGINE_B_PLAIN_MOMENTUM": {
-    "sha256_bilesik": "f89d8e4542dd485d107612b4d57a221052368f17876966acecdbd2bed53d7016",
+    "sha256_bilesik": "7bb07e28b4bfe4430bb0a1983fd295835f9016faf11a3788e96ed5d78568d5a1",
     "ozet": "C7 frozen: L21 plain top3 cap35 rebal7 PIT long-only spot; maliyet %0.15/tur",
     "shadow_gorev": "QuantV2-C7Shadow (saatlik :53)",
     "kaynaklar": [
       "83_c7_adjudicate.py",
       "C7_CONTRACT_PLAIN.yaml",
-      "C7_GATE_PLAIN.yaml"
+      "C7_GATE_PLAIN.yaml",
+      "108_momentum_forward_kolektor.py"
     ]
   }
 }

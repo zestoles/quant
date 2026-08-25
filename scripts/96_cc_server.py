@@ -67,6 +67,33 @@ class H(BaseHTTPRequestHandler):
                               json.dumps({"ok": True, "service":
                                           "cc_server"}).encode(),
                               "application/json")
+        if yol == "/api/alerts.json":
+            p = os.path.join(MSR, "alerts", "unresolved.json")
+            return self._send(200, open(p, "rb").read()
+                              if os.path.exists(p) else b'{"alerts":[]}',
+                              "application/json")
+        if yol == "/api/integrity.json":
+            p = os.path.join(MSR, "evidence_integrity.json")
+            return self._send(200, open(p, "rb").read()
+                              if os.path.exists(p) else b'{"pass":null}',
+                              "application/json")
+        if yol == "/api/canary.json":
+            rk = os.path.join(KOK, "reports", "canary_rehearsal")
+            if os.path.isdir(rk):
+                son = max((os.path.join(rk, f) for f in os.listdir(rk)
+                           if f.endswith(".json")),
+                          key=os.path.getmtime, default=None)
+                if son:
+                    return self._send(200, open(son, "rb").read(),
+                                      "application/json")
+            return self._send(503, b'{"durum":"NOT RUN"}',
+                              "application/json")
+        if yol == "/api/reports.json":
+            p = os.path.join(DOCS, "reports_index.json")
+            if os.path.exists(p):
+                return self._send(200, open(p, "rb").read(),
+                                  "application/json")
+            return self._send(503, b"{}", "application/json")
         # statik: research.json vb. docs içinden güvenli okuma
         guvenli = os.path.realpath(os.path.join(DOCS, yol.lstrip("/")))
         if guvenli.startswith(os.path.realpath(DOCS)) and \

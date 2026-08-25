@@ -1,0 +1,162 @@
+# GEÇERLİ DURUM — tek bağlayıcı sayfa
+
+**Son güncelleme:** 2026-08-25 · **Bakım:** Claude (devraldı) ·
+**MAINNET: KİLİTLİ** (`config/config.yaml: testnet: true`)
+
+> Bu dosya, projenin **şu anda geçerli** durumunu anlatır. Diğer doküman
+> katmanları tarihsel kayıttır ve çelişirlerse **bu sayfa geçerlidir**.
+
+---
+
+## 1. Doküman katmanları neden çelişiyor
+
+Devir sırasında üç ayrı katman birbiriyle çelişir bulundu:
+
+| Dosya | Ne diyor | Gerçek |
+|---|---|---|
+| `README.md` | "Bu depoda trading mantığı **yoktur ve olmayacaktır**" | Yanlış — `src/quant/strateji/`, `faz5/`, `faz6/`, emir adaptörü var |
+| `docs/DURUM.md` | "🔒 PROJE DURDURULDU (2026-08-20), repo kilidi" | Aşıldı — 24–26 Ağustos'ta Campaign 4–8 koştu |
+| `docs/QUANT_V2_FINAL_HANDOFF_REPORT.md` | V2 üretim dondurma | En güncel katman, ama forward katmanında hatalar vardı (bkz. §3) |
+
+**Karar:** `README.md` ve `DURUM.md` Faz 0–3 dönemi için **tarihsel kayıt**
+sayılır; silinmezler. Güncel bağlayıcı durum bu sayfadır.
+
+Hâlâ bağlayıcı olan kural dosyaları:
+
+* `docs/sessiz_hata_kurallari.md` — **K1–K9** ve yaşanmış sessiz hatalar (S1–S21)
+* `docs/tasarim_kisitlari.md` — **TK-1..TK-5**
+* `config/*CONTRACT*.yaml`, `config/*GATE*.yaml` — **donmuş**, sonuç görüldükten
+  sonra gevşetilmez
+
+---
+
+## 2. Şu an ne çalışıyor
+
+Altı Windows zamanlanmış görevi, hepsi **SHADOW** (gerçek emir yok):
+
+| Görev | Ne yapar | Sıklık |
+|---|---|---|
+| `QuantV2-CarryShadow` | carry motoru forward kanıt | saatlik :07 |
+| `QuantV2-C6Shadow` | rezidüel momentum (araştırma) → `108 ... c6resid` | saatlik :43 |
+| `QuantV2-C7Shadow` | plain momentum (üretim motoru) → `108 ...` | saatlik :53 |
+| `QuantV2-ResearchShadow` | c2/rm araştırma kolektörleri | saatlik :23 |
+| `QuantV2-DataRefresh` | veri tazeleme + watchdog zinciri | günlük 00:17 |
+| `QuantV2-CCServer` | panel (127.0.0.1:8086) | sürekli |
+
+**Gerçek para izni: HAYIR.** Gate PASS verse bile insan kilidi gerekir
+(`docs/MAINNET_CANARY_RUNBOOK.md`).
+
+### Görev ayarları (2026-08-25'te sağlamlaştırıldı)
+
+Altısı da artık: `StartWhenAvailable=True` (kaçan koşuyu yakala),
+`RestartCount=3` / 5 dk, batarya kısıtı kaldırıldı, `ExecutionTimeLimit=30dk`
+(eski PT72H bir sonraki 71 koşuyu bloklardı).
+
+Gerekçe **TK-1**: bu makine medyan 4,32 saatte bir uyarısız ölüyor ve eski
+ayarlarla kaçan her saatlik koşu telafi edilmeden kayboluyordu. 30 günlük
+forward penceresi o ayarlarla doldurulamazdı.
+
+Yeniden uygulamak için (idempotent):
+
+```bash
+powershell -File C:\quant\scripts\107_gorev_saglamlastir.ps1
+```
+
+---
+
+## 3. Forward kanıt: sayaç 2026-08-25'te SIFIRLANDI
+
+İki momentum zinciri **geçersiz** bulundu ve arşivlendi:
+
+* `measurements/archive/c7plain_pre_s2_fix_20260825/`
+* `measurements/archive/c6a_pre_s2_fix_20260825/`
+
+Sebep — kolektörler donmuş spec'ten sapıyordu:
+
+| Kod | Sapma |
+|---|---|
+| **S2** | Sözleşme point-in-time evren şart koşuyor; hakemlik **45 üyeli PIT havuzunda** yapıldı. Kolektör **12 sembolü sabit kodluyordu** — 45'lik listenin alfabetik başı, CHZ'de kesik. "45 içinden top-3" ≠ "12 içinden top-3". |
+| **S6** | Son günlük mum **bugünün tamamlanmamış günüydü**; backtest yalnızca kapanmış günleri kullanır. Skor gün içinde sürükleniyordu. |
+| **S7** | Fetch hatası yutuluyordu; daralmış evrenle yazılan satır zincirde tam evrenle yazılandan ayırt edilemiyordu (K1 ihlali). |
+
+Somut fark: doğru evrende seçim **ZEC / AAVE / THETA**, eski evrende
+**AAVE / ETH / BCH** idi. ZEC ve THETA eski evrende **yoktu bile**.
+
+Yerine `scripts/108_momentum_forward_kolektor.py` — iki motora tek kod yolu.
+Parametreleri sabit kodlamaz; donmuş sözleşmeden ve doğrulanmış hakem
+kodundan (`79.TOP_N`, `79.CAP_W`) okur ve çapraz doğrular.
+
+**30 günlük sayaç GENESIS'ten yeniden başladı.**
+
+---
+
+## 4. Donmuş eşiklerin üçü hâlâ ÖLÇÜLEMİYOR
+
+`C7_GATE_PLAIN.yaml` sekiz eşik tanımlıyor. Gate eskiden bunların beşini
+sessizce atlayıp yine de PASS verebiliyordu. Artık **fail-closed**: ölçülemeyen
+eşik varken statü PASS olamaz.
+
+| Eşik | Durum |
+|---|---|
+| `min_calendar_days` | ✅ ölçülüyor |
+| `min_rebalance_events` | ✅ ölçülüyor (artık gerçek rebalans, saatlik slot değil) |
+| `max_stale_gap_hours` | ✅ ölçülüyor (eskiden hiç bakılmıyordu) |
+| `max_forward_drawdown_pct` | ✅ ölçülüyor |
+| `max_top3_concentration_pct` | ✅ ölçülüyor (kâr payı olarak — sözleşmenin dediği) |
+| `benchmark_relative_floor` | ✅ ölçülüyor (`C6_GATE_HA.yaml`'daki açık tanımla) |
+| `cost_calibration_max_mult_of_base` | ❌ **gerçek fill yok** |
+| `max_model_vs_forward_deviation_pp` | ❌ model ileri-getiri serisi üretilmiyor |
+| `recon_tol_per_event_frac` | ❌ mutabakat için gerçek emir kaydı yok |
+
+**Sonuç:** sistem bugünkü haliyle **PASS veremez** — yalnızca `FAIL` ya da
+`INSUFFICIENT_EVIDENCE`. Bu bir arıza değil, dürüst muhasebedir: shadow modu
+bu üç eşiğin gerektirdiği kanıtı üretemez.
+
+Bunu açmanın tek meşru yolu `99_testnet_mirror.py`'ye gerçek testnet kimlik
+bilgisi vermek (`BINANCE_TESTNET_KEY` / `_SECRET`) ve ona zamanlanmış görev
+kurmaktır. Şu an DRY_RUN, ledger boş, görevi yok. **İnsan kararı gerekir.**
+
+---
+
+## 5. Bilinen açık riskler
+
+* **Likidite/spread** — S2 düzeltmesi seçimi daha ince isimlere kaydırdı.
+  Ölçülen: THETA/USDT spread **5,66 bps**, 24s hacim **$756k**; BCH 3,76 bps.
+  Model bacak başına %0,05 (5 bps) slippage varsayıyor — THETA bunu aşıyor.
+  Emir boyutu (~22–26 USDT) küçük olduğu için piyasa etkisi ihmal edilebilir,
+  ama spread modelin payını yiyor.
+* **Sözleşme ↔ uygulama tutarsızlığı (çözülmemiş)** — `C6_CONTRACT_HA.yaml`
+  ağırlığı "capped equal-weight ... artan nakde" diye tarif ediyor; doğrulanmış
+  koşu (`79.ha_kosu`) ise açgözlü tavan doldurma kullanıyor: **0,35 / 0,35 /
+  0,30**, tam yatırımlı, nakit artığı yok. Kolektör doğrulanmış **uygulamaya**
+  hizalandı. Hangisinin bağlayıcı olduğu **insan kararı bekliyor**.
+* **Çoklu-test** — momentum ailesinde birikimli deneme sayısı yüksek
+  (Faz 3'te 1132, V2'de 82). "VALIDATED_FOR_SHADOW" etiketleri bu sayı hesaba
+  katılmadan okunmamalı.
+* **TK-1** — beklenmedik kapanmaların kök nedeni hâlâ bilinmiyor.
+* **Tek makine** — yedek zip alınıyor (`105_backup_rotate.py`), ama coğrafi
+  yedek yok.
+* **Karşı taraf riski** — hiçbir modelde fiyatlanmadı.
+
+---
+
+## 6. Sağlık kontrolü
+
+```bash
+C:\quant\.venv\Scripts\python.exe C:\quant\scripts\92_healthcheck.py --full-tests
+```
+
+2026-08-25 itibarıyla yeşil kapılar: `08` **190/190** · `20` **254/254** ·
+`89_dr_faults` **7/7** · `106_evidence_auditor` **PASS** · `92` **SYSTEM_OK**.
+
+---
+
+## 7. Motor spec parmak izleri
+
+Kaynak listesi artık **tek yerde**: `src/quant/v2/motor_spec.py`.
+Eskiden `86` / `87` / `92` / `106` içinde **dört ayrı kopya** vardı ve
+birbirinden bağımsız sürüklenebiliyorlardı — bu, S2'nin kök nedeniydi.
+
+Parmak izi artık **forward kolektörü de kapsıyor**. Kolektör spec'ten saparsa
+health-check `ACTION_REQUIRED` verir. Eskiden kapsamıyordu; sapma bu yüzden
+aylarca görünmedi.

@@ -1,6 +1,6 @@
 {
- "utc": "2026-08-25 13:04 UTC",
- "generated_iso": "2026-08-25T13:04:16.203971+00:00",
+ "utc": "2026-08-25 22:44 UTC",
+ "generated_iso": "2026-08-25T22:44:07.151926+00:00",
  "sys": {
   "status": "SYSTEM_OK",
   "reasons": []
@@ -21,24 +21,24 @@
  "engines": {
   "carry": {
    "gate": "INSUFFICIENT_EVIDENCE",
-   "days": 2,
-   "events": 13,
+   "days": 3,
+   "events": 16,
    "req_days": 30,
    "req_events": 90,
-   "funding_last": 6.728e-05,
-   "basis_last": -0.001534863821086141,
+   "funding_last": 7.202e-05,
+   "basis_last": -0.0015069873805447775,
    "hist_roce_c_pct": 5.627470325817541,
    "hist_maxdd_pct": 0.5769760410879782,
    "checklist": [
     {
      "k": "Calendar duration",
      "state": "Waiting",
-     "detail": "2 / 30 days"
+     "detail": "3 / 30 days"
     },
     {
      "k": "Funding events",
      "state": "Waiting",
-     "detail": "13 / 90"
+     "detail": "16 / 90"
     },
     {
      "k": "Data integrity",
@@ -70,13 +70,13 @@
   "momentum": {
    "gate": "COLLECTING",
    "days": 1,
-   "rebalances": 7,
+   "rebalances": 1,
    "req_days": 30,
    "req_rebalances": 4,
    "holdings": [
+    "ZEC/USDT",
     "AAVE/USDT",
-    "ETH/USDT",
-    "BCH/USDT"
+    "THETA/USDT"
    ],
    "hist_oos_cagr_pct": null,
    "hist_maxdd_pct": null,
@@ -89,8 +89,8 @@
     },
     {
      "k": "Rebalances",
-     "state": "Pass",
-     "detail": "7 / 4"
+     "state": "Waiting",
+     "detail": "1 / 4"
     },
     {
      "k": "Data integrity",
@@ -127,44 +127,44 @@
  },
  "activity": [
   {
-   "t": "2026-08-25 16:00Z",
+   "t": "2026-08-26 00:00Z",
    "type": "carry",
    "text": "Carry funding event processed"
   },
   {
-   "t": "2026-08-25 16:00Z",
+   "t": "2026-08-26 00:00Z",
    "type": "carry",
    "text": "Carry funding event processed"
   },
   {
-   "t": "2026-08-25 12:58:46.252234+00:00",
+   "t": "2026-08-25 22:00Z",
+   "type": "momentum",
+   "text": "Momentum observation recorded"
+  },
+  {
+   "t": "2026-08-25 21:17:02.094708+00:00",
    "type": "system",
    "text": "Data refresh completed"
   },
   {
-   "t": "2026-08-25 12:00Z",
-   "type": "momentum",
-   "text": "Momentum observation recorded"
+   "t": "2026-08-25 16:00Z",
+   "type": "carry",
+   "text": "Carry funding event processed"
   },
   {
-   "t": "2026-08-25 11:00Z",
-   "type": "momentum",
-   "text": "Momentum observation recorded"
+   "t": "2026-08-25 16:00Z",
+   "type": "carry",
+   "text": "Carry funding event processed"
   },
   {
-   "t": "2026-08-25 10:00Z",
-   "type": "momentum",
-   "text": "Momentum observation recorded"
+   "t": "2026-08-25 16:00Z",
+   "type": "carry",
+   "text": "Carry funding event processed"
   },
   {
-   "t": "2026-08-25 09:00Z",
-   "type": "momentum",
-   "text": "Momentum observation recorded"
-  },
-  {
-   "t": "2026-08-25 08:00Z",
-   "type": "momentum",
-   "text": "Momentum observation recorded"
+   "t": "2026-08-25 16:00Z",
+   "type": "carry",
+   "text": "Carry funding event processed"
   },
   {
    "t": "2026-08-25 08:00Z",

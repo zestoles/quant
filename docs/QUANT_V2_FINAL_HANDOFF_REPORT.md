@@ -1,6 +1,6 @@
 # QUANT V2 — FINAL HANDOFF REPORT
 
-**Üretim UTC:** 2026-08-25 · **Commit:** `445d8efdf8ef` · **MAINNET: LOCKED (`testnet: true`)**
+**Üretim UTC:** 2026-08-25 · **Commit:** `46ea62929d87` · **MAINNET: LOCKED (`testnet: true`)**
 
 
 ## Şu an çalışanlar (Ox Alpha'sız)
@@ -11,14 +11,14 @@
 - QuantV2-DataRefresh günlük 00:17 (+watchdog) — ✔ kayıtlı
 
 ## Donmuş motorlar ve geçmiş doğrulama
-- **ENGINE_A_CARRY** spec-sha `32b711db329f20b1…` · C3/C4 frozen: trailing30 mean funding>0 -> long spot + short perp; maliyet %0.15/bacak; seg-capital C=1.40 · görev: QuantV2-CarryShadow (saatlik :07)
-- **ENGINE_B_PLAIN_MOMENTUM** spec-sha `f89d8e4542dd485d…` · C7 frozen: L21 plain top3 cap35 rebal7 PIT long-only spot; maliyet %0.15/tur · görev: QuantV2-C7Shadow (saatlik :53)
+- **ENGINE_A_CARRY** spec-sha `72497f17ef74b329…` · C3/C4 frozen: trailing30 mean funding>0 -> long spot + short perp; maliyet %0.15/bacak; seg-capital C=1.40 · görev: QuantV2-CarryShadow (saatlik :07)
+- **ENGINE_B_PLAIN_MOMENTUM** spec-sha `7bb07e28b4bfe443…` · C7 frozen: L21 plain top3 cap35 rebal7 PIT long-only spot; maliyet %0.15/tur · görev: QuantV2-C7Shadow (saatlik :53)
 - Tarihsel statüler: Carry=VALIDATED_FOR_SHADOW (C2) → adversarial C3'te ayakta, forward bekliyor; Plain Momentum=VALIDATED_FOR_SHADOW (C7); Residual Momentum=NEEDS_MORE_EVIDENCE (yalnızca araştırma kanıtı); C2 Dispersion=NEEDS_MORE_EVIDENCE (fiilen ölü, pasif).
 
 ## Forward gate durumları (canlı değerlendirme)
-- CARRY: **INSUFFICIENT_EVIDENCE** ({'gun': 2, 'olay': 13, 'max_bosluk_saat': 8.0})
-- MOMENTUM: **COLLECTING** gün=1 event=7 · 7g seçim değeri=Nonepp · top3 frekans=%None
-- Zincir bütünlüğü: carry_shadow.jsonl:OK_LEGACY_VAR, c2_research_shadow.jsonl:OK_LEGACY_VAR, rm_research_shadow.jsonl:OK_LEGACY_VAR, c6a_shadow.jsonl:OK_LEGACY_VAR, c7plain_shadow.jsonl:OK_LEGACY_VAR
+- CARRY: **INSUFFICIENT_EVIDENCE** ({'gun': 3, 'olay': 16, 'max_bosluk_saat': 8.0})
+- MOMENTUM: **COLLECTING** gün=1 event=None · 7g seçim değeri=Nonepp · top3 frekans=%None
+- Zincir bütünlüğü: carry_shadow.jsonl:OK_LEGACY_VAR, c2_research_shadow.jsonl:OK_LEGACY_VAR, rm_research_shadow.jsonl:OK_LEGACY_VAR, c6a_shadow.jsonl:OK, c7plain_shadow.jsonl:OK
 **Gerçek para izni şu an: HAYIR.** PASS bile insan kilidi ister (bkz. docs/MAINNET_CANARY_RUNBOOK.md).
 
 ## Reboot / internet / felaket senaryoları

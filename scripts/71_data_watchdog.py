@@ -74,6 +74,47 @@ def main() -> int:
     kod_g, cikti_g = calistir([r"C:\quant\scripts\87_gate_controller.py"])
     rapor["gate_controller"] = {"kod": kod_g, "son": cikti_g}
 
+    # ---- Watchdog §17: evaluate + reports + rotate + audit ----
+    kod_e, cikti_e = calistir([r"C:\quant\scripts\98_alerts.py", "--evaluate"])
+    rapor["watchdog_evaluate"] = {"kod": kod_e, "son": cikti_e}
+
+    kod_r, cikti_r = calistir([r"C:\quant\scripts\101_reports.py"])
+    rapor["watchdog_101_reports"] = {"kod": kod_r, "son": cikti_r}
+
+    kod_s, cikti_s = calistir([r"C:\quant\scripts\102_capital_sim.py"])
+    rapor["watchdog_102_capital"] = {"kod": kod_s, "son": cikti_s}
+
+    kod_b, cikti_b = calistir([r"C:\quant\scripts\105_backup_rotate.py"])
+    rapor["watchdog_105_rotate"] = {"kod": kod_b, "son": cikti_b}
+
+    kod_a, cikti_a = calistir([r"C:\quant\scripts\106_evidence_auditor.py"])
+    rapor["watchdog_106_audit"] = {"kod": kod_a, "son": cikti_a}
+
+    # stored counts for healthcheck 92
+    rapor["alerts_open"] = rapor["watchdog_evaluate"].get("son", "")
+    # simplify: count of unresolved alerts from 98 output if available
+    try:
+        # 98 --evaluate may write measurements/alerts/unresolved.json
+        au = json.load(open(os.path.join(KOK, "measurements", "alerts",
+                                          "unresolved.json"), encoding="utf-8"))
+        rapor["alerts_open"] = au.get("count", 0)
+    except Exception:
+        rapor["alerts_open"] = 0
+    rapor["integrity_pass"] = rapor["watchdog_106_audit"].get("son", "")
+    try:
+        ei = json.load(open(os.path.join(KOK, "measurements",
+                                          "evidence_integrity.json"),
+                             encoding="utf-8"))
+        rapor["integrity_pass"] = ei.get("pass", False)
+    except Exception:
+        rapor["integrity_pass"] = False
+    bak = json.load(open(os.path.join(KOK, "measurements",
+                                       "backup_rotation.json"),
+                          encoding="utf-8")) \
+        if os.path.exists(os.path.join(KOK, "measurements",
+                                         "backup_rotation.json")) else {}
+    rapor["backup_utc"] = bak.get("utc", "")
+
     gorevler = ["QuantV2-CarryShadow", "QuantV2-DataRefresh",
                 "QuantV2-ResearchShadow", "QuantV2-C6Shadow",
                 "QuantV2-C7Shadow", "QuantV2-CCServer"]
@@ -94,7 +135,54 @@ def main() -> int:
         gorev_durum[g] = {"var": q.returncode == 0}
     rapor["gorevler"] = gorev_durum
 
+    # _oku helper for the rest of main
+    def _oku(yol, v=None):
+        try:
+            return json.load(open(yol, encoding="utf-8"))
+        except Exception:
+            return v
+
+    # ---- CCServer self-healing (§7) -----------------------------------------
+    cc_hb = os.path.join(KOK, "measurements", "shadow",
+                         "cc_server_heartbeat.json")
+    cc_yas = None
+    try:
+        with open(cc_hb, encoding="utf-8") as f:
+            hb = json.load(f)
+        ts = (hb.get("son_kosultma_utc") or hb.get("guncelleme_utc")
+              or hb.get("son_utc"))
+        if ts:
+            cc_yas = round((datetime.now(timezone.utc) -
+                            datetime.fromisoformat(ts)).total_seconds() / 3600, 1)
+    except Exception:
+        cc_yas = None
+    cc_sayac = _oku(os.path.join(KOK, "measurements",
+                                 "cc_server_crashes.json"),
+                    {"count": 0, "son_utc": None})
+    if cc_yas is None or cc_yas > 26:
+        if cc_sayac.get("count", 0) < 3:
+            subprocess.run(["schtasks", "/Run", "/TN", "QuantV2-CCServer"],
+                           capture_output=True)
+            cc_sayac["count"] = cc_sayac.get("count", 0) + 1
+            cc_sayac["son_utc"] = datetime.now(timezone.utc).isoformat()
+            json.dump(cc_sayac, open(os.path.join(
+                KOK, "measurements", "cc_server_crashes.json"), "w",
+                encoding="utf-8"), indent=1)
+            rapor["cc_selfheal"] = (f"restart denendi (deneme "
+                                    f"{cc_sayac['count']}/3)")
+        else:
+            rapor["cc_selfheal"] = ("restart-dongusu durduruldu (3+); "
+                                    "CRITICAL alert icin 98 kullanilmali")
+    else:
+        rapor["cc_selfheal"] = f"saglikli ({cc_yas} sa)"
+
     # heartbeat yaşları
+    def _oku(yol, v=None):
+        try:
+            return json.load(open(yol, encoding="utf-8"))
+        except Exception:
+            return v
+
     def yas(yol):
         try:
             hb = json.load(open(yol, encoding="utf-8"))

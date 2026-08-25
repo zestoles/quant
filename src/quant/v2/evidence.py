@@ -29,13 +29,22 @@ def son_satir_metni(yol: str) -> str | None:
 
 
 def append_hashed(yol: str, satir: dict) -> str:
-    """prev_sha zincirli append; bu satırın içerik sha'sını döndürür."""
+    """prev_sha zincirli append; bu satırın içerik sha'sını döndürür.
+
+    Her satırdan sonra `os.fsync` çağrılır. Gerekçe: TK-1 uyarınca bu makine
+    medyan 4,32 saatte bir uyarısız ölüyor; işletim sistemi tamponunda
+    bekleyen bir kanıt satırı bu ölümde kaybolur ve zincirden sessizce bir
+    gözlem eksilir. `kayit.py` bu güvenceyi baştan beri veriyordu; forward
+    kanıt zinciri vermiyordu — yani en kritik dosya en zayıf halkaydı.
+    """
     os.makedirs(os.path.dirname(yol), exist_ok=True)
     onceki = son_satir_metni(yol)
     satir["prev_sha"] = _sha(onceki) if onceki else "GENESIS"
     metin = json.dumps(satir, ensure_ascii=False, default=str)
     with open(yol, "a", encoding="utf-8") as f:
         f.write(metin + "\n")
+        f.flush()
+        os.fsync(f.fileno())
     return _sha(metin)
 
 

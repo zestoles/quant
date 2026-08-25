@@ -1,0 +1,4 @@
+{"utc": "2026-08-25T18:36:42.889288+00:00", "severity": "INFO", "key": "gate_state:carry:INSUFFICIENT_EVIDENCE", "text": "carry gate = INSUFFICIENT_EVIDENCE", "prev_sha": "GENESIS"}
+{"utc": "2026-08-25T18:36:42.889924+00:00", "severity": "INFO", "key": "gate_state:momentum:COLLECTING", "text": "momentum gate = COLLECTING", "prev_sha": "dfcf461c56fb5732f44cb10a6ddba81f05d67d8645d1cfebebb51522781063d1"}
+{"utc": "2026-08-25T18:56:41.386401+00:00", "severity": "INFO", "key": "manual:CANARY_REHEARSAL alertin", "text": "CANARY_REHEARSAL alerting test", "prev_sha": "9f5fce57f8228e4eb08044ca09687e2c1a42531d952a990e1ceeefbc75540e49"}
+{"utc": "2026-08-25T20:06:50.336152+00:00", "severity": "INFO", "key": "system_ok_restored", "text": "SYSTEM_OK restored", "prev_sha": "375b18780a97691b548a72a7e62e50b9d1bc92ed4a9df529ed65c4b131dc4d8f"}

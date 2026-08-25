@@ -14,30 +14,10 @@ import os
 from quant.v2 import ledger as lg
 from quant.v2 import prereg as pr
 
-KOK = r"C:\quant"
-MOTORLAR = {
-    "ENGINE_A_CARRY": {
-        "spec_sources": [
-            r"C:\quant\scripts\60_v2_kampanya2.py",      # carry_kosu2 + kural
-            r"C:\quant\config\CARRY_FORWARD_GATE.yaml",
-        ],
-        "spec_ozet": "C3/C4 frozen: trailing30 mean funding>0 -> long spot "
-                     "+ short perp; maliyet %0.15/bacak; seg-capital C=1.40",
-        "shadow": "QuantV2-CarryShadow (saatlik :07)",
-        "gate": "measurements/carry_gate_status.json",
-    },
-    "ENGINE_B_PLAIN_MOMENTUM": {
-        "spec_sources": [
-            r"C:\quant\scripts\83_c7_adjudicate.py",     # frozen runner
-            r"C:\quant\config\C7_CONTRACT_PLAIN.yaml",
-            r"C:\quant\config\C7_GATE_PLAIN.yaml",
-        ],
-        "spec_ozet": "C7 frozen: L21 plain top3 cap35 rebal7 PIT long-only "
-                     "spot; maliyet %0.15/tur",
-        "shadow": "QuantV2-C7Shadow (saatlik :53)",
-        "gate": "config/C7_GATE_PLAIN.yaml (evaluator 87)",
-    },
-}
+# Motor spec kaynakları TEK YERDE: src/quant/v2/motor_spec.py.
+# Eskiden bu liste 86/87/106'da ayrı ayrı sabit kodluydu; üç kopyanın bağımsız
+# sürüklenmesi bu projedeki en pahalı hata sınıfının kök nedeniydi.
+from quant.v2.motor_spec import KOK, MOTORLAR  # noqa: E402
 
 
 def main() -> int:

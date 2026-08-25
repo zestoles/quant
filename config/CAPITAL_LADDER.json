@@ -1,0 +1,21 @@
+{
+ "enabled": false,
+ "auto_promotion": false,
+ "states": [
+  "CANARY",
+  "MICRO",
+  "SMALL",
+  "MEDIUM",
+  "LARGE"
+ ],
+ "promotion_requirements": [
+  "sufficient live duration (>=30g/ kademe)",
+  "reconciliation history clean (>=10 olay)",
+  "maxDD constraint (kademe basina tanimlanir, insan onayli)",
+  "operational uptime >= %99 (30g)",
+  "risk events = 0 (CRITICAL)",
+  "strategy forward gate PASS"
+ ],
+ "human_approval": "ZORUNLU",
+ "not": "Equity artışı TEK BAŞINA terfi sebebi DEĞİLDİR."
+}

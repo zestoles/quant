@@ -1,3 +1,14 @@
+> ## ⚠️ BU DOSYA TARİHSEL KAYITTIR (Faz 0)
+>
+> Aşağıdaki metin Faz 0 dönemini anlatır ve **artık güncel değildir**.
+> Özellikle "bu depoda trading mantığı yoktur ve olmayacaktır" cümlesi
+> geçersizdir: `src/quant/strateji/`, `faz5/`, `faz6/` ve emir adaptörü
+> mevcuttur.
+>
+> **Güncel ve bağlayıcı durum:** [`docs/GECERLI_DURUM.md`](docs/GECERLI_DURUM.md)
+
+---
+
 # quant-faz0
 
 Otomatik trading **araştırma** sistemi.
