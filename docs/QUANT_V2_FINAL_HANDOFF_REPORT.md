@@ -1,6 +1,6 @@
 # QUANT V2 — FINAL HANDOFF REPORT
 
-**Üretim UTC:** 2026-08-25 · **Commit:** `29764fa325f0` · **MAINNET: LOCKED (`testnet: true`)**
+**Üretim UTC:** 2026-08-25 · **Commit:** `445d8efdf8ef` · **MAINNET: LOCKED (`testnet: true`)**
 
 
 ## Şu an çalışanlar (Ox Alpha'sız)
@@ -17,7 +17,7 @@
 
 ## Forward gate durumları (canlı değerlendirme)
 - CARRY: **INSUFFICIENT_EVIDENCE** ({'gun': 2, 'olay': 13, 'max_bosluk_saat': 8.0})
-- MOMENTUM: **COLLECTING** gün=1 event=6 · 7g seçim değeri=Nonepp · top3 frekans=%None
+- MOMENTUM: **COLLECTING** gün=1 event=7 · 7g seçim değeri=Nonepp · top3 frekans=%None
 - Zincir bütünlüğü: carry_shadow.jsonl:OK_LEGACY_VAR, c2_research_shadow.jsonl:OK_LEGACY_VAR, rm_research_shadow.jsonl:OK_LEGACY_VAR, c6a_shadow.jsonl:OK_LEGACY_VAR, c7plain_shadow.jsonl:OK_LEGACY_VAR
 **Gerçek para izni şu an: HAYIR.** PASS bile insan kilidi ister (bkz. docs/MAINNET_CANARY_RUNBOOK.md).
 
@@ -26,7 +26,7 @@
 - Reboot: Task Scheduler görevleri saatlik/günlük tetiklenir; kolektör catch-up son olayları geri yükler; watchdog >26h sessizlikte görevi yeniden başlatır.
 
 ## Sermaye & gelir (SIMULATION)
-- Katkı defteri sim: contributions=3000.0 · pnl=41.5 · fees=4.5 · HWM=3037.0 · INCOME_MODE=DISABLED (açmak için politika mührünün insan kararıyla değişmesi gerekir).
+- Katkı defteri sim: contributions=75.0 · pnl=0.0 · fees=0.0 · HWM=75.0 · INCOME_MODE=DISABLED (açmak için politika mührünün insan kararıyla değişmesi gerekir).
 
 ## Portföy V1 (diagnostik; canlı dağıtım DISABLED)
 - inverse-vol ağırlıklar {'carry': 0.75, 'residual': 0.25} Sharpe=None · kor(carry,res)=None

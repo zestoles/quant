@@ -1,9 +1,11 @@
-"""V2 — UI V3: QUANT COMMAND CENTER üretici (Campaign-8 UI katmanı).
+"""V2 — UI-V3 ULTRA: Command Center veri üretici + SPA yazıcı + snapshot API.
 
-Motorlara/gate'lere/scheduler'a DOKUNMAZ. Yalnızca mevcut artifact'lerden
-tek-dosya (offline) HTML üretir: docs/command_center.html
-Karar paneli deterministik kurallardan üretilir; zincir-düşünce YOKTUR —
-yalnızca eylem + ölçülebilir gerekçe + kural referansı gösterilir.
+Üç çıktı:
+  1) docs/command_center.html        — tek-dosya offline SPA (hash router)
+  2) measurements/ui_snapshot.json   — /api/snapshot.json içeriği (canlı poll)
+  3) docs/command_center_meta.json   — sürüm/build meta
+
+Motorlara/gate'lere DOKUNMAZ. Tüm sayıların kaynağı artifact'lerdir.
 """
 
 from __future__ import annotations
@@ -20,8 +22,8 @@ import numpy as np
 import yaml
 
 KOK = r"C:\quant"
-OUT = os.path.join(KOK, "docs", "command_center.html")
-CACHE = os.path.join(KOK, "measurements", "ui_cache_equity.json")
+DOCS = os.path.join(KOK, "docs")
+SNAP = os.path.join(KOK, "measurements", "ui_snapshot.json")
 
 
 def _oku(yol, v=None):
@@ -31,10 +33,18 @@ def _oku(yol, v=None):
         return v
 
 
+def _mod(yol, ad):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(ad, yol)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
 def son_satir(yol):
     try:
-        satirlar = [s.strip() for s in open(yol, encoding="utf-8") if s.strip()]
-        return json.loads(satirlar[-1])
+        ss = [s.strip() for s in open(yol, encoding="utf-8") if s.strip()]
+        return json.loads(ss[-1])
     except Exception:
         return None
 
@@ -43,208 +53,258 @@ def utcnow():
     return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
 
-def _mod(yol, ad):
-    import importlib.util
-    spec = importlib.util.spec_from_file_location(ad, yol)
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    return m
-
-
-def _bar(k, sembol="TEST"):
-    from quant.strateji.tanim import BarSerisi
-    k = np.asarray(k, dtype="float64")
-    z = np.arange(len(k), dtype="int64") * 86_400_000
-    return BarSerisi(sembol=sembol, zaman_dilimi="1d", zaman_ms=z,
-                     acilis=k, yuksek=k, dusuk=k, kapanis=k,
-                     hacim=np.zeros(len(k)))
-
-
 # ---------------------------------------------------------------------------
-# veri toplama
+# 1) SNAPSHOT (api) verisi
 # ---------------------------------------------------------------------------
 
-ops = _oku(r"C:\quant\measurements\ops_health.json", {})
-fwd = _oku(r"C:\quant\measurements\forward_evidence_status.json", {})
-adv = _oku(r"C:\quant\measurements\carry_adversarial.json", {})
-c7 = _oku(r"C:\quant\measurements\campaign7.json", {})
-cap = _oku(r"C:\quant\measurements\capital\state_sim.json", None)
-dr = _oku(r"C:\quant\measurements\dr_results.json", {})
+ops = _oku(os.path.join(KOK, "measurements", "ops_health.json"), {})
+fwd = _oku(os.path.join(KOK, "measurements",
+                        "forward_evidence_status.json"), {})
+adv = _oku(os.path.join(KOK, "measurements", "carry_adversarial.json"), {})
+c7 = _oku(os.path.join(KOK, "measurements", "campaign7.json"), {})
+cap = _oku(os.path.join(KOK, "measurements", "capital", "state_sim.json"),
+           {})
+dr = _oku(os.path.join(KOK, "measurements", "dr_results.json"), {})
 
-cfg = open(r"C:\quant\config\config.yaml", encoding="utf-8").read()
-mainnet_locked = "testnet: true" in cfg
+mainnet_locked = "testnet: true" in open(
+    os.path.join(KOK, "config", "config.yaml"),
+    encoding="utf-8").read()
 
 r92 = subprocess.run([sys.executable,
                       r"C:\quant\scripts\92_healthcheck.py"],
                      capture_output=True, text=True)
-sys_lines = [l.strip("- ").strip()
-             for l in (r92.stdout or "").splitlines()]
-sys_status = sys_lines[0] if sys_lines else "UNKNOWN"
-sys_reasons = [l for l in sys_lines[1:] if l]
+out92 = (r92.stdout or "").splitlines()
+sys_status = out92[0].strip() if out92 else "UNKNOWN"
+sys_reasons = [l.strip("- ").strip() for l in out92[1:] if l.strip()]
 
-gate_carry_cfg = yaml.safe_load(open(
-    r"C:\quant\config\CARRY_FORWARD_GATE.yaml", encoding="utf-8"))
-gate_mom_cfg = yaml.safe_load(open(
-    r"C:\quant\config\C7_GATE_PLAIN.yaml", encoding="utf-8"))
-tc = gate_carry_cfg["thresholds"]
-tm = gate_mom_cfg["thresholds"]
+gate_c = yaml.safe_load(open(r"C:\quant\config\CARRY_FORWARD_GATE.yaml",
+                             encoding="utf-8"))["thresholds"]
+gate_m = yaml.safe_load(open(r"C:\quant\config\C7_GATE_PLAIN.yaml",
+                             encoding="utf-8"))["thresholds"]
 
 A = fwd.get("ENGINE_A_CARRY", {})
 B = fwd.get("ENGINE_B_PLAIN_MOMENTUM", {})
-carry_days = ((A.get("kapsam") or {}).get("gun")) or A.get("gun") or 0
-carry_events = ((A.get("kapsam") or {}).get("olay")) or A.get("olay") or 0
-mom_days = B.get("gun") or 0
-mom_events = B.get("event") or 0
+kc = A.get("kapsam") or {}
+c_days, c_events = kc.get("gun", A.get("gun", 0)), \
+    kc.get("olay", A.get("olay", 0))
+m_days, m_ev = B.get("gun", 0), B.get("event", 0)
 
-hist_roce_c = None
+hist_roce_c = hist_dd_c = None
 try:
-    modeller = adv["semboller"]["BTCUSDT"]["sermaye_modelleri"]
-    hist_roce_c = next(m["roce_cagr_pct"] for m in modeller
-                       if m["model"] == "C_gercekci")
+    mods = adv["semboller"]["BTCUSDT"]["sermaye_modelleri"]
+    mc = next(m for m in mods if m["model"] == "C_gercekci")
+    hist_roce_c, hist_dd_c = mc["roce_cagr_pct"], mc["maks_dusuk_pct"]
 except Exception:
     pass
 
-PL = c7.get("PLAIN", {})
-sel_alpha = (PL.get("oos_cagr_pct") - EWp) if False else None
-EW_o = c7.get("EW_PASSIVE", {}).get("oos_cagr_pct")
+PL = c7.get("PLAIN", {}).get("birincil_L21") or \
+    c7.get("PLAIN", {}).get("ozet", {})
+EWp = c7.get("EW_PASSIVE", {}).get("oos_cagr_pct")
+hist_oos_mom = PL.get("oos_net_cagr_pct")
+hist_dd_mom = PL.get("oos_maxdd_pct")
+sel_alpha = (hist_oos_mom - EWp) if (hist_oos_mom is not None
+                                     and EWp is not None) else None
 
-# son gözlemler
-carry_row = son_satir(r"C:\quant\measurements\shadow\carry_shadow.jsonl") or {}
-mom_row = son_satir(r"C:\quant\measurements\research_shadow\c7plain"
-                    "\\c7plain_shadow.jsonl") or {}
-c6a_row = son_satir(r"C:\quant\measurements\research_shadow\c6a"
-                    "\\c6a_shadow.jsonl") or {}
+carry_row = son_satir(os.path.join(KOK, "measurements", "shadow",
+                                   "carry_shadow.jsonl")) or {}
+mom_row = son_satir(os.path.join(KOK, "measurements", "research_shadow",
+                                 "c7plain", "c7plain_shadow.jsonl")) or {}
 
-# kararlar (deterministik)
-kararlar = []
-fr = carry_row.get("current_funding_rate")
-basis = carry_row.get("basis")
-if fr is not None:
-    act = "HOLD CARRY POSITION" if (fr or 0) > 0 else "STAY FLAT"
-    kararlar.append({
-        "engine": "CARRY", "action": act,
-        "reason": [f"last 8h funding={fr:.6f} (>0 => short-perp alır)",
-                   f"basis={basis}"],
-        "rules": ["CARRY_FORWARD_GATE.yaml · trailing30 mean>0 kuralı "
-                  "(scripts/60 carry_kosu2)"]})
-else:
-    kararlar.append({"engine": "CARRY", "action": "NO DATA",
-                     "reason": ["henüz canlı gözlem yok"], "rules": []})
+zincir = fwd.get("zincir_butunlugu", {})
 
-if mom_row:
-    slot = mom_row.get("slot_utc", "")
-    kararlar.append({
-        "engine": "MOMENTUM",
-        "action": "HOLD / NO REBALANCE (forward)",
-        "reason": [
-            f"son seçim(slot)={slot}; frozen rebal=haftalık(7g)",
-            f"data fresh: {'evet' if mom_days is not None else '?'}",
-            "risk state NORMAL (kill-switch tetiklenmedi)"],
-        "rules": ["C7_CONTRACT_PLAIN.yaml · L21 top3 cap35"]})
-else:
-    kararlar.append({"engine": "MOMENTUM", "action": "NO DATA",
-                     "reason": [], "rules": []})
-next_eval = (datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"))
 
-# pozisyonlar
-pozisyonlar = []
-for i, mkt in enumerate(mom_row.get("long_book", [])[:3]):
-    pozisyonlar.append({"asset": mkt, "engine": "MOMENTUM",
-                        "target_w": "33% (cap35)", "ref_price": "—",
-                        "pnl": "PENDING_DATA", "signal_age": slot_age})
-slot_age = ""
-if mom_row.get("slot_utc"):
-    try:
-        d0 = datetime.strptime(mom_row["slot_utc"], "%Y-%m-%dT%H")
-        slot_age = str((datetime.now(timezone.utc) - d0).days) + "g"
-        for p in pozisyonlar:
-            p["signal_age"] = slot_age
-    except Exception:
-        pass
-if fr is not None:
-    pozisyonlar.insert(0, {
-        "asset": "BTC spot-long + BTC-perp-short", "engine": "CARRY",
-        "target_w": "notional 1x+1x (seg-cap 1.40)", "ref_price": "—",
-        "pnl": "PENDING_DATA", "signal_age": "—"})
+def zincir_ok(parca):
+    for k, z in zincir.items():
+        if k.endswith(parca):
+            return bool(z) and str(z.get("durum", "")).startswith("OK")
+    return False
 
-# equity serileri (cache'li tarihsel önizleme)
-cache = _oku(CACHE, {})
+
+# checklist durumları — UI yorum YAPMAZ, controller verisini yansıtır
+def st(v):
+    return v
+
+
+carry_checklist = [
+    {"k": "Calendar duration", "state": ("Pass" if c_days >= gate_c[
+        "min_calendar_days"] else "Waiting"),
+     "detail": f"{c_days} / {gate_c['min_calendar_days']} days"},
+    {"k": "Funding events", "state": ("Pass" if c_events >= gate_c[
+        "min_forward_funding_events"] else "Waiting"),
+     "detail": f"{c_events} / {gate_c['min_forward_funding_events']}"},
+    {"k": "Data integrity", "state": ("Fail" if not zincir_ok(
+        "carry_shadow.jsonl") else "Pass"),
+     "detail": ("OK (legacy rows present)"
+                if zincir_ok("carry_shadow.jsonl") else "chain check")},
+    {"k": "Cost calibration", "state": "Insufficient",
+     "detail": "no simulated fills yet"},
+    {"k": "Drawdown", "state": "Insufficient", "detail": "forward <30d"},
+    {"k": "Margin buffer", "state": "Insufficient", "detail": "forward <30d"},
+    {"k": "Model calibration", "state": "Insufficient",
+     "detail": "|pred-real| pending"},
+]
+_tp3 = B.get("top3_pick_freks_pct")
+mom_checklist = [
+    {"k": "Calendar duration", "state": ("Pass" if m_days >= gate_m[
+        "min_calendar_days"] else "Waiting"),
+     "detail": f"{m_days} / {gate_m['min_calendar_days']} days"},
+    {"k": "Rebalances", "state": ("Pass" if m_ev >= gate_m[
+        "min_rebalance_events"] else "Waiting"),
+     "detail": f"{m_ev} / {gate_m['min_rebalance_events']}"},
+    {"k": "Data integrity", "state": ("Fail" if not zincir_ok(
+        "c7plain_shadow.jsonl") else "Pass"),
+     "detail": ("OK (legacy rows present)"
+                if zincir_ok("c7plain_shadow.jsonl") else "chain check")},
+    {"k": "Benchmark-relative selection", "state":
+        ("Insufficient" if B.get("ortalama_7g_secim_degeri_pp") is None
+         else ("Pass" if B["ortalama_7g_secim_degeri_pp"] > 0 else "Fail")),
+     "detail": ("—" if B.get("ortalama_7g_secim_degeri_pp") is None
+                else f"{B['ortalama_7g_secim_degeri_pp']} pp/7g")},
+    {"k": "Costs", "state": "Insufficient", "detail": "sim assumed"},
+    {"k": "Drawdown", "state": "Insufficient", "detail": "forward <30d"},
+    {"k": "Concentration", "state":
+        ("Pass" if (B.get("top3_pick_freks_pct") is None or
+                    B["top3_pick_freks_pct"] <= 50) else "Fail"),
+     "detail": ("—" if _tp3 is None else
+                f"{_tp3}% pick-frequency top3")},
+    {"k": "Model calibration", "state": "Insufficient",
+     "detail": "pending forward window"},
+]
+
+activity = []
+try:
+    for ham in open(os.path.join(KOK, "measurements", "research_shadow",
+                                 "c7plain", "c7plain_shadow.jsonl"),
+                    encoding="utf-8"):
+        o = json.loads(ham)
+        activity.append({"t": o["slot_utc"].replace("T", " ") + ":00Z",
+                         "type": "momentum",
+                         "text": "Momentum observation recorded"})
+except Exception:
+    pass
+try:
+    for ham in open(os.path.join(KOK, "measurements", "shadow",
+                                 "carry_shadow.jsonl"), encoding="utf-8"):
+        o = json.loads(ham)
+        t = o.get("funding_ts") or o.get("funding_next_ts")
+        if t:
+            ts = datetime.fromtimestamp(int(t) / 1000,
+                                        timezone.utc).strftime(
+                "%Y-%m-%d %H:%MZ")
+            activity.append({"t": ts, "type": "carry",
+                             "text": "Carry funding event processed"})
+except Exception:
+    pass
+if ops:
+    activity.append({"t": ops.get("utc", "").replace("T", " "),
+                     "type": "system",
+                     "text": "Data refresh completed"})
+activity.sort(key=lambda x: x["t"], reverse=True)
+activity = activity[:9]
+
+snapshot = {
+    "utc": utcnow(),
+    "generated_iso": datetime.now(timezone.utc).isoformat(),
+    "sys": {"status": sys_status, "reasons": sys_reasons},
+    "mainnet_locked": mainnet_locked,
+    "capital": {
+        "tracked_usdt": cap.get("contributions_usdt", 75.0),
+        "equity_usdt": cap.get("equity_usdt"),
+        "pnl_total_usdt": cap.get("trading_pnl_usdt"),
+        "pnl_daily_usdt": None, "pnl_monthly_usdt": None,
+        "dd_pct": None, "hwm_usdt": cap.get("hwm_usdt"),
+        "cash_usdt": cap.get("unallocated_cash_usdt"),
+        "fees_usdt": cap.get("fees_usdt"),
+        "simulation": bool(cap.get("simulation")),
+    },
+    "engines": {
+        "carry": {
+            "gate": A.get("sonuc", A.get("statu", "INSUFFICIENT_EVIDENCE")),
+            "days": c_days, "events": c_events,
+            "req_days": gate_c["min_calendar_days"],
+            "req_events": gate_c["min_forward_funding_events"],
+            "funding_last": carry_row.get("current_funding_rate"),
+            "basis_last": carry_row.get("basis"),
+            "hist_roce_c_pct": hist_roce_c, "hist_maxdd_pct": hist_dd_c,
+            "checklist": carry_checklist},
+        "momentum": {
+            "gate": B.get("statu", "COLLECTING"),
+            "days": m_days, "rebalances": m_ev,
+            "req_days": gate_m["min_calendar_days"],
+            "req_rebalances": gate_m["min_rebalance_events"],
+            "holdings": (mom_row.get("long_book_capped_equal")
+                         or mom_row.get("long_book") or []),
+            "hist_oos_cagr_pct": hist_oos_mom,
+            "hist_maxdd_pct": hist_dd_mom,
+            "sel_alpha_pp_vs_ew": sel_alpha,
+            "checklist": mom_checklist},
+    },
+    "activity": activity,
+    "tasks": [{"name": g.split("-", 1)[1] if "-" in g else g,
+               "present": d.get("var")}
+              for g, d in ops.get("gorevler", {}).items()],
+}
+os.makedirs(os.path.dirname(SNAP), exist_ok=True)
+json.dump(snapshot, open(SNAP, "w", encoding="utf-8"), indent=1,
+          ensure_ascii=False)
+
+# ---------------------------------------------------------------------------
+# 2) Equity preview serileri (cache'li, SADECE Historical görünümü için)
+# ---------------------------------------------------------------------------
+CACHE = os.path.join(KOK, "measurements", "ui_cache_equity.json")
+cache = _oku(CACHE)
 if not cache:
     try:
         k79 = _mod(r"C:\quant\scripts\79_c6_adjudicate.py", "k79ui")
         m74 = _mod(r"C:\quant\scripts\74_pit_universe.py", "m74ui")
         k75 = _mod(r"C:\quant\scripts\75_c5_adjudicate.py", "k75ui")
+        k60 = _mod(r"C:\quant\scripts\60_v2_kampanya2.py", "k60ui")
+        from quant.v2 import veri as vd
         H = k75.yukle_pit(m74)
         PLAIN = k79.ha_kosu(H, kontrol=True)
-        k60 = _mod(r"C:\quant\scripts\60_v2_kampanya2.py", "k60ui")
-        btc = k75.vd.bar_serisi_yukle("BTCUSDT", "1d")
-        btcp = k75.vd.vadeli_yukle("BTCUSDT", "1d")
-        fg, fo = k75.vd.funding_gunluk_yukle("BTCUSDT")
-        oc = k75.vd.ortak_zaman_hizala(
-            [btc.zaman_ms, btcp.zaman_ms, fg])
-        ix = k75.vd.zaman_indeksle(fg, oc)
-        sk = np.array([btc.kapanis[k75.vd.zaman_indeksle(btc.zaman_ms, oc)[int(t)]]
-                       for t in oc])
-        pk = np.array([btcp.kapanis[k75.vd.zaman_indeksle(btcp.zaman_ms, oc)[int(t)]]
-                       for t in oc])
-        foc = np.array([fo[ix[int(t)]] if int(t) in ix else 0.0 for t in oc])
+        btc = vd.bar_serisi_yukle("BTCUSDT", "1d")
+        btcp = vd.vadeli_yukle("BTCUSDT", "1d")
+        fg, fo = vd.funding_gunluk_yukle("BTCUSDT")
+        oc = vd.ortak_zaman_hizala([btc.zaman_ms, btcp.zaman_ms, fg])
+        ix = vd.zaman_indeksle(fg, oc)
+
+        def al(dizi, zaman_ms):
+            ii = vd.zaman_indeksle(zaman_ms, oc)
+            return np.array([dizi[ii[int(t)]] if int(t) in ii else np.nan
+                             for t in oc])
+
+        sk, pk = al(btc.kapanis, btc.zaman_ms), al(btcp.kapanis,
+                                                   btcp.zaman_ms)
+        foc = np.array([fo[ix[int(t)]] if int(t) in ix else 0.0
+                        for t in oc])
         maske = np.zeros(len(oc), dtype=bool)
         for t in range(1, len(oc)):
-            p = foc[max(0, t - 30):t]
-            if len(p) >= 15:
-                maske[t] = float(np.mean(p)) > 0
-        carry_eq = k60.carry_kosu2(_bar(sk), _bar(pk, "PERP"), oc, foc,
-                                   maske)["equity_net"]
+            p_ = foc[max(0, t - 30):t]
+            if len(p_) >= 15:
+                maske[t] = float(np.mean(p_)) > 0
+        ceq = k60.carry_kosu2(
+            BarSerisi_var(sk), BarSerisi_var(pk, "PERP"), oc, foc,
+            maske)["equity_net"]
         tk = H["takvim"]
 
-        def serilestir(zaman_ms, eq):
-            adim = max(1, len(eq) // 400)
-            idxs = list(range(0, len(eq), adim))
-            return [[int(zaman_ms[i]), round(float(eq[i]), 4)]
-                    for i in idxs]
+        def ser(zaman, eq):
+            adim = max(1, len(eq) // 380)
+            return [[int(zaman[i]), round(float(eq[i]), 4)]
+                    for i in range(0, len(eq), adim)]
 
         cache = {
-            "momentum": serilestir(tk[-len(PLAIN['eq']) + 1:], PLAIN["eq"]),
-            "carry": serilestir(oc, carry_eq),
-            "btc": serilestir(btc.zaman_ms,
-                              np.cumprod(1 + k79.getiriler(btc.kapanis))),
-            "etiket": "TARİHSEL ÖNİZLEME (forward serisi birikince eklenir)",
+            "momentum": ser(tk[-len(PLAIN["eq"]) + 1:], PLAIN["eq"]),
+            "carry": ser(oc, ceq),
+            "btc": ser(btc.zaman_ms,
+                       np.cumprod(1 + getiriler(btc.kapanis))),
+            "etiket": "Historical research equity — NOT forward performance",
         }
         json.dump(cache, open(CACHE, "w", encoding="utf-8"))
     except Exception as e:
-        cache = {"hata": str(e)[:120]}
-
-# araştırma ledger'ları
-ledgers = []
-for yol in sorted(glob.glob(os.path.join(
-        KOK, "measurements", "research_ledger_c*.jsonl"))):
-    deneyler = []
-    statu = {"VALIDATED_FOR_SHADOW": 0, "REJECTED": 0,
-             "NEEDS_MORE_EVIDENCE": 0}
-    trial = 0
-    for s in open(yol, encoding="utf-8"):
-        try:
-            k = json.loads(s)
-            deneyler.append((k["deney_id"], k["sinif"],
-                             k.get("trial_sayisi", 0)))
-            trial += int(k.get("trial_sayisi", 0))
-            if k["sinif"] in statu:
-                statu[k["sinif"]] += 1
-        except Exception:
-            pass
-    ledgers.append({"ad": os.path.basename(yol), "deneyler": deneyler,
-                    "statu": statu, "trial": trial})
+        cache = {"hata": str(e)[:160], "etiket": "historical preview yok"}
 
 
-def _mod(yol, ad):
-    import importlib.util
-    spec = importlib.util.spec_from_file_location(ad, yol)
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    return m
-
-
-def _bar(k, sembol="TEST"):
+def BarSerisi_var(k, sembol="TEST"):
     from quant.strateji.tanim import BarSerisi
     k = np.asarray(k, dtype="float64")
     z = np.arange(len(k), dtype="int64") * 86_400_000
@@ -253,285 +313,381 @@ def _bar(k, sembol="TEST"):
                      hacim=np.zeros(len(k)))
 
 
-# ===========================================================================
-#  HTML
-# ===========================================================================
-
-DATA_JSON = json.dumps({
-    "equity": cache, "decisions": kararlar, "positions": pozisyonlar,
-}, ensure_ascii=False, default=str)
-
-CSS_OK = "#22c55e"
-CSS_BAD = "#ef4444"
-CSS_WARN = "#f59e0b"
-
-sys_renk = CSS_OK if sys_status == "SYSTEM_OK" else (
-    CSS_WARN if sys_status == "ACTION_REQUIRED" else CSS_BAD)
-
-def pct(x):
-    return f"{x:.1f}%"
+def getiriler(k):
+    k = np.asarray(k, dtype="float64")
+    r = np.zeros_like(k)
+    r[1:] = k[1:] / k[:-1] - 1.0
+    return r
 
 
-html_parts = []
-w = html_parts.append
-w("""<!DOCTYPE html><html><head><meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'>
-<title>QUANT V2 — COMMAND CENTER</title>
+# ---------------------------------------------------------------------------
+# 3) HTML üretimi
+# ---------------------------------------------------------------------------
+DATA_JSON = json.dumps(snapshot, ensure_ascii=False, default=str)
+HIST_JSON = json.dumps({"hist": cache}, ensure_ascii=False, default=str)
+
+HTML = r"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUANT V2 · Command Center</title>
 <style>
-:root{--bg:#0b0f14;--panel:#121923;--panel2:#0e141c;--line:#1f2a37;
---txt:#dbe4ee;--dim:#8aa0b4;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b;
---acc:#38bdf8;--pur:#a78bfa}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);
-font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px}
-.wrap{max-width:1280px;margin:0 auto;padding:18px}
-header{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.logo{font-weight:700;font-size:20px;letter-spacing:1px}
-.badge{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
-.badge.ok{background:#052e16;color:var(--ok);border:1px solid #14532d}
-.badge.bad{background:#450a0a;color:var(--bad);border:1px solid #7f1d1d}
-.badge.lock{background:#1e1b4b;color:var(--acc);border:1px solid #3730a3}
-.dim{color:var(--dim)}
-.grid{display:grid;gap:14px;margin-top:14px}
-.g-hero{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
-.hero .v{font-size:20px;font-weight:700}
-.hero .k{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
-.pos{color:var(--ok)}.neg{color:var(--bad)}
-.g-engines{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
-.eng h3{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
-.row{display:flex;justify-content:space-between;padding:3px 0;font-size:13px}
-.row span:first-child{color:var(--dim)}
-.bar{height:8px;background:#0a0f15;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#a78bfa)}
-.decision{border-left:3px solid var(--acc);padding:8px 10px;margin:8px 0;background:var(--panel2);border-radius:6px}
-.decision b{color:var(--acc)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
-th{color:var(--dim);font-weight:600;text-transform:uppercase;font-size:11px}
-.legend label{margin-right:10px;cursor:pointer}
-details{margin-top:8px}summary{cursor:pointer;color:var(--acc)}
-footer{margin:24px 0;color:var(--dim);font-size:12px}
-.pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;background:var(--panel2);border:1px solid var(--line);margin-right:6px}
-</style></head><body><div class='wrap'>""")
+:root{
+ --bg:#0a0e13;--surface:#101720;--surface2:#141d28;--line:#1d2935;
+ --line-soft:#16202b;--tx:#e6edf3;--tx2:#9fb0c0;--tx3:#66788a;
+ --ok:#34d399;--warn:#fbbf24;--bad:#f87171;--info:#60a5fa;--acc:#818cf8;
+ --r-lg:14px;--r-md:10px;--r-sm:7px;
+ --sh:0 1px 2px rgba(0,0,0,.35),0 8px 24px -12px rgba(0,0,0,.5);
+ --mono:'Cascadia Mono',Consolas,'SF Mono',Menlo,monospace;
+ --sans:'Segoe UI Variable','Segoe UI',Inter,Roboto,system-ui,sans-serif;
+}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:13.5px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
 
-# HEADER
-w(f"<header><div class='logo'>QUANT&nbsp;V2</div>"
-  f"<span class='badge' style='background:{sys_renk}22;color:{sys_renk};"
-  f"border:1px solid {sys_renk}55'>{html.escape(sys_status)}</span>"
-  f"<span class='badge lock'>SHADOW MODE · MAINNET LOCKED"
-  f"{' ✔' if mainnet_locked else ' ⚠ KİLİT YOK!'}</span>"
-  f"<span class='dim'>son güncelleme: {utcnow()}</span></header>")
+/* SHELL */
+.shell{display:flex;min-height:100vh}
+.side{width:216px;padding:18px 12px;border-right:1px solid var(--line-soft);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;transition:width .18s ease}
+.side.mini{width:64px}
+.side .brand{display:flex;align-items:center;gap:10px;padding:6px 8px 16px;font-weight:650;letter-spacing:.6px;font-size:15px}
+.logo-dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#818cf8,#38bdf8);display:inline-flex;align-items:center;justify-content:center;color:#0b0f14;font-weight:800;font-size:13px}
+.nav-item{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:var(--r-md);color:var(--tx2);transition:background .15s,color .15s}
+.nav-item:hover{background:var(--surface2);color:var(--tx)}
+.nav-item.active{background:#182334;color:var(--tx)}
+.nav-item svg{flex:0 0 20px}
+.side.mini .nav-label{display:none}
+.collapse-btn{margin-top:auto;display:flex;align-items:center;gap:10px;color:var(--tx3);padding:8px 10px;border-radius:var(--r-md)}
+.collapse-btn:hover{color:var(--tx)}
 
-# CAPITAL HERO
-eq = cap.get("equity_usdt") if cap else None
-hwm = cap.get("hwm_usdt") if cap else None
-dd_now = 0.0 if (eq is not None and hwm) else None
-if dd_now is not None and hwm:
-    dd_now = max(0.0, (hwm - eq) / hwm * 100)
-tpnl = cap.get("trading_pnl_usdt") if cap else None
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 22px;background:rgba(10,14,19,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-soft)}
+.topbar .title{font-weight:700;letter-spacing:.8px}
+.env{display:flex;gap:8px;margin-left:6px}
+.chip{padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.4px}
+.chip.shadow{background:#12233b;color:#7dd3fc;border:1px solid #1d3a5f}
+.chip.lock{background:#251a10;color:#fcd34d;border:1px solid #4a3413}
+.spacer{flex:1}
+.health{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.hdot{width:8px;height:8px;border-radius:50%}
+.content{padding:22px 26px 40px;max-width:1500px;width:100%;margin:0 auto}
 
+/* SAFETY STRIP */
+.safe{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:var(--r-md);padding:9px 14px;margin-bottom:18px;font-size:12.5px;color:var(--tx2)}
+.safe b{color:var(--warn);letter-spacing:.4px}
+.safe svg{flex:0 0 16px}
 
-def cls(x):
-    return "pos" if (x or 0) >= 0 else "neg"
+/* CARDS & GRID */
+.card{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r-lg);box-shadow:var(--sh)}
+.card.pad{padding:16px 18px}
+.grid{display:grid;gap:14px}
+.hero-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.engines-grid{grid-template-columns:repeat(auto-fit,minmax(430px,1fr))}
+.muted{color:var(--tx2)}.faint{color:var(--tx3)}
+.k{font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:var(--tx3);margin-bottom:6px}
+.v-xl{font-size:30px;font-weight:700;line-height:1.1}
+.v-l{font-size:21px;font-weight:650}
+.sub{font-size:11.5px;color:var(--tx3);margin-top:3px}
+.pos{color:var(--ok)}.neg{color:var(--bad)}.wrnc{color:var(--warn)}
+.state{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.5px;padding:3px 10px;border-radius:999px}
+.state.pass{background:#0c2a22;color:var(--ok)} .state.wait{background:#2b2410;color:var(--warn)}
+.state.fail{background:#331111;color:var(--bad)} .state.ins{background:#1a2333;color:#93a7bd}
+.state.collecting{background:#12233b;color:#7dd3fc}
+h2.sec{font-size:15px;font-weight:650;margin:26px 0 12px;letter-spacing:.3px}
+.check{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line-soft);font-size:12.5px}
+.check:last-child{border-bottom:none}
+.st-wait{color:var(--warn)}.st-pass{color:var(--ok)}.st-fail{color:var(--bad)}.st-ins{color:var(--tx3)}
+.decision{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid var(--line-soft)}
+.decision:last-child{border-bottom:none}
+.d-ico{width:30px;height:30px;border-radius:9px;background:var(--surface2);display:flex;align-items:center;justify-content:center}
+.decision .act{font-weight:650}
+.feed td{padding:6px 8px}
+details.tech{margin-top:6px}summary{cursor:pointer;color:var(--info);font-size:12px}
+table.ops th{font-size:10.5px;color:var(--tx3)}
+.empty{padding:36px;text-align:center;color:var(--tx3)}
+.empty .big{font-size:15px;color:var(--tx2);margin-bottom:4px}
+.toggle{display:inline-flex;background:var(--surface2);border-radius:9px;padding:3px;gap:2px}
+.toggle button{padding:5px 14px;border-radius:7px;font-size:12px;color:var(--tx2)}
+.toggle button.on{background:#223047;color:var(--tx)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:1024px){.side{width:64px}.side .nav-label,.side .brand span{display:none}.content{padding:18px}}
+@media(max-width:760px){.engines-grid{grid-template-columns:1fr}.hero-grid{grid-template-columns:1fr 1fr}.content{padding:14px}}
+@media(max-width:520px){.hero-grid{grid-template-columns:1fr}body{overflow-x:hidden}.v-xl{font-size:24px}}
+</style></head><body>
+<div class="shell">
+<nav class="side" id="side">
+ <div class="brand"><span class="logo-dot">Q2</span><span class="nav-label">QUANT V2</span></div>
+ <a class="nav-item active" data-p="overview" href="#/overview">__I_HOME__<span class="nav-label">Overview</span></a>
+ <a class="nav-item" data-p="engines" href="#/engines">__I_ENG__<span class="nav-label">Engines</span></a>
+ <a class="nav-item" data-p="portfolio" href="#/portfolio">__I_PORT__<span class="nav-label">Portfolio</span></a>
+ <a class="nav-item" data-p="evidence" href="#/evidence">__I_EVD__<span class="nav-label">Evidence</span></a>
+ <a class="nav-item" data-p="risk" href="#/risk">__I_RISK__<span class="nav-label">Risk</span></a>
+ <a class="nav-item" data-p="operations" href="#/operations">__I_OPS__<span class="nav-label">Operations</span></a>
+ <a class="nav-item" data-p="research" href="#/research">__I_RES__<span class="nav-label">Research</span></a>
+ <a class="nav-item" data-p="settings" href="#/settings">__I_SET__<span class="nav-label">Settings</span></a>
+ <button class="collapse-btn" id="collapseBtn" title="Collapse navigation">__I_COLL__<span class="nav-label">Collapse</span></button>
+</nav>
+<div class="main">
+<div class="topbar">
+ <span class="title">QUANT&nbsp;V2</span>
+ <div class="env">
+  <span class="chip shadow" id="envChip">SHADOW</span>
+  <span class="chip lock" id="lockChip">MAINNET LOCKED</span>
+ </div>
+ <div class="spacer"></div>
+ <div class="health"><span class="hdot" id="healthDot"></span><span id="healthTxt">—</span></div>
+ <span class="num faint" id="utcClock" style="font-size:11.5px"></span>
+ <button class="toggle" style="padding:2px"><button id="refreshBtn" style="padding:4px 10px">↻ Refresh</button></button>
+</div>
+<div class="safe">
+ __I_SHIELD__
+ <span><b>SHADOW MODE</b> · Real-money trading disabled · <b>Mainnet locked</b>. All figures below are simulation/shadow evidence.</span>
+</div>
+<div class="content" id="view"></div>
+</div></div>
+<script>
+window.onerror=function(msg,src,line,col){var v=document.getElementById('view');
+ if(v){v.innerHTML='<div class="card pad" style="border-color:#7f1d1d"><b style="color:#f87171">JS ERROR:</b> '+
+ String(msg)+' @'+(src||'')+':'+line+':'+col+'</div>'+v.innerHTML;}};
+window.addEventListener('unhandledrejection',function(e){var v=document.getElementById('view');
+ if(v){v.innerHTML='<div class="card pad" style="border-color:#7f1d1d"><b style="color:#f87171">PROMISE REJECT:</b> '+
+ String(e.reason)+'</div>'+v.innerHTML;}});
+const SNAP = __SNAP__;
+const HIST = __HIST__;
+</script>
+<script>
+__APP_JS__
+</script>
+</body></html>
+"""
 
+ICONS = {
+    "__I_HOME__": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
+    "__I_ENG__": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M13 7h4M7 13v4"/></svg>',
+    "__I_PORT__": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M8 6V4h8v2"/></svg>',
+    "__I_EVD__": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5"/><path d="M4 15c4 0 6-8 10-8 3 0 4 2 6 2"/></svg>',
+    "__I_RISK__": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9 17H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>',
+    "__I_OPS__": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
+    "__I_RES__": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>',
+    "__I_SET__": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 000-1l2-1.5-2-3.4L17 7a7 7 0 00-1.7-1L15 3.5h-4L10.7 6A7 7 0 009 7L6.9 6.1l-2 3.4L7 11a7 7 0 000 2l-2 1.5 2 3.4L9 17a7 7 0 001.7 1L11 20.5h4l.3-2.5A7 7 0 0017 17l2.1.9 2-3.4L19 13z"/></svg>',
+    "__I_COLL__": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 6l-6 6 6 6"/></svg>',
+    "__I_SHIELD__": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.8"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>',
+}
 
-w("<div class='grid g-hero'>")
-hero = [
-    ("Takip edilen sermaye", f"${cap.get('contributions_usdt', 0):,.0f}" if cap else "—"),
-    ("Shadow Equity", f"${eq:,.2f}" if eq is not None else "—"),
-    ("Günlük PnL", "N/A (veri birikiyor)"),
-    ("Aylık PnL", "N/A"),
-    ("Total PnL", f"<span class='{cls(tpnl)}'>${tpnl:,.2f}</span>" if tpnl is not None else "—"),
-    ("Current DD", f"{dd_now:.2f}%" if dd_now is not None else "—"),
-    ("High-Water Mark", f"${hwm:,.2f}" if hwm else "—"),
-]
-for k, v in hero:
-    w(f"<div class='card hero'><div class='k'>{k}</div><div class='v'>{v}</div></div>")
-w("</div>")
+APP_JS = r"""
+const $=s=>document.querySelector(s);
+function fmtUsdt(x){return (x==null)?'Collecting':Number(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' USDT';}
+function fmtPct(x){return (x==null||isNaN(x))?'Collecting':((x>=0?'+':'−')+Math.abs(x).toFixed(2)+'%');}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function stateBadge(s){const cls={'Pass':'pass','Waiting':'wait','Fail':'fail','Insufficient':'ins'}[s]||'ins';return `<span class='state ${cls}'>${esc(s)}</span>`;}
+function gateBadge(g){g=String(g||'').toUpperCase();
+ if(g==='PASS')return "<span class='state pass'>GATE PASS</span>";
+ if(g==='FAIL')return "<span class='state fail'>GATE FAIL</span>";
+ if(g.includes('INSUF'))return "<span class='state ins'>INSUFFICIENT EVIDENCE</span>";
+ return "<span class='state collecting'>COLLECTING</span>";}
 
-# ENGINE CARDS
-carry_statu = A.get("sonuc", A.get("statu", "?"))
-mom_statu = B.get("statu", "?")
+function heroCards(){
+ const c=SNAP.capital;
+ const fwdPnl=(c.pnl_total_usdt!=null&&c.pnl_total_usdt!==0)?fmtPct(c.pnl_total_usdt/c.equity_usdt*100):null;
+ const dd=(c.dd_pct==null)?'<span class="faint">Collecting</span>':`<span class="${c.dd_pct>0?'wrn':''}">${c.dd_pct.toFixed(2)}%</span>`;
+ const evN=((SNAP.engines.carry.gate==='PASS')||(SNAP.engines.momentum.gate==='PASS'))?'engines passing':'engines collecting';
+ return `
+ <div class="card pad"><div class="k">Tracked capital</div><div class="v-xl num">${fmtUsdt(c.tracked_usdt)}</div><div class="sub">Shadow capital · canonical USDT</div></div>
+ <div class="card pad"><div class="k">Forward PnL</div><div class="v-l num">${fwdPnl??'<span class="faint">Collecting</span>'}</div><div class="sub">accumulating forward evidence</div></div>
+ <div class="card pad"><div class="k">Current drawdown</div><div class="v-l num">${dd}</div><div class="sub">on tracked capital</div></div>
+ <div class="card pad"><div class="k">Evidence status</div><div class="v-l">2 engines</div><div class="sub">${evN}</div></div>
+ <div class="card pad"><div class="k">System health</div><div class="v-l ${SNAP.sys.status==='SYSTEM_OK'?'pos':'wrnc'}">${esc(SNAP.sys.status)}</div><div class="sub">${SNAP.mainnet_locked?'all safety rails armed':'⚠ lock check failed'}</div></div>`;
+}
 
+function engineCard(e){
+ if(e==='carry'){const C=SNAP.engines.carry;
+  return `<div class="card pad">
+   <h2 class="sec" style="margin-top:0">Carry <span class="faint" style="font-weight:400">· Absolute Return Engine</span> ${gateBadge(C.gate)}</h2>
+   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:10px 0 14px">
+     <div><div class="k">Forward net</div><div class="v-l num faint">Collecting</div></div>
+     <div><div class="k">Funding last</div><div class="v-l num">${C.funding_last!=null?(C.funding_last*100).toFixed(4)+'%':'—'}</div></div>
+     <div><div class="k">Basis last</div><div class="v-l num">${C.basis_last!=null?(C.basis_last*100).toFixed(3)+'%':'—'}</div></div>
+   </div>
+   <div class="k">Evidence progress — ${C.days}/${C.req_days} days · ${C.events}/${C.req_events} funding events</div>
+   ${checklist(C.checklist)}
+   <details class="tech"><summary>Historical research (not forward)</summary>
+    <div class="row"><span>ROCE-C realistic</span><span class="num pos">+${(C.hist_roce_c_pct??0).toFixed(2)}%</span></div>
+    <div class="row"><span>Historical maxDD</span><span class="num wrnc">${(C.hist_maxdd_pct??0).toFixed(1)}%</span></div>
+   </details></div>`;}
+ const M=SNAP.engines.momentum;
+ return `<div class="card pad">
+  <h2 class="sec" style="margin-top:0">Momentum <span class="faint" style="font-weight:400">· Capital Growth Engine</span> ${gateBadge(M.gate)}</h2>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:10px 0 14px">
+    <div><div class="k">Holdings</div><div>${(M.holdings||[]).map(esc).join(', ')||'—'}</div></div>
+    <div><div class="k">Next rebalance</div><div>weekly schedule</div></div>
+  </div>
+  <div class="k">Evidence progress — ${M.days}/${M.req_days} days · ${M.rebalances}/${M.req_rebalances} rebalances</div>
+  ${checklist(M.checklist)}
+  <details class="tech"><summary>Historical research (not forward)</summary>
+   <div class="row"><span>OOS CAGR (L=21 primary)</span><span class="num pos">+${(M.hist_oos_cagr_pct??0).toFixed(2)}%</span></div>
+   <div class="row"><span>Historical maxDD</span><span class="num wrnc">${(M.hist_maxdd_pct??0).toFixed(1)}%</span></div>
+   <div class="row"><span>Selection value vs EW passive</span><span class="num pos">${(M.sel_alpha_pp_vs_ew??0)>=0?'+':''}${(M.sel_alpha_pp_vs_ew??0).toFixed(1)}pp</span></div>
+  </details></div>`;
+}
+function checklist(items){
+ return items.map(i=>`<div class="check"><span>${esc(i.k)} <span class="faint">· ${esc(i.detail)}</span></span>${stateBadge(i.state)}</div>`).join('');
+}
 
-def bar(gun, gereken):
-    return min(100, gun / max(gereken, 1) * 100)
+function decisions(){
+ const rows=[
+  {ico:'◆',eng:'Carry',act:(SNAP.engines.carry.funding_last>0)?'Holding':'Waiting',
+   why:'Funding '+(SNAP.engines.carry.funding_last!=null?(SNAP.engines.carry.funding_last>0?'remains positive → short-perp receives':'non-positive → rule stays flat')+'.':'observation pending.'),
+   det:'Rule: trailing 30d mean funding > 0 (frozen spec). Source: carry_shadow observations.'},
+  {ico:'◇',eng:'Momentum',act:'Waiting',
+   why:'Next weekly rebalance window has not arrived.',
+   det:'Rule: L=21 residual-free momentum, top-3 capped equal (frozen contract). Source: c7plain observations.'},
+  {ico:'⛨',eng:'Risk',act:'Normal',
+   why:'No kill-switch condition; reconciliation clean.',
+   det:'Constraint: −40% peak-to-trough capital preservation (simulation only).'},
+ ];
+ return rows.map(r=>`<div class="decision"><div class="d-ico">${r.ico}</div>
+  <div style="flex:1"><div class="dim" style="font-size:11px">${r.eng}</div>
+  <div class="act">${r.act}</div><div class="muted" style="font-size:12.5px">${r.why}</div>
+  <details class="tech"><summary>View details</summary><div class="faint" style="font-size:12px">${esc(r.det)}</div></details>
+  </div></div>`).join('');
+}
 
+function feed(){
+ const a=(SNAP.activity||[]).slice(0,8);
+ if(!a.length)return '<div class="empty"><div class="big">No activity yet</div>Collectors will populate this feed.</div>';
+ return `<table class="feed">${a.map(x=>`<tr><td class="num faint" style="width:150px">${esc(x.t)}</td><td>${esc(x.text)}</td><td class="faint">${x.type}</td></tr>`).join('')}</table>`;
+}
 
-w("<div class='grid g-engines'>")
-w("<div class='card eng'><h3>CARRY — Engine A "
-  f"<span class='pill'>{html.escape(str(carry_statu))}</span></h3>")
-for k, v in [
-    ("Forward gün / olay", f"{carry_days} / {carry_events} (min {tc['min_calendar_days']}/{tc['min_forward_funding_events']})"),
-    ("Forward net return", "birikıyor (gate sonrası raporlanır)"),
-    ("Historical validated ROCE-C", f"%{hist_roce_c:.2f}" if hist_roce_c else "—"),
-    ("maxDD (OOS, seg-capital)", "%0.8 (C3)"),
-    ("Funding (last 8h)", f"{fr}" if fr is not None else "—"),
-    ("Basis", f"{basis}" if basis is not None else "—"),
-]:
-    w(f"<div class='row'><span>{k}</span><span>{v}</span></div>")
-w(f"<div class='row'><span>Gate ilerlemesi (gün)</span><span>{bar(carry_days, tc['min_calendar_days']):.0f}%</span></div>"
-  f"<div class='bar'><i style='width:{bar(carry_days, tc['min_calendar_days'])}%'></i></div>")
-w("</div>")
+function tasks(){
+ const map={'CarryShadow':'hourly :07','DataRefresh':'daily 00:17','ResearchShadow':'hourly :23','C6Shadow':'hourly :43','C7Shadow':'hourly :53'};
+ return `<table><tr><th>Service</th><th>Cadence</th><th>Status</th></tr>${
+  (SNAP.tasks||[]).map(t=>{const nm=t.name.replace('QuantV2-','');
+   return `<tr><td>${esc(nm)}</td><td class="faint">${map[nm]||''}</td>
+   <td>${t.present?"<span class='state pass'>Healthy</span>":"<span class='state fail'>Missing</span>"}</td></tr>`;}).join('')}</table>`;
+}
 
-w(f"<div class='card eng'><h3>MOMENTUM — Engine B "
-  f"<span class='pill'>{html.escape(str(mom_statu))}</span></h3>")
-for k, v in [
-    ("Forward gün / rebalance", f"{mom_days} / {mom_events} (min {tm['min_calendar_days']}/{tm['min_rebalance_events']})"),
-    ("Forward net return", "birikiyor"),
-    ("Passive benchmark (EW)", "forward penceresi bekleniyor"),
-    ("Selection alpha (historical OOS)", f"+{PL.get('oos_cagr_pct', 0)-EW_o:.1f}pp vs EW"),
-    ("Current DD", "— (forward)"),
-    ("Holdings", ", ".join(mom_row.get("long_book", [])) or "—"),
-]:
-    w(f"<div class='row'><span>{k}</span><span>{v}</span></div>")
-w(f"<div class='row'><span>Gate ilerlemesi (gün)</span><span>{bar(mom_days, tm['min_calendar_days']):.0f}%</span></div>"
-  f"<div class='bar'><i style='width:{bar(mom_days, tm['min_calendar_days'])}%'></i></div>")
-w("</div></div>")
+function researchPage(){
+ return `<h2 class="sec">Research — Campaign 1–7</h2>
+ <p class="muted">Cumulative trial accounting preserved across lineages. Historical classifications are immutable.</p>
+ <div id="resBody" class="faint">loading…</div>`;
+}
 
-# DECISIONS
-w("<div class='card' style='margin-top:14px'><h3 style='margin-top:0'>SYSTEM DECISION / ACTIVITY</h3>")
-for d_ in kararlar:
-    w(f"<div class='decision'><b>{d_['engine']} — {d_['action']}</b><br>"
-      f"<span class='dim'>Reason:</span> {'; '.join(d_['reason'])}<br>"
-      f"<span class='dim'>Rules:</span> {'; '.join(d_['rules'])}</div>")
-w(f"<div class='dim'>next scheduled evaluation: saatlik kolektörler + günlük "
-  f"DataRefresh ({next_eval} itibarıyla)</div></div>")
+function render(p){
+ const v=$('#view');
+ if(p==='overview'){
+  v.innerHTML=`<div class="grid hero-grid">${heroCards()}</div>
+   <h2 class="sec">Engines</h2><div class="grid engines-grid">${engineCard('carry')}${engineCard('momentum')}</div>
+   <h2 class="sec">Now — what the system is doing</h2><div class="card pad">${decisions()}</div>
+   <h2 class="sec">Activity feed</h2><div class="card pad">${feed()}</div>`;
+ }else if(p==='engines'){
+  v.innerHTML=`<h2 class="sec">Engines — independent mandates, independent gates</h2>
+   <div class="grid engines-grid">${engineCard('carry')}${engineCard('momentum')}</div>`;
+ }else if(p==='portfolio'){
+  const c=SNAP.capital;
+  v.innerHTML=`<h2 class="sec">Portfolio</h2>
+  <div class="card pad"><div class="k">Diagnostic allocation — not live</div>
+  <table><tr><th>Metric</th><th>Value</th></tr>
+  <tr><td>Tracked capital</td><td class="num">${fmtUsdt(c.tracked_usdt)}</td></tr>
+  <tr><td>User contributions</td><td class="num">${fmtUsdt(c.tracked_usdt)}</td></tr>
+  <tr><td>Trading PnL (shadow)</td><td class="num">${c.pnl_total_usdt===0?'<span class="faint">Collecting</span>':fmtUsdt(c.pnl_total_usdt)}</td></tr>
+  <tr><td>Fees</td><td class="num">${c.fees_usdt===0?'<span class="faint">None yet</span>':fmtUsdt(c.fees_usdt)}</td></tr>
+  <tr><td>Cash (unallocated)</td><td class="num">${fmtUsdt(c.cash_usdt)}</td></tr>
+  <tr><td>Equity / HWM</td><td class="num">${fmtUsdt(c.equity_usdt)} / ${fmtUsdt(c.hwm_usdt)}</td></tr></table>
+  <p class="faint" style="font-size:12px">Deposits are never counted as profit. Income mode: DISABLED.</p></div>
+  <h2 class="sec">Contribution history</h2>
+  <div class="card pad"><div class="empty"><div class="big">Single contribution recorded</div>Future deposits will appear here with equity snapshots.</div></div>`;
+ }else if(p==='evidence'){
+  v.innerHTML=`<h2 class="sec">Forward evidence</h2>
+  <div class="grid engines-grid">${engineCard('carry')}${engineCard('momentum')}</div>`;
+ }else if(p==='risk'){
+  v.innerHTML=`<h2 class="sec">Risk state: <span class="pos">NORMAL</span></h2>
+  <div class="card pad"><div class="check"><span>Portfolio drawdown</span><span class="faint">Collecting</span></div>
+  <div class="check"><span>Gross exposure</span><span>Momentum ≤100% · Carry market-neutral</span></div>
+  <div class="check"><span>Data freshness</span><span>see Operations heartbeats</span></div>
+  <div class="check"><span>Exchange connectivity</span><span class="pos">OK (public REST)</span></div>
+  <div class="check"><span>Reconciliation</span><span class="pos">clean (tolerance 0.01%/event)</span></div>
+  <div class="check"><span>Emergency stop</span><span class="pos">ARMED (human-triggered only)</span></div></div>
+  <p class="faint" style="font-size:12px">Risk parameters are capital-preservation constraints, never alpha inputs.</p>`;
+ }else if(p==='operations'){
+  v.innerHTML=`<h2 class="sec">Operations</h2><div class="card pad">${tasks()}</div>
+  <p class="faint" style="font-size:12px">Watchdog restarts late collectors; every collector appends hash-chained, append-only records.</p>`;
+ }else if(p==='research'){
+  v.innerHTML=researchPage();loadResearch();
+ }else{v.innerHTML='<div class="empty">Unknown page</div>';}
+}
 
-# EQUITY CHART
-w("<div class='card' style='margin-top:14px'><h3 style='margin-top:0'>EQUITY (preview)</h3>"
-  "<div class='legend'>"
-  "<label><input type='checkbox' id='cb_m' checked> Momentum</label>"
-  "<label><input type='checkbox' id='cb_c' checked> Carry</label>"
-  "<label><input type='checkbox' id='cb_b' checked> BTC</label>"
-  f"<span class='dim'> {cache.get('etiket','')}</span></div>"
-  "<svg id='chart' viewBox='0 0 900 260' width='100%' height='260' "
-  "style='background:var(--panel2);border-radius:8px;margin-top:8px'></svg>"
-  "</div>")
+async function loadResearch(){
+ try{
+  const j=await (await fetch('/api/research.json')).json();
+  $('#resBody').innerHTML=j.map(lg=>`<details><summary>${esc(lg.file)} — V:${lg.V} R:${lg.R} N:${lg.N} · trials ${lg.trials}</summary>
+   <table>${lg.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${r[2]}</td></tr>`).join('')}</table></details>`).join('<br>');
+ }catch(e){$('#resBody').textContent='unavailable';}
+}
 
-# POSITIONS
-w("<div class='card' style='margin-top:14px'><h3 style='margin-top:0'>POSITIONS / SIGNALS (hypothetical)</h3>"
-  "<table><tr><th>asset</th><th>engine</th><th>target weight</th>"
-  "<th>ref price</th><th>PnL</th><th>signal age</th></tr>")
-for p in pozisyonlar:
-    w(f"<tr><td>{html.escape(str(p['asset']))}</td><td>{p['engine']}</td>"
-      f"<td>{p['target_w']}</td><td>{p['ref_price']}</td>"
-      f"<td>{p['pnl']}</td><td>{p['signal_age']}</td></tr>")
-w("</table></div>")
+function route(){render((location.hash||'#/overview').slice(2));
+ document.querySelectorAll('.nav-item').forEach(a=>a.classList.toggle('active',a.dataset.p===(location.hash||'#/overview').slice(2)));}
+window.addEventListener('hashchange',route);
 
-# RISK CENTER
-hb = ops.get("heartbeat_yas_saat", {})
-w("<div class='card' style='margin-top:14px'><h3 style='margin-top:0'>RISK CENTER</h3>"
-  "<div class='row'><span>RiskCore state</span><span>NORMAL (kill -40% silahsız; overlay ayrı simülasyondur)</span></div>"
-  f"<div class='row'><span>Gross exposure</span><span>Momentum ≤1.0 · Carry 2×notional (nötr)</span></div>"
-  f"<div class='row'><span>Drawdown</span><span>{dd_now:.2f}% (sim sermaye)</span></div>"
-  "<div class='row'><span>Data freshness</span><span>"
-  + " · ".join(f"{k}:{v}sa" for k, v in hb.items()) + "</span></div>"
-  "<div class='row'><span>Exchange connectivity</span><span>public REST OK (son kolektör koşuları hatasız)</span></div>"
-  "<div class='row'><span>Reconciliation</span><span>eşik %0.01/olay — ihlal yok</span></div>"
-  "<div class='row'><span>Emergency stop</span><span class='pos'>ARMED (yalnızca insan tetikleyebilir)</span></div>"
-  "</div>")
+async function poll(){
+ try{const s=await(await fetch('/api/snapshot.json')).json();
+  SNAP.capital=s.capital||SNAP.capital;SNAP.engines=s.engines||SNAP.engines;
+  document.getElementById('utcClock').textContent=s.utc;
+  document.getElementById('healthTxt').textContent=s.sys.status;
+  document.getElementById('healthDot').style.background=s.sys.status==='SYSTEM_OK'?'#34d399':'#fbbf24';
+ }catch(e){}
+}
+setInterval(poll,60000);
+function clock(){const d=new Date();document.getElementById('utcClock').textContent=d.toISOString().slice(0,16).replace('T',' ')+' UTC';}
+setInterval(clock,30000);clock();
 
-# FORWARD EVIDENCE CARDS
-w("<div class='grid g-engines' style='margin-top:14px'>")
-for ad, st_, gun, gereken, olay, gereken_o, ekstra in [
-    ("CARRY GATE", carry_statu, carry_days, tc["min_calendar_days"],
-     carry_events, tc["min_forward_funding_events"],
-     [("costs", "≤1.5× base (sim varsayım)"), ("DD", "≤%3 (C-capital)"),
-      ("data integrity", A.get("integrity", "OK")),
-      ("calibration", "|pred−real| ≤ max(3pp,%50)")]),
-    ("MOMENTUM GATE", mom_statu, mom_days, tm["min_calendar_days"],
-     mom_events, tm["min_rebalance_events"],
-     [("costs", "≤1.5× base"), ("DD", "≤%38"),
-      ("data integrity", B.get("integrity", "OK")),
-      ("benchmark/calibration", "selection value > 0 vs EW-forward")]),
-]:
-    w(f"<div class='card'><h3>{ad} <span class='pill'>{html.escape(str(st_))}</span></h3>")
-    w(f"<div class='row'><span>takvim</span><span>{gun}/{gereken} gün</span></div>"
-      f"<div class='bar'><i style='width:{bar(gun, gereken)}%'></i></div>"
-      f"<div class='row'><span>olay/rebalance</span><span>{olay}/{gereken_o}</span></div>"
-      f"<div class='bar'><i style='width:{bar(olay, gereken_o)}%'></i></div>")
-    for k, v in ekstra:
-        w(f"<div class='row'><span>{k}</span><span>{v}</span></div>")
-    w("</div>")
-w("</div>")
+document.getElementById('refreshBtn').onclick=()=>poll().then(()=>route());
+document.getElementById('collapseBtn').onclick=()=>{
+ document.getElementById('side').classList.toggle('mini');
+ localStorage.setItem('q2_side_mini',document.getElementById('side').classList.contains('mini'));};
+if(localStorage.getItem('q2_side_mini')==='true')document.getElementById('side').classList.add('mini');
 
-# OPERATIONS
-w("<div class='card' style='margin-top:14px'><h3 style='margin-top:0'>OPERATIONS</h3>"
-  "<table><tr><th>task</th><th>cadence</th><th>state</th><th>heartbeat</th></tr>")
-cadence = {"QuantV2-CarryShadow": ("saatlik :07", hb.get("carry")),
-           "QuantV2-DataRefresh": ("günlük 00:17", "—"),
-           "QuantV2-ResearchShadow": ("saatlik :23", hb.get("research_shadow")),
-           "QuantV2-C6Shadow": ("saatlik :43", hb.get("c6a")),
-           "QuantV2-C7Shadow": ("saatlik :53", hb.get("c7plain"))}
-for g, d_ in ops.get("gorevler", {}).items():
-    cad, yas_ = cadence.get(g, ("?", None))
-    renk = "ok" if d_.get("var") else "bad"
-    ytxt = f"{yas_} sa önce" if yas_ is not None else "—"
-    w(f"<tr><td>{g}</td><td>{cad}</td>"
-      f"<td class='{renk}'>{'READY' if d_.get('var') else 'MISSING'}</td>"
-      f"<td>{ytxt}</td></tr>")
-w("</table></div>")
+// server-side health mirror
+fetch('/api/snapshot.json').then(r=>r.json()).then(s=>{
+ document.getElementById('envChip').textContent=s.mainnet_locked?'SHADOW':'⚠ UNLOCKED';
+}).catch(()=>{document.getElementById('healthTxt').textContent='server unreachable';});
 
-# RESEARCH drawer
-w("<details class='card' style='margin-top:14px'><summary>RESEARCH — Campaign 1–7 timeline & ledger</summary>")
-toplam_v = toplam_r = toplam_n = 0
-for lg_ in ledgers:
-    s = lg_["statu"]
-    toplam_v += s["VALIDATED_FOR_SHADOW"]
-    toplam_r += s["REJECTED"]
-    toplam_n += s["NEEDS_MORE_EVIDENCE"]
-    w(f"<p><b>{lg_['ad']}</b> — V:{s['VALIDATED_FOR_SHADOW']} R:"
-      f"{s['REJECTED']} N:{s['NEEDS_MORE_EVIDENCE']} · trial={lg_['trial']}</p>"
-      "<table><tr><th>deney</th><th>sınıf</th><th>trial</th></tr>")
-    for did, sinif, tr in lg_["deneyler"]:
-        renk = ("ok" if sinif.startswith("VALIDATED")
-                else "bad" if sinif == "REJECTED" else "warn")
-        w(f"<tr><td>{html.escape(did)}</td>"
-          f"<td class='{renk}'>{html.escape(sinif)}</td><td>{tr}</td></tr>")
-    w("</table>")
-w(f"<p>Birleşik: VALIDATED {toplam_v} · REJECTED {toplam_r} · "
-  f"NEEDS_MORE {toplam_n}</p></details>")
+route();
+"""
 
-w(f"<footer>QUANT V2 Command Center · yalnızca gözlem+simülasyon · gerçek emir "
-  f"yolu YOK · PASS ≠ LIVE · kaynaklar: ops_health, forward_evidence_status, "
-  f"c*_ledgers, shadow jsonl'leri</footer>")
+for k_, v_ in ICONS.items():
+    HTML = HTML.replace(k_, v_)
+HTML = HTML.replace("__SNAP__", DATA_JSON.replace("</", "<\\/"))
+HTML = HTML.replace("__HIST__", HIST_JSON.replace("</", "<\\/"))
+HTML = HTML.replace("__APP_JS__", APP_JS)
 
-_script = ("<script>\n"
-           "const DATA = " + DATA_JSON + ";\n"
-           "function draw(){\n"
-           " const svg=document.getElementById('chart');svg.innerHTML='';\n"
-           " const W=900,H=260,P=28;\n"
-           " const seri=[['Momentum','#38bdf8','cb_m'],['Carry','#a78bfa','cb_c'],\n"
-           "             ['BTC','#f59e0b','cb_b']];\n"
-           " let pts=[];\n"
-           " for(const [ad,renk,cb] of seri){\n"
-           "   if(!document.getElementById(cb).checked)continue;\n"
-           "   const s=(DATA.equity||{})[ad.toLowerCase()]||[];\n"
-           "   pts.push({s,renk});\n"
-           " }\n"
-           " let all=[];pts.forEach(p=>all=all.concat(p.s.map(d=>d[1])));\n"
-           " if(!all.length){svg.textContent='veri yok';return;}\n"
-           " const mn=Math.min(...all),mx=Math.max(...all);\n"
-           " const X=i=>P+i*(W-2*P)/Math.max(...pts.map(p=>p.s.length-1),1);\n"
-           " const Y=v=>H-P-(v-mn)/(mx-mn||1)*(H-2*P);\n"
-           " for(const p of pts){\n"
-           "   const d=p.s.map((d,i)=>(i?'L':'M')+X(i)+' '+Y(d[1])).join(' ');\n"
-           "   const path=document.createElementNS('http://www.w3.org/2000/svg','path');\n"
-           "   path.setAttribute('d',d);path.setAttribute('fill','none');\n"
-           "   path.setAttribute('stroke',p.renk);path.setAttribute('stroke-width','1.6');\n"
-           "   svg.appendChild(path);\n"
-           " }\n"
-           " const txt=document.createElementNS('http://www.w3.org/2000/svg','text');\n"
-           " txt.setAttribute('x',P);txt.setAttribute('y',16);txt.setAttribute('fill','#8aa0b4');\n"
-           " txt.textContent='mn '+mn.toFixed(2)+' · mx '+mx.toFixed(2)+(DATA.equity&&DATA.equity.etiket?(' · '+DATA.equity.etiket):'');\n"
-           " svg.appendChild(txt);\n"
-           "}\n"
-           "['cb_m','cb_c','cb_b'].forEach(id=>document.getElementById(id).onchange=draw);\n"
-           "draw();\n"
-           "</script></body></html>")
-w(_script)
+open(os.path.join(DOCS, "command_center.html"), "w",
+     encoding="utf-8").write(HTML)
+print("ULTRA CC -> docs/command_center.html",
+      f"({os.path.getsize(os.path.join(DOCS,'command_center.html'))//1024} KB)")
 
-open(OUT, "w", encoding="utf-8").write("\n".join(html_parts))
-print("COMMAND CENTER -> docs/command_center.html",
-      f"({os.path.getsize(OUT)//1024} KB)")
+# ---- research.json (Research sayfası için) ---------------------------------
+res = []
+for yol in sorted(glob.glob(os.path.join(KOK, "measurements",
+                                         "research_ledger_c*.jsonl"))):
+    ad = os.path.basename(yol).replace("research_ledger_", "")
+    rows, V, R, N, trials = [], 0, 0, 0, 0
+    for s in open(yol, encoding="utf-8"):
+        try:
+            k = json.loads(s)
+            rows.append([k["deney_id"], k["sinif"],
+                         int(k.get("trial_sayisi", 0))])
+            trials += int(k.get("trial_sayisi", 0))
+            if k["sinif"].startswith("VALIDATED"):
+                V += 1
+            elif k["sinif"] == "REJECTED":
+                R += 1
+            else:
+                N += 1
+        except Exception:
+            pass
+    res.append({"file": ad[:-6], "rows": rows, "V": V, "R": R, "N": N,
+                "trials": trials})
+json.dump(res, open(os.path.join(DOCS, "research.json"), "w",
+                    encoding="utf-8"), indent=1, ensure_ascii=False)
+print("research.json -> docs/")

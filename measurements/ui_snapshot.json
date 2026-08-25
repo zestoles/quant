@@ -1,0 +1,201 @@
+{
+ "utc": "2026-08-25 13:04 UTC",
+ "generated_iso": "2026-08-25T13:04:16.203971+00:00",
+ "sys": {
+  "status": "SYSTEM_OK",
+  "reasons": []
+ },
+ "mainnet_locked": true,
+ "capital": {
+  "tracked_usdt": 75.0,
+  "equity_usdt": 75.0,
+  "pnl_total_usdt": 0.0,
+  "pnl_daily_usdt": null,
+  "pnl_monthly_usdt": null,
+  "dd_pct": null,
+  "hwm_usdt": 75.0,
+  "cash_usdt": 75.0,
+  "fees_usdt": 0.0,
+  "simulation": true
+ },
+ "engines": {
+  "carry": {
+   "gate": "INSUFFICIENT_EVIDENCE",
+   "days": 2,
+   "events": 13,
+   "req_days": 30,
+   "req_events": 90,
+   "funding_last": 6.728e-05,
+   "basis_last": -0.001534863821086141,
+   "hist_roce_c_pct": 5.627470325817541,
+   "hist_maxdd_pct": 0.5769760410879782,
+   "checklist": [
+    {
+     "k": "Calendar duration",
+     "state": "Waiting",
+     "detail": "2 / 30 days"
+    },
+    {
+     "k": "Funding events",
+     "state": "Waiting",
+     "detail": "13 / 90"
+    },
+    {
+     "k": "Data integrity",
+     "state": "Pass",
+     "detail": "OK (legacy rows present)"
+    },
+    {
+     "k": "Cost calibration",
+     "state": "Insufficient",
+     "detail": "no simulated fills yet"
+    },
+    {
+     "k": "Drawdown",
+     "state": "Insufficient",
+     "detail": "forward <30d"
+    },
+    {
+     "k": "Margin buffer",
+     "state": "Insufficient",
+     "detail": "forward <30d"
+    },
+    {
+     "k": "Model calibration",
+     "state": "Insufficient",
+     "detail": "|pred-real| pending"
+    }
+   ]
+  },
+  "momentum": {
+   "gate": "COLLECTING",
+   "days": 1,
+   "rebalances": 7,
+   "req_days": 30,
+   "req_rebalances": 4,
+   "holdings": [
+    "AAVE/USDT",
+    "ETH/USDT",
+    "BCH/USDT"
+   ],
+   "hist_oos_cagr_pct": null,
+   "hist_maxdd_pct": null,
+   "sel_alpha_pp_vs_ew": null,
+   "checklist": [
+    {
+     "k": "Calendar duration",
+     "state": "Waiting",
+     "detail": "1 / 30 days"
+    },
+    {
+     "k": "Rebalances",
+     "state": "Pass",
+     "detail": "7 / 4"
+    },
+    {
+     "k": "Data integrity",
+     "state": "Pass",
+     "detail": "OK (legacy rows present)"
+    },
+    {
+     "k": "Benchmark-relative selection",
+     "state": "Insufficient",
+     "detail": "—"
+    },
+    {
+     "k": "Costs",
+     "state": "Insufficient",
+     "detail": "sim assumed"
+    },
+    {
+     "k": "Drawdown",
+     "state": "Insufficient",
+     "detail": "forward <30d"
+    },
+    {
+     "k": "Concentration",
+     "state": "Pass",
+     "detail": "—"
+    },
+    {
+     "k": "Model calibration",
+     "state": "Insufficient",
+     "detail": "pending forward window"
+    }
+   ]
+  }
+ },
+ "activity": [
+  {
+   "t": "2026-08-25 16:00Z",
+   "type": "carry",
+   "text": "Carry funding event processed"
+  },
+  {
+   "t": "2026-08-25 16:00Z",
+   "type": "carry",
+   "text": "Carry funding event processed"
+  },
+  {
+   "t": "2026-08-25 12:58:46.252234+00:00",
+   "type": "system",
+   "text": "Data refresh completed"
+  },
+  {
+   "t": "2026-08-25 12:00Z",
+   "type": "momentum",
+   "text": "Momentum observation recorded"
+  },
+  {
+   "t": "2026-08-25 11:00Z",
+   "type": "momentum",
+   "text": "Momentum observation recorded"
+  },
+  {
+   "t": "2026-08-25 10:00Z",
+   "type": "momentum",
+   "text": "Momentum observation recorded"
+  },
+  {
+   "t": "2026-08-25 09:00Z",
+   "type": "momentum",
+   "text": "Momentum observation recorded"
+  },
+  {
+   "t": "2026-08-25 08:00Z",
+   "type": "momentum",
+   "text": "Momentum observation recorded"
+  },
+  {
+   "t": "2026-08-25 08:00Z",
+   "type": "carry",
+   "text": "Carry funding event processed"
+  }
+ ],
+ "tasks": [
+  {
+   "name": "CarryShadow",
+   "present": true
+  },
+  {
+   "name": "DataRefresh",
+   "present": true
+  },
+  {
+   "name": "ResearchShadow",
+   "present": true
+  },
+  {
+   "name": "C6Shadow",
+   "present": true
+  },
+  {
+   "name": "C7Shadow",
+   "present": true
+  },
+  {
+   "name": "CCServer",
+   "present": true
+  }
+ ]
+}

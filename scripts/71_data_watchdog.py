@@ -76,7 +76,17 @@ def main() -> int:
 
     gorevler = ["QuantV2-CarryShadow", "QuantV2-DataRefresh",
                 "QuantV2-ResearchShadow", "QuantV2-C6Shadow",
-                "QuantV2-C7Shadow"]
+                "QuantV2-C7Shadow", "QuantV2-CCServer"]
+    # CCServer canlı mı? değilse görevi tetikle (tek-örnek, port kilidi var)
+    import urllib.request as _ur
+    try:
+        _ur.urlopen("http://127.0.0.1:8086/api/health", timeout=3)
+        cc_alive = True
+    except Exception:
+        cc_alive = False
+        subprocess.run(["schtasks", "/Run", "/TN", "QuantV2-CCServer"],
+                       capture_output=True)
+    rapor["cc_server_alive"] = cc_alive
     gorev_durum = {}
     for g in gorevler:
         q = subprocess.run(["schtasks", "/Query", "/TN", g],

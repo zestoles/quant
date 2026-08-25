@@ -137,6 +137,26 @@ def main() -> int:
     dash = os.path.join(KOK, "docs", "dashboard.html")
     kontrol(os.path.exists(dash), "dashboard", "docs/dashboard.html yok")
 
+    # 10) Command Center HTTP servisi (8086)
+    import urllib.request
+    try:
+        r = urllib.request.urlopen("http://127.0.0.1:8086/api/health",
+                                   timeout=4)
+        kontrol(r.status == 200, "cc-server", "health endpoint")
+        body = urllib.request.urlopen(
+            "http://127.0.0.1:8086/", timeout=4).read().decode("utf-8",
+                                                               "ignore")
+        kontrol("QUANT V2" in body, "cc-page", "ana sayfa marker")
+        snap = json.loads(urllib.request.urlopen(
+            "http://127.0.0.1:8086/api/snapshot.json",
+            timeout=4).read().decode("utf-8"))
+        kontrol(bool(snap.get("utc")), "cc-snapshot", "snapshot utc")
+        kontrol(snap.get("mainnet_locked") is True, "cc-mainnet",
+                "snapshot lock")
+    except Exception as e:
+        kontrol(False, "cc-server",
+                f"Command Center HTTP service unavailable ({e})")
+
     # SONUÇ
     if SEBEP:
         print("ACTION_REQUIRED")
