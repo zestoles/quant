@@ -1,0 +1,33 @@
+# C5 CONTRACT — CROSS-ASSET FUNDING DISPERSION (adjudication)
+# Donma: 2026-08-25. Campaign-4 sonucu goruldu AMA parametre degisikligi YASAK.
+# Amac CURUTMEK: ayni ekonomik kural, point-in-time univers, tam ayriskin muhasebe.
+contract_version: "C5-C2-v1"
+hipotez: >
+  Funding dispersiyonu (low-fund perp LONG + high-fund perp SHORT,
+  dollar-neutral) mevcut carry'den bagimsiz pozitif net expectancy saglar.
+signal:
+  pencere_gun_ortalama_funding: 14
+  min_hold_gun: 7
+universe_rule: "point_in_time; listing<=t<end; likidite>=180g funding gecmisi"
+position_sizing: "dollar-neutral 1x long + 1x short perp; kaldiracsiz"
+rebalance: "yalnizca cift degistiginde ve min-hold saglanirsa"
+cost_model: "bacak basi %0.15 tur; turnover uzerinden"
+capital_model: "segregated 2.0 (her bacak tam fonlu)"
+benchmarks: [BTC_buyhold, mevcut_BTC_carry]
+validation_protocol:
+  - kronolojik OOS son %40 cold-start
+  - takvim-yili breadth ve bull/bear ayrimi
+  - konsantrasyon: en iyi ciftin kar payi
+  - maliyet iskencesi 1x/2x/3x
+  - stresler: funding-reversal, gecikme(+7g), tek-bacak-gecikme
+rejection_criteria:
+  - "OOS ROCE(seg-capital) <= 0"
+  - "net funding komponenti <= 0"
+  - "|kor(mevcut carry)| > 0.4"
+  - "en iyi ciftin toplam kar payi >= %50"
+promotion_criteria:
+  - "red kriterlerinin hicbiri tetiklenmez VE breakeven>=2x VE en kotu yil > -15%"
+  - "VE ayri forward-gate 30g PASS (ayri karar)"
+notes: >
+  total PnL = funding cashflow + fiyat PnL(long-short) - tum maliyetler;
+  komponentler her donem ayri raporlanir. Kaldiracla guzellestirme yok.

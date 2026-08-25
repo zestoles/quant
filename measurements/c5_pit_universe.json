@@ -1,0 +1,368 @@
+{
+ "uretim_utc": "2026-08-25T01:06:00.654459+00:00",
+ "uye_sayisi": 45,
+ "metadata": {
+  "AAVEUSDT": {
+   "listing_ms": 1602720000000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "ADAUSDT": {
+   "listing_ms": 1523923200000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "ALGOUSDT": {
+   "listing_ms": 1561161600000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "ARBUSDT": {
+   "listing_ms": 1679529600000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "ATOMUSDT": {
+   "listing_ms": 1556496000000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "AVAXUSDT": {
+   "listing_ms": 1600732800000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "AXSUSDT": {
+   "listing_ms": 1604448000000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "BCHUSDT": {
+   "listing_ms": 1574899200000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "BNBUSDT": {
+   "listing_ms": 1509926400000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "BTCUSDT": {
+   "listing_ms": 1502928000000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "BUSDUSDT": {
+   "listing_ms": 1568937600000,
+   "end_ms": 1702684799000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "CHZUSDT": {
+   "listing_ms": 1567728000000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "DASHUSDT": {
+   "listing_ms": 1553731200000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "DOGEUSDT": {
+   "listing_ms": 1577836800000,
+   "end_ms": 1785456000000,
+   "spot_gun": 2404,
+   "perp_gun": 2213,
+   "funding_gun": 2213,
+   "kaynak": {
+    "spot": 2404,
+    "perp": 2213,
+    "funding": 2213
+   }
+  },
+  "ENJUSDT": {
+   "listing_ms": 1555545600000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "EOSUSDT": {
+   "listing_ms": 1527465600000,
+   "end_ms": 1748303999000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "ETCUSDT": {
+   "listing_ms": 1528761600000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "ETHUSDT": {
+   "listing_ms": 1502928000000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "FILUSDT": {
+   "listing_ms": 1602720000000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "FTMUSDT": {
+   "listing_ms": 1560211200000,
+   "end_ms": 1736812799000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "FTTUSDT": {
+   "listing_ms": 1577836800000,
+   "end_ms": 1785456000000,
+   "spot_gun": 2094,
+   "perp_gun": 1569,
+   "funding_gun": 1163,
+   "kaynak": {
+    "spot": 2094,
+    "perp": 1569,
+    "funding": 1163
+   }
+  },
+  "IOTAUSDT": {
+   "listing_ms": 1527724800000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "LINKUSDT": {
+   "listing_ms": 1577836800000,
+   "end_ms": 1785456000000,
+   "spot_gun": 2404,
+   "perp_gun": 2388,
+   "funding_gun": 2388,
+   "kaynak": {
+    "spot": 2404,
+    "perp": 2388,
+    "funding": 2388
+   }
+  },
+  "LTCUSDT": {
+   "listing_ms": 1577836800000,
+   "end_ms": 1785456000000,
+   "spot_gun": 2404,
+   "perp_gun": 2391,
+   "funding_gun": 2396,
+   "kaynak": {
+    "spot": 2404,
+    "perp": 2391,
+    "funding": 2396
+   }
+  },
+  "LUNAUSDT": {
+   "listing_ms": 1597968000000,
+   "end_ms": 1785456000000,
+   "spot_gun": 2154,
+   "perp_gun": 466,
+   "funding_gun": 471,
+   "kaynak": {
+    "spot": 2154,
+    "perp": 466,
+    "funding": 471
+   }
+  },
+  "MANAUSDT": {
+   "listing_ms": 1596672000000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "NEARUSDT": {
+   "listing_ms": 1602633600000,
+   "end_ms": 1785456000000,
+   "spot_gun": 2117,
+   "perp_gun": 2111,
+   "funding_gun": 2117,
+   "kaynak": {
+    "spot": 2117,
+    "perp": 2111,
+    "funding": 2117
+   }
+  },
+  "NEOUSDT": {
+   "listing_ms": 1511136000000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "ONTUSDT": {
+   "listing_ms": 1528416000000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "QTUMUSDT": {
+   "listing_ms": 1521417600000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "SANDUSDT": {
+   "listing_ms": 1597363200000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "SOLUSDT": {
+   "listing_ms": 1597104000000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "SRMUSDT": {
+   "listing_ms": 1597104000000,
+   "end_ms": 1721347200000,
+   "spot_gun": 840,
+   "perp_gun": 1362,
+   "funding_gun": 1415,
+   "kaynak": {
+    "spot": 840,
+    "perp": 1362,
+    "funding": 1415
+   }
+  },
+  "THETAUSDT": {
+   "listing_ms": 1554854400000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "TRXUSDT": {
+   "listing_ms": 1577836800000,
+   "end_ms": 1785456000000,
+   "spot_gun": 2404,
+   "perp_gun": 2385,
+   "funding_gun": 2390,
+   "kaynak": {
+    "spot": 2404,
+    "perp": 2385,
+    "funding": 2390
+   }
+  },
+  "UNIUSDT": {
+   "listing_ms": 1600300800000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "USTUSDT": {
+   "listing_ms": 1640304000000,
+   "end_ms": 1652486399000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "VETUSDT": {
+   "listing_ms": 1532476800000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "XLMUSDT": {
+   "listing_ms": 1527724800000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "XMRUSDT": {
+   "listing_ms": 1552608000000,
+   "end_ms": 1708473599000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "XRPUSDT": {
+   "listing_ms": 1525392000000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "XTZUSDT": {
+   "listing_ms": 1569283200000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "ZECUSDT": {
+   "listing_ms": 1553126400000,
+   "end_ms": 1787443199000,
+   "kaynak": "yerel_islenmis",
+   "funding_gun": -1
+  },
+  "WAVESUSDT": {
+   "listing_ms": 1577836800000,
+   "end_ms": 1785456000000,
+   "spot_gun": 1630,
+   "perp_gun": 2175,
+   "funding_gun": 1773,
+   "kaynak": {
+    "spot": 1630,
+    "perp": 2175,
+    "funding": 1773
+   }
+  },
+  "DOTUSDT": {
+   "listing_ms": 1597708800000,
+   "end_ms": 1785456000000,
+   "spot_gun": 2174,
+   "perp_gun": 2170,
+   "funding_gun": 2172,
+   "kaynak": {
+    "spot": 2174,
+    "perp": 2170,
+    "funding": 2172
+   }
+  }
+ },
+ "oluler_temsilleri": [
+  "BUSDUSDT",
+  "EOSUSDT",
+  "FTMUSDT",
+  "SRMUSDT",
+  "USTUSDT",
+  "XMRUSDT"
+ ],
+ "indirme_hatalari": [],
+ "unavailable_notu": "mark/index/OI tarihseli ve KuCoin/Gate funding arsivi: UNAVAILABLE",
+ "no_survivorship_testleri": [
+  {
+   "ad": "T1 pit_aktif yalnizca listelenmis uyeler",
+   "pass": true
+  },
+  {
+   "ad": "T1b son tarihte evren kucuk/esit",
+   "pass": true
+  },
+  {
+   "ad": "T1c erken tarihte evren daha kucuk (gelecek tasima yok)",
+   "pass": true
+  },
+  {
+   "ad": "T2 delisted temsilci var: ['BUSDUSDT', 'EOSUSDT', 'FTMUSDT', 'SRMUSDT', 'USTUSDT', 'XMRUSDT']",
+   "pass": true
+  },
+  {
+   "ad": "T3 BUSDUSDT end-ts sonrasi evren disi",
+   "pass": true
+  }
+ ]
+}

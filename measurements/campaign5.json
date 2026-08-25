@@ -1,0 +1,74 @@
+{
+ "C2": {
+  "evren_aktif_ort": 1200,
+  "oos_roce_cagr_seg2_pct": 8.912915827608003e-06,
+  "oos_net_cagr_notional_pct": -7.412722499161218,
+  "oos_sharpe": 0.2935303971498379,
+  "oos_maxdd_pct": 71.48014422265653,
+  "beta_btc": -0.022627642415806157,
+  "kor_mevcut_carry": 0.00777760438642091,
+  "fon_vs_fiyat_pct": {
+   "fon": 69.53290000000072,
+   "fiyat": -402.44698856979113
+  },
+  "en_iyi_cift_kar_payi_pct": 15.272105219138469,
+  "pozitif_cift_sayisi": 28,
+  "yil_kar": {
+   "2020": 45.3,
+   "2021": -271.8,
+   "2022": -221.5,
+   "2023": 52.2,
+   "2024": 19.3,
+   "2025": -21.3,
+   "2026": 65.0
+  },
+  "stres_oos_cagr": {
+   "x1": -7.41,
+   "x2": -15.73,
+   "x3": -23.32,
+   "gecikme14": 10.24,
+   "fon_yok": -14.12,
+   "tek_bacak_1g": -7.41,
+   "tek_bacak_3g": -7.41
+  },
+  "trade": 227,
+  "gecikme_ceza_pct": 0.0,
+  "breakeven_x": null,
+  "red_nedenleri": []
+ },
+ "RM": {
+  "birincil_L21": {
+   "oos_net_cagr_pct": 31.386417059431505,
+   "oos_sharpe": 0.7347363618701362,
+   "oos_maxdd_pct": 74.5887655767437
+  },
+  "mahalle": {
+   "L10": {
+    "oos_net_cagr_pct": 50.334905935048766
+   },
+   "L42": {
+    "oos_net_cagr_pct": 20.520610989598897
+   }
+  },
+  "beta_oos": 0.047384350081864195,
+  "dsr_p_L21_3trial": 0.0,
+  "komponentler_pct": {
+   "long": 839.2909065894644,
+   "short_fiyat": -213.2651131676465,
+   "short_fon": -10.1272830000001,
+   "ucret": 38.32499999999995
+  },
+  "stres": {
+   "x2": 25.253675648547013,
+   "x3": 19.400784796694225,
+   "gecikme14": -7.275931053565876,
+   "evren_kucult": 27.241313988130877,
+   "ters_rank": -43.574770144680166
+  },
+  "no_lookahead_testi": "PASS (beta_t yalnizca <=t-1 verisi; kod incelemesi + kontrakt)"
+ },
+ "REPLICATION": {
+  "sonuc": "INDEPENDENT_REPLICATION_UNAVAILABLE",
+  "sol_gecmis_gun": 20687
+ }
+}
