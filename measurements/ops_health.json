@@ -1,0 +1,59 @@
+{
+ "utc": "2026-08-25T11:53:16.938795+00:00",
+ "backfill": {
+  "kod": 0,
+  "son": [
+   "[OK] XRPUSDT: {'yeni_ay': 0, 'toplam_dosya': 79}"
+  ]
+ },
+ "gate": {
+  "kod": 0,
+  "son": [
+   "GATE: INSUFFICIENT_EVIDENCE | fp=64ad44912483â€¦ | detay -> measurements/carry_gate_status.json"
+  ],
+  "sonuc": "INSUFFICIENT_EVIDENCE"
+ },
+ "watchdog": "saglikli (0.8h)",
+ "shadow_kayit": 16,
+ "gate_controller": {
+  "kod": 0,
+  "son": [
+   "zincir: carry_shadow.jsonl:OK_LEGACY_VAR, c2_research_shadow.jsonl:OK_LEGACY_VAR, rm_research_shadow.jsonl:OK_LEGACY_VAR, c6a_shadow.jsonl:OK_LEGACY_VAR, c7plain_shadow.jsonl:OK_LEGACY_VAR"
+  ]
+ },
+ "gorevler": {
+  "QuantV2-CarryShadow": {
+   "var": true
+  },
+  "QuantV2-DataRefresh": {
+   "var": true
+  },
+  "QuantV2-ResearchShadow": {
+   "var": true
+  },
+  "QuantV2-C6Shadow": {
+   "var": true
+  },
+  "QuantV2-C7Shadow": {
+   "var": true
+  }
+ },
+ "heartbeat_yas_saat": {
+  "carry": 0.8,
+  "research_shadow": 0.5,
+  "c6a": 0.2,
+  "c7plain": 0.8
+ },
+ "dashboard": {
+  "kod": 0,
+  "son": [
+   "dashboard -> docs/dashboard.html"
+  ]
+ },
+ "command_center": {
+  "kod": 0,
+  "son": [
+   "COMMAND CENTER -> docs/command_center.html (46 KB)"
+  ]
+ }
+}

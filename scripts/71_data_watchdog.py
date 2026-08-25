@@ -104,13 +104,14 @@ def main() -> int:
         "c7plain": yas(os.path.join(KOK, "measurements", "research_shadow",
                                     "c7plain", "state.json")),
     }
+    # dashboard yenile (V2 statik + V3 command center)
+    kod_d, cikti_d = calistir([r"C:\quant\scripts\91_dashboard.py"])
+    rapor["dashboard"] = {"kod": kod_d, "son": cikti_d}
+    kod_v3, cikti_v3 = calistir([r"C:\quant\scripts\95_command_center.py"])
+    rapor["command_center"] = {"kod": kod_v3, "son": cikti_v3}
     json.dump(rapor, open(os.path.join(KOK, "measurements", "ops_health.json"),
                           "w", encoding="utf-8"), indent=1,
               ensure_ascii=False)
-
-    # dashboard yenile
-    kod_d, cikti_d = calistir([r"C:\quant\scripts\91_dashboard.py"])
-    rapor["dashboard"] = {"kod": kod_d, "son": cikti_d}
     json.dump(rapor, open(PANEL, "w", encoding="utf-8"), indent=1,
               ensure_ascii=False)
 
