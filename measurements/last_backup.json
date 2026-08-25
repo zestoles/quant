@@ -1,0 +1,19 @@
+{
+ "utc": "2026-08-25T11:12:24.578783+00:00",
+ "zip": "C:\\quant\\backups\\quant_backup_20260825T111224Z.zip",
+ "sha256": "42f1e75202ea01fcde15417270e211b84a8858f9192de902f83b2743d17ddc68",
+ "dosya_sayisi": 48,
+ "bayt": 271165,
+ "restore_klasor": "C:\\Users\\tunag\\AppData\\Local\\Temp\\quant_restore_l1ybnkcl",
+ "eslesme": true,
+ "eklenen_ornek": [
+  "config\\C5_CONTRACT_C2.yaml",
+  "config\\C5_CONTRACT_RM.yaml",
+  "config\\C5_GATE_C2.yaml",
+  "config\\C5_GATE_RM.yaml",
+  "config\\C6_CONTRACT_HA.yaml",
+  "config\\C6_CONTRACT_HB.yaml",
+  "config\\C6_GATE_HA.yaml",
+  "config\\C6_GATE_HB.yaml"
+ ]
+}

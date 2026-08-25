@@ -22,3 +22,4 @@ desktop.ini
 # NOT: measurements/ ve reports/ BİLEREK takip ediliyor.
 # Ölçüm çıktıları küçüktür (MB mertebesi) ve tekrarlanamaz —
 # denetlenebilirlik için depoda durmaları gerekir.
+backups/

@@ -74,7 +74,10 @@ def sembol_indir(sym: str) -> dict:
 
     def cek(islem):
         tur, ad, yol, url = islem
-        b = _get(url)
+        try:
+            b = _get(url)
+        except Exception:
+            return None
         if b is None:
             return None
         open(yol, "wb").write(b)
