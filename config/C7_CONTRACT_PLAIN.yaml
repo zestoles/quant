@@ -1,0 +1,33 @@
+# C7 CONTRACT — PLAIN MOMENTUM FINAL ADJUDICATION
+contract_version: "C7-PLAIN-v1"
+mandat: CAPITAL_GROWTH
+hipotez: >
+  PIT-eligible spot evrende 21 gunluk plain (reziduelsiz) momentum top-3
+  capped-equal portfoyu, maliyet sonrasi pasif evren basketinden kalici
+  pozitif secim degeri uretir.
+signal:
+  lookback_gun: 21            # C6 kontrolu ile BIREBIR (retune YASAK)
+  top_n: 3
+  agirlik_cap_varlik: 0.35
+  rebal_gun: 7
+universe_rule: "point_in_time; listing<=t<end; >=180g gecmis"
+cost_model: "bacak basi %0.15 tur; delist cikisi +%0.15"
+benchmarks: [BTC_buyhold, EW_eligible_passive, C6_residual_long, cash]
+lineage_audit:
+  aile: "Cross-sectional momentum (Campaign-1 ile AYNI aile)"
+  farklar:
+    - "C1: cift-bacakli goreceli momentum (CiftStrateji); C7: PIT top-3 long-only"
+    - "C1 univers: o-donem yerel parquetler; C7: Vision PIT + delisted temsiller"
+    - "maliyet: benzer (%0.15 bacak)"
+    - "portfoy yapisi: farkli (pair rotation vs capped equal)"
+  karar: >
+    AYNI arastirma ailesi => trial accounting SIFIRLANMAZ; momentum ailesi
+    birikimli deneme sayaci (C1+C4D1+C6+C7) DSR'de kullanilir.
+rejection_criteria:
+  - "OOS net <= EW_passive OOS"
+  - "OOS net <= 0"
+  - "breakeven < 2x"
+  - "top3 varlik kar payi >= %50"
+promotion_criteria:
+  - "red yok VE DSR(aile-birikimli trials) p<0.05 VE min-pratik-sermaye tanimli"
+notes: "Herhangi bir parametre C6 kontrolunden farkliysa bu bir hatadir ve yeni lineage gerektirir."

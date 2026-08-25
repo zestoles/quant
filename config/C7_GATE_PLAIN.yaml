@@ -1,0 +1,14 @@
+# FORWARD GATE — C7 PLAIN MOMENTUM SHADOW (donmus)
+gate_version: "C7-GATE-PLAIN-v1"
+thresholds:
+  min_calendar_days: 30
+  min_rebalance_events: 4
+  max_model_vs_forward_deviation_pp: 5.0
+  cost_calibration_max_mult_of_base: 1.5
+  max_forward_drawdown_pct: 38.0        # C6 gozlemlenen DD ile ayni esik (gizleme yok)
+  benchmark_relative_floor: 0.8         # EW-passive forward getirisi katkisi
+  max_top3_concentration_pct: 50
+  recon_tol_per_event_frac: 0.0001
+  max_stale_gap_hours: 26
+outcome_space: [PASS, FAIL, INSUFFICIENT_EVIDENCE]
+notes: PASS otomatik LIVE yetkisi VERMEZ.

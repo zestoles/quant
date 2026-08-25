@@ -1,0 +1,174 @@
+{
+ "PLAIN": {
+  "oos_cagr_pct": 20.15768405860929,
+  "oos_maxdd_pct": 77.17041762917495,
+  "oos_sharpe": 0.6322349540577669,
+  "oos_sortino": 1.0606610604006714,
+  "btc_beta": 0.04731878629396095,
+  "en_kotu_yil_pct": -24.664791487597526,
+  "yil_net": {
+   "2023": 73.2,
+   "2024": -17.5,
+   "2025": 69.5,
+   "2026": -24.7
+  },
+  "turnover_ucret_pct": 0.15,
+  "breakeven_x": ">=3",
+  "konsantrasyon": {
+   "top1": 10.0,
+   "top3": 27.7,
+   "top10_hafta": 35.8
+  },
+  "per_asset": {
+   "AXSUSDT": 110.4,
+   "ZECUSDT": 103.3,
+   "FTMUSDT": 92.4,
+   "ETCUSDT": 88.2,
+   "THETAUSDT": 84.4,
+   "DOGEUSDT": 72.4,
+   "SANDUSDT": 62.3,
+   "SOLUSDT": 57.7,
+   "DASHUSDT": 53.5,
+   "VETUSDT": 46.0,
+   "NEARUSDT": 35.9,
+   "BNBUSDT": 34.5,
+   "BTCUSDT": 29.6,
+   "TRXUSDT": 28.6,
+   "LTCUSDT": 26.8,
+   "WAVESUSDT": 25.9,
+   "AAVEUSDT": 24.4,
+   "ENJUSDT": 21.4,
+   "XTZUSDT": 20.9,
+   "UNIUSDT": 16.7,
+   "ADAUSDT": 13.7,
+   "ONTUSDT": 13.1,
+   "CHZUSDT": 13.0,
+   "LINKUSDT": 9.6,
+   "XMRUSDT": 8.3,
+   "BCHUSDT": 6.5,
+   "XLMUSDT": 3.9,
+   "ARBUSDT": 2.8,
+   "BUSDUSDT": -0.1,
+   "MANAUSDT": -2.7,
+   "DOTUSDT": -3.8,
+   "AVAXUSDT": -5.2,
+   "SRMUSDT": -6.8,
+   "ATOMUSDT": -8.3,
+   "EOSUSDT": -9.4,
+   "FTTUSDT": -9.6,
+   "QTUMUSDT": -16.0,
+   "XRPUSDT": -16.3,
+   "FILUSDT": -24.9,
+   "IOTAUSDT": -26.1,
+   "ETHUSDT": -27.4,
+   "LUNAUSDT": -30.9,
+   "ALGOUSDT": -37.3,
+   "NEOUSDT": -60.7
+  },
+  "kucuk_sermaye": {
+   "75": {
+    "varlik": 3,
+    "nakit_drag_pct": 0
+   },
+   "125": {
+    "varlik": 3,
+    "nakit_drag_pct": 0
+   },
+   "250": {
+    "varlik": 3,
+    "nakit_drag_pct": 0
+   },
+   "500": {
+    "varlik": 3,
+    "nakit_drag_pct": 0
+   },
+   "1000": {
+    "varlik": 3,
+    "nakit_drag_pct": 0
+   }
+  },
+  "MINIMUM_PRACTICAL_CAPITAL_USDT": 75,
+  "dd_audit": {
+   "dd_pencere_tarih_araligi_utc_ms": [
+    1671148800000,
+    1694476800000
+   ],
+   "ayni_donernde_EW_dd_pct": 39.5,
+   "riskcore_shadow": {
+    "roce_total_pct": -37.39810233212298,
+    "maxdd_pct": 41.81439668658452,
+    "sharpe": -0.28320434298626185,
+    "not": "-%40 kill-switch tetiklenince NAKIT; yeniden giris YOK (deterministic S5)"
+   },
+   "not": "RiskCore overlay AYRI simulasyondur; strateji getirisiyle karıştırılmaz"
+  }
+ },
+ "RESIDUAL_same_timeline": {
+  "oos_cagr_pct": 18.633860895668562,
+  "oos_maxdd_pct": 78.6879675415689,
+  "oos_sharpe": 0.6147857005586039,
+  "oos_sortino": 1.0255200533063515,
+  "btc_beta": 0.047909734829287544,
+  "en_kotu_yil_pct": -27.5159829649664,
+  "yil_net": {
+   "2023": 10.3,
+   "2024": 16.0,
+   "2025": 85.7,
+   "2026": -27.5
+  },
+  "turnover_ucret_pct": 0.15
+ },
+ "EW_PASSIVE": {
+  "oos_cagr_pct": -3.3010762672354366,
+  "oos_maxdd_pct": 78.2466517032455,
+  "oos_sharpe": 0.2804763626668102,
+  "oos_sortino": 0.3924776777328886,
+  "btc_beta": 0.031456306356304115,
+  "en_kotu_yil_pct": -23.683049628226026,
+  "yil_net": {
+   "2023": 61.2,
+   "2024": -23.7,
+   "2025": -19.5,
+   "2026": -10.5
+  },
+  "turnover_ucret_pct": 0.15000000000000022
+ },
+ "dsr_p_aile11": 0.0,
+ "red_nedenleri": [],
+ "carry_relation": {
+  "kor": -0.009,
+  "dagilimlar": {
+   "100/0": {
+    "cagr_pct": -0.5684205598216474,
+    "maxdd_pct": 3.843853646999658,
+    "sharpe": -0.7616245192731095
+   },
+   "75/25": {
+    "cagr_pct": 30.45379532759547,
+    "maxdd_pct": 37.22140118409933,
+    "sharpe": 1.0863884815251765
+   },
+   "50/50": {
+    "cagr_pct": 58.3017635003255,
+    "maxdd_pct": 64.0597462049011,
+    "sharpe": 1.0965512624190419
+   }
+  },
+  "yalniz_momentum": {
+   "net_return_pct": 5436.62303102765,
+   "cagr_pct": 83.98716144736275,
+   "vol_pct": 112.3535733466984,
+   "sharpe": 1.1015604877690344,
+   "sortino": 1.6881496542836838,
+   "maks_dusuk_pct": 91.76479459495678
+  },
+  "yalniz_carry": {
+   "net_return_pct": -3.6833592329904907,
+   "cagr_pct": -0.5684205598216474,
+   "vol_pct": 0.7448061153373426,
+   "sharpe": -0.7616245192731095,
+   "sortino": -0.7176984206853172,
+   "maks_dusuk_pct": 3.843853646999658
+  }
+ }
+}
