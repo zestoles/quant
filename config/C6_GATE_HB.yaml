@@ -1,0 +1,13 @@
+# FORWARD GATE — C6 Hyp-B (hedge) RESEARCH/SHADOW (donmus)
+gate_version: "C6-GATE-HB-v1"
+thresholds:
+  min_calendar_days: 30
+  min_rebalance_events: 4
+  max_model_vs_forward_deviation_pp: 5.0
+  cost_calibration_max_mult_of_base: 1.5
+  max_forward_drawdown_pct_totalcapital: 20.0
+  max_beta_deviation_from_hist: 0.15
+  recon_tol_per_event_frac: 0.0001
+  max_stale_gap_hours: 26
+outcome_space: [PASS, FAIL, INSUFFICIENT_EVIDENCE]
+notes: PASS otomatik LIVE yetkisi VERMEZ.

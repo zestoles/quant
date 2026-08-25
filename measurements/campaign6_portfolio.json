@@ -1,0 +1,36 @@
+{
+ "portfoy": {
+  "allocator": "capped inverse-vol(90g); sleeve cap %25",
+  "agirliklar": {
+   "carry": 0.75,
+   "residual": 0.25
+  },
+  "kor_carry_residual": 0.002,
+  "portfoy": {
+   "net_return_pct": 333.63792834375704,
+   "cagr_pct": 24.961280909149373,
+   "vol_pct": 26.969951400522923,
+   "sharpe": 0.9610129847013595,
+   "sortino": 1.4397917694829745,
+   "maks_dusuk_pct": 38.60704715003289
+  },
+  "yalniz_carry": {
+   "net_return_pct": -3.6833592329904907,
+   "cagr_pct": -0.5684205598216474,
+   "vol_pct": 0.7448061153373426,
+   "sharpe": -0.7616245192731095,
+   "sortino": -0.7176984206853172,
+   "maks_dusuk_pct": 3.843853646999658
+  },
+  "yalniz_residual": {
+   "net_return_pct": 2082.069401279662,
+   "cagr_pct": 59.72223794121412,
+   "vol_pct": 107.85325441005678,
+   "sharpe": 0.977028299662317,
+   "sortino": 1.4623842531941003,
+   "maks_dusuk_pct": 92.8117313853683
+  },
+  "sharpe_delta_vs_en_iyi_tek": -0.016015314960957427,
+  "kuyruk_kayip_ort_pct": -9.199
+ }
+}

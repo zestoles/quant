@@ -1,0 +1,33 @@
+# C6 CONTRACT — HYPOTHESIS A: SPOT LONG-ONLY RESIDUAL MOMENTUM
+contract_version: "C6-HA-v1"
+mandat: CAPITAL_GROWTH
+hipotez: >
+  Ortak kripto-beta çıkarıldıktan sonra güçlü pozitif rezidüel momentumu olan
+  likit varlıkların göreli gücü kısa/orta vadede devam eder; LONG-only spot
+  portföyü pasif evren basketinden gerçek seçim değeri üretir.
+signal:
+  beta_pencere_gun: 90
+  reziduel_L: 21
+  rebal_gun: 7
+universe_rule: "point_in_time; listing<=t<end; >=180g fiyat gecmisi"
+weights: "capped equal-weight; varlik basi ust sinir %35, artan nakde"
+cost_model: "taker %0.10 + slippage %0.05 = bacak basi %0.15 tur"
+delist_kural: "end'den onceki son fiyattan cikis + %0.15 cikis maliyeti"
+benchmarks: [BTC_buyhold, EW_eligible_passive, cash_0]
+kontrol_kolu: "PLAIN momentum top-3 (reziduelsiz) - 'altcoin zaten yükseldi' ayrımı icin"
+risk_normalized_karsilastirma: "strateji volatilitesini EW-passive voluna normalize ederek CAGR"
+small_capital_sims_usdt: [75, 250, 1000]
+min_notional_usdt: 5
+katastrofik_stress_notu: >
+  FTT/LUNA verisi UNAVAILABLE. Preregistered stress bound: bu varlıklardan biri
+  seçilseydi ve ömründe -%95 kaybetseydi, üst-sınır etki = secildigi haftalar
+  boyunca ortalama agirligi x %95. Bu HIPOTETIK stres siniridir, tarihsel fact degil.
+rejection_criteria:
+  - "OOS net <= EW_eligible_passive OOS (secim degeri yok)"
+  - "OOS net <= 0"
+  - "breakeven < 2x"
+  - "en iyi 3 varlik kar payi >= %50"
+promotion_criteria:
+  - "red yok VE DSR(full trial accounting) p<0.05 VE 250USDT'de >=2 varlik alinabilir"
+  - "VE walk-forward pencere cogunlugu pozitif"
+notes: "Lookback mining YASAK; tek donmus spesifikasyon."

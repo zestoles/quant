@@ -1,0 +1,26 @@
+# C6 CONTRACT — HYPOTHESIS B: RESIDUAL LONG + SINGLE BTC BETA HEDGE
+contract_version: "C6-HB-v1"
+mandat: DIVERSIFIER / ABSOLUTE_RETURN
+hipotez: >
+  Hyp-A uzun sepeti, yalnizca BTC-perp short ile (tahmini beta kadar)
+  hedge edilerek market beta ve drawdown anlamli azaltilabilir; hedge
+  maliyetleri sonrasi risk-duzeltilmis iyilesme kalir.
+signal:
+  long_kitap: "Hyp-A ile AYNI donmus reziduel secim"
+  beta_tahmin_pencere_gun: 90
+  hedge_enstruman: "BTCUSDT perpetual short"
+  hedge_ratio: "beta_hat(t) = cov(long_book_ret, btc_ret)[t-90..t-1] / var(btc)"
+hedge_maliyetleri:
+  - "BTC perp funding (short pozitif funding ODER)"
+  - "bacak tur %0.15 (giris/rebalance/cikis)"
+  - "margin sermayesi: hedge notional + %25 guvenlik tamponu"
+capital_model: >
+  toplam bagli sermaye = 1.0 (long kitap) + hedge_notional x 1.25;
+  ROCE bu toplam uzerinden; kaldiracla guzellestirme yok
+no_lookahead: "beta_hat t'de yalnizca <=t-1 verisi; known-answer testi zorunlu"
+rejection_criteria:
+  - "|portfoy beta| azalmasi < %50 veya maxDD azalmasi < %25"
+  - "hedge maliyetleri sonrasi Sharpe iyilesmesi <= 0"
+promotion_criteria:
+  - "red yok VE ROCE(total capital)>0 VE Sharpe(A'dan) artar"
+notes: "Hedge orani performansa gore taranmaz; tek donmus metodoloji."
