@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-26T10:30:34Z",
+  "uretildi_utc": "2026-08-26T11:24:55Z",
   "script": "08_modul_oz_testleri",
   "aciklama": "Ölçüm modüllerinin bilinen cevaplı öz-testleri",
   "komut_satiri": "scripts/08_modul_oz_testleri.py",
@@ -685,57 +685,69 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "f7ab3b6444577f0cf4a7674309b10a5cc4e2a9db",
+    "commit": "dcef258efbccfb89f0202c74b0ca780782fd3dea",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
+      {
+        "durum": " M",
+        "yol": "docs/command_center.html"
+      },
+      {
+        "durum": " M",
+        "yol": "docs/dashboard.html"
+      },
+      {
+        "durum": " M",
+        "yol": "docs/reports/daily/2026-08-26.md"
+      },
+      {
+        "durum": " M",
+        "yol": "docs/reports/weekly/2026-W35.md"
+      },
       {
         "durum": " M",
         "yol": "measurements/08_modul_oz_testleri.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/09_indirme_ozeti.json"
+        "yol": "measurements/alerts/alerts_log.jsonl"
       },
       {
         "durum": " M",
-        "yol": "measurements/09_indirme_ozeti.json.meta.json"
+        "yol": "measurements/alerts/state.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/11_parquet_donusum_ozeti.json"
+        "yol": "measurements/alerts/unresolved.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/11_parquet_donusum_ozeti.json.meta.json"
+        "yol": "measurements/backup_rotation.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/17_nautilus_katalog_yukle.json"
+        "yol": "measurements/carry_gate_status.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/17_nautilus_katalog_yukle.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz5/olaylar.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz6/durum.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz6/kalp_atisi.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz6/olaylar.jsonl"
+        "yol": "measurements/evidence_integrity.json"
       },
       {
         "durum": " M",
         "yol": "measurements/forward_evidence_status.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/funding_backfill_son.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/last_backup.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/ops_health.json"
       },
       {
         "durum": " M",
@@ -767,7 +779,7 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/shadow/carry_shadow.jsonl"
+        "yol": "measurements/shadow/cc_server_heartbeat.json"
       },
       {
         "durum": " M",
@@ -775,11 +787,11 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/shadow/state.json"
+        "yol": "measurements/shadow/panel_snapshot.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/testnet_hazirlik.json"
+        "yol": "measurements/shadow/state.json"
       },
       {
         "durum": " M",
@@ -791,31 +803,23 @@
       },
       {
         "durum": " M",
-        "yol": "reports/faz5_panel.html"
+        "yol": "measurements/ui_snapshot.json"
+      },
+      {
+        "durum": " M",
+        "yol": "reports/daily/2026-08-26.md"
+      },
+      {
+        "durum": " M",
+        "yol": "reports/weekly/2026-W35.md"
       },
       {
         "durum": " M",
         "yol": "scripts/107_gorev_saglamlastir.ps1"
       },
       {
-        "durum": " M",
-        "yol": "scripts/70_carry_gate_eval.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/87_gate_controller.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/99_testnet_mirror.py"
-      },
-      {
         "durum": "??",
-        "yol": "measurements/testnet_mirror/execution_ledger.jsonl.yedek_duzeltme_oncesi"
-      },
-      {
-        "durum": "??",
-        "yol": "src/quant/v2/yurutme.py"
+        "yol": "scripts/111_sessiz.py"
       }
     ]
   },
@@ -836,7 +840,7 @@
   },
   "cikti": {
     "yol": "08_modul_oz_testleri.json",
-    "sha256": "2c2f8495f23a1866ae1695adf2529728745ec29db01971fa3e1e2642c2106554",
+    "sha256": "a2bfefd4fd39974341fc5cace06c40a1099725a3fd808256f2a3680a288dbbe7",
     "boyut_bayt": 56744
   }
 }

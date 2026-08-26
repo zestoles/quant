@@ -1,12 +1,12 @@
 {
  "son_gorulen": {
-  "gate_state:carry:INSUFFICIENT_EVIDENCE": "2026-08-25T18:36:42.889285+00:00",
+  "gate_state:carry:INSUFFICIENT_EVIDENCE": "2026-08-26T11:23:42.652654+00:00",
   "gate_state:carry:INSUFFICIENT_EVIDENCE::text": "carry gate = INSUFFICIENT_EVIDENCE",
-  "gate_state:momentum:COLLECTING": "2026-08-25T18:36:42.889922+00:00",
+  "gate_state:momentum:COLLECTING": "2026-08-26T11:23:42.657404+00:00",
   "gate_state:momentum:COLLECTING::text": "momentum gate = COLLECTING",
-  "system_ok_restored": "2026-08-25T20:06:50.336150+00:00",
+  "system_ok_restored": "2026-08-26T11:23:42.645220+00:00",
   "system_ok_restored::text": "SYSTEM_OK restored"
  },
  "fail_sayac": {},
- "son_degerlendirme_utc": "2026-08-26T03:11:25.693654+00:00"
+ "son_degerlendirme_utc": "2026-08-26T11:23:43.232730+00:00"
 }

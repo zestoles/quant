@@ -1,5 +1,5 @@
 {
- "utc": "2026-08-26T03:11:14.921958+00:00",
+ "utc": "2026-08-26T11:23:34.654092+00:00",
  "backfill": {
   "kod": 0,
   "son": [
@@ -13,8 +13,8 @@
   ],
   "sonuc": "INSUFFICIENT_EVIDENCE"
  },
- "watchdog": "saglikli (0.1h)",
- "shadow_kayit": 24,
+ "watchdog": "saglikli (0.0h)",
+ "shadow_kayit": 28,
  "gate_controller": {
   "kod": 0,
   "son": [
@@ -24,7 +24,7 @@
  "watchdog_evaluate": {
   "kod": 0,
   "son": [
-   "alerts: yeni=0 acik=3"
+   "alerts: yeni=3 acik=3"
   ]
  },
  "watchdog_101_reports": {
@@ -36,13 +36,13 @@
  "watchdog_102_capital": {
   "kod": 0,
   "son": [
-   "MIN_PRACTICAL: 75"
+   "MIN_TAM_KITAP (3 varlik) : 17.0"
   ]
  },
  "watchdog_105_rotate": {
   "kod": 0,
   "son": [
-   "ROTATION OK: quant_backup_20260826T031126Z.zip (52 dosya) · silinen=0 · spotcheck OK"
+   "ROTATION OK: quant_backup_20260826T112343Z.zip (52 dosya) · silinen=0 · spotcheck OK"
   ]
  },
  "watchdog_106_audit": {
@@ -59,7 +59,7 @@
   "INFO:gate_state:momentum:COLLECTING"
  ],
  "integrity_pass": true,
- "backup_utc": "2026-08-26T03:11:26.098207+00:00",
+ "backup_utc": "2026-08-26T11:23:43.759299+00:00",
  "cc_server_alive": true,
  "gorevler": {
   "QuantV2-CarryShadow": {
@@ -83,10 +83,10 @@
  },
  "cc_selfheal": "restart-dongusu durduruldu (3+); CRITICAL alert icin 98 kullanilmali",
  "heartbeat_yas_saat": {
-  "carry": 0.1,
-  "research_shadow": 0.3,
-  "c6a": 0.5,
-  "c7plain": 0.1
+  "carry": 0.0,
+  "research_shadow": 0.0,
+  "c6a": 0.1,
+  "c7plain": 0.0
  },
  "dashboard": {
   "kod": 0,

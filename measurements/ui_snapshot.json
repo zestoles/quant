@@ -1,6 +1,6 @@
 {
- "utc": "2026-08-26 03:11 UTC",
- "generated_iso": "2026-08-26T03:11:27.234357+00:00",
+ "utc": "2026-08-26 11:23 UTC",
+ "generated_iso": "2026-08-26T11:23:44.903544+00:00",
  "sys": {
   "status": "SYSTEM_OK",
   "reasons": []
@@ -22,11 +22,11 @@
   "carry": {
    "gate": "INSUFFICIENT_EVIDENCE",
    "days": 3,
-   "events": 9,
+   "events": 11,
    "req_days": 30,
    "req_events": 90,
-   "funding_last": 3.164e-05,
-   "basis_last": -0.0013681457008614117,
+   "funding_last": 0.0001,
+   "basis_last": -0.001449983096006191,
    "hist_roce_c_pct": 5.627470325817541,
    "hist_maxdd_pct": 0.5769760410879782,
    "checklist": [
@@ -38,7 +38,7 @@
     {
      "k": "Funding events",
      "state": "Waiting",
-     "detail": "9 / 90"
+     "detail": "11 / 90"
     },
     {
      "k": "Data integrity",
@@ -127,54 +127,53 @@
   "olculemeyen_esikler": [
    "cost_calibration_max_mult_of_base",
    "max_model_vs_forward_deviation_pp",
-   "recon_abs_error_tol_per_event",
-   "recon_tol_per_event_frac"
+   "realized_cost_max_mult_of_base"
   ],
   "pass_mumkun_mu": false
  },
  "activity": [
   {
-   "t": "2026-08-26 08:00Z",
+   "t": "2026-08-26 16:00Z",
    "type": "carry",
    "text": "Carry funding event processed"
   },
   {
-   "t": "2026-08-26 08:00Z",
+   "t": "2026-08-26 16:00Z",
    "type": "carry",
    "text": "Carry funding event processed"
   },
   {
-   "t": "2026-08-26 03:10:18.386543+00:00",
-   "type": "system",
-   "text": "Data refresh completed"
-  },
-  {
-   "t": "2026-08-26 03:00Z",
+   "t": "2026-08-26 11:00Z",
    "type": "momentum",
    "text": "Momentum observation recorded"
   },
   {
-   "t": "2026-08-26 00:00Z",
+   "t": "2026-08-26 10:00Z",
+   "type": "momentum",
+   "text": "Momentum observation recorded"
+  },
+  {
+   "t": "2026-08-26 09:00Z",
+   "type": "momentum",
+   "text": "Momentum observation recorded"
+  },
+  {
+   "t": "2026-08-26 08:00Z",
+   "type": "momentum",
+   "text": "Momentum observation recorded"
+  },
+  {
+   "t": "2026-08-26 08:00Z",
    "type": "carry",
    "text": "Carry funding event processed"
   },
   {
-   "t": "2026-08-26 00:00Z",
+   "t": "2026-08-26 08:00Z",
    "type": "carry",
    "text": "Carry funding event processed"
   },
   {
-   "t": "2026-08-26 00:00Z",
-   "type": "carry",
-   "text": "Carry funding event processed"
-  },
-  {
-   "t": "2026-08-26 00:00Z",
-   "type": "carry",
-   "text": "Carry funding event processed"
-  },
-  {
-   "t": "2026-08-25 16:00Z",
+   "t": "2026-08-26 08:00Z",
    "type": "carry",
    "text": "Carry funding event processed"
   }

@@ -1,5 +1,5 @@
 {
- "utc": "2026-08-26T10:30:36.298726+00:00",
+ "utc": "2026-08-26T11:24:55.711180+00:00",
  "pass": true,
  "sorunlar": [],
  "ozet": {
@@ -12,25 +12,25 @@
   "c2": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\c2\\c2_research_shadow.jsonl",
    "durum": "OK",
-   "satir": 9,
+   "satir": 10,
    "legacy_satir": 0
   },
   "rm": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\rm\\rm_research_shadow.jsonl",
    "durum": "OK",
-   "satir": 12,
+   "satir": 13,
    "legacy_satir": 0
   },
   "c6a": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\c6a\\c6a_shadow.jsonl",
    "durum": "OK",
-   "satir": 12,
+   "satir": 14,
    "legacy_satir": 0
   },
   "c7plain": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\c7plain\\c7plain_shadow.jsonl",
    "durum": "OK",
-   "satir": 6,
+   "satir": 8,
    "legacy_satir": 0
   }
  }

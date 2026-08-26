@@ -46,11 +46,35 @@ Altı Windows zamanlanmış görevi, hepsi **SHADOW** (gerçek emir yok):
 **Gerçek para izni: HAYIR.** Gate PASS verse bile insan kilidi gerekir
 (`docs/MAINNET_CANARY_RUNBOOK.md`).
 
-### Görev ayarları (2026-08-25'te sağlamlaştırıldı)
+### Görev ayarları (sağlamlaştırıldı + sessizleştirildi)
 
-Altısı da artık: `StartWhenAvailable=True` (kaçan koşuyu yakala),
+Yedisi de artık: `StartWhenAvailable=True` (kaçan koşuyu yakala),
 `RestartCount=3` / 5 dk, batarya kısıtı kaldırıldı, `ExecutionTimeLimit=30dk`
-(eski PT72H bir sonraki 71 koşuyu bloklardı).
+(eski PT72H bir sonraki 71 koşuyu bloklardı), `Hidden=True`.
+
+**Sessiz çalışma (2026-08-26).** Görevler `python.exe <script>` olarak
+kayıtlıydı ve kullanıcının oturumunda koştuğu için her tetiklemede ekranda
+**konsol penceresi açılıp kapanıyordu** — saatte birkaç kez. Artık:
+
+* Eylem `pythonw.exe 111_sessiz.py <hedef>` — `pythonw` konsol **hiç ayırmaz**.
+* `111_sessiz.py` çıktıyı `logs/gorevler/<script>.log` dosyasına yazar ve
+  yakalanmayan traceback'i de oraya düşürür. `pythonw`'nin bedeli olan
+  "stderr kaybı" böylece ödenmez (K1).
+* Aynı başlatıcı `subprocess.Popen` varsayılanına `CREATE_NO_WINDOW` ekler:
+  günlük bakım zinciri `schtasks` / `taskkill` / `powershell` gibi **konsol**
+  araçlarını onlarca kez çağırıyor, onlar da artık pencere açmıyor. Yama
+  yalnızca başlatıcı altında etkilidir; elle çalıştırmada davranış değişmez.
+
+> Principal'i `LogonType=S4U` yapmak (oturum açık olmasa da koşma) daha temiz
+> olurdu ama **yönetici hakkı** ister ("Erişim engellendi"). Yönetici olarak bir
+> kez koşulursa `107` içindeki `$S4U` bayrağı `$true` yapılabilir; `pythonw`
+> zaten pencereyi kestiği için şart değildir.
+
+Yeniden uygulamak için (idempotent):
+
+```bash
+powershell -File C:\quant\scriptsG_gorev_saglamlastir.ps1
+```
 
 Gerekçe **TK-1**: bu makine medyan 4,32 saatte bir uyarısız ölüyor ve eski
 ayarlarla kaçan her saatlik koşu telafi edilmeden kayboluyordu. 30 günlük
