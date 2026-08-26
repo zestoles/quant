@@ -1,5 +1,5 @@
 {
- "degerlendirme_utc": "2026-08-26T11:32:06.554263+00:00",
+ "degerlendirme_utc": "2026-08-26T13:18:26.678663+00:00",
  "engine_fingerprint_uyumsuz": [],
  "ENGINE_A_CARRY": {
   "spec": "C3/C4 frozen",
@@ -22,7 +22,7 @@
   "gate_dosya": "C7_GATE_PLAIN.yaml",
   "statu": "COLLECTING",
   "gun": 1,
-  "slot": 8,
+  "slot": 10,
   "rebalans_olayi": 1,
   "gerekli_gun": 30,
   "gerekli_rebalans_olayi": 4,
@@ -42,25 +42,25 @@
   "c2/c2_research_shadow.jsonl": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\c2\\c2_research_shadow.jsonl",
    "durum": "OK",
-   "satir": 10,
+   "satir": 11,
    "legacy_satir": 0
   },
   "rm/rm_research_shadow.jsonl": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\rm\\rm_research_shadow.jsonl",
    "durum": "OK",
-   "satir": 13,
+   "satir": 14,
    "legacy_satir": 0
   },
   "c6a/c6a_shadow.jsonl": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\c6a\\c6a_shadow.jsonl",
    "durum": "OK",
-   "satir": 14,
+   "satir": 15,
    "legacy_satir": 0
   },
   "c7plain/c7plain_shadow.jsonl": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\c7plain\\c7plain_shadow.jsonl",
    "durum": "OK",
-   "satir": 8,
+   "satir": 10,
    "legacy_satir": 0
   }
  },

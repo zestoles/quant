@@ -1,0 +1,36 @@
+{
+ "utc": "2026-08-26T13:18:31.221137+00:00",
+ "karar": "GO",
+ "neden": "2/2 sembol basabasi asiyor (en iyi fazla: %2.18)",
+ "basabas": {
+  "tur_maliyeti_pct": 0.6,
+  "risk_primi_pct": 4.199999999999999,
+  "toplam_basabas_pct": 4.799999999999999
+ },
+ "semboller": [
+  {
+   "sembol": "BTCUSDT",
+   "pencere_gun": 30,
+   "gunluk_ort_funding": 0.0001912236666666667,
+   "gunluk_ort_bps": 1.912,
+   "yillik_brut_pct": 6.98,
+   "yillik_net_pct": 6.38,
+   "roce_c_pct": 4.557,
+   "basabasi_asiyor": true,
+   "fazla_pct": 2.18
+  },
+  {
+   "sembol": "ETHUSDT",
+   "pencere_gun": 30,
+   "gunluk_ort_funding": 0.00015123733333333335,
+   "gunluk_ort_bps": 1.512,
+   "yillik_brut_pct": 5.52,
+   "yillik_net_pct": 4.92,
+   "roce_c_pct": 3.514,
+   "basabasi_asiyor": true,
+   "fazla_pct": 0.72
+  }
+ ],
+ "not": "Bu bir DAGITIM kurali, alfa iddiasi degil. Esik bilinen buyuklukten turer (maliyet + risk primi); aranmadi, deneme sayacini artirmaz.",
+ "uyari": "GO otomatik canli yetkisi DEGILDIR. Mainnet kilidi ve insan onayi ayri sureclerdir."
+}

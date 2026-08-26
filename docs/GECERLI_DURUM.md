@@ -513,6 +513,73 @@ Bekleme süresi tartışması bu bulguyla birlikte konusuz kalır.
 
 ---
 
+## 4j. CARRY: motor sağlam, getiri funding'e bağlı — ve izlenebilir
+
+Momentum'daki maliyet hatasından sonra carry motoru **ölçülerek** doğrulandı
+(kod okuyup varsaymak yetmez): maliyet oranı değiştirildiğinde sonuç
+değişiyor, yani `carry_kosu2` maliyeti fiilen kesiyor. Momentum'un hatası
+carry'de **yok**.
+
+### Tam geçmiş, maliyet duyarlılığı (6,6 yıl OOS)
+
+| | Taban maliyet | 3× maliyet | Tur sayısı |
+|---|---|---|---|
+| BTC | %7,25 | %6,27 | 11 |
+| ETH | %7,63 | %7,14 | 13 |
+
+Breakeven ızgaranın **dışında** — 3× maliyette bile edge duruyor. Sebep:
+yılda ~2 tur. Momentum'un 52 rebalansına karşı turnover 25 kat düşük.
+**Maliyet duyarlılığının tamamı turnover'dan geliyor.**
+
+### Getiri funding'i birebir takip ediyor
+
+| Yıl | BTC net | ETH net | BTC funding (bps/gün) |
+|---|---|---|---|
+| 2020 | %16,84 | %29,22 | 4,71 |
+| 2021 | %34,88 | %44,90 | 8,39 |
+| 2022 | %3,43 | −%1,29 | 1,14 |
+| 2023 | %7,99 | %8,37 | 2,15 |
+| 2024 | %12,06 | %13,83 | 3,27 |
+| 2025 | %5,25 | %4,97 | 1,40 |
+| 2026 | %0,71 | %0,15 | 0,53 |
+
+Bu, carry'nin **overfit olmadığının kanıtıdır**: uydurma bir örüntü değil,
+doğrudan gözlemlenebilir bir getiriyi hasat ediyor. Aynı tablo şunu da söyler:
+funding düşükken carry hiçbir şey ödemez.
+
+2026 ortalaması Şubat–Nisan'daki **negatif** funding yüzünden düşük; sinyal o
+dönemde nakde geçmiş (2026 pozisyon oranı %60, 2025'te %100). Yani donmuş
+`trailing30 > 0` kuralı işini yapıyor.
+
+### Getiri izleyicisi (yeni)
+
+`scripts/115_carry_getiri_izleyici.py` — carry'nin beklenen getirisi
+**önceden gözlemlenebilir** olduğu için "şu an ödüyor mu" sorusu istatistiksel
+değil aritmetiktir. İzleyici trailing-30 funding'den yıllık brüt getiriyi
+hesaplar ve başabaşla kıyaslar:
+
+```
+başabaş = tur maliyeti (2 tur/yıl × 2 bacak × %0,15) + risk primi (%3 × C)
+        = %0,60 + %4,20 = %4,80 yıllık brüt
+```
+
+Eşik bir **araştırma parametresi değildir**; bilinen büyüklüklerden türeyen bir
+başabaş hesabıdır. Bu yüzden ön-kayıt gerektirmez ve deneme sayacını artırmaz.
+
+Ölçüm anındaki durum (2026-08-26):
+
+| Sembol | funding | yıllık brüt | net | ROCE-C | |
+|---|---|---|---|---|---|
+| BTCUSDT | 1,91 bps/gün | %6,98 | %6,38 | **%4,56** | geçer |
+| ETHUSDT | 1,51 bps/gün | %5,52 | %4,92 | **%3,51** | geçer |
+
+**Karar: GO** — ama `GO` otomatik canlı yetkisi **değildir**; mainnet kilidi ve
+insan onayı ayrı süreçlerdir.
+
+İzleyici günlük bakım zincirine bağlandı (`71` → `carry_getiri_karari`).
+
+---
+
 ## 5. Bilinen açık riskler
 
 * **Likidite/spread** — S2 düzeltmesi seçimi daha ince isimlere kaydırdı.

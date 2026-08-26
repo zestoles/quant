@@ -1,6 +1,6 @@
 {
- "utc": "2026-08-26 11:23 UTC",
- "generated_iso": "2026-08-26T11:23:44.903544+00:00",
+ "utc": "2026-08-26 13:18 UTC",
+ "generated_iso": "2026-08-26T13:18:53.545827+00:00",
  "sys": {
   "status": "SYSTEM_OK",
   "reasons": []
@@ -143,6 +143,21 @@
    "text": "Carry funding event processed"
   },
   {
+   "t": "2026-08-26 13:18:16.939860+00:00",
+   "type": "system",
+   "text": "Data refresh completed"
+  },
+  {
+   "t": "2026-08-26 13:00Z",
+   "type": "momentum",
+   "text": "Momentum observation recorded"
+  },
+  {
+   "t": "2026-08-26 12:00Z",
+   "type": "momentum",
+   "text": "Momentum observation recorded"
+  },
+  {
    "t": "2026-08-26 11:00Z",
    "type": "momentum",
    "text": "Momentum observation recorded"
@@ -161,21 +176,6 @@
    "t": "2026-08-26 08:00Z",
    "type": "momentum",
    "text": "Momentum observation recorded"
-  },
-  {
-   "t": "2026-08-26 08:00Z",
-   "type": "carry",
-   "text": "Carry funding event processed"
-  },
-  {
-   "t": "2026-08-26 08:00Z",
-   "type": "carry",
-   "text": "Carry funding event processed"
-  },
-  {
-   "t": "2026-08-26 08:00Z",
-   "type": "carry",
-   "text": "Carry funding event processed"
   }
  ],
  "tasks": [

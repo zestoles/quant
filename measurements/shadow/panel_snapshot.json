@@ -1,5 +1,5 @@
 {
- "utc": "2026-08-26T11:23:34.654092+00:00",
+ "utc": "2026-08-26T13:18:16.939860+00:00",
  "backfill": {
   "kod": 0,
   "son": [
@@ -13,7 +13,7 @@
   ],
   "sonuc": "INSUFFICIENT_EVIDENCE"
  },
- "watchdog": "saglikli (0.0h)",
+ "watchdog": "saglikli (0.2h)",
  "shadow_kayit": 28,
  "gate_controller": {
   "kod": 0,
@@ -24,7 +24,7 @@
  "watchdog_evaluate": {
   "kod": 0,
   "son": [
-   "alerts: yeni=3 acik=3"
+   "alerts: yeni=0 acik=3"
   ]
  },
  "watchdog_101_reports": {
@@ -42,7 +42,7 @@
  "watchdog_105_rotate": {
   "kod": 0,
   "son": [
-   "ROTATION OK: quant_backup_20260826T112343Z.zip (52 dosya) · silinen=0 · spotcheck OK"
+   "ROTATION OK: quant_backup_20260826T131828Z.zip (53 dosya) · silinen=0 · spotcheck OK"
   ]
  },
  "watchdog_106_audit": {
@@ -51,6 +51,14 @@
    "FORWARD EVIDENCE INTEGRITY: PASS"
   ]
  },
+ "watchdog_115_carry_getiri": {
+  "kod": 0,
+  "son": [
+   "KARAR: GO — 2/2 sembol basabasi asiyor (en iyi fazla: %2.18)"
+  ]
+ },
+ "carry_getiri_karari": "GO",
+ "carry_getiri_neden": "2/2 sembol basabasi asiyor (en iyi fazla: %2.18)",
  "alerts_open": 3,
  "alerts_dikkat": 0,
  "alerts_ozet": [
@@ -59,7 +67,7 @@
   "INFO:gate_state:momentum:COLLECTING"
  ],
  "integrity_pass": true,
- "backup_utc": "2026-08-26T11:23:43.759299+00:00",
+ "backup_utc": "2026-08-26T13:18:29.060907+00:00",
  "cc_server_alive": true,
  "gorevler": {
   "QuantV2-CarryShadow": {
@@ -83,10 +91,10 @@
  },
  "cc_selfheal": "restart-dongusu durduruldu (3+); CRITICAL alert icin 98 kullanilmali",
  "heartbeat_yas_saat": {
-  "carry": 0.0,
-  "research_shadow": 0.0,
-  "c6a": 0.1,
-  "c7plain": 0.0
+  "carry": 0.2,
+  "research_shadow": 0.9,
+  "c6a": 0.6,
+  "c7plain": 0.3
  },
  "dashboard": {
   "kod": 0,

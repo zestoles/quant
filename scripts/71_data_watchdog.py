@@ -93,6 +93,22 @@ def main() -> int:
     kod_a, cikti_a = calistir([r"C:\quant\scripts\106_evidence_auditor.py"])
     rapor["watchdog_106_audit"] = {"kod": kod_a, "son": cikti_a}
 
+    # Carry getiri izleyicisi: carry'nin beklenen getirisi ÖNCEDEN
+    # gözlemlenebilir (trailing funding). "Şu an ödüyor mu" sorusunu her bakım
+    # turunda cevaplar. Eşik ARAMAZ; bilinen büyüklüklerden başabaş hesaplar.
+    kod_g, cikti_g = calistir(
+        [r"C:\quant\scripts\115_carry_getiri_izleyici.py"])
+    rapor["watchdog_115_carry_getiri"] = {"kod": kod_g, "son": cikti_g}
+    try:
+        _cg = json.load(open(os.path.join(KOK, "measurements",
+                                          "carry_getiri_durumu.json"),
+                             encoding="utf-8"))
+        rapor["carry_getiri_karari"] = _cg.get("karar")
+        rapor["carry_getiri_neden"] = _cg.get("neden")
+    except Exception as e:
+        rapor["carry_getiri_karari"] = None
+        rapor["carry_getiri_okuma_hatasi"] = f"{type(e).__name__}"
+
     # stored counts for healthcheck 92
     rapor["alerts_open"] = rapor["watchdog_evaluate"].get("son", "")
     # simplify: count of unresolved alerts from 98 output if available
