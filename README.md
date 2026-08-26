@@ -1,3 +1,8 @@
+> **English readers:** see **[README_EN.md](README_EN.md)** — an honest
+> summary of what this repository is (a research record of ~1,200 mostly
+> failed experiments, plus two backtest bugs that manufactured fake profit).
+> **This is not a profitable trading bot. Do not run it with real money.**
+
 > ## ⚠️ BU DOSYA TARİHSEL KAYITTIR (Faz 0)
 >
 > Aşağıdaki metin Faz 0 dönemini anlatır ve **artık güncel değildir**.
