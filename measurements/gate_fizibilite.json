@@ -1,0 +1,111 @@
+{
+ "uretim_utc": "2026-08-26T11:31:23.724178+00:00",
+ "model_beklenen_secim_yillik_pp": 23.45876032584473,
+ "model_plain_oos_cagr_pct": 20.15768405860929,
+ "model_ew_oos_cagr_pct": -3.3010762672354366,
+ "oos_gun": 1270,
+ "esikler": {
+  "min_calendar_days": 30,
+  "min_rebalance_events": 4,
+  "max_model_vs_forward_deviation_pp": 5.0,
+  "cost_calibration_max_mult_of_base": 1.5,
+  "max_forward_drawdown_pct": 38.0,
+  "benchmark_relative_floor": 0.8,
+  "max_top3_concentration_pct": 50,
+  "recon_tol_per_event_frac": 0.0001,
+  "max_stale_gap_hours": 26
+ },
+ "pencereler": {
+  "14": {
+   "pencere_sayisi": 1256,
+   "gecme_orani_pct": {
+    "secim>0": 45.6,
+    "dd<=esik": 99.4,
+    "benchmark_floor": 43.8,
+    "model_sapma<=5pp_YILLIK": 2.0,
+    "model_sapma<=5pp_PENCERE": 43.0,
+    "HEPSI_BIRDEN_yillik_okuma": 1.2,
+    "HEPSI_BIRDEN_pencere_okuma": 17.2
+   },
+   "secim_yillik_pp": {
+    "medyan": -22.3,
+    "p10": -279.1,
+    "p90": 388.5
+   },
+   "model_sapma_pp_medyan": 160.4
+  },
+  "30": {
+   "pencere_sayisi": 1240,
+   "gecme_orani_pct": {
+    "secim>0": 45.9,
+    "dd<=esik": 97.7,
+    "benchmark_floor": 43.8,
+    "model_sapma<=5pp_YILLIK": 2.7,
+    "model_sapma<=5pp_PENCERE": 31.0,
+    "HEPSI_BIRDEN_yillik_okuma": 1.8,
+    "HEPSI_BIRDEN_pencere_okuma": 14.0
+   },
+   "secim_yillik_pp": {
+    "medyan": -14.1,
+    "p10": -186.8,
+    "p90": 266.1
+   },
+   "model_sapma_pp_medyan": 100.7
+  },
+  "60": {
+   "pencere_sayisi": 1210,
+   "gecme_orani_pct": {
+    "secim>0": 43.4,
+    "dd<=esik": 82.8,
+    "benchmark_floor": 42.6,
+    "model_sapma<=5pp_YILLIK": 3.4,
+    "model_sapma<=5pp_PENCERE": 16.5,
+    "HEPSI_BIRDEN_yillik_okuma": 2.2,
+    "HEPSI_BIRDEN_pencere_okuma": 8.8
+   },
+   "secim_yillik_pp": {
+    "medyan": -16.3,
+    "p10": -108.8,
+    "p90": 244.3
+   },
+   "model_sapma_pp_medyan": 84.1
+  },
+  "90": {
+   "pencere_sayisi": 1180,
+   "gecme_orani_pct": {
+    "secim>0": 44.1,
+    "dd<=esik": 62.9,
+    "benchmark_floor": 43.4,
+    "model_sapma<=5pp_YILLIK": 2.5,
+    "model_sapma<=5pp_PENCERE": 10.8,
+    "HEPSI_BIRDEN_yillik_okuma": 1.4,
+    "HEPSI_BIRDEN_pencere_okuma": 5.7
+   },
+   "secim_yillik_pp": {
+    "medyan": -13.4,
+    "p10": -83.0,
+    "p90": 257.0
+   },
+   "model_sapma_pp_medyan": 72.3
+  },
+  "180": {
+   "pencere_sayisi": 1090,
+   "gecme_orani_pct": {
+    "secim>0": 50.6,
+    "dd<=esik": 27.0,
+    "benchmark_floor": 52.6,
+    "model_sapma<=5pp_YILLIK": 4.4,
+    "model_sapma<=5pp_PENCERE": 9.6,
+    "HEPSI_BIRDEN_yillik_okuma": 1.7,
+    "HEPSI_BIRDEN_pencere_okuma": 3.2
+   },
+   "secim_yillik_pp": {
+    "medyan": 1.8,
+    "p10": -49.7,
+    "p90": 250.4
+   },
+   "model_sapma_pp_medyan": 58.8
+  }
+ },
+ "not": "Eşik DEĞİŞTİRİLMEDİ; yalnızca donmuş eşiklerin tarihsel OOS verisinde ne sıklıkla sağlandığı ölçüldü."
+}

@@ -353,6 +353,75 @@ liste kendiliğinden kısalır, kısalmayan kalem dürüstçe açık kalır.
 
 ---
 
+## 4g. GÜVENLİK: loglara düz metin API anahtarı yazılıyordu
+
+**2026-08-26, bakım turunda bulundu.** `ccxt` DEBUG seviyesinde her HTTP
+isteğinin TAM başlığını yazıyor:
+
+```
+'X-MBX-APIKEY': '<gerçek anahtar>'
+```
+
+`config.yaml`'da `loglama.dosya_seviye: DEBUG` olduğu için bu diske düşüyordu.
+**11 dosyada 200 başlık**, toplam ~200 MB log (logs/ dizininin %96'sı).
+
+Sızan anahtar `BINANCE_API_KEY` idi ve kullanıcının **zaten sildiği** eski
+anahtardı (401 `-2015` alıyordu), yani canlı bir kimlik açığa çıkmadı.
+
+### Neden yıllarca görülmedi
+
+Projede sızıntı dedektörü **vardı** (`guvenlik.gizli_sizintisi_var_mi`) ama
+deseni yalnızca `apiKey=...` / `secret=...` biçimini yakalıyordu. Başlık
+biçiminde `APIKEY` ile `:` arasında **tırnak** var:
+
+    'X-MBX-APIKEY': '...'
+
+Desendeki `\s*[=:]` bu tırnağı geçemiyordu → hiç eşleşmedi.
+
+### Düzeltme
+
+* Desen genişletildi: başlık biçimi, `signature=`, `authorization` dahil.
+* `guvenlik.maskele()` eklendi — **iki katmanlı**: (1) ortamdaki gerçek
+  değerin birebir geçtiği her yer (desen kaçırsa bile yakalar), (2) desen.
+* `logging_setup` artık maskeleme filtresini **her handler'a** takıyor.
+  İlk deneme filtreyi kök *logger*'a takmıştı ve anahtar yine diske düştü:
+  alt logger'lardan (`ccxt.base.exchange`) yayılan kayıtlar parent logger'ın
+  filtrelerini **atlar**. Handler filtreleri her satırda çalışır.
+* `ccxt` gürültülü-logger listesine eklendi (WARNING'e indirildi) — hem
+  sızıntı hem 20 MB/5 saat log üretimi kesildi.
+* Mevcut 11 log dosyasındaki 200 başlık maskelendi.
+* K6 öz-testi eklendi: `gizli_maskeleme` **7/7**. Toplam 197 → **204**.
+
+---
+
+## 4h. Denetim kör noktası: `Quant-*` görevleri
+
+Denetim boyunca `QuantV2-*` desenini taradım; **üç eski görev** bu desenin
+dışındaydı ve hiç görülmedi:
+
+| Görev | Script | Durum |
+|---|---|---|
+| `Quant-Faz6-Dongu` | `42_faz6_canli_dongusu.py` | **DEVRE DIŞI BIRAKILDI** |
+| `Quant-Faz5-Bakim` | `36_gunluk_bakim.py` | çalışıyor (veri indirme; `71` ile örtüşüyor) |
+| `Quant-Sonda-Bekcisi` | `39_sonda_bakici.py` | çalışıyor (Faz 0 sonda penceresi çoktan doldu) |
+
+`Quant-Faz6-Dongu` neden kapatıldı:
+
+* **Gerçek piyasa emri gönderiyor** (`adapter.piyasa_emri` → `create_order`).
+* V2 kapı mimarisinin **tamamen dışında**: donmuş spec parmak izi yok, kanıt
+  zinciri yok, gate kontrolü yok.
+* Ayrı kimlik değişkeni kullanıyor (`BINANCE_API_KEY`, testnet'inkiler değil)
+  ve o değişken hâlâ **silinmiş eski anahtarı** taşıyor → her saat 401.
+* Kredential sızıntısının kaynağı buydu.
+
+Kapatma **geri döndürülebilir**: `Enable-ScheduledTask -TaskName
+"Quant-Faz6-Dongu"`. Ama açmadan önce V2 mimarisine bağlanması gerekir.
+
+> Ayrıca `BINANCE_API_KEY` / `BINANCE_API_SECRET` ortam değişkenleri hâlâ
+> kayıtlı ve ölü anahtarı taşıyor. Kullanılmıyorlarsa silinmeleri önerilir.
+
+---
+
 ## 5. Bilinen açık riskler
 
 * **Likidite/spread** — S2 düzeltmesi seçimi daha ince isimlere kaydırdı.

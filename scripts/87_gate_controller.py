@@ -269,6 +269,23 @@ def momentum_degerlendir(gate, rebal_gun=7):
                      / toplam_kar * 100.0) if toplam_kar > 0 else None
 
     ort_ew = float(np.mean(ew_getirileri)) if ew_getirileri else None
+
+    # --- model sapması: donmuş C7 tahmini vs gerçekleşen ------------------
+    model_sapma_yillik = model_sapma_pencere = model_secim_yillik = None
+    try:
+        _c7 = json.load(open(os.path.join(KOK, "measurements",
+                                          "campaign7.json"), encoding="utf-8"))
+        model_secim_yillik = (_c7["PLAIN"]["oos_cagr_pct"]
+                              - _c7["EW_PASSIVE"]["oos_cagr_pct"])
+        if ort_secim is not None and kitap_getirileri:
+            _yil_kat = 365.0 / (rebal_gun * len(kitap_getirileri))
+            _gerc_pencere = ort_secim * len(kitap_getirileri)
+            _gerc_yillik = _gerc_pencere * _yil_kat
+            model_sapma_yillik = abs(model_secim_yillik - _gerc_yillik)
+            model_sapma_pencere = abs(model_secim_yillik / _yil_kat
+                                      - _gerc_pencere)
+    except Exception:
+        pass
     zemin = t.get("benchmark_relative_floor")
     kontroller = {
         "OOS_net>0": None if ort_kitap is None else ort_kitap > 0,
@@ -301,6 +318,9 @@ def momentum_degerlendir(gate, rebal_gun=7):
             "ortalama_rebalans_secim_degeri_pp": ort_secim,
             "ortalama_rebalans_kitap_getirisi": ort_kitap,
             "ortalama_rebalans_ew_getirisi": ort_ew,
+            "model_beklenen_secim_yillik_pp": model_secim_yillik,
+            "model_sapma_yillik_pp": model_sapma_yillik,
+            "model_sapma_pencere_pp": model_sapma_pencere,
             "gecersiz_satir": gecersiz,
             "esit_agirliga_dusulen_olay": esit_agirlik_dusus,
             "forward_dd_pct": dd_pct,

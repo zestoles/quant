@@ -1,8 +1,8 @@
 {
-  "calistirildi_utc": "2026-08-26T11:24:55Z",
+  "calistirildi_utc": "2026-08-26T11:44:01Z",
   "kural": "K6 — docs/sessiz_hata_kurallari.md",
-  "toplam_test": 197,
-  "gecen": 197,
+  "toplam_test": 204,
+  "gecen": 204,
   "kalan": 0,
   "tum_moduller_guvenilir": true,
   "moduller": [
@@ -1632,6 +1632,71 @@
           "beklenen": "0.0 ±1e-09",
           "alinan": 0.0,
           "gerekce": "vadeli enstrüman hassasiyeti kayıpsız olmalı"
+        }
+      ]
+    },
+    {
+      "modul": "gizli_maskeleme",
+      "toplam": 7,
+      "gecen": 7,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "gizli_maskeleme",
+          "test": "başlık biçimi sızıntı olarak görülür",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "ccxt DEBUG çıktısı bu biçimde yazıyor"
+        },
+        {
+          "modul": "gizli_maskeleme",
+          "test": "başlık biçimi maskelenir",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "maskeleme anahtarı metinden çıkarmalı"
+        },
+        {
+          "modul": "gizli_maskeleme",
+          "test": "maskelenir: apiKey=ABC12…",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "bilinen gizli biçimi"
+        },
+        {
+          "modul": "gizli_maskeleme",
+          "test": "maskelenir: secret: supe…",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "bilinen gizli biçimi"
+        },
+        {
+          "modul": "gizli_maskeleme",
+          "test": "temiz satır bozulmaz",
+          "gecti": true,
+          "beklenen": "normal log satiri",
+          "alinan": "normal log satiri",
+          "gerekce": "maskeleme yanlış pozitif üretmemeli"
+        },
+        {
+          "modul": "gizli_maskeleme",
+          "test": "ortamdaki gerçek değer maskelenir",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "desen kaçırsa bile değer eşleşmesi yakalamalı"
+        },
+        {
+          "modul": "gizli_maskeleme",
+          "test": "maskeleme filtresi handler seviyesinde",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "logger seviyesinde olsaydı yayılan kayıtlar filtreyi atlardı"
         }
       ]
     },

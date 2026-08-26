@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-26T03:11:52Z",
+  "uretildi_utc": "2026-08-26T11:32:37Z",
   "script": "12_capraz_dogrulama",
   "aciklama": "Kaynaklar arası çapraz doğrulama",
   "komut_satiri": "C:\\quant\\scripts\\12_capraz_dogrulama.py",
@@ -695,26 +695,10 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "d5ef1f340a70210a5f6467d808bdcdea1eb85b59",
+    "commit": "730713d4fdd5b8e7880973b418ebbbc83f5606fc",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
-      {
-        "durum": " M",
-        "yol": "docs/command_center.html"
-      },
-      {
-        "durum": " M",
-        "yol": "docs/dashboard.html"
-      },
-      {
-        "durum": " M",
-        "yol": "docs/reports/daily/2026-08-26.md"
-      },
-      {
-        "durum": " M",
-        "yol": "docs/reports/weekly/2026-W35.md"
-      },
       {
         "durum": " M",
         "yol": "measurements/00_temel_dogrula_kill_testi.jsonl"
@@ -753,67 +737,23 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/alerts/state.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/alerts/unresolved.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/backup_rotation.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/carry_gate_status.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/evidence_integrity.json"
-      },
-      {
-        "durum": " M",
         "yol": "measurements/forward_evidence_status.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/funding_backfill_son.json"
+        "yol": "scripts/87_gate_controller.py"
       },
       {
-        "durum": " M",
-        "yol": "measurements/last_backup.json"
+        "durum": "??",
+        "yol": "measurements/gate_fizibilite.json"
       },
       {
-        "durum": " M",
-        "yol": "measurements/ops_health.json"
+        "durum": "??",
+        "yol": "reports/gate_fizibilite.md"
       },
       {
-        "durum": " M",
-        "yol": "measurements/shadow/cc_server_heartbeat.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/shadow/panel_snapshot.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/ui_snapshot.json"
-      },
-      {
-        "durum": " M",
-        "yol": "reports/daily/2026-08-26.md"
-      },
-      {
-        "durum": " M",
-        "yol": "reports/weekly/2026-W35.md"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/71_data_watchdog.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/92_healthcheck.py"
+        "durum": "??",
+        "yol": "scripts/112_gate_fizibilite.py"
       }
     ]
   },
@@ -834,7 +774,7 @@
   },
   "cikti": {
     "yol": "12_capraz_dogrulama.json",
-    "sha256": "8b857dbaeae9e869b00b16f6c5a60282c95b3fadfce8a2d5dcdf20a38c48a87b",
+    "sha256": "6c57a7b302881913bf9d92bab6029eba7342c1f4c44ccd294854f2dcb0ae850f",
     "boyut_bayt": 24305
   }
 }

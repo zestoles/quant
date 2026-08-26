@@ -1042,6 +1042,72 @@ def test_nautilus_koprusu(log, kok: Path) -> Dogrulayici:
 # 15. Kalıcı durum zinciri — yapılandırma değişmezleri (TK-1)
 # --------------------------------------------------------------------------
 
+def test_gizli_maskeleme(log) -> Dogrulayici:
+    """Log'a gerçek bir API anahtarı düşebilir mi?
+
+    Gerekçe (yaşanmış, 2026-08-26): `ccxt` DEBUG seviyesinde her HTTP
+    isteğinin TAM başlığını yazıyor ve `'X-MBX-APIKEY': '<gerçek anahtar>'`
+    diske düşüyordu. `loglama.dosya_seviye: DEBUG` olduğu için 200 MB log
+    içinde gerçek bir API anahtarı düz metin duruyordu; 11 dosyada 200 başlık.
+
+    Projenin sızıntı dedektörü vardı ama deseni `apiKey=...` biçimini
+    yakalıyordu; başlık biçiminde `APIKEY` ile `:` arasında tırnak olduğu için
+    ESLESMIYORDU. O yüzden yıllarca görülmedi.
+
+    Ayrıca ilk düzeltme denemesi filtreyi KÖK LOGGER'a takmıştı; alt
+    logger'lardan yayılan kayıtlar parent filtrelerini atladığı için anahtar
+    yine diske düştü. Filtre artık HANDLER seviyesindedir.
+
+    K6: maskeleme bir güvenlik aracıdır; onunla üretime çıkmadan önce fiilen
+    test edilir.
+    """
+    import logging as _lg
+    import os
+    from quant.v2 import guvenlik as gv
+
+    d = Dogrulayici("gizli_maskeleme", log)
+
+    # 1) desen: başlık biçimini yakalıyor mu (eski açığın ta kendisi)
+    baslik = "'X-MBX-APIKEY': 'aHpIos3GGcC7L5ODLQbEjfEJy65tVDs9yiQo5YPFkPF'"
+    d.dogru("başlık biçimi sızıntı olarak görülür",
+            gv.gizli_sizintisi_var_mi(baslik),
+            "ccxt DEBUG çıktısı bu biçimde yazıyor")
+    d.dogru("başlık biçimi maskelenir",
+            "aHpIos3GGcC7" not in gv.maskele(baslik),
+            "maskeleme anahtarı metinden çıkarmalı")
+
+    for ornek in ("apiKey=ABC123456789xyz", "secret: supersecretvalue123"):
+        d.dogru(f"maskelenir: {ornek[:12]}…",
+                gv.MASKE in gv.maskele(ornek), "bilinen gizli biçimi")
+
+    d.esit("temiz satır bozulmaz", gv.maskele("normal log satiri"),
+           "normal log satiri", "maskeleme yanlış pozitif üretmemeli")
+
+    # 2) değer tabanlı: ortamdaki GERÇEK değer geçerse maskelenir
+    onceki = os.environ.get("BINANCE_TESTNET_KEY")
+    os.environ["BINANCE_TESTNET_KEY"] = "Z" * 48
+    try:
+        d.dogru("ortamdaki gerçek değer maskelenir",
+                "Z" * 48 not in gv.maskele("rastgele metin " + "Z" * 48),
+                "desen kaçırsa bile değer eşleşmesi yakalamalı")
+    finally:
+        if onceki is None:
+            os.environ.pop("BINANCE_TESTNET_KEY", None)
+        else:
+            os.environ["BINANCE_TESTNET_KEY"] = onceki
+
+    # 3) filtre HANDLER'da mı (logger'da olsa yayılan kayıt kaçardı)
+    from quant.logging_setup import _GizliMaskeleyici
+    kok = _lg.getLogger()
+    handler_filtreli = [h for h in kok.handlers
+                        if any(isinstance(f, _GizliMaskeleyici)
+                               for f in h.filters)]
+    d.dogru("maskeleme filtresi handler seviyesinde",
+            len(handler_filtreli) >= 1,
+            "logger seviyesinde olsaydı yayılan kayıtlar filtreyi atlardı")
+    return d
+
+
 def test_tek_ornek_kilidi(log) -> Dogrulayici:
     """Kolektör tek-örnek kilidi gerçekten ikinci örneği durduruyor mu?
 
@@ -1182,6 +1248,7 @@ def main() -> int:
         ("okuyucu", lambda: test_okuyucu(log, cfg)),
         ("saglik", lambda: test_saglik(log, cfg)),
         ("nautilus_koprusu", lambda: test_nautilus_koprusu(log, kok)),
+        ("gizli_maskeleme", lambda: test_gizli_maskeleme(log)),
         ("tek_ornek_kilidi", lambda: test_tek_ornek_kilidi(log)),
         ("kalicilik_yapilandirmasi", lambda: test_kalicilik_yapilandirmasi(log, cfg)),
     ]:
