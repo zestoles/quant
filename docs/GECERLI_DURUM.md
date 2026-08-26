@@ -422,6 +422,76 @@ Kapatma **geri döndürülebilir**: `Enable-ScheduledTask -TaskName
 
 ---
 
+## 4i. 🔴 MOMENTUM MOTORU İŞLEM MALİYETİ KESMİYORDU
+
+**2026-08-26.** Bu, projedeki en ağır bulgudur ve tüm momentum sonuçlarını
+etkiler. Tekrarlanabilir denetim: `scripts/114_maliyet_hatasi_denetimi.py`
+→ `reports/maliyet_hatasi_denetimi.md`
+
+`79_c6_adjudicate.ha_kosu` — **C6 rezidüel ve C7 plain momentum hakemliklerinin
+ikisini de üreten motor** — turnover'ı şöyle hesaplıyordu:
+
+```python
+don = abs(sum(w_yeni.get(s,0) - w.get(s,0) for s in ...))   # toplamın MUTLAĞI
+```
+
+Ağırlıklar her zaman 1'e toplandığı için bu **her tam rebalansta 0**'dır:
+
+| | değer | kesilen maliyet |
+|---|---|---|
+| `abs(sum(Δw))` (motorda olan) | 0,0 | **%0,00** |
+| `sum(abs(Δw))` (doğrusu) | 2,0 | %0,30 |
+
+Sonuç: ~9 yıllık, haftalık rebalanslı backtest boyunca toplam **%0,15**
+komisyon kesilmiş — yani yalnızca ilk giriş.
+
+### Neden yıllarca görülmedi
+
+Hata **oranda değil formülde** olduğu için maliyet duyarlılık analizi de
+boştu. Ölçüldü: `cf` 10 katına çıkarıldığında OOS CAGR **bit değişmiyor**
+(%13,66'da sabit). Yani kampanyanın *"breakeven ≥ 3,0× taban maliyet"*
+iddiası, hiçbir bozulma gösteremeyecek bir analizden çıkmıştı.
+
+### Doğru maliyetle gerçek tablo
+
+Yeniden yazım orijinali **birebir** üretiyor (sadakat farkı `0.000000` puan);
+tek değişken turnover formülü.
+
+| Maliyet | OOS CAGR | Toplam komisyon |
+|---|---|---|
+| Mevcut motor (formül bozuk) | %13,66 | %0,15 |
+| Doğru, ×0,5 | %9,43 | %29,2 |
+| **Doğru, ×1,0 (sözleşmenin kendi varsayımı)** | **%5,36** | %58,5 |
+| Doğru, ×1,5 | %1,43 | %87,7 |
+| Doğru, ×2,0 | −%2,35 | %116,9 |
+| EW pasif kıyas | −%6,94 | — |
+
+**Gerçek breakeven: ~1,69×** taban maliyet.
+
+### Sözleşmenin kendi kriteriyle sonuç
+
+`C7_CONTRACT_PLAIN.yaml` red kriteri: **`breakeven < 2x`**
+
+1,69 < 2,0 → **RED**. Bu benim koyduğum bir eşik değil; sözleşmenin kendi
+kriteri, doğru maliyetle uygulandığında tetikleniyor.
+
+`ENGINE_B_PLAIN_MOMENTUM` statüsü **ASKIYA ALINDI**; kolektör artık
+"VALIDATED_FOR_SHADOW" yazmıyor. Araştırma defterine kaydedildi:
+`C8-MALIYET-HATASI`.
+
+### Kapsam
+
+* **Etkilenen:** C7 plain momentum, C6 rezidüel momentum (ikisi de `ha_kosu`).
+* **Etkilenmeyen:** carry — `60_v2_kampanya2.carry_kosu2` maliyeti durum
+  değişiminde `eq *= (1 - cf)` ile doğrudan keser, bu hatadan bağımsızdır.
+
+### 30 gün beklemenin anlamı
+
+Yok. Motor, forward kanıt toplanmadan **kendi backtest'inde** reddediliyor.
+Bekleme süresi tartışması bu bulguyla birlikte konusuz kalır.
+
+---
+
 ## 5. Bilinen açık riskler
 
 * **Likidite/spread** — S2 düzeltmesi seçimi daha ince isimlere kaydırdı.

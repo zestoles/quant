@@ -1,0 +1,60 @@
+{
+ "uretim_utc": "2026-08-26T12:59:09.311575+00:00",
+ "sadakat_farki_puan": 0.0,
+ "orijinal_formul": "abs(sum(w_yeni - w_eski))",
+ "dogru_formul": "sum(abs(w_yeni - w_eski))",
+ "orijinal_maliyet_duyarliligi": {
+  "0.5x": {
+   "oos_cagr_pct": 13.658182986745103,
+   "toplam_ucret_pct": 0.075
+  },
+  "1.0x": {
+   "oos_cagr_pct": 13.658182986745038,
+   "toplam_ucret_pct": 0.15
+  },
+  "1.5x": {
+   "oos_cagr_pct": 13.658182986745038,
+   "toplam_ucret_pct": 0.22499999999999998
+  },
+  "2.0x": {
+   "oos_cagr_pct": 13.658182986745038,
+   "toplam_ucret_pct": 0.3
+  },
+  "3.0x": {
+   "oos_cagr_pct": 13.658182986744949,
+   "toplam_ucret_pct": 0.44999999999999996
+  }
+ },
+ "orijinal_duyarlilik_bos": true,
+ "duzeltilmis_maliyet_duyarliligi": {
+  "0.5x": {
+   "oos_cagr_pct": 9.429914414432016,
+   "toplam_ucret_pct": 29.227500000000013
+  },
+  "1.0x": {
+   "oos_cagr_pct": 5.355281600445627,
+   "toplam_ucret_pct": 58.45500000000003
+  },
+  "1.5x": {
+   "oos_cagr_pct": 1.4288346539654384,
+   "toplam_ucret_pct": 87.68249999999998
+  },
+  "2.0x": {
+   "oos_cagr_pct": -2.354687673930611,
+   "toplam_ucret_pct": 116.91000000000005
+  },
+  "3.0x": {
+   "oos_cagr_pct": -9.51309826037482,
+   "toplam_ucret_pct": 175.36499999999995
+  }
+ },
+ "gercek_breakeven_carpan": 1.688823341074346,
+ "kampanya_iddiasi_breakeven": 3.0,
+ "sozlesme_red_esigi": 2.0,
+ "sozlesme_kendi_kriteriyle_RED": true,
+ "etkilenen_motorlar": [
+  "ENGINE_B_PLAIN_MOMENTUM (C7)",
+  "C6 rezidüel momentum (aynı ha_kosu)"
+ ],
+ "etkilenmeyen": "carry (carry_kosu2 maliyeti doğrudan keser)"
+}

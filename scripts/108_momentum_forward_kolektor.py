@@ -72,7 +72,9 @@ MOTORLAR = {
         "dosya": "c7plain_shadow.jsonl",
         "schema": "c7plain_shadow_v2",
         "reziduel": False,
-        "statu": "PLAIN VALIDATED_FOR_SHADOW (gercek emir YOK)",
+        "statu": "PLAIN — STATU ASKIDA: maliyet hatasi (114) sonrasi "
+                 "sozlesmenin kendi red kriteri tetikleniyor "
+                 "(breakeven 1.69x < 2.0x). Gercek emir YOK.",
     },
     "c6resid": {
         "contract": os.path.join(KOK, "config", "C6_CONTRACT_HA.yaml"),
@@ -80,7 +82,8 @@ MOTORLAR = {
         "dosya": "c6a_shadow.jsonl",
         "schema": "c6a_shadow_v2",
         "reziduel": True,
-        "statu": "RESIDUAL NEEDS_MORE_EVIDENCE (arastirma; gercek emir YOK)",
+        "statu": "RESIDUAL — STATU ASKIDA: ayni ha_kosu maliyet hatasi "
+                 "(114) bu motoru da etkiler. Gercek emir YOK.",
     },
 }
 

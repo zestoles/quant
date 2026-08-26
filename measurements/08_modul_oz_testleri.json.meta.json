@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-26T11:44:01Z",
+  "uretildi_utc": "2026-08-26T13:00:07Z",
   "script": "08_modul_oz_testleri",
   "aciklama": "Ölçüm modüllerinin bilinen cevaplı öz-testleri",
   "komut_satiri": "scripts/08_modul_oz_testleri.py",
@@ -685,81 +685,57 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "730713d4fdd5b8e7880973b418ebbbc83f5606fc",
+    "commit": "d547ad72aae182464daa77d894071ea776ac7bfe",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
-      {
-        "durum": " M",
-        "yol": "measurements/00_temel_dogrula_kill_testi.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/00_temel_dogrula_ornek.txt.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/00_temel_dogrula_sonuc.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/00_temel_dogrula_sonuc.json.meta.json"
-      },
       {
         "durum": " M",
         "yol": "measurements/08_modul_oz_testleri.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/08_modul_oz_testleri.json.meta.json"
+        "yol": "measurements/engine_fingerprints.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/12_capraz_dogrulama.json"
+        "yol": "measurements/research_ledger_c8.jsonl"
       },
       {
         "durum": " M",
-        "yol": "measurements/12_capraz_dogrulama.json.meta.json"
+        "yol": "measurements/research_shadow/c2/c2_research_shadow.jsonl"
       },
       {
         "durum": " M",
-        "yol": "measurements/20_strateji_sozlesme_testi.json"
+        "yol": "measurements/research_shadow/c6a/c6a_shadow.jsonl"
       },
       {
         "durum": " M",
-        "yol": "measurements/20_strateji_sozlesme_testi.json.meta.json"
+        "yol": "measurements/research_shadow/c6a/state.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/backup_rotation.json"
+        "yol": "measurements/research_shadow/c7plain/c7plain_shadow.jsonl"
       },
       {
         "durum": " M",
-        "yol": "measurements/c5_pit_universe.json"
+        "yol": "measurements/research_shadow/c7plain/state.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/carry_gate_status.json"
+        "yol": "measurements/research_shadow/rm/rm_research_shadow.jsonl"
       },
       {
         "durum": " M",
-        "yol": "measurements/dr_results.json"
+        "yol": "measurements/research_shadow/state.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/evidence_integrity.json"
+        "yol": "measurements/shadow/heartbeat.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/forward_evidence_status.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/last_backup.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/shadow/cc_server_heartbeat.json"
+        "yol": "measurements/shadow/state.json"
       },
       {
         "durum": " M",
@@ -767,35 +743,23 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/testnet_mirror/state.json"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/08_modul_oz_testleri.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/87_gate_controller.py"
-      },
-      {
-        "durum": " M",
-        "yol": "src/quant/logging_setup.py"
-      },
-      {
-        "durum": " M",
-        "yol": "src/quant/v2/guvenlik.py"
+        "yol": "scripts/108_momentum_forward_kolektor.py"
       },
       {
         "durum": "??",
-        "yol": "measurements/gate_fizibilite.json"
+        "yol": "measurements/maliyet_hatasi_denetimi.json"
       },
       {
         "durum": "??",
-        "yol": "reports/gate_fizibilite.md"
+        "yol": "reports/maliyet_hatasi_denetimi.md"
       },
       {
         "durum": "??",
-        "yol": "scripts/112_gate_fizibilite.py"
+        "yol": "scripts/113_kapi_yeniden_tasarim.py"
+      },
+      {
+        "durum": "??",
+        "yol": "scripts/114_maliyet_hatasi_denetimi.py"
       }
     ]
   },
@@ -816,7 +780,7 @@
   },
   "cikti": {
     "yol": "08_modul_oz_testleri.json",
-    "sha256": "f9b1f34ac5663bae5069667080be89f7fead4cf44c4f4b4d69719a69383dedb9",
+    "sha256": "c691c267a716a752f7e87305149db3edf4f6ce661258acc52585dc37d0406728",
     "boyut_bayt": 58716
   }
 }
