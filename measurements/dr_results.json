@@ -9,7 +9,7 @@
   {
    "senaryo": "S2_bozuk_json_fail_closed",
    "pass": true,
-   "detay": "{'dosya': 'C:\\\\Users\\\\tunag\\\\AppData\\\\Local\\\\Temp\\\\tmpnjo53jts\\\\test.jsonl', 'durum': 'FAIL_BOZUK_JSON', 'satir': 11}"
+   "detay": "{'dosya': 'C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Temp\\\\tmpnjo53jts\\\\test.jsonl', 'durum': 'FAIL_BOZUK_JSON', 'satir': 11}"
   },
   {
    "senaryo": "S3_yarim_yazma_tespit",

@@ -3,7 +3,7 @@
   "uretildi_utc": "2026-08-17T23:54:54Z",
   "script": "05_veri_kaynagi_arastirmasi",
   "aciklama": "Toplu gecmis veri arsivi arastirmasi — ham bulgular (KuCoin vadeli eklendi)",
-  "komut_satiri": "C:/Users/tunag/AppData/Local/Temp/kucoin_guncelle.py",
+  "komut_satiri": "C:/Users/user/AppData/Local/Temp/kucoin_guncelle.py",
   "parametreler": {
     "semboller": [
       "BTCUSDT",

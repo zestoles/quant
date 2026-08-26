@@ -1,184 +1,223 @@
-> **English readers:** see **[README_EN.md](README_EN.md)** — an honest
-> summary of what this repository is (a research record of ~1,200 mostly
-> failed experiments, plus two backtest bugs that manufactured fake profit).
+# quant — a research record of what *didn't* work, and how we found out
+
+*Türkçe okuyucular: [README_TR.md](README_TR.md) — orijinal Türkçe belge.*
+
 > **This is not a profitable trading bot. Do not run it with real money.**
-
-> ## ⚠️ BU DOSYA TARİHSEL KAYITTIR (Faz 0)
 >
-> Aşağıdaki metin Faz 0 dönemini anlatır ve **artık güncel değildir**.
-> Özellikle "bu depoda trading mantığı yoktur ve olmayacaktır" cümlesi
-> geçersizdir: `src/quant/strateji/`, `faz5/`, `faz6/` ve emir adaptörü
-> mevcuttur.
->
-> **Güncel ve bağlayıcı durum:** [`docs/GECERLI_DURUM.md`](docs/GECERLI_DURUM.md)
+> It is the full, auditable record of ~1,200 systematic trading experiments —
+> almost all of which failed — plus the infrastructure built to stop the
+> researcher from fooling himself. The most useful things here are the
+> **negative results** and the **two backtest bugs that made losing strategies
+> look profitable.**
 
 ---
 
-# quant-faz0
+## Why this repo might be worth your time
 
-Otomatik trading **araştırma** sistemi.
+Most public quant repos show you a strategy with a beautiful equity curve.
+This one shows you the graveyard, with autopsies.
 
-> **Nereden başlamalı:** [`docs/DURUM.md`](docs/DURUM.md) — devir
-> dokümanı. Projenin nerede olduğunu, hangi veriyle ne yapılabileceğini
-> ve hangi dosyaların hangi sırayla okunacağını tek sayfada anlatır.
+Three things here are genuinely uncommon:
 
-## ⚠️ VERİ YENİDEN DAĞITILMAZ
+### 1. Two real backtest bugs, both of which manufactured fake profit
 
-Adım 2 araştırması, kullanılan beş veri arşivinin **hiçbirinin** arşivin yanında
-açık bir lisans veya kullanım şartı yayınlamadığını tespit etti
-([reports/01_veri_kaynaklari.md](reports/01_veri_kaynaklari.md) §7). Hiçbir
-kaynağın kullanım şartlarını karşıladığımız **doğrulanmış değildir**.
+**Bug #1 — the position was never applied to returns.** (Phase 3)
+`maliyet_uygula()` failed to multiply position by return, so what was actually
+measured was *buy-and-hold minus costs*. Excess Sharpe was therefore
+structurally `<= 0` **by construction**. The conclusion drawn from it — "no
+parameter point beat buy-and-hold" — was not a measurement, it was a tautology.
+Found, fixed, 232 trials re-run.
 
-Bu yüzden kural:
+**Bug #2 — transaction costs were never charged.** (found 2026-08-26)
+The momentum engine computed turnover as:
 
-> **İndirilen piyasa verisi yeniden dağıtılmaz.** Yalnızca bu makinede yerel
-> araştırma için kullanılır. Proje ileride paylaşılırsa **yalnızca kod paylaşılır,
-> veri paylaşılmaz.**
-
-Bu, `.gitignore` ile teknik olarak da uygulanır: `data/raw/` ve `data/processed/`
-git'e hiçbir zaman girmez. Kural `config/config.yaml` içinde
-`veri.yeniden_dagitim.izin: false` olarak da kayıtlıdır.
-
-`LICENSES.md` yalnızca **yazılım bağımlılıklarının** lisanslarını listeler; veri
-lisanslarını kapsamaz çünkü yayınlanmış bir veri lisansı yoktur.
-
----
-
-## Bu proje ne DEĞİL
-
-Bu depoda trading mantığı **yoktur ve olmayacaktır**. Sinyal, strateji, gösterge,
-emir gönderme, portföy yönetimi bu fazın kapsamı dışındadır. Hiçbir işlem yapılmaz,
-hiçbir borsa hesabına bağlanılmaz, hiçbir API anahtarı istenmez veya saklanmaz.
-
-Kullanılan tüm veri kaynakları **herkese açık ve kimlik doğrulaması gerektirmeyen**
-uçlardır.
-
-## Bu proje ne
-
-Faz 0'ın tek amacı **sağlam bir temel kurmak ve ölçmek**:
-
-1. Tekrarlanabilir bir proje iskeleti (yapılandırma, loglama, kaynak künyesi)
-2. Uzun geçmişli, doğrulanmış piyasa verisi (toplu arşivlerden, parquet olarak)
-3. Verinin gerçekte ne kadar temiz olduğunun dürüst bir denetimi
-4. İşlem maliyetleri ve borsa kısıtlarının envanteri
-5. Bu makinenin 7/24 çalışmaya ne kadar uygun olduğunun 72 saatlik ölçümü
-6. Kapatılmış bir yolun (zincir üstü latency-kritik) kendi rakamlarımızla arşive alınması
-
-Çıktı **rakamlardır**, tavsiye değil. Yorumu kullanıcı yapar.
-
----
-
-## Hızlı başlangıç
-
-```bash
-git clone <depo> C:\quant
-cd C:\quant
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m pip install -e .
-.venv\Scripts\python.exe scripts\00_temel_dogrula.py
+```python
+turnover = abs(sum(w_new[s] - w_old[s] for s in ...))    # abs of the SUM
 ```
 
-Son komut 5/5 kontrolü `GEÇTİ` olarak raporlamalıdır. Etmiyorsa devam etme.
+Portfolio weights always sum to 1, so this is **zero on every full rebalance**:
 
-Ortamı **birebir** yeniden kurmak için (geçişli bağımlılıklar dâhil):
-
-```bash
-.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
-```
-
----
-
-## Klasör düzeni
-
-| Klasör | İçerik | Git'te? |
+| | value | cost charged |
 |---|---|---|
-| `config/` | `config.yaml` — **tek** parametre kaynağı | ✅ |
-| `src/quant/` | Ortak kütüphane: yapılandırma, loglama, künye, kayıt | ✅ |
-| `scripts/` | Çalıştırılabilir adımlar (numaralı, sırayla) | ✅ |
-| `data/raw/` | Borsalardan indirilen ham arşivler (zip/csv). **Dönüşümden sonra silinmez** — parquet bozulursa yeniden türetmek için saklanır. | ❌ (GB) |
-| `data/processed/` | Doğrulanmış, parquet'e çevrilmiş veri | ❌ (GB) |
-| `measurements/` | Ölçümlerin **ham** çıktıları (JSONL/JSON/CSV) | ✅ |
-| `reports/` | İnsan okuyacak markdown raporlar + grafikler | ✅ |
-| `logs/` | Çalıştırma logları, dönen dosyalar | ❌ |
-| `notes/` | Araştırma notları, kaynak dökümleri | ✅ |
+| `abs(sum(Δw))` — what the code did | 0.0 | **0.00%** |
+| `sum(abs(Δw))` — correct | 2.0 | 0.30% |
 
-`data/` ve `logs/` git'e girmez; boyutları büyüktür ve yeniden üretilebilirler.
-Tekrarlanabilirliği git değil, **manifest + künye dosyaları** sağlar (aşağıya bak).
+Over a ~9-year weekly-rebalanced backtest, total fees charged were **0.15%** —
+i.e. the initial entry only.
 
----
+Because the bug was in the *formula* and not the *rate*, the cost-sensitivity
+analysis was also vacuous: multiplying the cost rate by 10× changed the result
+by **zero**. The campaign's headline robustness claim — *"breakeven ≥ 3× base
+cost"* — could not possibly have shown degradation.
 
-## İki temel mekanizma
+With costs correctly applied:
 
-### 1. Kaynak künyesi (`<dosya>.meta.json`)
+| | OOS CAGR |
+|---|---|
+| As reported (cost inert) | 13.66% |
+| Corrected, at the contract's own 0.15%/leg | **5.36%** |
+| Corrected, at 2× | −2.35% |
+| Equal-weight passive benchmark | −6.94% |
 
-Üretilen **her** çıktı dosyasının yanına bir `.meta.json` yazılır. İçinde:
+True breakeven: **1.69×**. The strategy's own preregistered rejection criterion
+was `breakeven < 2x`, so the engine is **rejected by its own contract** once
+costs are real.
 
-- dosyayı üreten script ve tam komut satırı
-- git commit'i ve çalışma ağacının temiz olup olmadığı
-- **kullanılan yapılandırmanın tam kopyası**
-- üretim anı (UTC)
-- Python sürümü, platform, paket sürümleri
-- girdi dosyalarının sha256'ları
-- çıktı dosyasının sha256'sı ve boyutu
+Reproducible: [`scripts/114_maliyet_hatasi_denetimi.py`](scripts/114_maliyet_hatasi_denetimi.py)
+(the audit re-implements the engine and proves bit-exact fidelity — `0.000000`
+difference — before changing a single variable).
 
-Yani hiçbir çıktı dosyası "nereden geldiği belirsiz" olamaz. Aylar sonra bir
-sayıya bakıp "bu hangi ayarlarla üretilmişti?" diye sorman gerekmez.
+### 2. ~1,200 documented failures
 
-Uygulama: [`src/quant/provenance.py`](src/quant/provenance.py)
+Four strategy families were tested across 1,132 trials in Phase 2–3, both long
+and short, then 82 more in the V2 campaigns:
 
-### 2. Öldürülmeye dayanıklı ölçüm kaydı
-
-Ölçümler append-only JSONL'e yazılır ve **her satırdan sonra `os.fsync`** çağrılır.
-Satır işletim sistemi tamponunda değil, fiilen disktedir. Süreç bir sonraki anda
-öldürülse bile yazılmış hiçbir satır kaybolmaz. Yeniden başlatıldığında dosya
-silinmez; sonuna eklenir ve her satır kendi `oturum_id`sini taşır, böylece
-kesintinin tam olarak nerede olduğu sonradan görülür.
-
-Bu davranış iddia değil, **test edilmiştir**: `scripts/00_temel_dogrula.py`
-gerçek bir alt süreci `kill` ile öldürür ve dosyanın bütünlüğünü doğrular.
-
-Uygulama: [`src/quant/kayit.py`](src/quant/kayit.py)
-
----
-
-## Yapılandırma
-
-Kodun içinde sabit parametre değeri **yoktur**. Değiştirmek istediğin her şey
-`config/config.yaml` içindedir: borsa listesi, semboller, zaman dilimleri,
-ölçüm aralıkları, kalite eşikleri, maliyet senaryoları.
-
-Başka bir yapılandırma dosyası kullanmak için:
-
-```bash
-set QUANT_CONFIG=C:\quant\config\deneme.yaml
-```
-
-Tüm zaman damgaları **UTC**'dir. Yerel saat hiçbir yerde kullanılmaz.
-
----
-
-## Scriptler
-
-Numara sırasıyla çalıştırılır.
-
-| Script | Ne yapar | Durum |
+| Family | Idea | Outcome |
 |---|---|---|
-| `00_temel_dogrula.py` | Altyapının çalıştığını fiilen test eder | ✅ hazır |
-| `01_lisans_listesi.py` | `LICENSES.md` üretir | ✅ hazır |
-| `05_veri_kaynagi_arastirmasi.py` | Toplu veri arşivi araştırması → `reports/01_veri_kaynaklari.md` | ✅ hazır |
-| `02_parquet_turu_testi.py` | Parquet uyumluluk kapısı (9/9) | ✅ hazır |
-| `06_boyut_tahmini.py` | İndirme boyutu tahmini → `reports/02_boyut_tahmini.md` | ✅ hazır |
-| *(Adım 3)* | Arşiv indirme + parquet dönüşümü + çapraz doğrulama | ⏳ |
-| *(Adım 4)* | Veri kalite denetimi → `reports/02_data_quality.md` | ⏳ |
-| *(Adım 5)* | Maliyet envanteri + maliyet duvarı → `reports/03_cost_inventory.md` | ⏳ |
-| `03_dayaniklilik_sondasi.py` | 72 saatlik dayanıklılık ölçümü | 🔄 çalışıyor |
-| `04_solana_arsiv_sondasi.py` | 6 saatlik Solana arşiv kaydı | ✅ tamamlandı |
-| *(Adım 8)* | Nihai rapor → `reports/00_final_report.md` | ⏳ |
+| Trend following | buy strength, exit weakness | **rejected** |
+| Mean reversion | buy dips | eliminated |
+| Cointegration | trade the spread between two assets | eliminated |
+| Cross-sectional momentum | buy the strongest names | **rejected** |
+
+Thresholds were frozen *before* results were seen and were never loosened
+afterwards. Every trial is counted in an append-only ledger; no experiment can
+run without drawing a token from it.
+
+Negative results are almost never published in this field. They are the bulk of
+what is here.
+
+### 3. Anti-self-deception infrastructure
+
+The machinery matters more than any single strategy:
+
+- **Provenance** — every output file gets a `.meta.json` sidecar: the exact
+  command, git commit, full config copy, input/output sha256s, package versions.
+- **Kill-resistant evidence** — append-only JSONL, `os.fsync` after every line,
+  hash-chained (`prev_sha`). Tampering is detectable; history is never rewritten.
+- **Trial ledger** — no experiment runs without a token. Multiple-testing
+  burden is carried forward across campaigns and applied via a deflated Sharpe.
+- **Preregistration** — hypothesis, universe, cost model, rejection and
+  promotion criteria are frozen and fingerprinted before any run.
+- **Fail-closed gates** — a threshold that cannot be measured blocks `PASS`.
+  It never silently defaults to "fine".
+- **A written catalogue of every silent failure encountered** (`K1–K9` rules,
+  `S1–S21` incidents) in `docs/sessiz_hata_kurallari.md`.
 
 ---
 
-## Lisanslar
+## What actually survived
 
-Tüm bağımlılıkların lisansları [`LICENSES.md`](LICENSES.md) dosyasında listelidir;
-`scripts/01_lisans_listesi.py` ile yeniden üretilir.
+One strategy: **cash-and-carry**.
+
+Buy spot, short the perpetual future in the same size. Direction cancels out;
+the position collects the funding rate that perpetual longs pay shorts. It is
+**yield harvesting, not alpha** — you are being paid to take the other side of
+leveraged demand.
+
+Measured over 6.6 years out-of-sample:
+
+| | base cost | **3× cost** | round trips |
+|---|---|---|---|
+| BTC | 7.25% | **6.27%** | 11 |
+| ETH | 7.63% | **7.14%** | 13 |
+
+It survives 3× costs almost unscathed. The reason is turnover: **~2 round trips
+per year**, versus momentum's 52 rebalances. Cost robustness is entirely a
+turnover story.
+
+And the return tracks the funding rate almost exactly:
+
+| year | BTC net | BTC funding (bps/day) |
+|---|---|---|
+| 2021 | 34.9% | 8.39 |
+| 2023 | 8.0% | 2.15 |
+| 2025 | 5.3% | 1.40 |
+| 2026 | 0.7% | 0.53 |
+
+That correlation is the point: this is not a fitted pattern, it is an
+observable yield. Which also means **when funding is low, carry pays nothing.**
+
+Because the expected return is observable *in advance*,
+[`scripts/115_carry_getiri_izleyici.py`](scripts/115_carry_getiri_izleyici.py)
+answers "is this worth deploying right now?" arithmetically rather than
+statistically: trailing-30d funding → annualised gross, compared against a
+break-even built from known quantities (round-trip cost + a risk premium). No
+threshold is searched; nothing is added to the trial count.
+
+---
+
+## Honest limitations
+
+- **It has never traded real money.** Mainnet is locked in config
+  (`testnet: true`) and every order path is gated behind that plus a manual
+  human step. Keep it that way.
+- **Paths are hardcoded to `C:\quant`** in ~50 files. This ran on one Windows
+  machine and was never made portable. You cannot clone and run it as-is.
+- **No market data is included.** None of the five archives used publishes a
+  licence next to the data, so redistribution was ruled out — code is shared,
+  data is not. You would need to fetch your own.
+- **Testnet charges no commission** (`fee = 0` on every fill), so execution
+  evidence collected there can measure slippage but *not* the commission half
+  of the cost model. The gate reports this rather than pretending otherwise.
+- **Counterparty and exchange risk are not priced** in any model here.
+- **Most in-repo documentation and all code comments are in Turkish.** This was
+  a single-author project written in the author's first language. Translated to
+  English here: this README, [`docs/en/STATUS.md`](docs/en/STATUS.md),
+  [`docs/en/COST_BUG.md`](docs/en/COST_BUG.md) and
+  [`docs/en/GATE_FEASIBILITY.md`](docs/en/GATE_FEASIBILITY.md) — which together
+  cover everything a reader needs. Variable names remain Turkish
+  (`donusum` = turnover, `agirlik` = weight, `kosu` = run, `esik` = threshold).
+- **The system is stopped.** All scheduled tasks were removed before
+  publication; nothing runs on clone. Re-registration scripts are in
+  `scripts/register_*.ps1` if you want to study them.
+
+---
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `src/quant/` | Library: config, logging, provenance, evidence chain, universe |
+| `scripts/` | Numbered, ordered executable steps (`00` → `115`) |
+| `config/` | Frozen contracts and gates (`*_CONTRACT_*.yaml`, `*_GATE_*.yaml`) |
+| `measurements/` | Raw measurement output + `.meta.json` provenance sidecars |
+| `reports/` | Human-readable reports, including failure autopsies |
+| `docs/` | Rules, design constraints, incident catalogue, status |
+
+**English documents** (start here):
+
+- [`docs/en/STATUS.md`](docs/en/STATUS.md) — what survived, what didn't, and why
+- [`docs/en/COST_BUG.md`](docs/en/COST_BUG.md) — the cost bug autopsy
+- [`docs/en/GATE_FEASIBILITY.md`](docs/en/GATE_FEASIBILITY.md) — measuring whether a
+  frozen acceptance gate is even passable
+
+Turkish originals (longer, authoritative):
+
+- `docs/GECERLI_DURUM.md` — binding status document
+- `docs/sessiz_hata_kurallari.md` — silent-failure rules (K1–K9) and the
+  incident catalogue (S1–S21)
+- `docs/PROJE_KURALLARI.md` — decision record, including the Phase 3 closure
+
+---
+
+## If you take one thing from this
+
+A backtest that shows profit is a claim, not evidence. This repo contains two
+separate bugs that each turned a losing strategy into a winning-looking one,
+and neither was caught by review — they were caught by *measuring whether the
+measurement worked*.
+
+Before trusting any equity curve, including your own:
+
+1. Multiply your cost rate by 10. Did the result change? If not, your cost
+   model is inert.
+2. Check that position actually multiplies return.
+3. Count your trials. All of them, including the ones you abandoned.
+
+---
+
+## Licence
+
+MIT for the code in this repository — see [`LICENSE`](LICENSE).
+Third-party dependency licences are listed in [`LICENSES.md`](LICENSES.md).
+Market data is **not** included and must not be redistributed.

@@ -189,7 +189,7 @@
         "saglayici": "User32",
         "zaman_utc": "2026-08-18T03:44:33Z",
         "seviye": "Bilgi",
-        "mesaj": "C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe (TN68) işlemi TN68\\tunag kullanıcısı adına şu nedenle TN68 bilgisayarının kapat öğesini başlattı: Diğer (Planlanmamış)\r\n Neden Kodu: 0x0\r\n Kapatma Türü: kapat\r\n Yorum: ",
+        "mesaj": "C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe (HOST) işlemi HOST\\user kullanıcısı adına şu nedenle HOST bilgisayarının kapat öğesini başlattı: Diğer (Planlanmamış)\r\n Neden Kodu: 0x0\r\n Kapatma Türü: kapat\r\n Yorum: ",
         "aciklama": "Kapatma/yeniden başlatma isteği",
         "oturum_id": "08a3d390d893"
       },
@@ -229,7 +229,7 @@
         "saglayici": "User32",
         "zaman_utc": "2026-08-18T21:40:00Z",
         "seviye": "Bilgi",
-        "mesaj": "C:\\WINDOWS\\system32\\winlogon.exe (TN68) işlemi NT AUTHORITY\\SYSTEM kullanıcısı adına şu nedenle TN68 bilgisayarının kapat öğesini başlattı: Bu neden için bir başlık bulunamadı\r\n Neden Kodu: 0x500ff\r\n Kapatma Türü: kapat\r\n Yorum: ",
+        "mesaj": "C:\\WINDOWS\\system32\\winlogon.exe (HOST) işlemi NT AUTHORITY\\SYSTEM kullanıcısı adına şu nedenle HOST bilgisayarının kapat öğesini başlattı: Bu neden için bir başlık bulunamadı\r\n Neden Kodu: 0x500ff\r\n Kapatma Türü: kapat\r\n Yorum: ",
         "aciklama": "Kapatma/yeniden başlatma isteği",
         "oturum_id": "08a3d390d893"
       },
@@ -249,7 +249,7 @@
         "saglayici": "User32",
         "zaman_utc": "2026-08-18T21:45:07Z",
         "seviye": "Bilgi",
-        "mesaj": "C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe (TN68) işlemi TN68\\tunag kullanıcısı adına şu nedenle TN68 bilgisayarının yeniden başlat öğesini başlattı: Diğer (Planlanmamış)\r\n Neden Kodu: 0x0\r\n Kapatma Türü: yeniden başlat\r\n Yorum: ",
+        "mesaj": "C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe (HOST) işlemi HOST\\user kullanıcısı adına şu nedenle HOST bilgisayarının yeniden başlat öğesini başlattı: Diğer (Planlanmamış)\r\n Neden Kodu: 0x0\r\n Kapatma Türü: yeniden başlat\r\n Yorum: ",
         "aciklama": "Kapatma/yeniden başlatma isteği",
         "oturum_id": "08a3d390d893"
       },
@@ -269,7 +269,7 @@
         "saglayici": "User32",
         "zaman_utc": "2026-08-18T22:27:04Z",
         "seviye": "Bilgi",
-        "mesaj": "C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe (TN68) işlemi TN68\\tunag kullanıcısı adına şu nedenle TN68 bilgisayarının kapat öğesini başlattı: Diğer (Planlanmamış)\r\n Neden Kodu: 0x0\r\n Kapatma Türü: kapat\r\n Yorum: ",
+        "mesaj": "C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe (HOST) işlemi HOST\\user kullanıcısı adına şu nedenle HOST bilgisayarının kapat öğesini başlattı: Diğer (Planlanmamış)\r\n Neden Kodu: 0x0\r\n Kapatma Türü: kapat\r\n Yorum: ",
         "aciklama": "Kapatma/yeniden başlatma isteği",
         "oturum_id": "1d8180a85eaa"
       },
