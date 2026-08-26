@@ -47,6 +47,16 @@ def order_intent(engine: str, slot_utc: str, symbol: str, side: str,
     return o
 
 
+def ccxt_sembol(sym: str) -> str:
+    """"BTCUSDT" -> "BTC/USDT". Zaten bolu iceriyorsa dokunmaz."""
+    if "/" in sym:
+        return sym
+    for kot in ("USDT", "BUSD", "USDC", "BTC", "ETH"):
+        if sym.endswith(kot) and len(sym) > len(kot):
+            return f"{sym[:-len(kot)]}/{kot}"
+    return sym
+
+
 def riskcore_degerlendir(o: dict, equity_usdt: float) -> dict:
     """Deterministik RiskCore: kill-switch + sermaye yeterliliği."""
     blok = []
@@ -88,13 +98,16 @@ def mirror(o: dict, risk: dict) -> dict:
                                "enableRateLimit": True})
             ex.set_sandbox_mode(True)
             t0 = time.time()
-            emir = ex.create_order(o["symbol"].replace("USDT", "/USDT")
-                                   if o["engine"] == "MOMENTUM" else
-                                   o["symbol"], "market", None if
-                                   o["side"] == "BUY" else None,
-                                   o["quantity"], None,
-                                   {"side": o["side"],
-                                    "newOrderRespType": "FULL"})
+            # ccxt imzasi: create_order(symbol, type, side, amount, price, params)
+            # Eski kod ucuncu argumana HER kosulda None geciyordu
+            # (`None if side=="BUY" else None`), yani zorunlu `side` hic
+            # verilmiyordu; yon sadece params icine konmustu. Ayrica sembol
+            # bicimi motorlar arasinda tutarsizdi (MOMENTUM'da "BTC/USDT",
+            # CARRY'de ham "BTCUSDT"). Ikisi de ancak gercek kimlik bilgisi
+            # eklendiginde patlardi -- yani tam ise yarayacagi anda.
+            emir = ex.create_order(ccxt_sembol(o["symbol"]), "market",
+                                   o["side"].lower(), o["quantity"], None,
+                                   {"newOrderRespType": "FULL"})
             gecikme_ms = int((time.time() - t0) * 1000)
             kayit.update({
                 "mode": "TESTNET",

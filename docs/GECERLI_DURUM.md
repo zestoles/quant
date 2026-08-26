@@ -112,9 +112,26 @@ eşik varken statü PASS olamaz.
 `INSUFFICIENT_EVIDENCE`. Bu bir arıza değil, dürüst muhasebedir: shadow modu
 bu üç eşiğin gerektirdiği kanıtı üretemez.
 
-Bunu açmanın tek meşru yolu `99_testnet_mirror.py`'ye gerçek testnet kimlik
-bilgisi vermek (`BINANCE_TESTNET_KEY` / `_SECRET`) ve ona zamanlanmış görev
-kurmaktır. Şu an DRY_RUN, ledger boş, görevi yok. **İnsan kararı gerekir.**
+Bunu açmanın tek meşru yolu `99_testnet_mirror.py`'ye gerçek **testnet** kimlik
+bilgisi vermek ve ona zamanlanmış görev kurmaktır. Şu an DRY_RUN, görevi yok.
+**İnsan kararı ve insan eliyle anahtar tanımı gerekir** — anahtarları kod
+giremez, yalnızca ortam değişkeninden okunur ve hiçbir yere yazılmaz.
+
+Hazırlık ve devreye alma tek komuta indirildi:
+
+```bash
+C:\quant\.venv\Scripts\python.exe C:\quant\scripts\110_testnet_hazirlik.py
+```
+
+Eksik ne varsa adım adım söyler. Anahtarlar tanımlandıktan sonra `--kur` ile
+saatlik görev kurulur ve sağlamlaştırma otomatik uygulanır.
+
+> **Not:** mirror'da anahtar eklendiği an patlayacak bir hata bulundu ve
+> düzeltildi: `ccxt.create_order` çağrısı zorunlu `side` argümanını **her
+> koşulda `None`** geçiyordu (`None if side=="BUY" else None`), yön yalnızca
+> `params` içine konmuştu; ayrıca sembol biçimi motorlar arasında tutarsızdı.
+> İkisi de yalnızca gerçek kimlik bilgisi varken çalışan kod yolundaydı — yani
+> tam işe yarayacağı anda başarısız olurdu.
 
 ---
 

@@ -1,0 +1,37 @@
+{
+ "utc": "2026-08-26T02:56:27.555971+00:00",
+ "hazir": false,
+ "kontroller": [
+  {
+   "ad": "kimlik_bilgisi_var",
+   "ok": false,
+   "detay": "ortam degiskeni BINANCE_TESTNET_KEY/_SECRET"
+  },
+  {
+   "ad": "mirror_scripti_var",
+   "ok": true,
+   "detay": "C:\\quant\\scripts\\99_testnet_mirror.py"
+  },
+  {
+   "ad": "mainnet_kilitli",
+   "ok": true,
+   "detay": "config testnet=True"
+  },
+  {
+   "ad": "testnet_baglanti",
+   "ok": false,
+   "detay": "kimlik bilgisi yok -> DRY_RUN"
+  },
+  {
+   "ad": "ledger_erisilebilir",
+   "ok": true,
+   "detay": "5 satir"
+  },
+  {
+   "ad": "gorev_kayitli",
+   "ok": false,
+   "detay": "QuantV2-TestnetMirror"
+  }
+ ],
+ "ledger_satir": 5
+}
