@@ -1,36 +1,36 @@
 {
- "utc": "2026-08-25T23:05:18.494604+00:00",
+ "utc": "2026-08-26T02:52:46.220658+00:00",
  "pass": true,
  "sorunlar": [],
  "ozet": {
   "carry": {
    "dosya": "C:\\quant\\measurements\\shadow\\carry_shadow.jsonl",
    "durum": "OK_LEGACY_VAR",
-   "satir": 20,
+   "satir": 24,
    "legacy_satir": 16
   },
   "c2": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\c2\\c2_research_shadow.jsonl",
-   "durum": "OK_LEGACY_VAR",
-   "satir": 20,
-   "legacy_satir": 10
+   "durum": "OK",
+   "satir": 1,
+   "legacy_satir": 0
   },
   "rm": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\rm\\rm_research_shadow.jsonl",
-   "durum": "OK_LEGACY_VAR",
-   "satir": 20,
-   "legacy_satir": 10
+   "durum": "OK",
+   "satir": 4,
+   "legacy_satir": 0
   },
   "c6a": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\c6a\\c6a_shadow.jsonl",
    "durum": "OK",
-   "satir": 1,
+   "satir": 5,
    "legacy_satir": 0
   },
   "c7plain": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\c7plain\\c7plain_shadow.jsonl",
    "durum": "OK",
-   "satir": 1,
+   "satir": 4,
    "legacy_satir": 0
   }
  }

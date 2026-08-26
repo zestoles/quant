@@ -166,6 +166,49 @@ dürüsttür.
 
 ---
 
+## 4c. Araştırma zincirleri (c2 + rm) — 2026-08-26 denetimi
+
+Üçüncü ve son kolektör grubu. İkisi de **NEEDS_MORE_EVIDENCE**; hiçbir karar
+üretmediler. Yine de saatlik kanıt yazdıkları için denetlendi.
+
+| Kod | Sapma |
+|---|---|
+| **R1** | Evrenler sabit kodluydu (C2: 10, RM: 12 sembol). RM'inki yine 45'lik PIT havuzunun alfabetik başıydı. |
+| **R2** | C2 sözleşmesi `pencere_gun_ortalama_funding: 14` — **14 GÜN**. Kod `hist[-14:]` alıyordu: 14 funding **olayı**, günde 3 olayla **~4,7 gün**. `limit=42` (=14 gün) doğru çekilip yanlış dilimlenmişti. Sinyal, etiketinin **üçte biri** kadar pencereyle üretiliyordu. |
+| **R3** | RM sözleşmesi "short YALNIZCA gerçek perp+funding olan varlıklarda" diyor. Kod bunu 4 elemanlı sabit kümeyle (`BTC, ETH, SOL, XRP`) uyguluyordu ve **SOL/XRP evrende bile yoktu** — short kitabı yapısal olarak en fazla BTC/ETH olabiliyordu. Ölçüldü: gerçek shortable **37**. |
+| **R4** | Yarım günlük mum + sessiz evren daralması (diğer kolektörlerle aynı). |
+| **R5** | C2 `min_hold_gun: 7` diyor; kod her saat yeni çift yazıyordu. |
+
+Düzeltme sonrası: C2 **33 sembol** değerlendiriyor, RM'in gerçek short kitabı
+var (örn. SAND / FIL / ALGO).
+
+### Donmuş sözleşme geçerli YAML değildi
+
+`config/C5_CONTRACT_RM.yaml` `yaml.safe_load` ile **hiç açılamıyordu** (24.
+satırda çok satırlı liste öğesinin girintisi). Yani bu sözleşme hiçbir zaman
+makine tarafından okunmadı; RM parametreleri kodda sabitti ve sözleşmeyle hiç
+karşılaştırılmadı. Sapmaların görünmemesinin sebeplerinden biri budur.
+
+Yalnızca bir devam satırının girintisi düzeltildi; **boşluk dışı tek karakter
+bile değişmedi** (makineyle doğrulandı). Eski sha mühürle birebir uyuşuyordu,
+yani dosya donduğundan beri kurcalanmamıştı. `73_c5_freeze.py` değişikliği doğru
+şekilde reddetti; bypass edilmedi, mühür kayıt altında yenilendi →
+`measurements/archive/research_c2_rm_pre_fix_20260825/C5_CONTRACT_RM_MUHUR_YENILEME.md`
+
+### Kendi hatam: çift kayıt
+
+Yeni kolektörün ilk koşusunda c2 satırı yazıldı, ardından rm bozuk YAML
+yüzünden çöktü ve dedup kaydı (`state.json`, yalnızca `main()` sonunda
+yazılıyordu) diske hiç inmedi → ikinci koşuda aynı slot tekrar yazıldı.
+`106_evidence_auditor` bunu `duplicate id` olarak yakaladı, healthcheck
+`ACTION_REQUIRED` verdi — denetim zinciri amacına uygun çalıştı.
+
+Düzeltme: `yaz_ve_kapat()` — kanıt satırı ve dedup kaydı **aynı anda** fsync'le
+kalıcılaşır; kolektörün bütün çıkış yolları buradan geçer. Aynı desen eski
+kolektörde de vardı, araya çöküş girmediği için görünmemişti.
+
+---
+
 ## 5. Bilinen açık riskler
 
 * **Likidite/spread** — S2 düzeltmesi seçimi daha ince isimlere kaydırdı.

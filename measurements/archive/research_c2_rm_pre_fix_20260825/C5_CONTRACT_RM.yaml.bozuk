@@ -1,0 +1,33 @@
+# C5 CONTRACT — RESIDUAL MOMENTUM (bias repair adjudication)
+contract_version: "C5-RM-v1"
+hipotez: >
+  Ortak kripto-beta cikarildiktan sonra reziduel momentum devam eder;
+  capped long/short market-neutral portfoyde net pozitif expectancy.
+signal:
+  beta_pencere_gun: 90
+  momentum_L_birincil: 21
+  momentum_mahalle: [10, 42]
+  rebal_gun: 7
+universe_rule: "point_in_time; listing<=t<end; likidite>=180g fiyat gecmisi"
+shortable_rule: >
+  Short bacak YALNIZCA gercek perpetual+funding verisi olan varliklarda acilir.
+  Perp verisi olmayan varlik short tarafindan HARIC edilir (sifir-maliyet
+  varsayimi YASAK).
+cost_model: "bacak basi %0.15 tur + short bacaklarda gercek gunluk funding"
+capital_model: "segregated; gross exposure<=1.0; liquidation-safe tampon %25"
+benchmarks: [BTC_buyhold, EW_universe, mevcut_carry]
+validation_protocol:
+  - kronolojik OOS son %40 cold-start
+  - komponent ayriskinmasi: long-kitap / short-kitap / market-drift / funding / ucret
+  - no-look-ahead known-answer testi (beta_t yalnizca <=t-1 verisi)
+  - stresler: 2x/3x maliyet, gecikme(+7g), evren-kucultme, delist-gunleri,
+    2022-alt-donemi, momentum-reversal(ust-%10 rezidueli ters)
+rejection_criteria:
+  - "OOS net CAGR <= 0"
+  - "|portfoy beta| > 0.35"
+  - "long-kitap katkisi toplam getiriye esitse (short-kitap alfa yok)"
+promotion_criteria:
+  - "red kriterleri gecilmez VE DSR(L=21 birincil) p<0.05 VE breakeven>=2x"
+notes: >
+  C4'teki L=42 'en iyi' SONUC-SONRASI secimdir; birincil metrik L=21 ile
+  raporlanir. Survivorship repair oncesi hicbir alfa degerlendirmesi yapilmaz.

@@ -21,7 +21,7 @@ validation_protocol:
   - komponent ayriskinmasi: long-kitap / short-kitap / market-drift / funding / ucret
   - no-look-ahead known-answer testi (beta_t yalnizca <=t-1 verisi)
   - stresler: 2x/3x maliyet, gecikme(+7g), evren-kucultme, delist-gunleri,
-    2022-alt-donemi, momentum-reversal(ust-%10 rezidueli ters)
+      2022-alt-donemi, momentum-reversal(ust-%10 rezidueli ters)
 rejection_criteria:
   - "OOS net CAGR <= 0"
   - "|portfoy beta| > 0.35"

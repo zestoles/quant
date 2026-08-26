@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-25T20:32:09Z",
+  "uretildi_utc": "2026-08-26T02:36:04Z",
   "script": "17_nautilus_katalog_yukle",
   "aciklama": "NautilusTrader katalog yükleme özeti",
   "komut_satiri": "C:\\quant\\scripts\\17_nautilus_katalog_yukle.py",
@@ -685,41 +685,13 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "46ea62929d87c9b04f1b1d60b75f64bfa8f2f5e1",
+    "commit": "cdd3fed9a411363189a94259da5f64ed04de1a28",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
       {
         "durum": " M",
-        "yol": "docs/command_center.html"
-      },
-      {
-        "durum": " M",
-        "yol": "docs/dashboard.html"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/00_temel_dogrula_kill_testi.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/00_temel_dogrula_ornek.txt.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/00_temel_dogrula_sonuc.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/00_temel_dogrula_sonuc.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/08_modul_oz_testleri.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/08_modul_oz_testleri.json.meta.json"
+        "yol": "config/C5_CONTRACT_RM.yaml"
       },
       {
         "durum": " M",
@@ -739,63 +711,27 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/12_capraz_dogrulama.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/12_capraz_dogrulama.json.meta.json"
-      },
-      {
-        "durum": " M",
         "yol": "measurements/17_nautilus_katalog_yukle.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/17_nautilus_katalog_yukle.json.meta.json"
+        "yol": "measurements/c5_contract_fingerprints.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/20_strateji_sozlesme_testi.json"
+        "yol": "measurements/engine_fingerprints.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/20_strateji_sozlesme_testi.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/c5_pit_universe.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/carry_gate_status.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz5/olaylar.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz5/portfoy/altut_btcusdt_1d.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz5/portfoy/altut_ethusdt_1d.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz5/portfoy/donchian_20_10_btcusdt_1d.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz5/portfoy/makesisim_10_50_btcusdt_1d.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz5/portfoy/makesisim_10_50_ethusdt_1d.json"
+        "yol": "measurements/evidence_integrity.json"
       },
       {
         "durum": " M",
         "yol": "measurements/faz6/durum.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/faz6/kalp_atisi.json"
       },
       {
         "durum": " M",
@@ -807,15 +743,7 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/funding_backfill_son.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/last_backup.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/ops_health.json"
+        "yol": "measurements/research_ledger_c5.jsonl"
       },
       {
         "durum": " M",
@@ -859,163 +787,23 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/shadow/panel_snapshot.json"
-      },
-      {
-        "durum": " M",
         "yol": "measurements/shadow/state.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/ui_snapshot.json"
+        "yol": "scripts/108_momentum_forward_kolektor.py"
       },
       {
         "durum": " M",
-        "yol": "reports/faz5_panel.html"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/71_data_watchdog.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/92_healthcheck.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/95_command_center.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/96_cc_server.py"
+        "yol": "scripts/76_c5_research_shadow.py"
       },
       {
         "durum": "??",
-        "yol": "config/CAPITAL_LADDER.json"
+        "yol": "measurements/archive/research_c2_rm_pre_fix_20260825/"
       },
       {
         "durum": "??",
-        "yol": "docs/reports/"
-      },
-      {
-        "durum": "??",
-        "yol": "docs/reports_index.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/alerts/"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/backup_rotation.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/capital/ladder_sim.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/cc_server_crashes.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/evidence_integrity.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/faz6/kalp_atisi.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/mainnet_lock_state.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/mirror_ledger.jsonl"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/risk_lab.json"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/testnet_mirror/"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/v2_baseline_00_temel_dogrula.log"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/v2_baseline_08_modul_oz_testleri.log"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/v2_baseline_12_capraz.log"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/v2_baseline_20_strateji_sozlesme_testi.log"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/v2_baseline_43_faz6_oz_testleri.log"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/v3_baseline.json"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/canary_rehearsal/"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/daily/"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/weekly/"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/100_canary_rehearsal.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/101_reports.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/102_capital_sim.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/103_risk_lab.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/104_fault_cli.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/105_backup_rotate.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/106_evidence_auditor.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/97_mainnet_lock.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/98_alerts.py"
-      },
-      {
-        "durum": "??",
-        "yol": "scripts/99_testnet_mirror.py"
+        "yol": "src/quant/v2/evren.py"
       }
     ]
   },
@@ -1037,28 +825,28 @@
   "girdiler": [
     {
       "yol": "data\\processed\\binance\\spot\\BTCUSDT\\1h.parquet",
-      "sha256": "c24ebfa179a8dfd588848fb28147b2f785c7af026cc4c3da58664c5c249c62cd",
-      "boyut_bayt": 3884970
+      "sha256": "026e771b24b9132833594d03079ce19ccf984a2ace2eafa35d1c9834aae2913e",
+      "boyut_bayt": 3884752
     },
     {
       "yol": "data\\processed\\binance\\spot\\BTCUSDT\\1d.parquet",
-      "sha256": "25a209beb569e9ab283dc52f6e68c29bd761573270f53dfd8a9a1a6e6e9ef728",
-      "boyut_bayt": 205265
+      "sha256": "a3ada02c82bed7d07fcf24cd7095ae387ce12727777c8996cc8f2f1e4f302be1",
+      "boyut_bayt": 203895
     },
     {
       "yol": "data\\processed\\binance\\spot\\ETHUSDT\\1h.parquet",
-      "sha256": "6bcb0fec7f631f53c5367538ed5d28eeaecb30685562a1543f0c9dd028ede544",
-      "boyut_bayt": 3198873
+      "sha256": "d9d99a6562a6bb012d928636df34ff5ebce3c42c2a03aacc1c52558e7d1e2ed3",
+      "boyut_bayt": 3198457
     },
     {
       "yol": "data\\processed\\binance\\spot\\ETHUSDT\\1d.parquet",
-      "sha256": "ec7bf2ffb0b8442c506bc81c5ca72879077580564826a2f8fe0de64346cffd6c",
-      "boyut_bayt": 192952
+      "sha256": "615de26a4e830643580f09e862b5706972a6283b5a57b184b5fa06e2191f601d",
+      "boyut_bayt": 191543
     }
   ],
   "cikti": {
     "yol": "17_nautilus_katalog_yukle.json",
-    "sha256": "7c9ad81db2b6b387c038a51114940c03111bcedb877857b87a1d293e7dfc7e3e",
+    "sha256": "e31eecb37af2cd877328e193a10f47799142e842f7c5e7e2adb9ef4f7a5fd764",
     "boyut_bayt": 1152
   }
 }

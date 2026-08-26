@@ -1,5 +1,5 @@
 {
-  "calistirildi_utc": "2026-08-25T20:32:09Z",
+  "calistirildi_utc": "2026-08-26T02:36:04Z",
   "venue": "BINANCE",
   "katalog_yolu": "C:\\quant\\data\\nautilus_katalog",
   "toplam_kombinasyon": 4,
@@ -11,36 +11,36 @@
       "sembol": "BTCUSDT",
       "zaman_dilimi": "1h",
       "durum": "tamam",
-      "bar_sayisi": 78925,
+      "bar_sayisi": 78949,
       "ilk_ts_event_ns": 1502942400000000000,
-      "son_ts_event_ns": 1787526000000000000
+      "son_ts_event_ns": 1787612400000000000
     },
     {
       "piyasa": "spot",
       "sembol": "BTCUSDT",
       "zaman_dilimi": "1d",
       "durum": "tamam",
-      "bar_sayisi": 3294,
+      "bar_sayisi": 3295,
       "ilk_ts_event_ns": 1502928000000000000,
-      "son_ts_event_ns": 1787443200000000000
+      "son_ts_event_ns": 1787529600000000000
     },
     {
       "piyasa": "spot",
       "sembol": "ETHUSDT",
       "zaman_dilimi": "1h",
       "durum": "tamam",
-      "bar_sayisi": 78925,
+      "bar_sayisi": 78949,
       "ilk_ts_event_ns": 1502942400000000000,
-      "son_ts_event_ns": 1787526000000000000
+      "son_ts_event_ns": 1787612400000000000
     },
     {
       "piyasa": "spot",
       "sembol": "ETHUSDT",
       "zaman_dilimi": "1d",
       "durum": "tamam",
-      "bar_sayisi": 3294,
+      "bar_sayisi": 3295,
       "ilk_ts_event_ns": 1502928000000000000,
-      "son_ts_event_ns": 1787443200000000000
+      "son_ts_event_ns": 1787529600000000000
     }
   ]
 }

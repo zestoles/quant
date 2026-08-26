@@ -1,13 +1,13 @@
 {
  "process_alive": true,
- "last_cycle_start_ms": 1787696704987,
- "last_successful_cycle_ms": 1787696707370,
+ "last_cycle_start_ms": 1787711111607,
+ "last_successful_cycle_ms": 1787711114087,
  "last_market_data_ts_ms": 1787443200000,
- "last_exchange_comm_ms": 1787696707370,
- "last_reconciliation_ms": 1787696705705,
+ "last_exchange_comm_ms": 1787711114087,
+ "last_reconciliation_ms": 1787711112287,
  "current_state": "CALISIYOR",
  "current_position": 0.00096,
  "current_risk_mode": "NORMAL",
  "last_error": null,
- "updated_ms": 1787696704987
+ "updated_ms": 1787711111607
 }

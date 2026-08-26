@@ -57,6 +57,7 @@ import yaml
 import ccxt
 
 from quant.v2 import evidence as ev
+from quant.v2 import evren as evn
 
 KOK = r"C:\quant"
 PIT = os.path.join(KOK, "measurements", "c5_pit_universe.json")
@@ -126,24 +127,15 @@ def spec_yukle(motor: dict) -> dict:
     return sp
 
 
+# aday_havuz / bugun_baslangic_ms / kapali_gunluk buradan KALDIRILDI:
+# ayni yardimcilarin 76'daki kopyalari ile ayrisma riski vardi. Tek kaynak:
+# src/quant/v2/evren.py
 def aday_havuz() -> list[str]:
-    """Hakemliğin kullandığı PIT havuzu (ccxt sembol biçiminde)."""
-    pit = json.load(open(PIT, encoding="utf-8"))
-    return sorted(s[:-4] + "/USDT" for s in pit["metadata"]
-                  if s.endswith("USDT"))
+    """Hakemliğin PIT havuzu (ccxt biçiminde)."""
+    return evn.aday_havuz("ccxt")
 
 
-def bugun_baslangic_ms() -> int:
-    g = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0,
-                                           microsecond=0)
-    return int(g.timestamp() * 1000)
-
-
-def kapali_gunluk(ex, mkt: str, adet: int = 400) -> list:
-    """Yalnızca KAPANMIŞ günlük mumlar (S6): bugünün yarım mumu atılır."""
-    ham = ex.fetch_ohlcv(mkt, "1d", limit=adet)
-    sinir = bugun_baslangic_ms()
-    return [c for c in ham if int(c[0]) < sinir]
+kapali_gunluk = evn.kapali_gunluk
 
 
 def agirlik_ver(secim: list[str], cap: float) -> dict[str, float]:
