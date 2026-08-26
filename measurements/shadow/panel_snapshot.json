@@ -1,5 +1,5 @@
 {
- "utc": "2026-08-25T21:17:02.094708+00:00",
+ "utc": "2026-08-26T03:11:14.921958+00:00",
  "backfill": {
   "kod": 0,
   "son": [
@@ -13,12 +13,12 @@
   ],
   "sonuc": "INSUFFICIENT_EVIDENCE"
  },
- "watchdog": "saglikli (0.2h)",
- "shadow_kayit": 20,
+ "watchdog": "saglikli (0.1h)",
+ "shadow_kayit": 24,
  "gate_controller": {
   "kod": 0,
   "son": [
-   "zincir: carry_shadow.jsonl:OK_LEGACY_VAR, c2_research_shadow.jsonl:OK_LEGACY_VAR, rm_research_shadow.jsonl:OK_LEGACY_VAR, c6a_shadow.jsonl:OK_LEGACY_VAR, c7plain_shadow.jsonl:OK_LEGACY_VAR"
+   "zincir: carry_shadow.jsonl:OK_LEGACY_VAR, c2_research_shadow.jsonl:OK, rm_research_shadow.jsonl:OK, c6a_shadow.jsonl:OK, c7plain_shadow.jsonl:OK"
   ]
  },
  "watchdog_evaluate": {
@@ -42,7 +42,7 @@
  "watchdog_105_rotate": {
   "kod": 0,
   "son": [
-   "ROTATION OK: quant_backup_20260825T211714Z.zip (51 dosya) · silinen=0 · spotcheck OK"
+   "ROTATION OK: quant_backup_20260826T031126Z.zip (52 dosya) · silinen=0 · spotcheck OK"
   ]
  },
  "watchdog_106_audit": {
@@ -51,9 +51,15 @@
    "FORWARD EVIDENCE INTEGRITY: PASS"
   ]
  },
- "alerts_open": 0,
+ "alerts_open": 3,
+ "alerts_dikkat": 0,
+ "alerts_ozet": [
+  "INFO:system_ok_restored",
+  "INFO:gate_state:carry:INSUFFICIENT_EVIDENCE",
+  "INFO:gate_state:momentum:COLLECTING"
+ ],
  "integrity_pass": true,
- "backup_utc": "2026-08-25T21:17:14.271115+00:00",
+ "backup_utc": "2026-08-26T03:11:26.098207+00:00",
  "cc_server_alive": true,
  "gorevler": {
   "QuantV2-CarryShadow": {
@@ -75,12 +81,12 @@
    "var": true
   }
  },
- "cc_selfheal": "restart denendi (deneme 3/3)",
+ "cc_selfheal": "restart-dongusu durduruldu (3+); CRITICAL alert icin 98 kullanilmali",
  "heartbeat_yas_saat": {
-  "carry": 0.2,
-  "research_shadow": 2.9,
-  "c6a": 0.6,
-  "c7plain": 0.4
+  "carry": 0.1,
+  "research_shadow": 0.3,
+  "c6a": 0.5,
+  "c7plain": 0.1
  },
  "dashboard": {
   "kod": 0,

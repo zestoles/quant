@@ -42,8 +42,11 @@ def main() -> int:
         gate_durumu = json.load(open(os.path.join(
             KOK, "measurements", "carry_gate_status.json"), encoding="utf-8"))
         rapor["gate"]["sonuc"] = gate_durumu.get("sonuc")
-    except Exception:
-        pass
+    except Exception as e:
+        # K1: kapinin sonucu raporun EN onemli alani; okunamamasi sessizce
+        # gecilemez, yoksa rapor "sorun yok" gibi gorunur.
+        rapor["gate"]["sonuc"] = None
+        rapor["gate"]["okuma_hatasi"] = f"{type(e).__name__}: {str(e)[:80]}"
 
     # SHADOW watchdog
     gecikme_saat = None
@@ -93,13 +96,37 @@ def main() -> int:
     # stored counts for healthcheck 92
     rapor["alerts_open"] = rapor["watchdog_evaluate"].get("son", "")
     # simplify: count of unresolved alerts from 98 output if available
-    try:
-        # 98 --evaluate may write measurements/alerts/unresolved.json
-        au = json.load(open(os.path.join(KOK, "measurements", "alerts",
-                                          "unresolved.json"), encoding="utf-8"))
-        rapor["alerts_open"] = au.get("count", 0)
-    except Exception:
+    # 98 --evaluate measurements/alerts/unresolved.json yazar.
+    # Eski kod HERHANGI bir hatada 0 yaziyordu: okunamayan bir alarm dosyasi
+    # "acik alarm yok" gibi gorunuyordu (fail-open, K1 ihlali). Artik
+    # "dosya hic yok" (mesru sifir) ile "dosya bozuk" ayrilir.
+    # 98 --evaluate measurements/alerts/unresolved.json yazar.
+    # Iki hata vardi:
+    #  (a) HERHANGI bir hatada 0 yaziliyordu -> okunamayan alarm dosyasi
+    #      "acik alarm yok" gibi gorunuyordu (fail-open, K1 ihlali).
+    #  (b) `au.get("count", 0)` okunuyordu ama dosyada `count` anahtari HIC
+    #      YOK; alan {"alerts": [...], "guncelleme_utc": ...}. Yani sayac
+    #      yapisal olarak HER ZAMAN 0'di, gercek alarm olsa bile.
+    # Ayrica INFO seviyesi durum bildirimleri (ornegin "momentum gate =
+    # COLLECTING") gercek sorunlarla ayni torbadaydi; artik ayriliyor.
+    _au_yol = os.path.join(KOK, "measurements", "alerts", "unresolved.json")
+    if not os.path.exists(_au_yol):
         rapor["alerts_open"] = 0
+        rapor["alerts_dikkat"] = 0
+    else:
+        try:
+            au = json.load(open(_au_yol, encoding="utf-8"))
+            _liste = au.get("alerts") or []
+            rapor["alerts_open"] = len(_liste)
+            rapor["alerts_dikkat"] = sum(
+                1 for a in _liste
+                if str(a.get("severity", "")).upper() != "INFO")
+            rapor["alerts_ozet"] = [
+                f"{a.get('severity')}:{a.get('key')}" for a in _liste[:10]]
+        except Exception as e:
+            rapor["alerts_open"] = None
+            rapor["alerts_dikkat"] = None
+            rapor["alerts_okuma_hatasi"] = f"{type(e).__name__}: {str(e)[:80]}"
     rapor["integrity_pass"] = rapor["watchdog_106_audit"].get("son", "")
     try:
         ei = json.load(open(os.path.join(KOK, "measurements",

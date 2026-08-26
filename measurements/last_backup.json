@@ -1,10 +1,10 @@
 {
- "utc": "2026-08-25T21:17:14.271115+00:00",
- "zip": "C:\\quant\\backups\\quant_backup_20260825T211714Z.zip",
- "sha256": "786fc7b9a1afdd67c7272201bc32c8d4757369f7cd3ab06f4aad52f9662c579e",
- "dosya_sayisi": 51,
- "bayt": 302286,
- "restore_klasor": "C:\\Users\\tunag\\AppData\\Local\\Temp\\quant_restore_sb85frii",
+ "utc": "2026-08-26T03:11:26.098207+00:00",
+ "zip": "C:\\quant\\backups\\quant_backup_20260826T031126Z.zip",
+ "sha256": "87d2b86590bf91742d289a29b4a997aa21f342e35f330717366a8e977b52bac8",
+ "dosya_sayisi": 52,
+ "bayt": 351267,
+ "restore_klasor": "C:\\Users\\tunag\\AppData\\Local\\Temp\\quant_restore_c46rwz1k",
  "eslesme": true,
  "eklenen_ornek": [
   "config\\C5_CONTRACT_C2.yaml",

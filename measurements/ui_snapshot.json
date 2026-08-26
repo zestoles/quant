@@ -1,6 +1,6 @@
 {
- "utc": "2026-08-26 03:01 UTC",
- "generated_iso": "2026-08-26T03:01:51.527666+00:00",
+ "utc": "2026-08-26 03:11 UTC",
+ "generated_iso": "2026-08-26T03:11:27.234357+00:00",
  "sys": {
   "status": "SYSTEM_OK",
   "reasons": []
@@ -21,8 +21,8 @@
  "engines": {
   "carry": {
    "gate": "INSUFFICIENT_EVIDENCE",
-   "days": 2,
-   "events": 8,
+   "days": 3,
+   "events": 9,
    "req_days": 30,
    "req_events": 90,
    "funding_last": 3.164e-05,
@@ -33,12 +33,12 @@
     {
      "k": "Calendar duration",
      "state": "Waiting",
-     "detail": "2 / 30 days"
+     "detail": "3 / 30 days"
     },
     {
      "k": "Funding events",
      "state": "Waiting",
-     "detail": "8 / 90"
+     "detail": "9 / 90"
     },
     {
      "k": "Data integrity",
@@ -76,7 +76,7 @@
    "holdings": [
     "ZEC/USDT",
     "AAVE/USDT",
-    "THETA/USDT"
+    "ONT/USDT"
    ],
    "hist_oos_cagr_pct": null,
    "hist_maxdd_pct": null,
@@ -144,22 +144,12 @@
    "text": "Carry funding event processed"
   },
   {
-   "t": "2026-08-26 02:00Z",
-   "type": "momentum",
-   "text": "Momentum observation recorded"
+   "t": "2026-08-26 03:10:18.386543+00:00",
+   "type": "system",
+   "text": "Data refresh completed"
   },
   {
-   "t": "2026-08-26 02:00Z",
-   "type": "momentum",
-   "text": "Momentum observation recorded"
-  },
-  {
-   "t": "2026-08-26 01:00Z",
-   "type": "momentum",
-   "text": "Momentum observation recorded"
-  },
-  {
-   "t": "2026-08-26 00:00Z",
+   "t": "2026-08-26 03:00Z",
    "type": "momentum",
    "text": "Momentum observation recorded"
   },
@@ -175,6 +165,16 @@
   },
   {
    "t": "2026-08-26 00:00Z",
+   "type": "carry",
+   "text": "Carry funding event processed"
+  },
+  {
+   "t": "2026-08-26 00:00Z",
+   "type": "carry",
+   "text": "Carry funding event processed"
+  },
+  {
+   "t": "2026-08-25 16:00Z",
    "type": "carry",
    "text": "Carry funding event processed"
   }

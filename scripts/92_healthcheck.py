@@ -95,7 +95,8 @@ def main() -> int:
         if os.path.exists(os.path.join(KOK, "measurements",
                                        "ops_health.json")) else {}
     hb = ops.get("heartbeat_yas_saat", {})
-    for ad in ("carry", "research_shadow", "c7plain"):
+    # c6a da izlenen bir kolektordur; denetim disinda kalmisti
+    for ad in ("carry", "research_shadow", "c7plain", "c6a"):
         v = hb.get(ad)
         kontrol(v is not None and v <= 26, "shadow-heartbeat",
                 f"{ad}={v}")

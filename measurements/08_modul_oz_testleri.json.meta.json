@@ -1,9 +1,9 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-26T03:07:20Z",
+  "uretildi_utc": "2026-08-26T03:11:47Z",
   "script": "08_modul_oz_testleri",
   "aciklama": "Ölçüm modüllerinin bilinen cevaplı öz-testleri",
-  "komut_satiri": "scripts/08_modul_oz_testleri.py",
+  "komut_satiri": "C:\\quant\\scripts\\08_modul_oz_testleri.py",
   "parametreler": {
     "tam_config": {
       "proje": {
@@ -685,14 +685,10 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "1b8d4bfd0f8488433a26e126d0d6f42b78335d93",
+    "commit": "d5ef1f340a70210a5f6467d808bdcdea1eb85b59",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
-      {
-        "durum": " M",
-        "yol": "docs/QUANT_V2_FINAL_HANDOFF_REPORT.md"
-      },
       {
         "durum": " M",
         "yol": "docs/command_center.html"
@@ -703,11 +699,11 @@
       },
       {
         "durum": " M",
-        "yol": "docs/reports/weekly/2026-W35.md"
+        "yol": "docs/reports/daily/2026-08-26.md"
       },
       {
         "durum": " M",
-        "yol": "docs/research.json"
+        "yol": "docs/reports/weekly/2026-W35.md"
       },
       {
         "durum": " M",
@@ -731,27 +727,15 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/08_modul_oz_testleri.json.meta.json"
+        "yol": "measurements/alerts/state.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/12_capraz_dogrulama.json"
+        "yol": "measurements/alerts/unresolved.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/12_capraz_dogrulama.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/20_strateji_sozlesme_testi.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/20_strateji_sozlesme_testi.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/c5_pit_universe.json"
+        "yol": "measurements/backup_rotation.json"
       },
       {
         "durum": " M",
@@ -759,19 +743,23 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/dr_results.json"
-      },
-      {
-        "durum": " M",
         "yol": "measurements/evidence_integrity.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/research_shadow/c7plain/c7plain_shadow.jsonl"
+        "yol": "measurements/forward_evidence_status.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/research_shadow/c7plain/state.json"
+        "yol": "measurements/funding_backfill_son.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/last_backup.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/ops_health.json"
       },
       {
         "durum": " M",
@@ -779,11 +767,7 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/shadow/heartbeat.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/shadow/state.json"
+        "yol": "measurements/shadow/panel_snapshot.json"
       },
       {
         "durum": " M",
@@ -791,51 +775,19 @@
       },
       {
         "durum": " M",
+        "yol": "reports/daily/2026-08-26.md"
+      },
+      {
+        "durum": " M",
         "yol": "reports/weekly/2026-W35.md"
       },
       {
         "durum": " M",
-        "yol": "scripts/08_modul_oz_testleri.py"
+        "yol": "scripts/71_data_watchdog.py"
       },
       {
         "durum": " M",
-        "yol": "scripts/101_reports.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/108_momentum_forward_kolektor.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/66_carry_shadow_collector.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/76_c5_research_shadow.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/91_dashboard.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/94_final_handoff.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/95_command_center.py"
-      },
-      {
-        "durum": "??",
-        "yol": "docs/reports/daily/2026-08-26.md"
-      },
-      {
-        "durum": "??",
-        "yol": "reports/daily/2026-08-26.md"
-      },
-      {
-        "durum": "??",
-        "yol": "src/quant/v2/kilit.py"
+        "yol": "scripts/92_healthcheck.py"
       }
     ]
   },
@@ -856,7 +808,7 @@
   },
   "cikti": {
     "yol": "08_modul_oz_testleri.json",
-    "sha256": "e8cc2db86f7fa4c8f6bed05a25262002cef06936b2d3b99133c9917b7bc1e8f3",
+    "sha256": "1ece03cb759a46febaacaf78547b19be8aba79e1a648f873f36142e5375e587e",
     "boyut_bayt": 56744
   }
 }
