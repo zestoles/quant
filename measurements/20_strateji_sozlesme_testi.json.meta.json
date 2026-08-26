@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-26T02:53:14Z",
+  "uretildi_utc": "2026-08-26T03:08:30Z",
   "script": "20_strateji_sozlesme_testi",
   "aciklama": "Faz 2 strateji katmanı sözleşme testleri",
   "komut_satiri": "scripts/20_strateji_sozlesme_testi.py",
@@ -685,13 +685,45 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "cdd3fed9a411363189a94259da5f64ed04de1a28",
+    "commit": "1b8d4bfd0f8488433a26e126d0d6f42b78335d93",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
       {
         "durum": " M",
-        "yol": "config/C5_CONTRACT_RM.yaml"
+        "yol": "docs/QUANT_V2_FINAL_HANDOFF_REPORT.md"
+      },
+      {
+        "durum": " M",
+        "yol": "docs/command_center.html"
+      },
+      {
+        "durum": " M",
+        "yol": "docs/dashboard.html"
+      },
+      {
+        "durum": " M",
+        "yol": "docs/reports/weekly/2026-W35.md"
+      },
+      {
+        "durum": " M",
+        "yol": "docs/research.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/00_temel_dogrula_kill_testi.jsonl"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/00_temel_dogrula_ornek.txt.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/00_temel_dogrula_sonuc.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/00_temel_dogrula_sonuc.json.meta.json"
       },
       {
         "durum": " M",
@@ -703,27 +735,11 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/09_indirme_ozeti.json"
+        "yol": "measurements/12_capraz_dogrulama.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/09_indirme_ozeti.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/11_parquet_donusum_ozeti.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/11_parquet_donusum_ozeti.json.meta.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/17_nautilus_katalog_yukle.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/17_nautilus_katalog_yukle.json.meta.json"
+        "yol": "measurements/12_capraz_dogrulama.json.meta.json"
       },
       {
         "durum": " M",
@@ -731,7 +747,19 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/c5_contract_fingerprints.json"
+        "yol": "measurements/20_strateji_sozlesme_testi.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/c5_pit_universe.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/carry_gate_status.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/dr_results.json"
       },
       {
         "durum": " M",
@@ -743,59 +771,7 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/faz5/olaylar.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz5/portfoy/altut_btcusdt_1d.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz5/portfoy/altut_ethusdt_1d.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz5/portfoy/donchian_20_10_btcusdt_1d.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz5/portfoy/makesisim_10_50_btcusdt_1d.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz5/portfoy/makesisim_10_50_ethusdt_1d.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz6/durum.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz6/kalp_atisi.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/faz6/olaylar.jsonl"
-      },
-      {
-        "durum": " M",
         "yol": "measurements/forward_evidence_status.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/research_ledger_c5.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/research_shadow/c2/c2_research_shadow.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/research_shadow/c6a/c6a_shadow.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/research_shadow/c6a/state.json"
       },
       {
         "durum": " M",
@@ -804,18 +780,6 @@
       {
         "durum": " M",
         "yol": "measurements/research_shadow/c7plain/state.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/research_shadow/rm/rm_research_shadow.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/research_shadow/state.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/shadow/carry_shadow.jsonl"
       },
       {
         "durum": " M",
@@ -831,7 +795,19 @@
       },
       {
         "durum": " M",
-        "yol": "reports/faz5_panel.html"
+        "yol": "measurements/ui_snapshot.json"
+      },
+      {
+        "durum": " M",
+        "yol": "reports/weekly/2026-W35.md"
+      },
+      {
+        "durum": " M",
+        "yol": "scripts/08_modul_oz_testleri.py"
+      },
+      {
+        "durum": " M",
+        "yol": "scripts/101_reports.py"
       },
       {
         "durum": " M",
@@ -839,19 +815,39 @@
       },
       {
         "durum": " M",
+        "yol": "scripts/66_carry_shadow_collector.py"
+      },
+      {
+        "durum": " M",
         "yol": "scripts/76_c5_research_shadow.py"
       },
       {
-        "durum": "??",
-        "yol": "measurements/archive/c2_cift_kayit_20260825/"
+        "durum": " M",
+        "yol": "scripts/91_dashboard.py"
+      },
+      {
+        "durum": " M",
+        "yol": "scripts/94_final_handoff.py"
+      },
+      {
+        "durum": " M",
+        "yol": "scripts/95_command_center.py"
       },
       {
         "durum": "??",
-        "yol": "measurements/archive/research_c2_rm_pre_fix_20260825/"
+        "yol": "docs/reports/daily/2026-08-26.md"
       },
       {
         "durum": "??",
-        "yol": "src/quant/v2/evren.py"
+        "yol": "measurements/archive/c7plain_cift_kayit_20260826/"
+      },
+      {
+        "durum": "??",
+        "yol": "reports/daily/2026-08-26.md"
+      },
+      {
+        "durum": "??",
+        "yol": "src/quant/v2/kilit.py"
       }
     ]
   },
@@ -872,7 +868,7 @@
   },
   "cikti": {
     "yol": "20_strateji_sozlesme_testi.json",
-    "sha256": "2312b98e381ff325a5a4bfd0b1c791260195fc92bf0c404b53da39862c1e70d7",
+    "sha256": "9ade99c40c4a798df0d1ed3a74f5834551c9e4f36ceb1292969f39301011d874",
     "boyut_bayt": 78127
   }
 }

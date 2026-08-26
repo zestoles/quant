@@ -1042,6 +1042,66 @@ def test_nautilus_koprusu(log, kok: Path) -> Dogrulayici:
 # 15. Kalıcı durum zinciri — yapılandırma değişmezleri (TK-1)
 # --------------------------------------------------------------------------
 
+def test_tek_ornek_kilidi(log) -> Dogrulayici:
+    """Kolektör tek-örnek kilidi gerçekten ikinci örneği durduruyor mu?
+
+    Gerekçe (yaşanmış): slot tekilleştirmesi kontrol-et/kullan yarışına açıktı.
+    Zamanlanmış görev koşarken DR arıza kampanyası aynı kolektörü elle
+    çalıştırdı; ikisi de "slot yazılmamış" gördü ve kanıt zincirine aynı slot
+    için İKİ satır yazıldı (`106_evidence_auditor` -> duplicate id).
+
+    Windows görev ayarındaki `MultipleInstances: IgnoreNew` yalnızca görevin
+    kendisini korur, dışarıdan gelen koşuyu korumaz.
+
+    K6: kilit bir ölçüm aracıdır; onunla kanıt toplamadan önce fiilen test
+    edilir. Bu grup YIKICI DEĞİLDİR, gerçek kilit adlarına dokunmaz.
+    """
+    import os                      # bu modul normalde pathlib kullanir
+    from quant.v2.kilit import tek_ornek, _yol as _kilit_yolu
+
+    d = Dogrulayici("tek_ornek_kilidi", log)
+    ad = "oztest_kilit"
+
+    with tek_ornek(ad) as birinci:
+        d.dogru("ilk örnek kilidi alır", birinci is True,
+                "kilit boştayken alınmalı")
+        with tek_ornek(ad) as ikinci:
+            d.dogru("ikinci örnek REDDEDİLİR", ikinci is False,
+                    "aynı anda iki kolektör kanıt yazamamalı")
+        d.dogru("iç içe reddedilen kilit dosyayı silmez",
+                os.path.exists(_kilit_yolu(ad)),
+                "reddedilen örnek sahibin kilidini kaldırmamalı")
+
+    d.dogru("çıkışta kilit bırakılır", not os.path.exists(_kilit_yolu(ad)),
+            "bağlam bitince kilit serbest kalmalı")
+
+    with tek_ornek(ad) as tekrar:
+        d.dogru("bırakıldıktan sonra yeniden alınır", tekrar is True,
+                "kilit tek kullanımlık olmamalı")
+
+    # bayat kilit: sahibi ölmüş (TK-1'de olağan) -> devralınmalı, yoksa
+    # ölü bir kilit kolektörü kalıcı olarak durdururdu
+    bayat = _kilit_yolu(ad + "_bayat")
+    os.makedirs(os.path.dirname(bayat), exist_ok=True)
+    with open(bayat, "w", encoding="utf-8") as f:
+        f.write("{}")
+    eski = time.time() - 10_000
+    os.utime(bayat, (eski, eski))
+    with tek_ornek(ad + "_bayat", ttl_saniye=60) as devral:
+        d.dogru("bayat kilit devralınır", devral is True,
+                "ölü sahibin kilidi kolektörü süresiz durduramaz")
+
+    taze = _kilit_yolu(ad + "_taze")
+    with open(taze, "w", encoding="utf-8") as f:
+        f.write("{}")
+    with tek_ornek(ad + "_taze", ttl_saniye=3600) as red:
+        d.dogru("taze kilit devralınmaz", red is False,
+                "yaşayan sahibin kilidi çalınmamalı")
+    if os.path.exists(taze):
+        os.remove(taze)
+    return d
+
+
 def test_kalicilik_yapilandirmasi(log, cfg) -> Dogrulayici:
     """Memurai kalıcılık ayarları hâlâ TK-1'i karşılıyor mu?
 
@@ -1122,6 +1182,7 @@ def main() -> int:
         ("okuyucu", lambda: test_okuyucu(log, cfg)),
         ("saglik", lambda: test_saglik(log, cfg)),
         ("nautilus_koprusu", lambda: test_nautilus_koprusu(log, kok)),
+        ("tek_ornek_kilidi", lambda: test_tek_ornek_kilidi(log)),
         ("kalicilik_yapilandirmasi", lambda: test_kalicilik_yapilandirmasi(log, cfg)),
     ]:
         log.info("")

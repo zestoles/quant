@@ -1,5 +1,5 @@
 {
- "utc": "2026-08-26T02:52:46.220658+00:00",
+ "utc": "2026-08-26T03:08:34.656153+00:00",
  "pass": true,
  "sorunlar": [],
  "ozet": {
@@ -30,7 +30,7 @@
   "c7plain": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\c7plain\\c7plain_shadow.jsonl",
    "durum": "OK",
-   "satir": 4,
+   "satir": 1,
    "legacy_satir": 0
   }
  }

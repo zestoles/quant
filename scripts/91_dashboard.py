@@ -78,13 +78,17 @@ def main() -> int:
     H.append("</table><h2>CARRY (Engine A)</h2><table>")
     ca = fwd.get("ENGINE_A_CARRY", {})
     for k in ("statu", "sonuc", "gun", "olay", "kapsam", "integrity",
-              "gerceklesen_yillik_carry_pct"):
+              "roce_yillik_pct_capitalC", "net_pnl_pct_capitalC",
+              "forward_dd_pct_capitalC", "maliyet_mult_vekil",
+              "olculemeyen_esikler"):
         if k in ca:
             H.append(f"<tr><td>{k}</td><td>{ca[k]}</td></tr>")
     H.append("</table><h2>MOMENTUM (Engine B)</h2><table>")
     mo = fwd.get("ENGINE_B_PLAIN_MOMENTUM", {})
-    for k in ("statu", "gun", "event", "ortalama_7g_secim_degeri_pp",
-              "top3_pick_freks_pct", "integrity", "cost_calibration"):
+    for k in ("statu", "gun", "rebalans_olayi",
+              "ortalama_rebalans_secim_degeri_pp", "top3_kar_payi_pct",
+              "forward_dd_pct", "integrity", "cost_calibration",
+              "olculemeyen_esikler"):
         if k in mo:
             H.append(f"<tr><td>{k}</td><td>{mo[k]}</td></tr>")
     H.append("</table><h2>RISKCORE TRADE-OFF (kanıt; seçim yapılmadı)</h2><table>"

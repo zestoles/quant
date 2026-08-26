@@ -226,6 +226,38 @@ kolektörde de vardı, araya çöküş girmediği için görünmemişti.
 
 ---
 
+## 4d. Eşzamanlılık: kolektör tek-örnek kilidi
+
+Slot tekilleştirmesi bir **kontrol-et/kullan yarışına** (TOCTOU) açıktı:
+
+```
+1. state.json oku  ->  slot yazilmis mi?
+2. hayirsa KANIT SATIRINI YAZ
+3. state.json'a slotu isle
+```
+
+İki süreç 1. adımı diğerinin 3. adımından önce yaparsa ikisi de "yazılmamış"
+görür. Fiilen yaşandı: `QuantV2-C7Shadow` `:53`'te koşarken `89_dr_faults`
+idempotentlik testi için aynı kolektörü elle çalıştırdı → zincirde
+`duplicate id`.
+
+Görev ayarındaki `MultipleInstances: IgnoreNew` yalnızca **görevin kendisinin**
+ikinci kez başlamasını engeller; dışarıdan gelen koşuyu korumaz.
+
+**Çözüm:** `src/quant/v2/kilit.py` — üç kolektör de (66, 76, 108) tek-örnek
+kilidi altında koşuyor. Kilit PID + zaman damgası taşır; sahibi ölürse
+(TK-1'de olağan) `ttl` sonra devralınır, böylece ölü kilit kolektörü süresiz
+durduramaz.
+
+K6 gereği kilit öz-test kapısına eklendi: `tek_ornek_kilidi` **7/7**.
+Toplam öz-test 190 → **197**.
+
+Ayrıca kanıt satırı ile dedup kaydı artık **aynı anda** fsync'le kalıcılaşıyor
+(`yaz_ve_kapat`), böylece iki adım arasındaki bir çöküş de çift kayıt
+üretemiyor.
+
+---
+
 ## 5. Bilinen açık riskler
 
 * **Likidite/spread** — S2 düzeltmesi seçimi daha ince isimlere kaydırdı.

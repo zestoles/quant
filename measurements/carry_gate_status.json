@@ -1,10 +1,10 @@
 {
-  "degerlendirme_utc": "2026-08-25T23:03:38.758222+00:00",
+  "degerlendirme_utc": "2026-08-26T03:02:20.539983+00:00",
   "gate_fingerprint": "64ad44912483eea99e76c0ffd47a2c581876ccd1a2069ae617fc7d5a813b4095",
   "sonuc": "INSUFFICIENT_EVIDENCE",
   "kapsam": {
-    "gun": 2,
-    "olay": 8,
+    "gun": 3,
+    "olay": 9,
     "gerekli_gun": 30,
     "gerekli_olay": 90,
     "max_bosluk_saat": 8.0

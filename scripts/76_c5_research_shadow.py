@@ -47,6 +47,7 @@ import ccxt
 
 from quant.v2 import evidence as ev
 from quant.v2 import evren as evn
+from quant.v2.kilit import tek_ornek
 
 KOK = r"C:\quant"
 DIR = os.path.join(KOK, "measurements", "research_shadow")
@@ -302,6 +303,15 @@ def rm_gozlem(ex_s, ex_p, slot, state) -> None:
 
 
 def main() -> int:
+    # bkz. 108: kontrol-et/kullan yarisi -> cift kayit
+    with tek_ornek("kolektor_research") as aldim:
+        if not aldim:
+            print("baska bir ornek calisiyor (research); atlandi")
+            return 0
+        return _kosu()
+
+
+def _kosu() -> int:
     os.makedirs(DIR, exist_ok=True)
     now = datetime.now(timezone.utc)
     slot = now.strftime("%Y-%m-%dT%H")

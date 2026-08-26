@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 import ccxt
 
 from quant.v2 import evidence as ev
+from quant.v2.kilit import tek_ornek
 
 SEMBOLLER = ["BTCUSDT", "ETHUSDT"]          # yalnızca VALIDATED_FOR_SHADOW adayları
 SLIP = 0.0005                                # bacak başı kayma varsayımı
@@ -164,6 +165,15 @@ def catchup(ex_p, sym: str, state: dict) -> int:
 
 
 def main() -> int:
+    # bkz. 108: kontrol-et/kullan yarisi -> cift kayit
+    with tek_ornek("kolektor_carry") as aldim:
+        if not aldim:
+            print("baska bir ornek calisiyor (carry); atlandi")
+            return 0
+        return _kosu()
+
+
+def _kosu() -> int:
     ex_s = ccxt.binance({"enableRateLimit": True})
     ex_p = ccxt.binanceusdm({"enableRateLimit": True})
     state = _oku_json(STATE, {})

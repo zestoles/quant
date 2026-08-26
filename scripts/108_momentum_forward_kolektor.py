@@ -58,6 +58,7 @@ import ccxt
 
 from quant.v2 import evidence as ev
 from quant.v2 import evren as evn
+from quant.v2.kilit import tek_ornek
 
 KOK = r"C:\quant"
 PIT = os.path.join(KOK, "measurements", "c5_pit_universe.json")
@@ -156,6 +157,17 @@ def main(argv: list[str]) -> int:
     if ad not in MOTORLAR:
         print("bilinmeyen motor:", ad, "->", list(MOTORLAR))
         return 2
+    # Slot tekillestirmesi kontrol-et/kullan yarisina acikti: zamanlanmis
+    # gorev ile elle/DR kosusu ayni anda "slot yazilmamis" gorup iki satir
+    # yazabiliyordu (fiilen yasandi). Kilit bunu kapatir.
+    with tek_ornek(f"kolektor_{ad}") as aldim:
+        if not aldim:
+            print(f"baska bir ornek calisiyor ({ad}); atlandi")
+            return 0
+        return _kosu(ad)
+
+
+def _kosu(ad: str) -> int:
     motor = MOTORLAR[ad]
     jsonl = os.path.join(motor["dizin"], motor["dosya"])
     durum_yolu = os.path.join(motor["dizin"], "state.json")

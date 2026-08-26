@@ -55,10 +55,12 @@ def gunluk_rapor(snap, ops, fwd, cap):
          f"- gate: {A.get('sonuc', A.get('statu'))}",
          "- forward PnL/DD: collecting (yeterli pencere yok)", "",
          "## MOMENTUM",
-         f"- forward gün/rebalance: {B.get('gun', 0)}/{B.get('event', 0)}",
+         f"- forward gün/rebalance: {B.get('gun', 0)}/"
+         f"{B.get('rebalans_olayi', 0)}",
          f"- gate: {B.get('statu')}",
          f"- holdings: {B.get('holdings') or '—'}",
-         f"- benchmark-relative: {B.get('ortalama_7g_secim_degeri_pp')} pp/7g",
+         f"- benchmark-relative: "
+         f"{B.get('ortalama_rebalans_secim_degeri_pp')} pp/rebalans",
          "- forward PnL/DD: collecting", "",
          "## EVIDENCE",
          f"- integrity: {fwd.get('zincir_butunlugu') and all(not str(v['durum']).startswith('FAIL') for v in fwd['zincir_butunlugu'].values())}",
@@ -92,7 +94,7 @@ def haftalik_rapor(snap, ops, fwd, cap):
          f"- Carry: {A.get('sonuc', A.get('statu'))} — "
          f"{(A.get('kapsam') or {})}",
          f"- Momentum: {B.get('statu')} — gün {B.get('gun')} / rebal "
-         f"{B.get('event')} · holdings {B.get('holdings')}", "",
+         f"{B.get('rebalans_olayi')} · holdings {B.get('holdings')}", "",
          "## BENCHMARK",
          "- Forward BTC/EW karşılaştırması pencere doldukça eklenecek.", "",
          "## OPERATIONS",

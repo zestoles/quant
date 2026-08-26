@@ -1,64 +1,64 @@
 {
- "uretim_utc": "2026-08-25T22:49:24.206600+00:00",
+ "uretim_utc": "2026-08-26T03:03:38.551564+00:00",
  "uye_sayisi": 45,
  "metadata": {
   "AAVEUSDT": {
    "listing_ms": 1602720000000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "ADAUSDT": {
    "listing_ms": 1523923200000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "ALGOUSDT": {
    "listing_ms": 1561161600000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "ARBUSDT": {
    "listing_ms": 1679529600000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "ATOMUSDT": {
    "listing_ms": 1556496000000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "AVAXUSDT": {
    "listing_ms": 1600732800000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "AXSUSDT": {
    "listing_ms": 1604448000000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "BCHUSDT": {
    "listing_ms": 1574899200000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "BNBUSDT": {
    "listing_ms": 1509926400000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "BTCUSDT": {
    "listing_ms": 1502928000000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
@@ -70,13 +70,13 @@
   },
   "CHZUSDT": {
    "listing_ms": 1567728000000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "DASHUSDT": {
    "listing_ms": 1553731200000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
@@ -94,7 +94,7 @@
   },
   "ENJUSDT": {
    "listing_ms": 1555545600000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
@@ -106,19 +106,19 @@
   },
   "ETCUSDT": {
    "listing_ms": 1528761600000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "ETHUSDT": {
    "listing_ms": 1502928000000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "FILUSDT": {
    "listing_ms": 1602720000000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
@@ -142,7 +142,7 @@
   },
   "IOTAUSDT": {
    "listing_ms": 1527724800000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
@@ -184,7 +184,7 @@
   },
   "MANAUSDT": {
    "listing_ms": 1596672000000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
@@ -202,31 +202,31 @@
   },
   "NEOUSDT": {
    "listing_ms": 1511136000000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "ONTUSDT": {
    "listing_ms": 1528416000000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "QTUMUSDT": {
    "listing_ms": 1521417600000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "SANDUSDT": {
    "listing_ms": 1597363200000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "SOLUSDT": {
    "listing_ms": 1597104000000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
@@ -244,7 +244,7 @@
   },
   "THETAUSDT": {
    "listing_ms": 1554854400000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
@@ -262,7 +262,7 @@
   },
   "UNIUSDT": {
    "listing_ms": 1600300800000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
@@ -274,13 +274,13 @@
   },
   "VETUSDT": {
    "listing_ms": 1532476800000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "XLMUSDT": {
    "listing_ms": 1527724800000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
@@ -292,19 +292,19 @@
   },
   "XRPUSDT": {
    "listing_ms": 1525392000000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "XTZUSDT": {
    "listing_ms": 1569283200000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },
   "ZECUSDT": {
    "listing_ms": 1553126400000,
-   "end_ms": 1787529599000,
+   "end_ms": 1787615999000,
    "kaynak": "yerel_islenmis",
    "funding_gun": -1
   },

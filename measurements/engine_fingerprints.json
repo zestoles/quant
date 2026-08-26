@@ -1,6 +1,6 @@
 {
   "ENGINE_A_CARRY": {
-    "sha256_bilesik": "b7b2ad6e6c25a39af887d38f9c3c618765b275fb97ebe315c1b78bf7fc0fca7c",
+    "sha256_bilesik": "f9005cc9b56cc47e45136976a058a27e567d1dba6fa381bbd3872163c7a1225c",
     "ozet": "C3/C4 frozen: trailing30 mean funding>0 -> long spot + short perp; maliyet %0.15/bacak; seg-capital C=1.40",
     "shadow_gorev": "QuantV2-CarryShadow (saatlik :07)",
     "kaynaklar": [
@@ -11,7 +11,7 @@
     ]
   },
   "ENGINE_B_PLAIN_MOMENTUM": {
-    "sha256_bilesik": "c13c9ade99bc66d246a0e43225a1e3d1e8269ac04ffd8a3f56be7d5bc372a57f",
+    "sha256_bilesik": "9f6137f86e9b4e5c43c1b8ada4e86449141e6b67ba18e0dd512ecf8f802862ee",
     "ozet": "C7 frozen: L21 plain top3 cap35 rebal7 PIT long-only spot; maliyet %0.15/tur",
     "shadow_gorev": "QuantV2-C7Shadow (saatlik :53)",
     "kaynaklar": [

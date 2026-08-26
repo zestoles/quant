@@ -1,8 +1,8 @@
 {
-  "calistirildi_utc": "2026-08-26T02:53:12Z",
+  "calistirildi_utc": "2026-08-26T03:07:20Z",
   "kural": "K6 — docs/sessiz_hata_kurallari.md",
-  "toplam_test": 190,
-  "gecen": 190,
+  "toplam_test": 197,
+  "gecen": 197,
   "kalan": 0,
   "tum_moduller_guvenilir": true,
   "moduller": [
@@ -1632,6 +1632,71 @@
           "beklenen": "0.0 ±1e-09",
           "alinan": 0.0,
           "gerekce": "vadeli enstrüman hassasiyeti kayıpsız olmalı"
+        }
+      ]
+    },
+    {
+      "modul": "tek_ornek_kilidi",
+      "toplam": 7,
+      "gecen": 7,
+      "kalan": 0,
+      "hepsi_gecti": true,
+      "testler": [
+        {
+          "modul": "tek_ornek_kilidi",
+          "test": "ilk örnek kilidi alır",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "kilit boştayken alınmalı"
+        },
+        {
+          "modul": "tek_ornek_kilidi",
+          "test": "ikinci örnek REDDEDİLİR",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "aynı anda iki kolektör kanıt yazamamalı"
+        },
+        {
+          "modul": "tek_ornek_kilidi",
+          "test": "iç içe reddedilen kilit dosyayı silmez",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "reddedilen örnek sahibin kilidini kaldırmamalı"
+        },
+        {
+          "modul": "tek_ornek_kilidi",
+          "test": "çıkışta kilit bırakılır",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "bağlam bitince kilit serbest kalmalı"
+        },
+        {
+          "modul": "tek_ornek_kilidi",
+          "test": "bırakıldıktan sonra yeniden alınır",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "kilit tek kullanımlık olmamalı"
+        },
+        {
+          "modul": "tek_ornek_kilidi",
+          "test": "bayat kilit devralınır",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "ölü sahibin kilidi kolektörü süresiz durduramaz"
+        },
+        {
+          "modul": "tek_ornek_kilidi",
+          "test": "taze kilit devralınmaz",
+          "gecti": true,
+          "beklenen": true,
+          "alinan": true,
+          "gerekce": "yaşayan sahibin kilidi çalınmamalı"
         }
       ]
     },

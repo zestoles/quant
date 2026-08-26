@@ -146,7 +146,10 @@ carry_checklist = [
     {"k": "Model calibration", "state": "Insufficient",
      "detail": "|pred-real| pending"},
 ]
-_tp3 = B.get("top3_pick_freks_pct")
+# `top3_pick_freks_pct` SECIM FREKANSI idi ve sozlesme kriteriyle
+# ilgisizdi; gate artik sozlesmenin dedigi KAR PAYINI olcuyor.
+_tp3 = B.get("top3_kar_payi_pct")
+_sec = B.get("ortalama_rebalans_secim_degeri_pp")
 mom_checklist = [
     {"k": "Calendar duration", "state": ("Pass" if m_days >= gate_m[
         "min_calendar_days"] else "Waiting"),
@@ -159,20 +162,24 @@ mom_checklist = [
      "detail": ("OK (legacy rows present)"
                 if zincir_ok("c7plain_shadow.jsonl") else "chain check")},
     {"k": "Benchmark-relative selection", "state":
-        ("Insufficient" if B.get("ortalama_7g_secim_degeri_pp") is None
-         else ("Pass" if B["ortalama_7g_secim_degeri_pp"] > 0 else "Fail")),
-     "detail": ("—" if B.get("ortalama_7g_secim_degeri_pp") is None
-                else f"{B['ortalama_7g_secim_degeri_pp']} pp/7g")},
+        ("Insufficient" if _sec is None
+         else ("Pass" if _sec > 0 else "Fail")),
+     "detail": ("—" if _sec is None else f"{_sec} pp/rebalans")},
     {"k": "Costs", "state": "Insufficient", "detail": "sim assumed"},
     {"k": "Drawdown", "state": "Insufficient", "detail": "forward <30d"},
     {"k": "Concentration", "state":
-        ("Pass" if (B.get("top3_pick_freks_pct") is None or
-                    B["top3_pick_freks_pct"] <= 50) else "Fail"),
-     "detail": ("—" if _tp3 is None else
-                f"{_tp3}% pick-frequency top3")},
+        ("Insufficient" if _tp3 is None
+         else ("Pass" if _tp3 < gate_m["max_top3_concentration_pct"]
+               else "Fail")),
+     "detail": ("—" if _tp3 is None else f"{_tp3}% top3 profit share")},
     {"k": "Model calibration", "state": "Insufficient",
-     "detail": "pending forward window"},
+     "detail": "gerçek fill yok (testnet mirror DRY_RUN)"},
 ]
+# Donmuş eşiklerden shadow ile ÖLÇÜLEMEYENLER paneldeki karar bloğunda
+# görünür olmalı; aksi halde "neden hiç PASS almıyoruz" sorusu cevapsız kalır.
+olculemeyen_esikler = sorted(
+    set(B.get("olculemeyen_esikler") or {}) |
+    set(A.get("olculemeyen_esikler") or {}))
 
 activity = []
 try:
@@ -241,6 +248,8 @@ snapshot = {
             "hist_maxdd_pct": hist_dd_mom,
             "sel_alpha_pp_vs_ew": sel_alpha,
             "checklist": mom_checklist},
+        "olculemeyen_esikler": olculemeyen_esikler,
+        "pass_mumkun_mu": not olculemeyen_esikler,
     },
     "activity": activity,
     "tasks": [{"name": g.split("-", 1)[1] if "-" in g else g,

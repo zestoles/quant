@@ -148,12 +148,17 @@
     "C5-REPLICATION",
     "NEEDS_MORE_EVIDENCE",
     1
+   ],
+   [
+    "C5-EVIDENCE-FREEZE",
+    "PASS",
+    1
    ]
   ],
   "V": 0,
   "R": 0,
-  "N": 3,
-  "trials": 13
+  "N": 4,
+  "trials": 14
  },
  {
   "file": "c6",

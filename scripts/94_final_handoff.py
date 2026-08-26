@@ -69,9 +69,15 @@ def main() -> int:
     L.append(f"- CARRY: **{A.get('sonuc', A.get('statu'))}** "
              f"({(A.get('kapsam') or {})})")
     L.append(f"- MOMENTUM: **{B.get('statu')}** gün={B.get('gun')} "
-             f"event={B.get('event')} · 7g seçim değeri="
-             f"{B.get('ortalama_7g_secim_degeri_pp')}pp · top3 frekans="
-             f"%{B.get('top3_pick_freks_pct')}")
+             f"rebalans={B.get('rebalans_olayi')} · rebalans başı seçim "
+             f"değeri={B.get('ortalama_rebalans_secim_degeri_pp')}pp · "
+             f"top3 KÂR payı=%{B.get('top3_kar_payi_pct')}")
+    _olcmz = (B.get("olculemeyen_esikler") or {}) | (
+        A.get("olculemeyen_esikler") or {})
+    if _olcmz:
+        L.append(f"- **Ölçülemeyen donmuş eşik: {len(_olcmz)}** — "
+                 f"{', '.join(sorted(_olcmz))}. Bunlar gerçek fill ister; "
+                 "shadow modu üretemez, dolayısıyla PASS mümkün değildir.")
     L.append("- Zincir bütünlüğü: " + ", ".join(
         f"{k.split('/')[-1]}:{v['durum']}"
         for k, v in fwd.get("zincir_butunlugu", {}).items()))

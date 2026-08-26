@@ -1,6 +1,6 @@
 {
- "utc": "2026-08-25 22:44 UTC",
- "generated_iso": "2026-08-25T22:44:07.151926+00:00",
+ "utc": "2026-08-26 03:01 UTC",
+ "generated_iso": "2026-08-26T03:01:51.527666+00:00",
  "sys": {
   "status": "SYSTEM_OK",
   "reasons": []
@@ -21,24 +21,24 @@
  "engines": {
   "carry": {
    "gate": "INSUFFICIENT_EVIDENCE",
-   "days": 3,
-   "events": 16,
+   "days": 2,
+   "events": 8,
    "req_days": 30,
    "req_events": 90,
-   "funding_last": 7.202e-05,
-   "basis_last": -0.0015069873805447775,
+   "funding_last": 3.164e-05,
+   "basis_last": -0.0013681457008614117,
    "hist_roce_c_pct": 5.627470325817541,
    "hist_maxdd_pct": 0.5769760410879782,
    "checklist": [
     {
      "k": "Calendar duration",
      "state": "Waiting",
-     "detail": "3 / 30 days"
+     "detail": "2 / 30 days"
     },
     {
      "k": "Funding events",
      "state": "Waiting",
-     "detail": "16 / 90"
+     "detail": "8 / 90"
     },
     {
      "k": "Data integrity",
@@ -114,60 +114,67 @@
     },
     {
      "k": "Concentration",
-     "state": "Pass",
+     "state": "Insufficient",
      "detail": "—"
     },
     {
      "k": "Model calibration",
      "state": "Insufficient",
-     "detail": "pending forward window"
+     "detail": "gerçek fill yok (testnet mirror DRY_RUN)"
     }
    ]
-  }
+  },
+  "olculemeyen_esikler": [
+   "cost_calibration_max_mult_of_base",
+   "max_model_vs_forward_deviation_pp",
+   "recon_abs_error_tol_per_event",
+   "recon_tol_per_event_frac"
+  ],
+  "pass_mumkun_mu": false
  },
  "activity": [
   {
-   "t": "2026-08-26 00:00Z",
+   "t": "2026-08-26 08:00Z",
    "type": "carry",
    "text": "Carry funding event processed"
   },
   {
-   "t": "2026-08-26 00:00Z",
+   "t": "2026-08-26 08:00Z",
    "type": "carry",
    "text": "Carry funding event processed"
   },
   {
-   "t": "2026-08-25 22:00Z",
+   "t": "2026-08-26 02:00Z",
    "type": "momentum",
    "text": "Momentum observation recorded"
   },
   {
-   "t": "2026-08-25 21:17:02.094708+00:00",
-   "type": "system",
-   "text": "Data refresh completed"
+   "t": "2026-08-26 02:00Z",
+   "type": "momentum",
+   "text": "Momentum observation recorded"
   },
   {
-   "t": "2026-08-25 16:00Z",
+   "t": "2026-08-26 01:00Z",
+   "type": "momentum",
+   "text": "Momentum observation recorded"
+  },
+  {
+   "t": "2026-08-26 00:00Z",
+   "type": "momentum",
+   "text": "Momentum observation recorded"
+  },
+  {
+   "t": "2026-08-26 00:00Z",
    "type": "carry",
    "text": "Carry funding event processed"
   },
   {
-   "t": "2026-08-25 16:00Z",
+   "t": "2026-08-26 00:00Z",
    "type": "carry",
    "text": "Carry funding event processed"
   },
   {
-   "t": "2026-08-25 16:00Z",
-   "type": "carry",
-   "text": "Carry funding event processed"
-  },
-  {
-   "t": "2026-08-25 16:00Z",
-   "type": "carry",
-   "text": "Carry funding event processed"
-  },
-  {
-   "t": "2026-08-25 08:00Z",
+   "t": "2026-08-26 00:00Z",
    "type": "carry",
    "text": "Carry funding event processed"
   }
