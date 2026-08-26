@@ -20,6 +20,11 @@ mum, sessiz evren daralması) ve hiçbir bütünlük kontrolü bunu görmedi.
 
 Kolektörler artık kapsam içindedir: kolektör değişirse parmak izi bozulur ve
 health-check ACTION_REQUIRED verir.
+
+2026-08-26 ek: `79_c6_adjudicate.py` de eklendi. Parmak izi yalnızca KOŞUCUYU
+(`83`) kapsıyordu; asıl motor (`79.ha_kosu`) kapsam dışıydı. Yani motorun
+kendisi değişse bütünlük kontrolü bunu görmezdi — ve nitekim motorda yıllardır
+duran bir maliyet hatası (turnover formülü) hiçbir kapıya takılmadı.
 """
 
 from __future__ import annotations
@@ -43,6 +48,7 @@ MOTORLAR: dict[str, dict] = {
     },
     "ENGINE_B_PLAIN_MOMENTUM": {
         "spec_sources": [
+            rf"{KOK}\scripts\79_c6_adjudicate.py",     # MOTORUN KENDISI
             rf"{KOK}\scripts\83_c7_adjudicate.py",      # frozen runner
             rf"{KOK}\config\C7_CONTRACT_PLAIN.yaml",
             rf"{KOK}\config\C7_GATE_PLAIN.yaml",

@@ -11,10 +11,11 @@
     ]
   },
   "ENGINE_B_PLAIN_MOMENTUM": {
-    "sha256_bilesik": "4c403557444e6132ee5afdf770a72d8347f7a374ef5579cd3a2302652ff2cd7b",
+    "sha256_bilesik": "b124e19a01ba622f6e172e3b4c9eeb3e0faa7c7364d1d4570204698e85efe3cc",
     "ozet": "C7 frozen: L21 plain top3 cap35 rebal7 PIT long-only spot; maliyet %0.15/tur",
     "shadow_gorev": "QuantV2-C7Shadow (saatlik :53)",
     "kaynaklar": [
+      "79_c6_adjudicate.py",
       "83_c7_adjudicate.py",
       "C7_CONTRACT_PLAIN.yaml",
       "C7_GATE_PLAIN.yaml",

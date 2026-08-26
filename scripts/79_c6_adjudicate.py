@@ -125,8 +125,21 @@ def ha_kosu(H, cf=CF, rebal=7, L=21, kontrol=False, delay=0,
                 wi = min(CAP_W, kalan)
                 w_yeni[s] = wi
                 kalan -= wi
-            donusum = abs(sum(w_yeni.get(s_, 0) - w.get(s_, 0)
-                              for s_ in set(w) | set(w_yeni)))
+            # TURNOVER DÜZELTMESİ (2026-08-26) — bkz. 114_maliyet_hatasi_denetimi
+            #
+            # Eskiden: abs(sum(w_yeni - w_eski)) — toplamın MUTLAĞI.
+            # Ağırlıklar her zaman 1'e toplandığı için bu her TAM REBALANSTA
+            # 0 verir; ~9 yıllık backtest boyunca toplam %0.15 komisyon
+            # kesildi (yalnızca ilk giriş). Sözleşme `cost_model: bacak basi
+            # %0.15 tur` diyordu, kod bunu uygulamıyordu.
+            #
+            # Hata ORANDA değil FORMÜLDE olduğu için maliyet duyarlılık
+            # analizi de boştu: cf 10 katına çıksa sonuç bit değişmiyordu.
+            # "breakeven >= 3x" iddiası bu yüzden hiçbir şey kanıtlamıyordu.
+            #
+            # Bu bir SPEC DEĞİŞİKLİĞİ DEĞİLDİR: kodu sözleşmeye uydurur.
+            donusum = sum(abs(w_yeni.get(s_, 0) - w.get(s_, 0))
+                          for s_ in set(w) | set(w_yeni))
             uc = donusum * cf / 100.0
             ucret_top += uc * 100
             eq[-1] *= (1 - uc)

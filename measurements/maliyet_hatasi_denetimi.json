@@ -1,6 +1,8 @@
 {
- "uretim_utc": "2026-08-26T12:59:09.311575+00:00",
+ "uretim_utc": "2026-08-26T13:10:13.470326+00:00",
  "sadakat_farki_puan": 0.0,
+ "motorun_mevcut_formulu": "duzeltilmis",
+ "motor_duzeltildi": true,
  "orijinal_formul": "abs(sum(w_yeni - w_eski))",
  "dogru_formul": "sum(abs(w_yeni - w_eski))",
  "orijinal_maliyet_duyarliligi": {

@@ -479,6 +479,27 @@ kriteri, doğru maliyetle uygulandığında tetikleniyor.
 "VALIDATED_FOR_SHADOW" yazmıyor. Araştırma defterine kaydedildi:
 `C8-MALIYET-HATASI`.
 
+### Motor DÜZELTİLDİ (2026-08-26)
+
+`79_c6_adjudicate.ha_kosu` turnover formülü `sum(abs(Δw))` olarak düzeltildi.
+Bu bir **spec değişikliği değildir** — sözleşme zaten `cost_model: bacak basi
+%0.15 tur` diyordu; kod bunu uygulamıyordu. Düzeltme kodu sözleşmeye uydurur.
+
+Düzeltilmiş motorla, maliyet artık fiilen kesiliyor:
+
+| Kol | OOS CAGR | Toplam komisyon |
+|---|---|---|
+| PLAIN (C7) | %5,36 | %58,5 |
+| RESIDUAL (C6) | %4,95 | %41,7 |
+| EW pasif kıyas | −%6,94 | — |
+
+İki kol da pasif kıyası hâlâ yeniyor (seçim değeri ~11–12 pp), ama breakeven
+1,69× ile sözleşmenin `< 2x` red eşiğinin altında.
+
+`79` artık motor parmak izine **dahil**. Eskiden parmak izi yalnızca koşucuyu
+(`83`) kapsıyordu; motorun kendisi kapsam dışıydı — bu yüzden yıllardır duran
+maliyet hatası hiçbir bütünlük kapısına takılmadı.
+
 ### Kapsam
 
 * **Etkilenen:** C7 plain momentum, C6 rezidüel momentum (ikisi de `ha_kosu`).

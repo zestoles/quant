@@ -143,16 +143,27 @@ def kosu(S, R, n, aktif, gecmis, idx, formul: str, cf: float):
 def main() -> int:
     k79, H, S, R, n, aktif, gecmis, idx = hazirla()
 
-    # --- 1) SADAKAT: yeniden yazım orijinali birebir üretiyor mu? ---------
+    # --- 1) SADAKAT: yeniden yazım motoru birebir üretiyor mu? ------------
+    #
+    # Motor 2026-08-26'da DÜZELTİLDİ (79'daki turnover formülü). Bu yüzden
+    # referans koşusu artık `duzeltilmis` formülle eşleşmelidir. Script her
+    # iki formülü de dener ve hangisinin motorla eşleştiğini RAPORLAR; hiçbiri
+    # eşleşmiyorsa sayı üretmez (K6: aracına güvenmeden ölçme).
     P = k79.ha_kosu(H, kontrol=True)
     r = P["r"]
     oos = r[int(len(r) * 0.6):]
     ref = (float(np.prod(1 + oos)) ** (365 / len(oos)) - 1) * 100
-    kendi = kosu(S, R, n, aktif, gecmis, idx, "orijinal", TABAN_CF)
-    fark = abs(ref - kendi["oos_cagr_pct"])
+    farklar = {}
+    for f_ in ("orijinal", "duzeltilmis"):
+        farklar[f_] = abs(ref - kosu(S, R, n, aktif, gecmis, idx,
+                                     f_, TABAN_CF)["oos_cagr_pct"])
+    eslesen = min(farklar, key=farklar.get)
+    fark = farklar[eslesen]
     if fark > 0.01:
-        print(f"SADAKAT BASARISIZ: fark {fark:.6f} puan — sayı raporlanmaz")
+        print(f"SADAKAT BASARISIZ: en yakin {eslesen} farki {fark:.6f} puan "
+              "— sayı raporlanmaz")
         return 1
+    print(f"motorun mevcut formulu: {eslesen} (fark {fark:.6f} puan)")
 
     # --- 2) maliyet duyarlılığı: ORİJİNAL formül (boş olmalı) ------------
     orijinal_duyarlilik = {}
@@ -178,6 +189,8 @@ def main() -> int:
     out = {
         "uretim_utc": datetime.now(timezone.utc).isoformat(),
         "sadakat_farki_puan": fark,
+        "motorun_mevcut_formulu": eslesen,
+        "motor_duzeltildi": eslesen == "duzeltilmis",
         "orijinal_formul": "abs(sum(w_yeni - w_eski))",
         "dogru_formul": "sum(abs(w_yeni - w_eski))",
         "orijinal_maliyet_duyarliligi": orijinal_duyarlilik,

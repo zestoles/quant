@@ -1,6 +1,6 @@
 # Maliyet hatası denetimi — momentum motoru komisyon kesmiyordu
 
-**Üretim:** 2026-08-26T12:59:09.311575+00:00
+**Üretim:** 2026-08-26T13:10:13.470326+00:00
 
 Sadakat farkı: **0.000000** puan (yeniden yazım orijinali birebir üretiyor; tek değişken turnover formülü)
 

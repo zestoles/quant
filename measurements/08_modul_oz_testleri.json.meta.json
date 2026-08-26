@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-26T13:00:07Z",
+  "uretildi_utc": "2026-08-26T13:09:35Z",
   "script": "08_modul_oz_testleri",
   "aciklama": "Ölçüm modüllerinin bilinen cevaplı öz-testleri",
   "komut_satiri": "scripts/08_modul_oz_testleri.py",
@@ -685,7 +685,7 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "d547ad72aae182464daa77d894071ea776ac7bfe",
+    "commit": "6f1a0c540f022b22713e8edf47b72ae2f7b19be7",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
@@ -695,39 +695,31 @@
       },
       {
         "durum": " M",
+        "yol": "measurements/08_modul_oz_testleri.json.meta.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/20_strateji_sozlesme_testi.json"
+      },
+      {
+        "durum": " M",
+        "yol": "measurements/20_strateji_sozlesme_testi.json.meta.json"
+      },
+      {
+        "durum": " M",
         "yol": "measurements/engine_fingerprints.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/research_ledger_c8.jsonl"
+        "yol": "measurements/evidence_integrity.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/research_shadow/c2/c2_research_shadow.jsonl"
+        "yol": "measurements/maliyet_hatasi_denetimi.json"
       },
       {
         "durum": " M",
-        "yol": "measurements/research_shadow/c6a/c6a_shadow.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/research_shadow/c6a/state.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/research_shadow/c7plain/c7plain_shadow.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/research_shadow/c7plain/state.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/research_shadow/rm/rm_research_shadow.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/research_shadow/state.json"
+        "yol": "measurements/shadow/cc_server_heartbeat.json"
       },
       {
         "durum": " M",
@@ -739,27 +731,19 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/testnet_mirror/execution_ledger.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/108_momentum_forward_kolektor.py"
-      },
-      {
-        "durum": "??",
-        "yol": "measurements/maliyet_hatasi_denetimi.json"
-      },
-      {
-        "durum": "??",
         "yol": "reports/maliyet_hatasi_denetimi.md"
       },
       {
-        "durum": "??",
-        "yol": "scripts/113_kapi_yeniden_tasarim.py"
+        "durum": " M",
+        "yol": "scripts/114_maliyet_hatasi_denetimi.py"
       },
       {
-        "durum": "??",
-        "yol": "scripts/114_maliyet_hatasi_denetimi.py"
+        "durum": " M",
+        "yol": "scripts/79_c6_adjudicate.py"
+      },
+      {
+        "durum": " M",
+        "yol": "src/quant/v2/motor_spec.py"
       }
     ]
   },
@@ -780,7 +764,7 @@
   },
   "cikti": {
     "yol": "08_modul_oz_testleri.json",
-    "sha256": "c691c267a716a752f7e87305149db3edf4f6ce661258acc52585dc37d0406728",
+    "sha256": "82dd61da89c8557b1edc3af54cefee505a681c44f49edad4145b333151f2e15c",
     "boyut_bayt": 58716
   }
 }
