@@ -18,6 +18,7 @@ import yaml
 
 from quant.v2 import prereg as pr
 from quant.v2 import ledger as lg
+from quant.v2 import yurutme as yur
 
 GATE_YOL = r"C:\quant\config\CARRY_FORWARD_GATE.yaml"
 FP_YOL = r"C:\quant\measurements\gate_fingerprint.txt"
@@ -105,10 +106,15 @@ def degerlendir(gate: dict) -> dict:
 
     # Shadow verisiyle ÖLÇÜLEMEYEN donmuş eşik. Sessizce atlanamaz (K1);
     # ölçülemeyen eşik varken statü PASS olamaz.
-    olculemeyen = {
-        "recon_abs_error_tol_per_event":
-            "gerçek emir/mutabakat kaydı yok (testnet mirror DRY_RUN)",
-    }
+    # Fill gerektiren eşikler YÜRÜTME KANITINDAN türetilir (testnet ledger).
+    yd = yur.durum()
+    olculemeyen = {}
+    if not yd["mutabakat"]["gecerli"]:
+        olculemeyen["recon_abs_error_tol_per_event"] = (
+            yd["mutabakat"].get("neden") or "mutabakat kaydı yok")
+    if not yd["maliyet"]["gecerli"]:
+        olculemeyen["realized_cost_max_mult_of_base"] = (
+            yd["maliyet"].get("neden") or "maliyet kalibrasyonu yok")
 
     if gunler < t["min_calendar_days"] or \
             len(gecmis) < t["min_forward_funding_events"]:

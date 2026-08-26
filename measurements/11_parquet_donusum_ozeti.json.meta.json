@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-26T02:36:01Z",
+  "uretildi_utc": "2026-08-26T08:32:06Z",
   "script": "11_parquet_donustur",
   "aciklama": "Parquet dönüşüm özeti",
   "komut_satiri": "C:\\quant\\scripts\\11_parquet_donustur.py --zaman-dilimi 1h 1d",
@@ -690,14 +690,10 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "cdd3fed9a411363189a94259da5f64ed04de1a28",
+    "commit": "f7ab3b6444577f0cf4a7674309b10a5cc4e2a9db",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
-      {
-        "durum": " M",
-        "yol": "config/C5_CONTRACT_RM.yaml"
-      },
       {
         "durum": " M",
         "yol": "measurements/09_indirme_ozeti.json"
@@ -712,18 +708,6 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/c5_contract_fingerprints.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/engine_fingerprints.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/evidence_integrity.json"
-      },
-      {
-        "durum": " M",
         "yol": "measurements/faz6/durum.json"
       },
       {
@@ -733,14 +717,6 @@
       {
         "durum": " M",
         "yol": "measurements/faz6/olaylar.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/forward_evidence_status.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/research_ledger_c5.jsonl"
       },
       {
         "durum": " M",
@@ -776,10 +752,6 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/shadow/cc_server_heartbeat.json"
-      },
-      {
-        "durum": " M",
         "yol": "measurements/shadow/heartbeat.json"
       },
       {
@@ -788,19 +760,11 @@
       },
       {
         "durum": " M",
-        "yol": "scripts/108_momentum_forward_kolektor.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/76_c5_research_shadow.py"
+        "yol": "measurements/testnet_hazirlik.json"
       },
       {
         "durum": "??",
-        "yol": "measurements/archive/research_c2_rm_pre_fix_20260825/"
-      },
-      {
-        "durum": "??",
-        "yol": "src/quant/v2/evren.py"
+        "yol": "measurements/kilit/"
       }
     ]
   },
@@ -821,7 +785,7 @@
   },
   "cikti": {
     "yol": "11_parquet_donusum_ozeti.json",
-    "sha256": "03adeea73212b1bd684e6b7b83580111ee091092f43d16fd94b9c5d310854051",
-    "boyut_bayt": 574116
+    "sha256": "08c8ffa44d25c95975705392cee319d48e0ed954d6dcf52fe088d41c9f1ad664",
+    "boyut_bayt": 7726
   }
 }

@@ -291,6 +291,44 @@ agirlik_ver`); forward kolektör ve sermaye simülatörü aynı fonksiyonu kulla
 
 ---
 
+## 4f. Testnet mirror açıldı — ve yapısal bir sınır ortaya çıktı
+
+**2026-08-26:** Kullanıcı testnet anahtarını tanımladı, `QuantV2-TestnetMirror`
+saatlik görevi kuruldu. İlk gerçek fill alındı (`order_id 8208259`, BTC/USDT,
+gecikme 2,56 sn) — yani T1 düzeltmesi tuttu.
+
+Açılışta üç ağır hata daha bulundu, hepsi "yalnızca kimlik bilgisi varken
+çalışan" kod yolundaydı:
+
+| Kod | Sapma |
+|---|---|
+| **T3** | `reconcile_once()` `satirlar[n] = ...` yazıyordu; `n` **eşleşen kayıt sayacıydı**, satırın konumu değil → ilk uzlaştırma dosyanın **birinci satırını eziyordu**. Üstelik dosyayı yerinde yeniden yazıyordu; bu hash-**zincirli** append-only bir kanıt dosyasıdır. Bir `PENDING` satır vardı, yani bir sonraki koşuda ledger bozulacaktı. Uzlaştırma artık **yeni satır** olarak eklenir, geçmiş asla değişmez (makineyle doğrulandı). |
+| **T4** | Mirror her varlık için sabit `quantity=0.001` ve **sahte** `intended_price=100.0` kullanıyordu. BTC'de tesadüfen ~78 USDT tutuyordu, ZEC'de 0,78 USDT kalıp her saat `Filter failure: NOTIONAL` veriyordu. Sahte hedef fiyat yüzünden kayma ölçümü de anlamsızdı (dolan 78.521'e karşı "hedef 100"). Boyut artık gerçek strateji notional'inden türer. |
+| **T5** | `intent_id` miktar+fiyatı da hash'liyordu. Bunlar artık canlı fiyattan geldiği için aynı slot içinde yeniden çalıştırma **yeni bir kimlik** üretip **ikinci bir gerçek emir** gönderirdi. Kimlik artık motor+slot+sembol+yön. |
+
+### Testnet komisyon almıyor — kalibrasyon yarım kalıyor
+
+Tur maliyeti ölçümü için al+sat probu eklendi (pozisyonu düz bırakır, böylece
+testnet portföyü kaymaz). İlk ölçüm: ZEC/USDT, 25,98 USDT notional, tur kayması
+**%0,00127**.
+
+Ama her işlemde `fee.cost = 0`: **Binance testnet komisyon kesmiyor**, oysa
+donmuş model bacak başına %0,10 taker varsayıyor. Yani testnet maliyetin
+yalnızca **kayma yarısını** ölçebiliyor.
+
+Ham sayıyı tabanla kıyaslamak "maliyet modelden 160 kat ucuz" gibi **sahte** bir
+sonuç verir ve eşiği haksız geçirirdi. Bu yüzden prob `komisyon_temsili: false`
+ve `maliyet_kalibrasyonu_gecerli: false` yazar; `model_esdeger` komisyonu
+**modelden ekler, ölçmez** (%0,201 → taban çarpanı 0,671).
+
+**Sonuç:** testnet'i açmak `recon_*` eşiklerini ölçülebilir hale getirir, ama
+`cost_calibration_max_mult_of_base`'i **açmaz** — komisyon bileşeni yalnızca
+gerçek borsada ölçülebilir. Kapılar bunu artık sabit bir listeden değil,
+`quant.v2.yurutme` üzerinden **ledger'dan** türetiyor: testnet ilerledikçe
+liste kendiliğinden kısalır, kısalmayan kalem dürüstçe açık kalır.
+
+---
+
 ## 5. Bilinen açık riskler
 
 * **Likidite/spread** — S2 düzeltmesi seçimi daha ince isimlere kaydırdı.

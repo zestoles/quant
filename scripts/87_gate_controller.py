@@ -19,6 +19,7 @@ from quant.v2 import evidence as ev
 from quant.v2 import ledger as lg
 from quant.v2 import motor_spec as ms
 from quant.v2 import prereg as pr
+from quant.v2 import yurutme as yur
 
 KOK = r"C:\quant"
 DURUM = os.path.join(KOK, "measurements", "forward_evidence_status.json")
@@ -137,15 +138,19 @@ def momentum_degerlendir(gate, rebal_gun=7):
     # Donmuş eşiklerden shadow verisiyle ÖLÇÜLEMEYENLER. Bunlar sessizce
     # atlanamaz (K1). Eşikler DEĞİŞTİRİLMEZ; ölçülemeyen bir eşik varken
     # statü PASS olamaz (fail-closed).
-    olculemeyen = {
-        "cost_calibration_max_mult_of_base":
-            "gerçek fill yok (99_testnet_mirror DRY_RUN, ledger boş, "
-            "zamanlanmış görevi yok)",
-        "max_model_vs_forward_deviation_pp":
-            "modelin ileri-getiri serisi üretilmiyor",
-        "recon_tol_per_event_frac":
-            "mutabakat için gerçek emir kaydı yok",
-    }
+    # Fill gerektiren eşikler artık sabit bir "ölçülemez" listesinden değil,
+    # YÜRÜTME KANITINDAN türetilir (testnet mirror ledger'ı). Testnet açıldıkça
+    # bu liste kendiliğinden kısalır; açılmadıkça kısalmaz.
+    yd = yur.durum()
+    olculemeyen = {}
+    if not yd["maliyet"]["gecerli"]:
+        olculemeyen["cost_calibration_max_mult_of_base"] = (
+            yd["maliyet"].get("neden") or "maliyet kalibrasyonu yok")
+    if not yd["mutabakat"]["gecerli"]:
+        olculemeyen["recon_tol_per_event_frac"] = (
+            yd["mutabakat"].get("neden") or "mutabakat kaydı yok")
+    olculemeyen["max_model_vs_forward_deviation_pp"] = \
+        "modelin ileri-getiri serisi üretilmiyor"
     # `benchmark_relative_floor` C7 dosyasında muğlak yorumlanmıştı
     # ("EW-passive forward getirisi katkisi"). Aynı sürüm ailesindeki
     # C6_GATE_HA.yaml aynı eşiği açıkça tanımlıyor:
@@ -309,7 +314,10 @@ def momentum_degerlendir(gate, rebal_gun=7):
             "basarisiz_kontroller": basarisiz,
             "olculemeyen_kontroller": olculemez,
             "olculemeyen_esikler": olculemeyen,
-            "cost_calibration": "SIM_ASSUMED (%0.15/bacak; gerçek fill yok)"}
+            "yurutme_kaniti": yd,
+            "cost_calibration": (
+                "OLCULDU" if yd["maliyet"]["gecerli"]
+                else "SIM_ASSUMED: " + str(yd["maliyet"].get("neden")))}
 
 
 def main() -> int:

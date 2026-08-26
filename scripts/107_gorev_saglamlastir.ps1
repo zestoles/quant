@@ -15,7 +15,8 @@
 
 $gorevler = @(
   "QuantV2-CarryShadow", "QuantV2-ResearchShadow", "QuantV2-C6Shadow",
-  "QuantV2-C7Shadow", "QuantV2-DataRefresh", "QuantV2-CCServer"
+  "QuantV2-C7Shadow", "QuantV2-DataRefresh", "QuantV2-CCServer",
+  "QuantV2-TestnetMirror"
 )
 
 $hata = 0

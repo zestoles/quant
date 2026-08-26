@@ -1,10 +1,10 @@
 {
- "utc": "2026-08-26T02:56:27.555971+00:00",
- "hazir": false,
+ "utc": "2026-08-26T10:19:59.526325+00:00",
+ "hazir": true,
  "kontroller": [
   {
    "ad": "kimlik_bilgisi_var",
-   "ok": false,
+   "ok": true,
    "detay": "ortam degiskeni BINANCE_TESTNET_KEY/_SECRET"
   },
   {
@@ -19,13 +19,13 @@
   },
   {
    "ad": "testnet_baglanti",
-   "ok": false,
-   "detay": "kimlik bilgisi yok -> DRY_RUN"
+   "ok": true,
+   "detay": "sandbox bakiye USDT=9836.8321474"
   },
   {
    "ad": "ledger_erisilebilir",
    "ok": true,
-   "detay": "5 satir"
+   "detay": "7 satir"
   },
   {
    "ad": "gorev_kayitli",
@@ -33,5 +33,5 @@
    "detay": "QuantV2-TestnetMirror"
   }
  ],
- "ledger_satir": 5
+ "ledger_satir": 7
 }

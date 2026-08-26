@@ -1,5 +1,5 @@
 {
- "degerlendirme_utc": "2026-08-26T03:11:23.991330+00:00",
+ "degerlendirme_utc": "2026-08-26T10:29:13.901969+00:00",
  "engine_fingerprint_uyumsuz": [],
  "ENGINE_A_CARRY": {
   "spec": "C3/C4 frozen",
@@ -7,13 +7,14 @@
   "sonuc": "INSUFFICIENT_EVIDENCE",
   "kapsam": {
    "gun": 3,
-   "olay": 9,
+   "olay": 11,
    "gerekli_gun": 30,
    "gerekli_olay": 90,
    "max_bosluk_saat": 8.0
   },
   "olculemeyen_esikler": {
-   "recon_abs_error_tol_per_event": "gerçek emir/mutabakat kaydı yok (testnet mirror DRY_RUN)"
+   "recon_abs_error_tol_per_event": "uzlastirma kaydi yok",
+   "realized_cost_max_mult_of_base": "borsa komisyon kesmiyor (testnet); maliyetin komisyon yarisi OLCULEMEDI, yalnizca kayma olculdu"
   },
   "neden": "minimum forward kapsam dolmadi"
  },
@@ -22,14 +23,14 @@
   "gate_dosya": "C7_GATE_PLAIN.yaml",
   "statu": "COLLECTING",
   "gun": 1,
-  "slot": 1,
+  "slot": 6,
   "rebalans_olayi": 1,
   "gerekli_gun": 30,
   "gerekli_rebalans_olayi": 4,
   "olculemeyen_esikler": {
-   "cost_calibration_max_mult_of_base": "gerçek fill yok (99_testnet_mirror DRY_RUN, ledger boş, zamanlanmış görevi yok)",
-   "max_model_vs_forward_deviation_pp": "modelin ileri-getiri serisi üretilmiyor",
-   "recon_tol_per_event_frac": "mutabakat için gerçek emir kaydı yok"
+   "cost_calibration_max_mult_of_base": "borsa komisyon kesmiyor (testnet); maliyetin komisyon yarisi OLCULEMEDI, yalnizca kayma olculdu",
+   "recon_tol_per_event_frac": "uzlastirma kaydi yok",
+   "max_model_vs_forward_deviation_pp": "modelin ileri-getiri serisi üretilmiyor"
   },
   "neden": "kapsam yetersiz"
  },
@@ -37,31 +38,31 @@
   "shadow/carry_shadow.jsonl": {
    "dosya": "C:\\quant\\measurements\\shadow\\carry_shadow.jsonl",
    "durum": "OK_LEGACY_VAR",
-   "satir": 24,
+   "satir": 28,
    "legacy_satir": 16
   },
   "c2/c2_research_shadow.jsonl": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\c2\\c2_research_shadow.jsonl",
    "durum": "OK",
-   "satir": 1,
+   "satir": 9,
    "legacy_satir": 0
   },
   "rm/rm_research_shadow.jsonl": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\rm\\rm_research_shadow.jsonl",
    "durum": "OK",
-   "satir": 4,
+   "satir": 12,
    "legacy_satir": 0
   },
   "c6a/c6a_shadow.jsonl": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\c6a\\c6a_shadow.jsonl",
    "durum": "OK",
-   "satir": 5,
+   "satir": 12,
    "legacy_satir": 0
   },
   "c7plain/c7plain_shadow.jsonl": {
    "dosya": "C:\\quant\\measurements\\research_shadow\\c7plain\\c7plain_shadow.jsonl",
    "durum": "OK",
-   "satir": 1,
+   "satir": 6,
    "legacy_satir": 0
   }
  },

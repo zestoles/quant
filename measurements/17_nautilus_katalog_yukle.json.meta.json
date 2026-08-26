@@ -1,6 +1,6 @@
 {
   "meta_surum": 1,
-  "uretildi_utc": "2026-08-26T02:36:04Z",
+  "uretildi_utc": "2026-08-26T08:32:09Z",
   "script": "17_nautilus_katalog_yukle",
   "aciklama": "NautilusTrader katalog yükleme özeti",
   "komut_satiri": "C:\\quant\\scripts\\17_nautilus_katalog_yukle.py",
@@ -685,14 +685,10 @@
   },
   "git": {
     "mevcut": true,
-    "commit": "cdd3fed9a411363189a94259da5f64ed04de1a28",
+    "commit": "f7ab3b6444577f0cf4a7674309b10a5cc4e2a9db",
     "dal": "main",
     "calisma_agaci_temiz": false,
     "kirli_dosyalar": [
-      {
-        "durum": " M",
-        "yol": "config/C5_CONTRACT_RM.yaml"
-      },
       {
         "durum": " M",
         "yol": "measurements/09_indirme_ozeti.json"
@@ -715,18 +711,6 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/c5_contract_fingerprints.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/engine_fingerprints.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/evidence_integrity.json"
-      },
-      {
-        "durum": " M",
         "yol": "measurements/faz6/durum.json"
       },
       {
@@ -736,14 +720,6 @@
       {
         "durum": " M",
         "yol": "measurements/faz6/olaylar.jsonl"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/forward_evidence_status.json"
-      },
-      {
-        "durum": " M",
-        "yol": "measurements/research_ledger_c5.jsonl"
       },
       {
         "durum": " M",
@@ -779,10 +755,6 @@
       },
       {
         "durum": " M",
-        "yol": "measurements/shadow/cc_server_heartbeat.json"
-      },
-      {
-        "durum": " M",
         "yol": "measurements/shadow/heartbeat.json"
       },
       {
@@ -791,19 +763,11 @@
       },
       {
         "durum": " M",
-        "yol": "scripts/108_momentum_forward_kolektor.py"
-      },
-      {
-        "durum": " M",
-        "yol": "scripts/76_c5_research_shadow.py"
+        "yol": "measurements/testnet_hazirlik.json"
       },
       {
         "durum": "??",
-        "yol": "measurements/archive/research_c2_rm_pre_fix_20260825/"
-      },
-      {
-        "durum": "??",
-        "yol": "src/quant/v2/evren.py"
+        "yol": "measurements/kilit/"
       }
     ]
   },
@@ -846,7 +810,7 @@
   ],
   "cikti": {
     "yol": "17_nautilus_katalog_yukle.json",
-    "sha256": "e31eecb37af2cd877328e193a10f47799142e842f7c5e7e2adb9ef4f7a5fd764",
+    "sha256": "e55cf874d5b90b13128360a43f571c6c29a9cda3d36f6f219e93cbfe681e1543",
     "boyut_bayt": 1152
   }
 }
