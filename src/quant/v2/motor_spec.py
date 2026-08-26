@@ -67,3 +67,21 @@ def bilesik_sha(ad: str) -> str:
         with open(yol, "rb") as f:
             h.update(f.read())
     return h.hexdigest()
+
+
+def agirlik_ver(secim, cap: float) -> dict:
+    """Donmuş ağırlıklandırma: açgözlü tavan doldurma (79.ha_kosu ile birebir).
+
+    `wi = min(cap, kalan)` -> top_n=3, cap=0.35 için 0.35 / 0.35 / 0.30.
+    EŞİT AĞIRLIK DEĞİLDİR; sözleşme metni "capped equal-weight" dese de
+    doğrulanmış OOS sonuçlarını bu kural üretti (tutarsızlık dokümanda).
+
+    Burada durur çünkü hem forward kolektör (108) hem sermaye simülatörü (102)
+    aynı kuralı kullanmak zorundadır; ayrı kopyalar sürüklenirdi.
+    """
+    w, kalan = {}, 1.0
+    for s_ in secim:
+        wi = min(cap, kalan)
+        w[s_] = round(wi, 6)
+        kalan -= wi
+    return w

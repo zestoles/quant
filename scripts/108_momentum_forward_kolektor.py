@@ -58,6 +58,7 @@ import ccxt
 
 from quant.v2 import evidence as ev
 from quant.v2 import evren as evn
+from quant.v2 import motor_spec as ms
 from quant.v2.kilit import tek_ornek
 
 KOK = r"C:\quant"
@@ -139,17 +140,8 @@ def aday_havuz() -> list[str]:
 kapali_gunluk = evn.kapali_gunluk
 
 
-def agirlik_ver(secim: list[str], cap: float) -> dict[str, float]:
-    """79.ha_kosu ile birebir: açgözlü tavan doldurma, eşit ağırlık DEĞİL.
-
-    top_n=3, cap=0.35 icin -> 0.35 / 0.35 / 0.30 (toplam 1.0).
-    """
-    w, kalan = {}, 1.0
-    for s in secim:
-        wi = min(cap, kalan)
-        w[s] = round(wi, 6)
-        kalan -= wi
-    return w
+# agirlik_ver TEK KAYNAKTA: quant.v2.motor_spec (102 de ayni kurali kullanir)
+agirlik_ver = ms.agirlik_ver
 
 
 def main(argv: list[str]) -> int:

@@ -258,6 +258,39 @@ Ayrıca kanıt satırı ile dedup kaydı artık **aynı anda** fsync'le kalıcı
 
 ---
 
+## 4e. Sermaye eşiği: "75 USDT" hesaplanmış bir sayı değildi
+
+`102_capital_sim.py` `MINIMUM_PRACTICAL_CAPITAL_USDT` üretiyor ve bu sayı devir
+raporunda **"minKap 75USDT"** olarak geçiyordu. Eşik şöyle bulunuyordu:
+
+```python
+seviyeler = [75, 125, 250, ...]
+min_pratik = ilk seviye ki >=2 varlik alinabilsin
+```
+
+Tarama **75'ten başlıyordu**, dolayısıyla sonuç her koşulda 75 çıkıyordu —
+yani ızgaranın alt sınırının kendisi. Ayrıca `simule()` üç ayrı hata
+taşıyordu: alınabilir varlık sayısı formülü yanlıştı (tek varlığın tavan
+tahsisine kaç min-notional sığdığını sayıyordu), ağırlık **eşit** varsayılıyordu
+(doğrulanmış motor 0,35/0,35/0,30 kullanır) ve `rounding_loss` sermayenin
+%105'iyle karşılaştırma yaptığı için anlamsızdı.
+
+Düzeltilmiş, 1 USDT adımla taranan gerçek eşikler:
+
+| Ölçüt | Eşik |
+|---|---|
+| En az 2 varlık alınabilir | **15 USDT** |
+| Tam kitap (3 varlık) alınabilir | **17 USDT** |
+
+Yani operasyonel taban 75 değil ~17 USDT'dir. **Bu bir tavsiye değildir** —
+likidite/spread (§5) ve borsa lot-size adımlaması ayrı kalemlerdir ve lot-size
+bu simülasyonda modellenmemiştir.
+
+Ağırlıklandırma kuralı artık tek kaynaktan gelir (`quant.v2.motor_spec.
+agirlik_ver`); forward kolektör ve sermaye simülatörü aynı fonksiyonu kullanır.
+
+---
+
 ## 5. Bilinen açık riskler
 
 * **Likidite/spread** — S2 düzeltmesi seçimi daha ince isimlere kaydırdı.
